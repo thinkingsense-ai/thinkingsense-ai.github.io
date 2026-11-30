@@ -351,6 +351,17 @@
       Each comes with approved questions to try. The choice is read on a fresh install only, so changing it later does not reseed; all-packs is the heaviest and needs the most memory and outbound access to GitHub and Hugging Face (on AWS the default node size ran it, with little headroom).
       All of the data is invented. <a href="demo-data.html">See what is in each set, with example questions.</a>
     </div>
+    <div class="callout" style="margin-top:22px">
+      <b>Add ABBA for IT Risk (optional).</b> Set <b>Install ABBA for IT Risk beside the Ask app</b> (<code>InstallABBA</code>) to <code>true</code> in the <b>ABBA (second front end, optional)</b> group.
+      ABBA is a second front end for risk management that sits beside the Ask app, with its own address and the same logins. It adds the IT-risk investigation data and needs about 1 GiB more memory, so set <b>Node instance type</b> to <code>m7g.large</code> (8 GiB); the default <code>t4g.medium</code> is too small once ABBA is on. Three more switches, all off by default:
+      <code>ABBAWorkflows</code> (the approval workflows: commercial edition only, with your licence and the Admin API token; nothing is ever sent to a real system, write-back is a dry run),
+      <code>ABBAFeed</code> (a small pod reads 12 public news and advisory feeds every 30 minutes and lists matching stories on the Watch screen: headlines and links only; the publishers' reuse terms have not been reviewed, so it is your call) and
+      <code>ABBATour</code> (a Quickstart tour button for the screens that only read; it starts no workflow run).
+      The stack's Outputs tab does not list ABBA's address yet. Once the stack is complete, run <code>kubectl get svc omnigate-abba</code> (see <a href="#examine">Look inside the cluster</a>) and open <code>https://&lt;EXTERNAL-IP&gt;:8097/</code>; the certificate is the stack's own, so your browser will warn once, as it does for the Ask app.
+      A two-person approval needs a second login: <code>scripts/abba-users.py</code> in the Docker repository adds one.
+      We deployed this release on AWS (us-east-1, all packs, one <code>m7g.large</code> node, ABBA with workflows and the feed, commercial edition): every pod ran and the stack's own checks passed. Starting and approving a workflow through the screens was not part of that check.
+      <a href="demo-data.html#abba">What ABBA adds.</a>
+    </div>
   </div>
 </section>
 
