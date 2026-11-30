@@ -460,7 +460,7 @@
     <span class="eyebrow">● Governed agents · technical guide</span>
     <h1>From an investigation to a <em>reviewed decision</em></h1>
     <p class="lede">An agent gathers permitted evidence, evaluates rules you set, and prepares a recommendation. A named reviewer makes the approval decision, with the evidence and the proposed action in front of them. This page walks the path and lists what you configure.</p>
-    <div class="hero-ctas"><a class="btn primary" href="#path">Walk the path</a><a class="btn" href="demo.html">Try the click-through demo</a></div>
+    <div class="hero-ctas"><a class="btn primary" href="#path">Walk the path</a><a class="btn" href="#abba">Event-driven agents (ABBA)</a><a class="btn" href="demo.html">Try the click-through demo</a></div>
     <p class="up-link">This is the technical guide. The overview for your team is at <a href="https://thinkingsense.ai">thinkingsense.ai</a>.</p>
   </div>
 </div>
@@ -500,6 +500,34 @@
         <tr><td>Allowed action</td><td>Queue the payment request for review.</td></tr>
         <tr><td>Approver</td><td>Designated accounts payable reviewer.</td></tr>
         <tr><td>Execution mode</td><td>Simulated action for pilot evaluation.</td></tr></table></div>
+  </div>
+</section>
+
+<section id="abba" class="rule-top">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">ABBA agents · new in 0.10.26</div><h2>Agents that wake on business events</h2></div>
+    <p class="section-sub">ABBA (Autonomous Business Bots &amp; Agents) is implemented from app version 0.10.26. An agent watches for an event, reads your systems with its owner’s access, works out what happened, and then notifies someone or proposes an action. A person approves every write.</p>
+    <div class="wf"><ol class="wf-steps">
+      <li><div class="wf-n">1</div><div><h4>Describe the agent in words</h4><p>A person with the “may create agents” grant writes what to watch for and what to do. The model drafts a spec: goal, triggers, tools, where it may send things, and how far it may act alone. The person reviews and saves it. Every agent starts as a draft, runs in shadow, and only then goes live.</p></div></li>
+      <li><div class="wf-n">2</div><div><h4>An event wakes it</h4><p>A schedule or a linked Ask alert; new or changed rows in an ERP, SaaS or database table; a signed webhook from a SaaS tool; a news or status feed (after a keyword, watchlist and model triage); Slack, through your own Slack app; or a business mailbox over IMAP.</p></div></li>
+      <li><div class="wf-n">3</div><div><h4>Outside text is read, not obeyed</h4><p>A separate reader with no tools reads feeds, Slack, mail and webhooks and fills fixed fields. The agent that acts sees those fields, never the raw text, and a request written in a message is never passed on as an instruction. Secrets and personal data are redacted before anything is stored.</p></div></li>
+      <li><div class="wf-n">4</div><div><h4>It reads as its owner</h4><p>Questions go through the same governed path as the owner’s Ask questions, with the same row policies and masked columns, plus the knowledge base.</p></div></li>
+      <li><div class="wf-n">5</div><div><h4>The policy gate decides how far it goes</h4><p>Each action is allowed, sent for approval, or blocked. The limit is the lowest of the agent’s spec, the administrator’s ceiling for that kind of action, and the product’s. If an action names an identifier, figure, email or URL that came only from outside text, it goes one step less far.</p></div></li>
+      <li><div class="wf-n">6</div><div><h4>A person approves in the inbox</h4><p>Proposals wait in the Ask app’s inbox. An approval is bound to a hash of the exact proposal. Money and external writes need two approvers, and an agent’s owner cannot approve its proposals. A waiting proposal sends reminders, escalates to backup approvers, then expires. Every step is written to a hash-chained decision record.</p></div></li>
+    </ol></div>
+    <div class="grid3" style="margin-top:24px">
+      <div class="feature"><div class="num">Cases</div><h3>Agents share what they found</h3><p>Runs about the same matter (a shared identifier or name, within 72 hours) join one case. Each run sees what earlier runs recorded, and an action is claimed on the case first, so a second agent does not do it again.</p></div>
+      <div class="feature"><div class="num">Shadow</div><h3>Everything but the last step</h3><p>In shadow an agent drafts its notifications and renders its write-backs, and nothing is sent. Editing a live agent puts it back in shadow. A notification a local model wrote is held for a person if any figure in it is not one the run read.</p></div>
+      <div class="feature"><div class="num">Write-back</div><h3>Dry run, in this release</h3><p>An agent can propose a ServiceNow problem record, an Oracle Fusion invoice hold, or a call to an HTTP system an administrator registered. Approving one records the exact request. Nothing is written to the other system yet.</p></div>
+    </div>
+    <table class="cfg-table" style="margin-top:24px">
+      <tr><td>Turning it on</td><td>Agents are off for everyone until an administrator gives a person the grant (admin console, Users &amp; access). A person may own 5 agents by default.</td></tr>
+      <tr><td>Editions</td><td>Free: 1 agent per installation, shadow only. Commercial: no installation cap unless the licence sets one.</td></tr>
+      <tr><td>Stopping everything</td><td>The pause switch on Ship › Agents stops every agent and keeps its settings. <code>OMNIGATE_AGENTS=off</code> switches the feature off.</td></tr>
+      <tr><td>Administrators</td><td>Ship › Agents lists every agent and case, and holds the approval rules, the ceiling for each kind of action, write targets, mailboxes and the Slack connection.</td></tr>
+      <tr><td>Not yet</td><td>Swarms, where agents hand each other tasks, are next. Live write-back is not in this release.</td></tr>
+    </table>
+    <ul class="linklist"><li><a href="guide.html#abba-agents">Setting up agents (admin guide)</a></li><li><a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.26">0.10.26 upgrade notes</a></li></ul>
   </div>
 </section>
 
