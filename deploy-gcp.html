@@ -356,11 +356,11 @@
       All of the data is invented. <a href="demo-data.html">See what is in each set, with example questions.</a>
     </div>
     <div class="callout" style="margin-top:22px">
-      <b>Add Agency (optional).</b> Agency is a second front end for risk management that sits beside the Ask app, with its own address (port 8097) and the same logins. Set <code>install_agency = true</code> in <code>terraform.tfvars</code> before the script applies it. It adds the IT-risk investigation data and a Workspace per pack, and needs about 1 GiB more memory, so use a node with 16 GB: set <code>node_machine_type = "t2a-standard-4"</code>. We ran all packs with Agency, workflows and the feed on one <code>t2a-standard-4</code> node, using under a third of its memory requests. Three more switches, all off by default and all needing <code>install_agency</code>:
-      <code>agency_workflows</code> (the approval workflows: commercial edition only, with your licence and the admin API token; nothing is ever sent to a real system, write-back is a dry run),
-      <code>agency_feed</code> (a small pod reads 12 public news and advisory feeds every 30 minutes and lists matching stories on the Watch screen: headlines and links only, no article text; the publishers' reuse terms have not been reviewed, so it is your call) and
-      <code>agency_tour</code> (a Quickstart tour button for the screens that only read; it signs in nobody else and starts no workflow run).
-      The Agency add-on has had one live GCP deploy, with the settings above.
+      <b>Add ABBA for IT Risk (optional).</b> ABBA for IT Risk is a second front end for risk management that sits beside the Ask app, with its own address (port 8097) and the same logins. Set <code>install_abba = true</code> in <code>terraform.tfvars</code> before the script applies it. It adds the IT-risk investigation data and a Workspace per pack, and needs about 1 GiB more memory, so use a node with 16 GB: set <code>node_machine_type = "t2a-standard-4"</code>. We ran all packs with the add-on (then called Agency), workflows and the feed on one <code>t2a-standard-4</code> node, using under a third of its memory requests. Three more switches, all off by default and all needing <code>install_abba</code>:
+      <code>abba_workflows</code> (the approval workflows: commercial edition only, with your licence and the admin API token; nothing is ever sent to a real system, write-back is a dry run),
+      <code>abba_feed</code> (a small pod reads 12 public news and advisory feeds every 30 minutes and lists matching stories on the Watch screen: headlines and links only, no article text; the publishers' reuse terms have not been reviewed, so it is your call) and
+      <code>abba_tour</code> (a Quickstart tour button for the screens that only read; it signs in nobody else and starts no workflow run).
+      An earlier release of the add-on, then called Agency, had one live GCP deploy with the settings above; this release's ABBA names have not been deployed on GCP yet.
     </div>
   </div>
 </section>
