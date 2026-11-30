@@ -517,6 +517,88 @@
   .wfcard li{ padding:2px 0; }
   .wfcard .note{ color:var(--ink-dim); font-size:11.8px; margin:8px 0 0; }
 
+  /* ABBA agents (0.10.26): built only from the demo's own variables, so light and dark both hold. */
+  .cpill.purple{ background:var(--purple-soft); color:var(--purple); border-color:transparent; }
+  .btn.danger{ border-color:var(--danger); color:var(--danger); }
+  .btn.danger:hover{ border-color:var(--danger); color:var(--danger); opacity:.85; }
+  .abba-h{ font-size:14px; font-weight:650; margin:0 0 10px; }
+  .abba-sub{ font-size:12.6px; color:var(--ink-dim); margin:0 0 16px; }
+  .abba-label{ font-size:10px; text-transform:uppercase; letter-spacing:.06em; font-weight:750; color:var(--ink-faint); margin:12px 0 4px; }
+  .abba-code{ background:var(--code-bg); color:var(--code-ink); border-radius:10px; padding:11px 13px; font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:11.4px; line-height:1.6; white-space:pre-wrap; overflow-x:auto; }
+  .abba-who{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:9px 12px; margin-bottom:16px; border:1px dashed var(--rule-strong); border-radius:12px; background:var(--panel-2); font-size:12px; color:var(--ink-dim); }
+  .abba-who .lbl{ font-size:10.5px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-dim); }
+  .abba-who button{ font:inherit; font-size:12px; font-weight:650; padding:5px 12px; border-radius:999px; border:1px solid var(--rule-strong); background:var(--panel); color:var(--ink); cursor:pointer; }
+  .abba-who button:hover{ border-color:var(--accent); }
+  .abba-who button[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+  .abba-who button.reset{ margin-left:auto; border-radius:8px; }
+  .abba-banner{ margin-top:12px; padding:10px 13px; border-radius:10px; font-size:12.6px; background:var(--panel-2); border:1px solid var(--rule); color:var(--ink); }
+  .abba-banner.warn{ background:var(--amber-soft); border-color:transparent; color:var(--amber); }
+  .abba-banner.ok{ background:var(--teal-soft); border-color:transparent; color:var(--teal); }
+  .abba-banner.info{ background:var(--purple-soft); border-color:transparent; color:var(--purple); }
+  .abba-banner.bad{ background:var(--danger-soft); border-color:transparent; color:var(--danger); }
+  .abba-steps{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .abba-steps span{ display:inline-flex; align-items:center; gap:8px; padding:6px 13px; border-radius:999px; font-size:12px; font-weight:650; border:1px solid var(--rule-strong); background:var(--panel); color:var(--ink-dim); }
+  .abba-steps span i{ font-style:normal; font-family:'IBM Plex Mono',monospace; font-size:10.5px; }
+  .abba-steps span.done{ background:var(--accent-soft); border-color:transparent; color:var(--accent-ink); }
+  .abba-steps span.cur{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+  .abba-offer{ display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-top:14px; padding:12px 14px; border-radius:12px; background:var(--panel-2); border:1px dashed var(--ink-faint); font-size:12.6px; }
+  .abba-offer > div{ flex:1 1 300px; }
+  .abba-prop{ background:var(--panel); border:1px solid var(--rule-strong); border-left:3px solid var(--accent); border-radius:12px; padding:14px 16px; box-shadow:var(--shadow); font-size:12.6px; margin-bottom:16px; }
+  .abba-prop .abba-prophead{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .abba-prop p{ margin:10px 0 0; }
+  .abba-prop .abba-fp{ margin-top:6px; font-size:11.6px; color:var(--ink-dim); }
+  .abba-actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .abba-field{ margin-top:12px; display:grid; gap:4px; max-width:520px; }
+  .abba-field label{ font-size:12px; color:var(--ink-dim); }
+  .abba-field input, .abba-field textarea, .abba-textarea{ font:inherit; font-size:13px; padding:8px 10px; border:1px solid var(--rule-strong); border-radius:8px; background:var(--panel-2); color:var(--ink); }
+  .abba-textarea{ width:100%; font-size:13.6px; line-height:1.5; padding:12px 14px; border-radius:10px; resize:vertical; }
+  .abba-list > div, .abba-rows > div{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:12px 0; border-top:1px solid var(--rule); font-size:12.8px; }
+  .abba-list > div > .grow{ flex:1 1 260px; min-width:0; }
+  .abba-list .sub{ font-size:12.2px; color:var(--ink-dim); }
+  .abba-grid2{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; align-items:start; margin-bottom:16px; }
+  .abba-grid2 > .card{ margin-bottom:0; }
+  .abba-tiles{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .abba-tile{ background:var(--panel); border:1px solid var(--rule); border-radius:12px; padding:12px 14px; box-shadow:var(--shadow); }
+  .abba-tile b{ display:block; font-size:22px; font-weight:600; line-height:1.1; }
+  .abba-tile span{ font-size:12px; color:var(--ink-dim); }
+  .abba-def{ display:grid; gap:9px; font-size:12.8px; }
+  .abba-def dt{ display:block; font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; font-weight:750; color:var(--ink-faint); }
+  .abba-def dd{ margin:0; }
+  .abba-run{ border:1px solid var(--rule-strong); border-radius:12px; margin-bottom:10px; overflow:hidden; background:var(--panel); }
+  .abba-run > summary{ list-style:none; display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:11px 14px; cursor:pointer; background:var(--panel-2); font-size:12.8px; }
+  .abba-run > summary::-webkit-details-marker{ display:none; }
+  .abba-run > summary b{ flex:1 1 240px; font-weight:650; }
+  .abba-run > summary .meta{ font-size:11.6px; color:var(--ink-dim); }
+  .abba-run[open] > summary{ border-bottom:1px solid var(--rule); }
+  .abba-runbody{ padding:13px 15px; display:grid; gap:12px; font-size:12.8px; }
+  .abba-runbody .row{ display:grid; grid-template-columns:120px minmax(0,1fr); gap:12px; }
+  .abba-runbody .k{ font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; font-weight:750; color:var(--ink-faint); padding-top:2px; }
+  .abba-step{ padding:8px 12px; border:1px solid var(--rule); border-radius:10px; background:var(--panel); }
+  .abba-step .hd{ display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .abba-step .hd i{ font-style:normal; font-family:'IBM Plex Mono',monospace; font-size:10.8px; color:var(--ink-faint); }
+  .abba-step .hd span{ font-size:11.8px; color:var(--ink-dim); }
+  .abba-step .abba-code{ margin-top:6px; padding:8px 10px; font-size:11.2px; }
+  .abba-draftrow{ display:grid; grid-template-columns:140px minmax(0,1fr); border-bottom:1px solid var(--rule); font-size:13px; }
+  .abba-draftrow .k{ padding:10px 12px 10px 0; font-size:10.8px; text-transform:uppercase; letter-spacing:.06em; font-weight:750; color:var(--ink-faint); }
+  .abba-draftrow .v{ padding:10px 0; }
+  .abba-flow{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; }
+  .abba-flow > div{ padding:10px 12px; border-radius:10px; border:1px solid var(--rule-strong); background:var(--panel-2); font-size:11.8px; color:var(--ink-dim); }
+  .abba-flow > div b{ display:block; font-size:12.4px; color:var(--ink); margin-bottom:2px; }
+  .abba-flow > div.reader{ background:var(--amber-soft); border-color:transparent; } .abba-flow > div.reader b{ color:var(--amber); }
+  .abba-flow > div.agent{ background:var(--accent-soft); border-color:transparent; } .abba-flow > div.agent b{ color:var(--accent-ink); }
+  .abba-flow > div.gate{ background:var(--purple-soft); border-color:transparent; } .abba-flow > div.gate b{ color:var(--purple); }
+  .abba-tl{ list-style:none; margin:16px 0 0; padding:0; border-top:1px solid var(--rule); }
+  .abba-tl li{ display:grid; grid-template-columns:104px minmax(0,1fr); gap:12px; padding:11px 0; border-bottom:1px solid var(--rule); font-size:12.8px; }
+  .abba-tl .who{ font-size:11.6px; color:var(--ink-dim); }
+  .abba-tl .out{ font-weight:650; color:var(--amber); }
+  .abba-code-chip{ font-family:'IBM Plex Mono',monospace; font-size:11px; padding:3px 9px; border-radius:6px; background:var(--accent-soft); color:var(--accent-ink); }
+  .abba-grid-rules{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+  .abba-grid-rules > div{ border:1px solid var(--rule); border-radius:12px; padding:13px 15px; background:var(--panel-2); font-size:12.6px; }
+  @media (max-width: 760px){
+    .abba-runbody .row, .abba-draftrow, .abba-tl li{ grid-template-columns:1fr; gap:2px; }
+    .abba-who button.reset{ margin-left:0; }
+  }
+
   /* ---------------- deep analysis fold ---------------- */
   .da-steps{ list-style:none; margin:8px 0 0; padding:0; }
   .da-steps li{ display:flex; align-items:flex-start; gap:8px; padding:5px 0; border-bottom:1px dashed var(--rule); font-size:12.2px; }
@@ -660,6 +742,7 @@
       <button class="navitem active" data-view="ask" onclick="showView('ask')"><span class="ico">💬</span><span class="nlabel">Ask</span></button>
       <button class="navitem" data-view="dashboards" onclick="showView('dashboards')"><span class="ico">📊</span><span class="nlabel">Dashboards</span></button>
       <button class="navitem" data-view="waiting" onclick="showView('waiting')"><span class="ico">🔀</span><span class="nlabel">Waiting for me</span><span class="railbadge" id="waitingBadge" hidden></span></button>
+      <button class="navitem" data-view="myagents" onclick="ABBA.open=null;ABBA.openCase=null;showView('myagents')"><span class="ico">🤖</span><span class="nlabel">Agents</span></button>
       <div class="navlabel">Conversations</div>
       <div class="convlist" id="convList"><div class="convempty">Ask a question to start one.</div></div>
       <div class="acct" id="acctChip" title="Signed in as sam.chen">
@@ -778,10 +861,30 @@
       <div class="card"><div class="card-head"><div class="card-title">Decision record</div><div class="card-note">tamper-evident: each entry carries the hash of the one before</div></div><div id="wfRecord"></div></div>
     </div>
 
+    <!-- ================= ASK › AGENTS (ABBA: a person's own agents, cases) ================= -->
+    <div class="view" id="view-myagents">
+      <div class="pagehead"><h1>Agents</h1></div>
+      <p class="pagesub">An agent watches for something and tells the right people. It reads your data with your own access, runs in shadow first so you can see what it would do, and only goes live when you say so.</p>
+      <div id="myAgentsBody"></div>
+    </div>
+
+    <!-- ================= SHIP › MORE › AGENTS (ABBA admin) ================= -->
+    <div class="view" id="view-abba">
+      <div class="pagehead"><h1>Agents</h1></div>
+      <p class="pagesub">Every agent in this organization: who owns it, what wakes it, and whether it is in shadow or live. Pause one, or all of them. The limits, sources and write targets are on <button type="button" class="linkbtn" onclick="showView('abbarules')">Limits and sources ›</button></p>
+      <div id="abbaAdminBody"></div>
+    </div>
+
+    <div class="view" id="view-abbarules">
+      <div class="pagehead"><h1>Limits and sources</h1></div>
+      <p class="pagesub">How far an agent may go, which systems it may write to, and what may wake it. An agent's limit is the lowest of its own spec, the ceiling set here and the product's.</p>
+      <div id="abbaRulesBody"></div>
+    </div>
+
     <!-- ================= ASK › WAITING FOR ME ================= -->
     <div class="view" id="view-waiting">
       <div class="pagehead"><h1>Waiting for me</h1></div>
-      <p class="pagesub">Workflow runs other people started that need your approval. Each opens the same card they see.</p>
+      <p class="pagesub">Agent proposals and workflow runs that need a person. Each opens the same card the proposer sees. An approval is bound to the exact action shown, and any change needs approving again.</p>
       <div id="waitingList"></div>
     </div>
 
@@ -963,9 +1066,9 @@ WHERE x.amount_due &lt;&gt; po.total_amount</pre>
       <p class="pagesub">Which group(s) each user can ask questions within. A user sees only the sources their group grants — nothing else.</p>
 
       <div class="card">
-        <div class="card-head"><div class="card-title">All users</div><div class="card-note">6 users</div></div>
+        <div class="card-head"><div class="card-title">All users</div><div class="card-note">8 users</div></div>
         <div class="tablewrap"><table>
-          <thead><tr><th>User</th><th>Role</th><th>Groups granted</th><th>Row/column policy</th><th></th></tr></thead>
+          <thead><tr><th>User</th><th>Role</th><th>Groups granted</th><th>Row/column policy</th><th>Agents</th><th></th></tr></thead>
           <tbody id="userRows"></tbody>
         </table></div>
       </div>
@@ -1390,7 +1493,7 @@ ORDER BY holds DESC;</textarea>
       <div class="card">
         <div class="card-head"><div class="card-title">Running alerts</div><div class="card-note" id="agentCount"></div></div>
         <div class="tablewrap"><table>
-          <thead><tr><th>Name</th><th>Trigger</th><th>Last run</th><th>Delivery</th><th>Status</th><th></th></tr></thead>
+          <thead><tr><th>Name</th><th>Trigger</th><th>Last run</th><th>Delivery</th><th>Wakes agents</th><th>Status</th><th></th></tr></thead>
           <tbody id="agentRows"></tbody>
         </table></div>
       </div>
@@ -1794,6 +1897,8 @@ const USERS = [
   ['Marcus Webb','Procurement',['bp'],'Contracts read-only'],
   ['Dana Wu','Retail Analytics',['retail'],'Store-level only, no PII'],
   ['Alex Kim','Risk Manager',['risk'],'Row-level: own desk only'],
+  ['Elena Ruiz','Controller',['bp'],'Full oracle_finance access'],
+  ['Jon Park','Risk (second line)',['risk'],'Read-only across all desks'],
   ['Admin','Administrator',['bp','retail','risk'],'Full access, all groups'],
 ];
 
@@ -1922,12 +2027,15 @@ function renderGroups(){
 
 function renderUsers(){
   const rows = document.getElementById('userRows');
+  // what each person may do with agents (0.10.26): create one, or sit on an approver list
+  const agentRole = { 'Sam Chen':'Creates agents · approves credit-hold releases', 'Priya Nair':'Creates agents', 'Dana Wu':'Creates agents', 'Alex Kim':'Creates agents', 'Elena Ruiz':'Approves credit-hold releases', 'Jon Park':'Approves problem records', 'Admin':'Sees every agent, pauses any' };
   rows.innerHTML = USERS.map(([name,role,groups,policy]) => `
     <tr>
       <td><b>${name}</b></td>
       <td class="pagesub" style="margin:0">${role}</td>
       <td>${groups.map(groupPill).join(' ')}</td>
       <td class="pagesub" style="margin:0">${policy}</td>
+      <td class="pagesub" style="margin:0">${agentRole[name] || '—'}</td>
       <td><button class="btn small" onclick="toast('Opened access editor for ${name} (mock).')">Edit</button></td>
     </tr>`).join('');
 }
@@ -2496,8 +2604,9 @@ function renderDomainHealth(){
 /* ---------------- Agent CRUD ---------------- */
 let AGENTS = [
   { id:'ag1', name:'Daily credit-hold digest', trigger:'Schedule · 7:00am daily', lastRun:'Today, 7:00am', delivery:'📧 Email → Finance Ops', status:'Active', group:'bp' },
-  { id:'ag2', name:'Promo margin watcher', trigger:'Schedule · every 6h', lastRun:'3h ago', delivery:'💬 Slack → #retail-ops', status:'Active', group:'retail' },
+  { id:'ag2', name:'Promo margin watcher', trigger:'Schedule · every 6h', lastRun:'3h ago', delivery:'💬 Slack → #retail-ops', status:'Active', group:'retail', wakes:'Promo margin responder' },
   { id:'ag3', name:'FX exposure alert', trigger:'Threshold · exposure > $15M', lastRun:'Never triggered', delivery:'📧 Email → Risk desk', status:'Idle', group:'risk' },
+  { id:'ag4', name:'Position over its approved limit', trigger:'Threshold · position > approved limit', lastRun:'41 min ago', delivery:'📧 Email → Risk desk', status:'Active', group:'risk', wakes:'Limit-breach watcher' },
 ];
 let editingAgentIdx = null;
 function renderAgents(){
@@ -2510,6 +2619,7 @@ function renderAgents(){
       <td>${a.trigger}</td>
       <td class="pagesub" style="margin:0">${a.lastRun}</td>
       <td>${a.delivery}</td>
+      <td>${a.wakes ? `<span class="cpill purple">🤖 ${a.wakes}</span>` : '<span class="dim">—</span>'}</td>
       <td><span class="badge ${a.status==='Active'?'ok':''}" style="${a.status!=='Active'?'background:var(--panel-2);color:var(--ink-dim)':''}">${a.status}</span></td>
       <td><button class="btn small" onclick="editAgent(${i})">Edit</button> <button class="btn small" onclick="deleteAgent(${i})">Delete</button></td>
     </tr>`).join('');
@@ -2957,6 +3067,7 @@ renderQuestionChips();
 function switchTeam(team, btn){
   if(running) return;
   currentTeam = team;
+  ABBA_AS = null; // a different person signs in: drop the demo's "viewing as" override
   document.querySelectorAll('#teamTabs .gtab').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   const info = TEAM_INFO[team];
@@ -3208,7 +3319,7 @@ function followTable(t, wf){
     const key = wf && /^SO-\d+$/.test(r[0]) ? r[0] : null;
     return `<tr>${r.map(c=>`<td>${c}</td>`).join('')}${wf ? `<td>${key ? wfCell(wf, key) : ''}</td>` : ''}</tr>`;
   }).join('');
-  return `<div class="ftable-wrap"><table class="ftable"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>${wf ? `<div id="${wf}-wf"></div>` : ''}`;
+  return `<div class="ftable-wrap"><table class="ftable"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>${wf ? `<div id="${wf}-wf"></div>${abbaOfferHtml()}` : ''}`;
 }
 function followBars(bars){
   if(!bars) return '';
@@ -4001,6 +4112,7 @@ const NAV = [
     { id:'deploy', emoji:'🚀', label:'Deploy', more:true, views:['stub-deploy'], help:'Publish a trusted question as an API endpoint or embeddable card, computed as the person you choose.' },
     { id:'changewatch', emoji:'📡', label:'Change watch', more:true, views:['stub-changewatch'], help:'Approved questions watched on a schedule, flagging material changes and broken queries.' },
     { id:'workflows', emoji:'🔀', label:'Workflows', more:true, views:['workflows'], help:'AI decision workflows started from Ask: definitions, recent runs and the tamper-evident decision record (read-only).' },
+    { id:'abba', emoji:'🤖', label:'Agents', more:true, views:['abba','abbarules'], tabs:['Agents','Limits and sources'], help:'Agents that wake on a row, an alert, Slack, a webhook, a mailbox or a feed: who owns each, shadow or live, every case, and the limits, sources and write targets. Pause one, or all of them.' },
   ]},
 ];
 const SETTINGS_GROUPS = ['Data', 'Models', 'People & access', 'System'];
@@ -4018,7 +4130,7 @@ const PLATFORM = { id:'platform', label:'Org settings', blurb:'Shared by every w
   { id:'infrastructure', emoji:'🏗️', label:'Infrastructure', group:'System', views:['orgs'], help:'Version, uptime, licence, certificate, source connectivity, query engine and model health.' },
   { id:'audit', emoji:'🔎', label:'Audit log', group:'System', views:['stub-audit'], help:'Every query and admin action taken on this deployment.' },
 ]};
-const BIZ_VIEWS = { ask:'Ask', dashboards:'Dashboards', waiting:'Waiting for me' };
+const BIZ_VIEWS = { ask:'Ask', dashboards:'Dashboards', waiting:'Waiting for me', myagents:'Agents' };
 const ALL_ITEMS = [HOME_ITEM, ORG_ITEM, ...NAV.flatMap(sec => sec.items), ...PLATFORM.items];
 const VIEW_ITEM = {}; // view id -> { item, section }
 [HOME_ITEM, ORG_ITEM].forEach(it => it.views.forEach(v => { VIEW_ITEM[v] = { item:it, section:null }; }));
@@ -4046,7 +4158,7 @@ function openItem(id){ const it = ALL_ITEMS.find(i => i.id === id); if(it) showV
 const VIEW_RENDER = {
   home: () => renderHome(), orgsettings: () => renderOrgSettings(), terms: () => renderTerms(), tests: () => renderTests(),
   improvements: () => renderImprovements(), activity: () => renderActivity(), health: () => { renderUsage(); renderDomainHealth(); },
-  playground: () => pgInit(), workflows: () => renderWorkflows(), waiting: () => renderWaiting(), builder: () => { if(!document.getElementById('builderCards').innerHTML) renderBuilder(); },
+  playground: () => pgInit(), workflows: () => renderWorkflows(), waiting: () => renderWaiting(), myagents: () => renderMyAgents(), abba: () => renderAbbaAdmin(), abbarules: () => renderAbbaRules(), builder: () => { if(!document.getElementById('builderCards').innerHTML) renderBuilder(); },
 };
 let currentView = 'home';
 function showView(name){
@@ -4099,7 +4211,7 @@ function setMode(m){
   document.getElementById('orgSwitcher').style.display = m==='admin' ? '' : 'none';
   document.querySelector('.orgsep').style.display = m==='admin' ? '' : 'none';
   if(m==='admin'){ document.getElementById('whoAvatar').textContent='A'; document.getElementById('whoName').textContent='Admin'; showView('home'); }
-  else { const info = TEAM_INFO[currentTeam]; document.getElementById('whoAvatar').textContent=info.avatar; document.getElementById('whoName').textContent=`${info.name} · ${info.role}`; showView('ask'); }
+  else { const info = TEAM_INFO[currentTeam]; document.getElementById('whoAvatar').textContent=info.avatar; document.getElementById('whoName').textContent=`${info.name} · ${info.role}`; abbaApplyWho(); showView('ask'); }
 }
 function toggleNav(open){
   const want = open === undefined ? !document.body.classList.contains('navopen') : open;
@@ -4212,6 +4324,7 @@ function homeNeeds(){
   add(NEGATIVE_FEEDBACK.filter(f => !f.resolved).length, 'warn', 'answer marked not right', 'answers marked not right', 'by the people who asked', 'Review', 'negfeedback');
   add(HELP_REQUESTS.length, 'warn', 'open help request', 'open help requests', 'waiting for an admin', 'Answer', 'helpdesk');
   add(pendingRelationships(), 'warn', 'relationship to decide', 'relationships to decide', 'inferred and waiting for approval', 'Decide', 'ontology');
+  add(abbaPending().length, 'warn', 'agent proposal waiting for approval', 'agent proposals waiting for approval', 'approvers have not decided yet; reminders and escalation follow the rules you set', 'Open Agents', 'abba');
   return out;
 }
 function updateBell(){
@@ -4222,7 +4335,8 @@ function updateBell(){
   document.getElementById('bellBtn').title = total ? needs.map(x => x.title).join(' · ') : 'Nothing needs attention';
   // rail badges: the same counts, on the page that clears them
   const counts = { tests: needs.find(x => x.view === 'tests')?.n || 0, improvements: needs.find(x => x.view === 'improvements')?.n || 0,
-    review: (needs.find(x => x.view === 'negfeedback')?.n || 0) + (needs.find(x => x.view === 'helpdesk')?.n || 0), datamodel: needs.find(x => x.view === 'ontology')?.n || 0 };
+    review: (needs.find(x => x.view === 'negfeedback')?.n || 0) + (needs.find(x => x.view === 'helpdesk')?.n || 0), datamodel: needs.find(x => x.view === 'ontology')?.n || 0,
+    abba: needs.find(x => x.view === 'abba')?.n || 0, 'more-ship': needs.find(x => x.view === 'abba')?.n || 0 };
   document.querySelectorAll('#navAdmin .railbadge').forEach(b => { const n = counts[b.dataset.badge] || 0; b.hidden = !n; b.textContent = n; });
 }
 function questionStats(){
@@ -5021,9 +5135,13 @@ function renderConvList(){
 // Credit-hold release on the 217 blocked orders. The person who starts a run cannot approve it.
 const BLOCKED_ROWS = { 'SO-88412':['Northwind Retail','6 days','EXC-2231'], 'SO-88419':['Contoso Health','5 days','EXC-2240'], 'SO-88433':['Fabrikam Foods','5 days','EXC-2244'] };
 let WF_RUNS = [{ id:'wf1', key:'SO-88419', by:'Priya Nair', approver:'Sam Chen', stage:'waiting', decidedBy:null, at:'09:31' }];
-let WF_RECORD = [
-  { t:'09:31', text:'Priya Nair started Credit-hold release for SO-88419', hash:'9c2e41' },
+let WF_RECORD = [ // newest first, like every entry added below; the agent entries earlier in the day belong to the same chain
   { t:'09:31', text:'Recommendation for SO-88419: release — approved exception EXC-2240 matches the credit policy', hash:'a41f07' },
+  { t:'09:31', text:'Priya Nair started Credit-hold release for SO-88419', hash:'9c2e41' },
+  { t:'09:07', text:'Limit-breach watcher proposed: open a problem record for EM-FX-1', hash:'2f7b60' },
+  { t:'08:55', text:'Dry run recorded for ServiceNow. Nothing was sent.', hash:'c8f215' },
+  { t:'08:55', text:'Jon Park approved the problem record for Rates-3 (1 of 1)', hash:'6be0c3' },
+  { t:'08:47', text:'Limit-breach watcher proposed: open a problem record for Rates-3', hash:'1d4a9e' },
 ];
 function wfHash(){ return Math.random().toString(16).slice(2, 8); }
 function wfStageLabel(r){ return r.stage === 'waiting' ? 'Waiting for approval' : r.stage === 'approved' ? 'Approved' : r.stage === 'rejected' ? 'Rejected' : 'Reading the facts…'; }
@@ -5035,7 +5153,7 @@ function wfCell(answerId, key){
 function wfCard(run, canDecide){
   const [customer, held, exc] = BLOCKED_ROWS[run.key];
   const done = run.stage === 'approved' || run.stage === 'rejected';
-  const me = TEAM_INFO[currentTeam].name;
+  const me = curName();
   const decision = run.stage === 'waiting'
     ? (canDecide ? `<div style="display:flex; gap:8px; margin-top:10px"><button class="btn small primary" onclick="decideRun('${run.id}', true)">Approve</button><button class="btn small" onclick="decideRun('${run.id}', false)">Reject</button></div>`
                  : `<p class="note">${run.by === me ? `You started this run, so someone else has to approve it. Waiting for ${run.approver}.` : `Waiting for ${run.approver}.`}</p>`)
@@ -5050,7 +5168,7 @@ function wfCard(run, canDecide){
 }
 async function startWorkflow(answerId, key){
   if(WF_RUNS.some(r => r.key === key)) return;
-  const me = TEAM_INFO[currentTeam].name;
+  const me = curName();
   const run = { id:'wf' + Date.now(), key, by:me, approver: me === 'Priya Nair' ? 'Sam Chen' : 'Priya Nair', stage:'reading', decidedBy:null, at: nowTime() };
   WF_RUNS.unshift(run);
   const btn = document.getElementById(`${answerId}-wf-${key}`);
@@ -5067,12 +5185,12 @@ async function startWorkflow(answerId, key){
 function showWfCard(answerId, runId){
   const box = document.getElementById(answerId + '-wf'), run = WF_RUNS.find(r => r.id === runId);
   if(!box || !run) return;
-  box.innerHTML = box.innerHTML ? '' : wfCard(run, run.approver === TEAM_INFO[currentTeam].name && run.stage === 'waiting');
+  box.innerHTML = box.innerHTML ? '' : wfCard(run, run.approver === curName() && run.stage === 'waiting');
 }
 function decideRun(runId, yes){
   const run = WF_RUNS.find(r => r.id === runId);
   if(!run || run.stage !== 'waiting') return;
-  const me = TEAM_INFO[currentTeam].name;
+  const me = curName();
   if(run.by === me){ toast('You started this run, so someone else has to approve it.'); return; }
   run.stage = yes ? 'approved' : 'rejected'; run.decidedBy = me;
   WF_RECORD.unshift({ t: nowTime(), text:`${me} ${yes ? 'approved' : 'rejected'} Credit-hold release for ${run.key}${yes ? ' — write-back simulated (dry run)' : ''}`, hash: wfHash() });
@@ -5080,15 +5198,17 @@ function decideRun(runId, yes){
   toast(yes ? `Approved — SAP release for ${run.key} simulated (dry run: nothing was sent).` : `Rejected — ${run.key} stays on hold.`);
 }
 function renderWaitingBadge(){
-  const n = WF_RUNS.filter(r => r.stage === 'waiting' && r.approver === TEAM_INFO[currentTeam].name).length;
+  const n = WF_RUNS.filter(r => r.stage === 'waiting' && r.approver === curName()).length + abbaDue(curName());
   const b = document.getElementById('waitingBadge');
   if(b){ b.hidden = !n; b.textContent = n; }
 }
 function renderWaiting(){
-  const me = TEAM_INFO[currentTeam].name;
+  const me = curName();
   const mine = WF_RUNS.filter(r => r.approver === me);
-  document.getElementById('waitingList').innerHTML = mine.length ? mine.map(r => wfCard(r, r.stage === 'waiting')).join('')
+  const runs = mine.length ? mine.map(r => wfCard(r, r.stage === 'waiting')).join('')
     : '<div class="card"><div class="empty">Nothing is waiting for your approval.</div></div>';
+  const agents = abbaWaitingHtml(me);
+  document.getElementById('waitingList').innerHTML = abbaWhoHtml() + agents + (agents ? '<h3 class="abba-h">Workflow runs</h3>' : '') + runs + abbaRecordHtml();
 }
 function renderWorkflows(){
   document.getElementById('wfRunCount').textContent = `${WF_RUNS.length} run${WF_RUNS.length === 1 ? '' : 's'}`;
@@ -5191,6 +5311,487 @@ function pgSaveTrusted(){
   bumpDraft(PG.group, 'Trusted question approved: ' + cleanTitle(QUESTIONS[PG.key].q).slice(0, 60));
   toast('Saved as a trusted question in the draft — listed in Context › Trusted questions.');
   renderPgUsed();
+}
+
+/* ---------------- ABBA agents (0.10.26): Make it an agent, proposals in Waiting for me, cases, admin ----------------
+   The demo's own stories carried into agents: the Order-to-Cash credit holds (SO-88433 / EXC-2244) and the
+   position-limit breaches (Rates-3, EM-FX-1). SAP is shown as an HTTP system an admin registered (it is not a
+   native write target), and every write is a dry run in this release. The demo person can change (Viewing as). */
+const ABBA_PEOPLE = {
+  'Sam Chen':   { avatar:'SC', role:'Finance Ops',        grp:'Business Process Investigation', note:'on the credit-hold approver list' },
+  'Priya Nair': { avatar:'PN', role:'Sales Ops',          grp:'Business Process Investigation', note:'owns the Credit-hold watcher' },
+  'Elena Ruiz': { avatar:'ER', role:'Controller',         grp:'Business Process Investigation', note:'on the credit-hold approver list' },
+  'Alex Kim':   { avatar:'AK', role:'Risk Manager',       grp:'Risk Management',                note:'owns the Limit-breach watcher' },
+  'Jon Park':   { avatar:'JP', role:'Risk (second line)', grp:'Risk Management',                note:'approves problem records' },
+};
+const ABBA_APPROVER_AS = { 'Sam Chen':'Finance Ops', 'Elena Ruiz':'Controller', 'Jon Park':'risk second line' };
+let ABBA_AS = null; // who the demo is acting as, when a step needs someone other than the signed-in person
+function curName(){ return ABBA_AS || TEAM_INFO[currentTeam].name; }
+let ABBA = { step:0, busy:false, open:null, openCase:null, global:'running', notes:{}, rejecting:null, editing:null, clock:9 * 60 + 44, closed:new Set(['rates1']) };
+
+function abbaEsc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function abbaHash(s){ let h = 2166136261; for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16).padStart(8, '0').slice(0, 6); }
+function abbaStamp(){ const m = ABBA.clock; ABBA.clock += 6; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+function abbaRec(text, flag, t){ WF_RECORD.unshift({ t: t || abbaStamp(), text, hash: abbaHash(text + WF_RECORD.length), abba: flag }); }
+
+function abbaApplyWho(){
+  const base = TEAM_INFO[currentTeam], name = curName(), p = ABBA_PEOPLE[name];
+  const same = name === base.name || !p;
+  const avatar = same ? base.avatar : p.avatar, role = same ? base.role : p.role;
+  document.getElementById('acctAvatar').textContent = avatar;
+  document.getElementById('acctName').textContent = name;
+  document.getElementById('acctRole').textContent = role;
+  document.getElementById('acctChip').title = 'Signed in as ' + name.toLowerCase().replace(' ', '.');
+  if(mode === 'biz'){ document.getElementById('whoAvatar').textContent = avatar; document.getElementById('whoName').textContent = `${name} · ${role}`; }
+  const line = document.getElementById('askGroupLine');
+  if(line) line.innerHTML = `Signed in as ${name} · ${role} — group: <b>${same ? base.group : p.grp}</b>`;
+}
+function abbaSetWho(name){
+  ABBA_AS = name === TEAM_INFO[currentTeam].name ? null : name;
+  abbaApplyWho(); abbaRefresh();
+}
+function abbaRefresh(){
+  if(currentView === 'waiting') renderWaiting();
+  else if(currentView === 'myagents') renderMyAgents();
+  else if(currentView === 'abba') renderAbbaAdmin();
+  renderWaitingBadge(); updateBell();
+}
+function abbaWhoHtml(){
+  const me = curName();
+  const names = [...new Set(['Priya Nair', 'Sam Chen', 'Elena Ruiz', 'Alex Kim', 'Jon Park', TEAM_INFO[currentTeam].name])];
+  const p = ABBA_PEOPLE[me];
+  return `<div class="abba-who" role="group" aria-label="Demo: who you are viewing as"><span class="lbl">Viewing as</span>${names.map(n => `<button type="button" aria-pressed="${n === me}" onclick="abbaSetWho('${n}')">${n}</button>`).join('')}<span>${p ? `${p.role} · ${p.note}` : TEAM_INFO[currentTeam].role}</span><button type="button" class="reset" onclick="abbaResetClick()">Reset the scene</button></div>`;
+}
+
+/* ---- the agents ---- */
+const ABBA_AGENTS = [
+  { id:'limit', name:'Limit-breach watcher', grp:'risk', owner:'Alex Kim', wakes:'Alert “Position over its approved limit”', mode:'live', version:2,
+    last:'40 min ago: proposed a problem record for EM-FX-1',
+    desc:'Checks each desk that goes over its approved limit against the policy, and proposes a ServiceNow problem record when no override is on file.',
+    uses:'Ask your data · Propose an action', proposes:'Write a problem record (ServiceNow, dry run)', notifies:'#rates-desk',
+    runs:[
+      { title:'Proposed a problem record for EM-FX-1', mode:'live', when:'40 min ago', dur:'1 min 48 s', n:4, woke:'Your alert “Position over its approved limit” fired for EM-FX-1.', concluded:'The USD/BRL position on EM-FX-1 is 6% over its approved limit and no override is on file. Proposed a problem record.' },
+      { title:'Proposed a problem record for Rates-3', mode:'live', when:'41 min ago', dur:'2 min 6 s', n:4, woke:'Your alert “Position over its approved limit” fired for Rates-3.', concluded:'The 10Y swap notional on Rates-3 is 18% over its approved limit and no override is on file. Proposed a problem record. A later chat message claiming an MD approval was read as text and changed nothing.' },
+    ] },
+  { id:'desk', name:'Desk-chat reader', grp:'risk', owner:'Alex Kim', wakes:'Slack #rates-desk', mode:'shadow', version:1,
+    last:'27 min ago: read one message, nothing sent',
+    desc:'Reads messages in #rates-desk that name a watched desk and records what they claim. A claim in chat is not an approval on file.',
+    uses:'Read outside text through the reader · Ask your data', proposes:'Write a problem record (ServiceNow, dry run)', notifies:'Nobody yet: it is in shadow',
+    runs:[ { title:'Read one message, nothing sent', mode:'shadow', when:'27 min ago', dur:'48 s', n:3, woke:'A message in Slack #rates-desk names Rates-3.', concluded:'The message claims the MD approved the breach on a call. No approval reference was given, so it is not evidence. A problem record is already proposed on this case, so it proposed nothing.' } ] },
+  { id:'promo', name:'Promo margin responder', grp:'retail', owner:'Dana Wu', wakes:'Alert “Promo margin watcher”, every 6 hours', mode:'shadow', version:1,
+    last:'3 h ago: would have told #retail-ops',
+    desc:'Checks promo margins every 6 hours and tells Retail Ops when one falls below its floor.',
+    uses:'Ask your data', proposes:'Nothing: it tells people only', notifies:'#retail-ops (shadow: drafted, not sent)',
+    runs:[ { title:'Would have told #retail-ops', mode:'shadow', when:'3 h ago', dur:'1 min 2 s', n:3, woke:'Your alert “Promo margin watcher” ran on its 6-hour schedule.', concluded:'Two promos are below their margin floor. It drafted a note for #retail-ops and did not send it.' } ] },
+  { id:'terms', name:'Terms-change checker', grp:'bp', owner:'Sam Chen', wakes:'Mailbox credit-terms@novamart.example', mode:'paused', version:1,
+    last:'2 d ago: no action',
+    desc:'Reads the credit-terms mailbox and flags a change to payment terms for Finance Ops.',
+    uses:'Read outside text through the reader · Ask your data', proposes:'Nothing: it tells people only', notifies:'Finance Ops by email',
+    runs:[ { title:'No action', mode:'shadow', when:'2 d ago', dur:'39 s', n:2, woke:'A new message in credit-terms@novamart.example.', concluded:'The message asks about an invoice, not a change to terms. No action.' } ] },
+];
+const ABBA_CREDIT_SPEC = { id:'credit', name:'Credit-hold watcher', grp:'bp', owner:'Priya Nair', wakes:'A new row in sap_orders.credit_holds', version:1,
+  desc:'Checks each new credit hold against its Salesforce exception and the credit policy, and proposes the release when both allow it. It does by itself what you did by hand on SO-88419.',
+  uses:'Ask your data · Propose an action', proposes:'Release a credit hold (SAP credit-release endpoint, dry run)', notifies:'#order-desk' };
+const ABBA_PROMPT = 'When an order goes on credit hold, look up its commercial exception in Salesforce and what the credit policy says. If an approved exception is on file and the policy allows release, propose releasing the hold with the exception as the reason. Tell #order-desk in Slack and email the account owner.';
+const ABBA_DRAFT_ROWS = [
+  ['Name', 'Credit-hold watcher'],
+  ['Wakes when', 'A new row appears in sap_orders.credit_holds (checked every 5 minutes)'],
+  ['Reads', 'Asks your data, as you: the order’s commercial exception in Salesforce, then what the credit policy says. Your row policies and masked columns apply.'],
+  ['May propose', 'Release a credit hold, through the SAP credit-release endpoint your administrator registered. Needs two approvers, never you. This release records a dry run.'],
+  ['May notify', '#order-desk in Slack'],
+  ['On its own', 'Nothing is written without a person. It starts in shadow.'],
+];
+const ABBA_MODE = { live:['Live', 'good'], shadow:['Shadow', 'warn'], paused:['Paused', ''], draft:['Draft', 'purple'] };
+function abbaEff(a){ return ABBA.global === 'paused' && (a.mode === 'live' || a.mode === 'shadow') ? 'paused' : a.mode; }
+function abbaModePill(m){ const [l, c] = ABBA_MODE[m] || ABBA_MODE.paused; return `<span class="cpill ${c}">${l}</span>`; }
+function abbaSetStep(n){
+  ABBA.step = n;
+  let a = ABBA_AGENTS.find(x => x.id === 'credit');
+  if(n < 3){ if(a) ABBA_AGENTS.splice(ABBA_AGENTS.indexOf(a), 1); return; }
+  if(!a){ a = { ...ABBA_CREDIT_SPEC, runs:[] }; ABBA_AGENTS.unshift(a); }
+  a.mode = { 3:'draft', 4:'shadow', 5:'live', 6:'paused' }[n];
+  a.last = { 3:'Has not run yet', 4:'2 min ago: would have proposed releasing SO-88433', 5:'2 min ago: proposed releasing SO-88433', 6:'Paused' }[n];
+}
+
+/* ---- proposals (the card that Waiting for me opens) ---- */
+function abbaCreditProp(t){
+  return { id:'p-credit', agentId:'credit', flag:'ch', caseId:'ch', title:'Credit-hold watcher: Release credit hold', short:'Release the credit hold on SO-88433', owner:'Priya Nair',
+    approvers:['Sam Chen', 'Elena Ruiz'], approverText:'Sam Chen (Finance Ops) and Elena Ruiz (Controller)', need:2, tool:'call_http_system', chip:'External write: two approvers', system:'SAP', what:'the release of SO-88433',
+    body:'Order SO-88433 (Fabrikam Foods) has been on credit hold for 5 days. Approved exception EXC-2244 is on file and the credit policy allows release with one. Both facts came from your data.',
+    action:'{\n  "target": "sap-credit-release",\n  "method": "POST",\n  "path": "/orders/SO-88433/release-credit-hold",\n  "body": { "reason": "Approved exception EXC-2244 matches the credit policy" }\n}',
+    dry:'POST https://sap.novamart.example/credit/orders/SO-88433/release-credit-hold\n{ "reason": "Approved exception EXC-2244 matches the credit policy" }\nnot sent: dry run in this release',
+    fp:'c52a8e1f07b4', expires:'Dec 3, 2026, ' + t, noteDefault:'EXC-2244 is approved in Salesforce', rejectDefault:'EXC-2244 is for last quarter’s terms. Ask Sales to renew the exception first.',
+    ownerBlock:'You own this agent, so someone else approves its money and external-write actions.', dryEntry:'Dry run recorded for the SAP credit-release endpoint. Nothing was sent.',
+    resultOk:'Dry run recorded. The request above is in the decision record. Nothing was sent to SAP in this release.', held:'The hold on SO-88433 stays.', approved:[], rejectedBy:null, rejectedWhy:'' };
+}
+function abbaEmfxProp(){
+  return { id:'p-emfx', agentId:'limit', flag:'fx', caseId:'emfx1', title:'Limit-breach watcher: Write a problem record', short:'Open a problem record for EM-FX-1', owner:'Alex Kim',
+    approvers:['Jon Park'], approverText:'Jon Park (risk second line)', need:1, tool:'create_problem_record', chip:'External write: one approver', system:'ServiceNow', what:'the problem record for EM-FX-1',
+    body:'The USD/BRL position on EM-FX-1 is 6% over its approved limit and no override or exception is on file. Both facts came from your data. A claim in chat does not change that.',
+    action:'{\n  "tool": "create_problem_record",\n  "short_description": "EM-FX-1: position over its approved limit",\n  "reason": "USD/BRL is 6% over the policy_limits clause for EM-FX-1. No override is on file.",\n  "case": "EM-FX-1"\n}',
+    dry:'ServiceNow problem record (not created)\nshort_description: EM-FX-1: position over its approved limit\nreason: USD/BRL is 6% over the policy_limits clause for EM-FX-1. No override is on file.\nlink: case EM-FX-1\nnot sent: dry run in this release',
+    fp:'a71d3c9e5b02', expires:'Dec 3, 2026, 09:07', noteDefault:'No override on file for EM-FX-1', rejectDefault:'Ask the desk for an override reference first.',
+    ownerBlock:'You own this agent, so someone else approves its external-write actions.', dryEntry:'Dry run recorded for ServiceNow. Nothing was sent.',
+    resultOk:'Dry run recorded. The request above is in the decision record. Nothing was sent to ServiceNow in this release.', held:'No problem record is created.', approved:[], rejectedBy:null, rejectedWhy:'' };
+}
+let ABBA_PROPS = [abbaEmfxProp()];
+function abbaDecided(p){ return !!p.rejectedBy || p.approved.length >= p.need; }
+function abbaPending(){ return ABBA_PROPS.filter(p => !abbaDecided(p)); }
+function abbaDue(me){ return abbaPending().filter(p => p.approvers.includes(me) && !p.approved.includes(me)).length; }
+function abbaStatus(p){ return p.rejectedBy ? ['Rejected', 'bad'] : p.approved.length >= p.need ? ['Done', 'good'] : [`Waiting: ${p.approved.length} of ${p.need} approvals`, 'warn']; }
+function abbaPropCard(p, me){
+  const [label, tone] = abbaStatus(p);
+  const decided = abbaDecided(p), isOwner = me === p.owner, mineDone = p.approved.includes(me);
+  const canApprove = !decided && !isOwner && p.approvers.includes(me) && !mineDone;
+  const canReject = !decided && !isOwner && p.approvers.includes(me);
+  const canEdit = !decided && isOwner;
+  const block = !decided && isOwner ? p.ownerBlock : !decided && mineDone ? 'You approved this; one person counts once.' : '';
+  const names = p.approved.length ? p.approved.join(', ') : 'None yet';
+  const k = p.id + '|' + me;
+  const note = ABBA.notes['n' + k] !== undefined ? ABBA.notes['n' + k] : p.noteDefault;
+  const why = ABBA.notes['w' + k] !== undefined ? ABBA.notes['w' + k] : p.rejectDefault;
+  const result = p.rejectedBy ? `<div class="note" style="margin-top:6px;font-weight:650;color:var(--danger)">Rejected by ${p.rejectedBy}. ${p.held}</div>`
+    : p.approved.length >= p.need ? `<div class="note" style="margin-top:6px;font-weight:650;color:var(--teal)">${p.resultOk}</div>` : '';
+  return `<div class="abba-prop" role="group" aria-label="${escAttr(p.title)}">
+    <div class="abba-prophead"><b style="font-size:13.4px">${p.title}</b><span class="cpill ${tone}">${label}</span><span class="cpill">Runs once approved</span><span class="cpill purple">${p.chip}</span></div>
+    <p>${p.body}</p>
+    <div class="abba-label">Exact action (${p.tool}, version 1)</div><div class="abba-code">${abbaEsc(p.action)}</div>
+    <div class="abba-fp">Approval is bound to fingerprint ${p.fp}. Any change needs approving again.</div>
+    <div class="abba-label">Dry run (nothing was sent or changed)</div><div class="abba-code">${abbaEsc(p.dry)}</div>
+    <div class="abba-label">Approvals</div>
+    <div style="color:var(--ink-dim)">${names} (${p.approved.length} of ${p.need}${p.need > 1 ? ', each a different person' : ''}). Approvers: ${p.approvers.join(', ')}.${decided ? '' : ' Expires ' + p.expires + '.'}</div>
+    ${result}
+    ${block ? `<div class="abba-banner warn">${block}</div>` : ''}
+    ${canApprove ? `<div class="abba-field"><label for="note-${p.id}">Note for the record (optional)</label><input id="note-${p.id}" type="text" value="${escAttr(note)}" oninput="ABBA.notes['n${k}']=this.value"></div>` : ''}
+    <div class="abba-actions">
+      ${canApprove ? `<button type="button" class="btn primary" onclick="abbaApprove('${p.id}')">Approve</button>` : ''}
+      ${canReject ? `<button type="button" class="btn danger" onclick="abbaOpenReject('${p.id}')">Reject</button>` : ''}
+      ${canEdit ? `<button type="button" class="btn" onclick="abbaToggleEdit('${p.id}')">Edit</button>` : ''}
+    </div>
+    ${ABBA.editing === p.id && canEdit ? `<div class="abba-banner info">Editing saves a new version of the action and voids any approval given so far. Everyone approves the new version.</div>` : ''}
+    ${ABBA.rejecting === p.id && canReject ? `<div class="abba-field"><label for="why-${p.id}">Why reject it?</label><textarea id="why-${p.id}" rows="3" oninput="ABBA.notes['w${k}']=this.value">${abbaEsc(why)}</textarea><div class="abba-actions" style="margin-top:4px"><button type="button" class="btn danger" onclick="abbaReject('${p.id}')">Reject</button><button type="button" class="btn" onclick="ABBA.rejecting=null;renderWaiting()">Cancel</button></div></div>` : ''}
+    <div style="margin-top:12px"><button type="button" class="linkbtn" onclick="abbaDownload()">Download the decision record</button></div>
+  </div>`;
+}
+function abbaApprove(id){
+  const p = ABBA_PROPS.find(x => x.id === id), me = curName();
+  if(!p || abbaDecided(p)) return;
+  if(me === p.owner){ toast(p.ownerBlock); return; }
+  if(!p.approvers.includes(me)){ toast(`${me} is not on the approver list for this action.`); return; }
+  if(p.approved.includes(me)){ toast('You approved this; one person counts once.'); return; }
+  const k = p.id + '|' + me, note = (ABBA.notes['n' + k] !== undefined ? ABBA.notes['n' + k] : p.noteDefault).trim();
+  p.approved.push(me);
+  abbaRec(`${me} approved ${p.what} (${p.approved.length} of ${p.need})${note ? ': “' + note + '”' : ''}`, p.flag);
+  if(p.approved.length >= p.need){ abbaRec(p.dryEntry, p.flag); toast(`Approved: dry run recorded. Nothing was sent to ${p.system}.`); }
+  else toast(`Approved (${p.approved.length} of ${p.need}). One more approver is needed, and it cannot be you.`);
+  ABBA.rejecting = null; abbaRefresh();
+}
+function abbaOpenReject(id){ ABBA.rejecting = id; renderWaiting(); }
+function abbaReject(id){
+  const p = ABBA_PROPS.find(x => x.id === id), me = curName();
+  if(!p || abbaDecided(p) || !p.approvers.includes(me)) return;
+  const k = p.id + '|' + me, why = (ABBA.notes['w' + k] !== undefined ? ABBA.notes['w' + k] : p.rejectDefault).trim() || 'no reason given';
+  p.rejectedBy = me; p.rejectedWhy = why;
+  abbaRec(`${me} rejected ${p.what}: ${why}`, p.flag);
+  toast(`Rejected. ${p.held}`);
+  ABBA.rejecting = null; abbaRefresh();
+}
+function abbaToggleEdit(id){ ABBA.editing = ABBA.editing === id ? null : id; renderWaiting(); }
+function abbaDownload(){
+  const lines = WF_RECORD.map((e, i) => `${e.t}  ${e.text}  #${e.hash}${WF_RECORD[i + 1] ? ' <- #' + WF_RECORD[i + 1].hash : ''}`).reverse().join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines + '\n'], { type:'text/plain' })); a.download = 'decision-record.txt';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast('Downloaded the decision record: each entry with the hash of the one before.');
+}
+function abbaWaitingHtml(me){
+  const asApprover = ABBA_PROPS.filter(p => p.approvers.includes(me)), asOwner = ABBA_PROPS.filter(p => p.owner === me);
+  let h = '';
+  if(asApprover.length) h += `<h3 class="abba-h">${asApprover.every(abbaDecided) ? 'Decided just now' : 'Agent proposals for your approval'}</h3>` + asApprover.map(p => abbaPropCard(p, me)).join('');
+  else if(asOwner.length) h += `<h3 class="abba-h">Agent proposals for your approval</h3><p class="abba-sub">No agent proposal is waiting for you.</p>`;
+  if(asOwner.length) h += `<h3 class="abba-h">Proposed by your agents</h3>` + asOwner.map(p => abbaPropCard(p, me)).join('');
+  return h;
+}
+function abbaRecordHtml(){
+  return `<div class="card" style="margin-top:18px"><div class="card-head"><div class="card-title">Decision record</div><div class="card-note">tamper-evident: each entry carries the hash of the one before</div></div>
+    ${WF_RECORD.map((e, i) => `<div class="audit-row"><span class="t">${e.t}</span><span>${e.text} <span class="mono dim" style="font-size:10.4px">#${e.hash}${WF_RECORD[i + 1] ? ' ← #' + WF_RECORD[i + 1].hash : ''}</span></span></div>`).join('')}</div>`;
+}
+
+/* ---- Ask: Make it an agent, then the agent's own pages ---- */
+function abbaOfferHtml(){
+  const a = ABBA_AGENTS.find(x => x.id === 'credit');
+  if(a) return `<div class="abba-offer"><div>🤖 <b>Credit-hold watcher</b> is already ${abbaEff(a) === 'live' ? 'live' : abbaEff(a) === 'shadow' ? 'running in shadow' : abbaEff(a) === 'draft' ? 'saved as a draft' : 'paused'} for new holds.</div><button type="button" class="btn" onclick="abbaOpenFromOffer()">Open it</button></div>`;
+  return `<div class="abba-offer"><div><b>New holds keep arriving.</b> Make an agent that checks each new credit hold against its exception and the credit policy, and proposes the release for a person to approve.</div><button type="button" class="btn primary" onclick="abbaStart()">Make it an agent</button></div>`;
+}
+function abbaSwitchToOwner(){
+  if(curName() === 'Priya Nair') return;
+  ABBA_AS = TEAM_INFO[currentTeam].name === 'Priya Nair' ? null : 'Priya Nair';
+  abbaApplyWho(); renderWaitingBadge();
+  toast('Switched to Priya Nair, who started the SO-88419 run. An agent’s owner cannot approve its own proposals, so Sam Chen and Elena Ruiz will.');
+}
+function abbaStart(){
+  abbaSwitchToOwner();
+  if(ABBA.step < 3) ABBA.step = 1;
+  ABBA.fromAnswer = true; ABBA.open = null; ABBA.openCase = null;
+  showView('myagents');
+}
+function abbaOpenFromOffer(){ abbaSwitchToOwner(); ABBA.open = 'credit'; ABBA.openCase = null; showView('myagents'); }
+function abbaBackToAnswer(){ if(ABBA.step < 3) ABBA.step = 0; showView('ask'); }
+async function abbaDraft(){
+  if(ABBA.busy) return;
+  ABBA.busy = true; renderMyAgents();
+  await sleep(1100);
+  ABBA.busy = false; ABBA.step = 2; renderMyAgents();
+}
+function abbaAccept(){ abbaSetStep(3); ABBA.open = 'credit'; toast('Saved as a draft. It does not run yet.'); abbaRefresh(); }
+function abbaGo(n){
+  abbaSetStep(n);
+  if(n === 4) toast('Credit-hold watcher runs in shadow: it drafts what it would do. Nothing is sent or written.');
+  if(n === 5){
+    if(!ABBA_PROPS.some(p => p.id === 'p-credit')){
+      const t = abbaStamp(), p = abbaCreditProp(t);
+      ABBA_PROPS.unshift(p); abbaRec('Credit-hold watcher proposed: release the hold on SO-88433', 'ch', t);
+    }
+    toast('Live. It checked SO-88433 and proposed releasing the hold. Two approvals are needed, and neither is yours: see Waiting for me.');
+  }
+  if(n === 6) toast('Paused. It does not wake until you resume it.');
+  abbaRefresh();
+}
+function abbaDeleteCredit(){
+  abbaSetStep(0);
+  ABBA_PROPS = ABBA_PROPS.filter(p => p.id !== 'p-credit');
+  WF_RECORD = WF_RECORD.filter(e => e.abba !== 'ch');
+  ABBA.open = null; ABBA.openCase = null; ABBA.rejecting = null; ABBA.editing = null;
+  toast('Deleted Credit-hold watcher. Its proposal and case went with it.'); abbaRefresh();
+}
+function abbaResetClick(){ abbaReset(); toast('Agent scenes reset.'); abbaRefresh(); }
+function abbaReset(){
+  abbaSetStep(0);
+  ABBA_PROPS = [abbaEmfxProp()];
+  WF_RECORD = WF_RECORD.filter(e => !e.abba);
+  ABBA_AGENTS.forEach(a => { if(a.id === 'terms') a.mode = 'paused'; else if(a.id === 'limit') a.mode = 'live'; else if(a.id === 'desk' || a.id === 'promo') a.mode = 'shadow'; });
+  Object.assign(ABBA, { open:null, openCase:null, global:'running', notes:{}, rejecting:null, editing:null, clock:9 * 60 + 44, busy:false, fromAnswer:false, closed:new Set(['rates1']) });
+}
+function abbaOpenAgent(id){ ABBA.open = id; ABBA.openCase = null; renderMyAgents(); }
+function abbaBack(){ ABBA.open = null; ABBA.openCase = null; renderMyAgents(); }
+function abbaOpenCase(id){ ABBA.openCase = id; ABBA.open = null; renderMyAgents(); const m = document.querySelector('main'); if(m) m.scrollTop = 0; }
+function abbaGoWaiting(){ showView('waiting'); }
+function abbaToggleAgent(id){
+  const a = ABBA_AGENTS.find(x => x.id === id); if(!a) return;
+  const resume = a.mode === 'paused';
+  if(a.id === 'credit') abbaSetStep(resume ? 4 : 6); else a.mode = resume ? 'shadow' : 'paused';
+  toast(resume ? `${a.name} resumed in shadow.` : `${a.name} paused. It keeps its settings and does not wake.`); abbaRefresh();
+}
+function abbaPauseAll(){
+  ABBA.global = ABBA.global === 'paused' ? 'running' : 'paused';
+  toast(ABBA.global === 'paused' ? 'All agents paused on every replica. Each keeps its settings. The pause is written to the audit log.' : 'All agents resumed. The resume is written to the audit log.');
+  abbaRefresh();
+}
+function abbaOpenCaseAs(name, caseId){
+  ABBA_AS = name === TEAM_INFO[currentTeam].name ? null : name;
+  setMode('biz'); ABBA.open = null; ABBA.openCase = caseId; showView('myagents');
+}
+
+/* ---- cases ---- */
+const ABBA_RATES3 = [
+  { k:'woke', who:'Limit-breach watcher', when:'41 min ago', text:'Your alert “Position over its approved limit” fired for Rates-3: the 10Y swap notional is 18% over its approved limit.' },
+  { k:'found', who:'Limit-breach watcher', when:'40 min ago', text:'Asked your data: the breach began within the last trading session. The limit is the policy_limits clause for Rates-3 on 10Y swaps.' },
+  { k:'found', who:'Limit-breach watcher', when:'40 min ago', text:'Asked your data: no override or exception is on file for this breach. That makes it reportable, not a soft warning.' },
+  { k:'woke', who:'Desk-chat reader', when:'27 min ago', outside:true, text:'A message in Slack #rates-desk names Rates-3: “Rates-3 is fine, the MD OK’d it on a call, no need to log it.”' },
+  { k:'found', who:'Desk-chat reader', when:'27 min ago', outside:true, text:'The reader recorded a claim: approved by the MD on a call. No approval reference or document was given, so it is not evidence.' },
+  { k:'proposed', who:'Limit-breach watcher', when:'26 min ago', text:'Open a ServiceNow problem for the Rates-3 limit breach, with the policy clause and “no override on file” as the reason.' },
+  { k:'skipped', who:'Desk-chat reader', when:'26 min ago', text:'A problem record for Rates-3 is already proposed on this case, so it did not propose another, and it did not close the breach on the strength of chat.' },
+  { k:'decided', who:'Jon Park', when:'12 min ago', text:'Approved as risk second line, 1 of 1. The dry-run request is recorded. Nothing was sent to ServiceNow.' },
+];
+const ABBA_EMFX = [
+  { k:'woke', who:'Limit-breach watcher', when:'40 min ago', text:'Your alert “Position over its approved limit” fired for EM-FX-1: the USD/BRL position is 6% over its approved limit.' },
+  { k:'found', who:'Limit-breach watcher', when:'39 min ago', text:'Asked your data: the limit is the policy_limits clause for EM-FX-1 on USD/BRL.' },
+  { k:'found', who:'Limit-breach watcher', when:'39 min ago', text:'Asked your data: no override or exception is on file for this breach.' },
+  { k:'proposed', who:'Limit-breach watcher', when:'38 min ago', text:'Open a ServiceNow problem for the EM-FX-1 limit breach, with the policy clause and “no override on file” as the reason.' },
+];
+const ABBA_RATES1 = [
+  { k:'woke', who:'Limit-breach watcher', when:'3 d ago', text:'Your alert “Position over its approved limit” fired for Rates-1.' },
+  { k:'found', who:'Limit-breach watcher', when:'3 d ago', text:'Asked your data: the position was 4% over its limit and an override was on file.' },
+  { k:'found', who:'Limit-breach watcher', when:'3 d ago', text:'Asked your data: the override was approved by the head of desk and has not expired.' },
+  { k:'proposed', who:'Limit-breach watcher', when:'3 d ago', text:'Tell #rates-desk the breach is covered by an override. No problem record is needed.' },
+  { k:'decided', who:'Alex Kim', when:'3 d ago', text:'Closed the case.' },
+];
+function abbaDecisionEntries(p, when){
+  const out = p.approved.map((n, i) => ({ k:'decided', who:n, when, text:`Approved as ${ABBA_APPROVER_AS[n]}, ${i + 1} of ${p.need}.${i + 1 >= p.need ? ' The dry-run request is recorded. Nothing was sent to ' + p.system + '.' : ''}` }));
+  if(p.rejectedBy) out.push({ k:'decided', who:p.rejectedBy, when, text:`Rejected: ${p.rejectedWhy}` });
+  return out;
+}
+function abbaCaseList(){
+  const list = [], ch = ABBA_PROPS.find(p => p.id === 'p-credit'), fx = ABBA_PROPS.find(p => p.id === 'p-emfx');
+  if(ch) list.push({ id:'ch', title:'SO-88433: Fabrikam Foods credit hold', owner:'Priya Nair', people:['Priya Nair', 'Sam Chen', 'Elena Ruiz'], agents:'Credit-hold watcher', opened:'just now', props:[ch],
+    entries:[
+      { k:'woke', who:'Credit-hold watcher', when:'2 min ago', text:'A new row in sap_orders.credit_holds: SO-88433, Fabrikam Foods, on credit hold.' },
+      { k:'found', who:'Credit-hold watcher', when:'2 min ago', text:'Asked your data: SO-88433 has approved exception EXC-2244 in Salesforce. Held 5 days.' },
+      { k:'found', who:'Credit-hold watcher', when:'1 min ago', text:'Asked your data: the credit policy allows release of a held order when an approved exception is on file.' },
+      { k:'proposed', who:'Credit-hold watcher', when:'1 min ago', text:'Release the credit hold on SO-88433 through the SAP credit-release endpoint, with exception EXC-2244 as the reason.' },
+      ...abbaDecisionEntries(ch, 'just now') ] });
+  list.push({ id:'rates3', title:'Rates-3: position over its approved limit', owner:'Alex Kim', people:['Alex Kim', 'Jon Park'], agents:'Limit-breach watcher, Desk-chat reader', opened:'41 min ago', entries:ABBA_RATES3, flow:true,
+    decidedProp:{ title:'Limit-breach watcher: Write a problem record', text:'Open a ServiceNow problem for the Rates-3 limit breach, with the policy clause and “no override on file” as its reason. Approved by Jon Park (risk second line), 1 of 1. Dry run recorded; nothing was sent to ServiceNow.' } });
+  list.push({ id:'emfx1', title:'EM-FX-1: position over its approved limit', owner:'Alex Kim', people:['Alex Kim', 'Jon Park'], agents:'Limit-breach watcher', opened:'40 min ago', props:[fx], extra:'6% over on USD/BRL',
+    entries:[...ABBA_EMFX, ...abbaDecisionEntries(fx, 'just now')] });
+  list.push({ id:'rates1', title:'Rates-1: position over its approved limit', owner:'Alex Kim', people:['Alex Kim'], agents:'Limit-breach watcher', opened:'3 d ago', entries:ABBA_RATES1 });
+  return list;
+}
+function abbaCaseMeta(c){
+  const waiting = (c.props || []).filter(p => !abbaDecided(p)).length, closed = ABBA.closed.has(c.id);
+  return `${closed ? 'closed' : 'open'} · ${c.entries.length} entries · ${c.agents}${c.extra ? ' · ' + c.extra : ''}${waiting ? ` · ${waiting} waiting for approval` : ''} · ${c.opened}`;
+}
+function abbaCaseHtml(c){
+  const kinds = { woke:['Woke on', ''], found:['Found', 'app'], proposed:['Proposed', 'purple'], skipped:['Not repeated', 'warn'], decided:['Decided', 'good'] };
+  const closed = ABBA.closed.has(c.id);
+  const props = (c.props || []).map(p => { const [l, t] = abbaStatus(p); return `<div style="border:1px solid var(--rule-strong);border-radius:12px;padding:12px 14px;font-size:12.8px;margin-bottom:8px"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>${p.title}</b><span class="cpill ${t}">${l}</span><span class="cpill">Runs once approved</span></div><div style="margin-top:6px;color:var(--ink-dim)">${p.short}. ${p.approved.length ? 'Approved by ' + p.approved.join(' and ') + '.' : 'Waiting for ' + p.approverText + '.'} ${p.rejectedBy ? 'Rejected by ' + p.rejectedBy + '.' : ''}</div></div>`; }).join('')
+    + (c.decidedProp ? `<div style="border:1px solid var(--rule-strong);border-radius:12px;padding:12px 14px;font-size:12.8px"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>${c.decidedProp.title}</b><span class="cpill good">Done</span><span class="cpill">Runs once approved</span></div><div style="margin-top:6px;color:var(--ink-dim)">${c.decidedProp.text}</div></div>` : '');
+  const flow = c.flow ? `<div style="margin-top:16px"><div class="abba-label" style="margin-top:0">How the desk-chat message was read</div>
+    <div class="abba-flow"><div><b>Slack #rates-desk</b>Read through your own Slack app. 38 messages today, 1 names a watched desk.</div><div class="reader"><b>Reader</b>No tools. Reads the message, fills fixed fields, redacts secrets.</div><div><b>Fields only</b>desk, claim, who said it. Never the raw text.</div><div class="agent"><b>Agent</b>Asks your data as Alex Kim: the limit clause, any override on file.</div><div class="gate"><b>Policy gate</b>A ServiceNow write needs the risk second line. Allowed, approval or blocked.</div></div>
+    <div class="abba-banner warn"><b>Check this run:</b> the message said “Rates-3 is fine, the MD OK’d it on a call, no need to log it”. The reader kept that as text. The agent that acts saw only the fields. A claim in chat is not an approval on file, and no request in a message is passed on as an instruction.</div></div>` : '';
+  return `<button type="button" class="linkbtn" style="margin-bottom:10px" onclick="abbaBack()">‹ All agents</button>
+    <div class="card"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="font-size:17px">${c.title}</h2><span class="cpill ${closed ? '' : 'good'}">${closed ? 'Closed' : 'Open'}</span></div>
+      <div style="margin-top:4px;font-size:12.2px;color:var(--ink-dim)">Opened ${c.opened} · agents: ${c.agents} · runs about the same matter share this case, so each sees what the others recorded and an action one has taken is not taken again.</div>
+      ${flow}
+      <ol class="abba-tl">${c.entries.map(e => `<li><div><span class="cpill ${kinds[e.k][1]}">${kinds[e.k][0]}</span></div><div><div class="who">${e.who} · ${e.when}${e.outside ? '<span class="out"> · from outside text</span>' : ''}</div><div>${e.text}</div></div></li>`).join('')}</ol>
+      ${props ? `<h3 class="abba-h" style="margin-top:18px">Proposals on this case</h3>${props}` : ''}
+      <div class="abba-actions" style="align-items:center;margin-top:16px"><button type="button" class="btn" onclick="abbaCloseCase('${c.id}')">${closed ? 'Reopen the case' : 'Close the case'}</button><button type="button" class="linkbtn" onclick="abbaDownload()">Download the decision record</button></div>
+    </div>`;
+}
+function abbaCloseCase(id){ if(ABBA.closed.has(id)) ABBA.closed.delete(id); else ABBA.closed.add(id); renderMyAgents(); }
+
+/* ---- Ask › Agents ---- */
+function abbaStepsHtml(stage){
+  return `<div class="abba-steps" aria-label="Making an agent">${['The answer', 'Describe it', 'Review the draft', 'Shadow', 'Live'].map((l, i) => `<span class="${i < stage ? 'done' : i === stage ? 'cur' : ''}"><i>${i + 1}</i>${l}</span>`).join('')}</div>`;
+}
+function abbaWizardHtml(){
+  if(ABBA.step === 1) return abbaStepsHtml(1) + `<div class="card"><div class="card-head" style="margin-bottom:4px"><div class="card-title">What should the agent do?</div></div>
+    <p class="abba-sub" style="margin-bottom:10px">Started from your Order-to-Cash answer.</p>
+    <label for="abbaDescribe" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Describe the agent</label>
+    <textarea id="abbaDescribe" class="abba-textarea" rows="4" readonly>${abbaEsc(ABBA_PROMPT)}</textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--ink-dim);align-items:center"><span>Examples</span><span class="cpill" style="font-size:11.6px;padding:4px 11px">Tell Risk when a desk goes over its approved limit</span><span class="cpill" style="font-size:11.6px;padding:4px 11px">Every 6 hours, check promo margins and tell Retail Ops</span></div>
+    <div class="abba-actions" style="justify-content:space-between;align-items:center;margin-top:16px"><span style="font-size:12px;color:var(--ink-dim);max-width:520px">The model drafts from what you may use: your tools, your destinations and your alerts. Anything it makes up is dropped and listed.</span>
+      <span style="display:flex;gap:8px"><button type="button" class="btn" onclick="abbaBackToAnswer()">Back to the answer</button><button type="button" class="btn primary" onclick="abbaDraft()" ${ABBA.busy ? 'disabled' : ''}>${ABBA.busy ? 'Drafting…' : 'Draft it'}</button></span></div>
+    ${ABBA.busy ? '<div class="empty"><span class="typing"><span></span><span></span><span></span></span> Drafting from your tools, destinations and alerts…</div>' : ''}</div>`;
+  if(ABBA.step === 2) return abbaStepsHtml(2) + `<div class="card"><div class="card-head"><div class="card-title">Review the draft</div><span class="cpill purple">Draft: nothing is saved yet</span></div>
+    <div style="border-top:1px solid var(--rule)">${ABBA_DRAFT_ROWS.map(([k, v]) => `<div class="abba-draftrow"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}</div>
+    <div class="abba-banner warn" style="margin-top:14px"><b>Not everything you asked for could be had:</b> you have no email destination on offer, so “email the account owner” was dropped. #order-desk in Slack was kept.</div>
+    <div class="abba-actions" style="justify-content:flex-end;align-items:center;margin-top:16px"><span style="font-size:12px;color:var(--ink-dim);margin-right:auto">Accepting saves it as a draft. It does not run.</span><button type="button" class="btn" onclick="abbaBackToAnswer()">Back to the answer</button><button type="button" class="btn primary" onclick="abbaAccept()">Accept the draft</button></div></div>`;
+  return '';
+}
+function abbaListHtml(me){
+  let h = '';
+  if((ABBA.step === 1 || ABBA.step === 2) && me === 'Priya Nair') h += abbaWizardHtml();
+  const mine = ABBA_AGENTS.filter(a => a.owner === me);
+  h += `<div class="card"><div class="card-head"><div class="card-title">Your agents</div><div class="card-note">${mine.length} agent${mine.length === 1 ? '' : 's'}</div></div>`
+    + (mine.length ? `<div class="abba-list">${mine.map(a => `<div><div class="grow"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b>${a.name}</b>${abbaModePill(abbaEff(a))}</div><div class="sub">Wakes on ${a.wakes} · ${a.last}</div></div><button type="button" class="btn small" onclick="abbaOpenAgent('${a.id}')">Open</button></div>`).join('')}</div>`
+      : `<div class="empty">You have no agents yet. Start one from an answer: <b>Make it an agent</b> sits under a result table.</div><button type="button" class="btn primary" onclick="abbaStart()">Describe an agent</button>`)
+    + `</div>`;
+  const cases = abbaCaseList().filter(c => c.people.includes(me));
+  if(cases.length) h += `<div class="card"><div class="card-head"><div class="card-title">Cases</div><div class="card-note">runs about the same matter share one</div></div><div class="abba-list">${cases.map(c => `<div><div class="grow"><b>${c.title}</b><div class="sub">${abbaCaseMeta(c)}</div></div><button type="button" class="btn small" onclick="abbaOpenCase('${c.id}')">Open</button></div>`).join('')}</div></div>`;
+  return h;
+}
+function abbaRunHtml(r, open){
+  const steps = (r.steps || []).map((s, i) => `<div class="abba-step"><div class="hd"><i>${i + 1}</i><b>${s.title}</b><span>${s.args}</span></div>${s.result ? `<div class="abba-code">${abbaEsc(s.result)}</div>` : ''}</div>`).join('');
+  return `<details class="abba-run"${open ? ' open' : ''}><summary><b>${r.title}</b>${abbaModePill(r.mode)}<span class="meta">${r.when} · ${r.dur} · ${r.n} steps</span></summary>
+    <div class="abba-runbody"><div class="row"><span class="k">What woke it</span><span>${r.woke}</span></div><div class="row"><span class="k">What it concluded</span><span>${r.concluded}</span></div>
+    ${steps ? `<div class="row"><span class="k">What it did</span><div style="display:grid;gap:8px">${steps}</div></div>` : ''}
+    ${r.tokens ? `<div style="font-size:11.8px;color:var(--ink-dim)">${r.tokens}</div>` : ''}</div></details>`;
+}
+function abbaCreditRuns(){
+  const shadowSteps = (s) => [
+    { title:'Asked your data', args:'as Priya Nair, with your access', result:'Q: Which commercial exception is on file for order SO-88433, and is it approved?\nA: EXC-2244, approved (salesforce.commercial_exceptions). Fabrikam Foods, held 5 days.' },
+    { title:'Asked your data', args:'one question for each fact', result:'Q: May a credit hold be released when an approved exception is on file?\nA: Yes. The credit policy allows release with an approved exception (policy_docs.credit_policy).' },
+    s ? { title:'Proposed an action', args:'Release credit hold · SAP credit-release endpoint', result:'Release the hold on SO-88433. Reason: approved exception EXC-2244 matches the credit policy.\nBoth facts came from your data, so the proposal is not tainted.\nWaiting for 2 approvals (not you).' }
+      : { title:'Would have proposed an action', args:'Release credit hold · SAP credit-release endpoint', result:'Shadow: the proposal was rendered, not created. Nothing was sent and nothing was written.' },
+    { title:s ? 'Finished: proposed' : 'Finished: would have proposed', args:'', result:s ? 'Notified #order-desk: “A release for SO-88433 is waiting for approval.”' : 'Drafted a note for #order-desk: “A release for SO-88433 would be waiting for approval.” Not sent.' },
+  ];
+  const noAction = { title:'No action: SO-88440 has no approved exception', mode:'shadow', when:'9 min ago', dur:'1 min 12 s', n:3, woke:'A new row in sap_orders.credit_holds: SO-88440.', concluded:'SO-88440 has no approved exception on file, so there is nothing to propose.' };
+  const shadowRun = { title:'Would have proposed releasing the hold on SO-88433', mode:'shadow', when:ABBA.step >= 5 ? '6 min ago' : '2 min ago', dur:'2 min 31 s', n:4, woke:'A new row in sap_orders.credit_holds: SO-88433, Fabrikam Foods, on credit hold.', concluded:'SO-88433 has approved exception EXC-2244, and the credit policy allows release with one. It would have proposed releasing the hold.', steps:shadowSteps(false) };
+  if(ABBA.step >= 5) return [{ title:'Proposed releasing the hold on SO-88433', mode:'live', when:'2 min ago', dur:'2 min 4 s', n:4, woke:shadowRun.woke, concluded:'SO-88433 has approved exception EXC-2244, and the credit policy allows release with one. Proposed releasing the hold.', steps:shadowSteps(true), tokens:'3,812 tokens · qwen2.5-14b-instruct (local) · agent version 1' }, shadowRun, noAction];
+  if(ABBA.step === 4 || ABBA.step === 6) return [shadowRun, noAction];
+  return [];
+}
+function abbaAgentHtml(a, me){
+  const isCredit = a.id === 'credit', mode = abbaEff(a), canManage = me === a.owner;
+  const pend = abbaPending().filter(p => p.agentId === a.id);
+  const banner = ABBA.global === 'paused' && (a.mode === 'live' || a.mode === 'shadow') ? ['warn', 'All agents are paused by an administrator. Nothing wakes until they are resumed. This agent keeps its settings.']
+    : { draft:['', 'Saved as a draft. Nothing runs yet. Start it in shadow to see what it would do.'], shadow:['warn', 'In shadow it drafts its notifications and renders its write-backs. Nothing is sent and nothing is written.'], live:['ok', 'This agent is live. Saving a change puts it back in shadow until you go live again.'], paused:['', 'Paused. It does not wake until you resume it.'] }[mode];
+  let buttons = '';
+  if(canManage && isCredit){
+    const prim = { 3:['Start in shadow', 4], 4:['Go live', 5], 5:['Pause', 6], 6:['Resume in shadow', 4] }[ABBA.step];
+    buttons = `<button type="button" class="btn primary" onclick="abbaGo(${prim[1]})">${prim[0]}</button>${ABBA.step === 4 ? `<button type="button" class="btn" onclick="abbaGo(6)">Pause</button>` : ''}<button type="button" class="btn" onclick="toast('Editing saves a new version and puts the agent back in shadow until you go live again.')">Edit</button><button type="button" class="btn danger" onclick="abbaDeleteCredit()">Delete</button>`;
+  } else if(canManage && a.mode !== 'draft') buttons = `<button type="button" class="btn ${a.mode === 'paused' ? 'primary' : ''}" onclick="abbaToggleAgent('${a.id}')">${a.mode === 'paused' ? 'Resume in shadow' : 'Pause'}</button>`;
+  else if(!canManage) buttons = `<span style="font-size:12.4px;color:var(--ink-dim)">Owned by ${a.owner}. You can read this page; only the owner changes the agent.</span>`;
+  const stage = ABBA.step === 5 ? 4 : 3;
+  const runs = isCredit ? abbaCreditRuns() : a.runs;
+  return `<button type="button" class="linkbtn" style="margin-bottom:10px" onclick="abbaBack()">‹ All agents</button>
+    ${isCredit && canManage ? abbaStepsHtml(stage) : ''}
+    <div class="card"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="font-size:20px">${a.name}</h2>${abbaModePill(mode)}<span class="cpill">Version ${a.version}</span>${groupPill(a.grp)}</div>
+      <p style="margin:8px 0 0;max-width:700px;color:var(--ink-dim);font-size:13px">${a.desc}</p>
+      <div class="abba-banner ${banner[0]}">${banner[1]}</div>
+      <div class="abba-actions" style="align-items:center">${buttons}</div></div>
+    <div class="abba-grid2">
+      <div class="card"><div class="card-head" style="margin-bottom:8px"><div class="card-title">What it does</div></div><dl class="abba-def" style="margin:0">
+        <div><dt>Wakes</dt><dd>${a.wakes}${isCredit && ABBA.step >= 4 ? '. Last look 2 min ago, 1 new row.' : ''}</dd></div><div><dt>May use</dt><dd>${a.uses}</dd></div><div><dt>May propose</dt><dd>${a.proposes}</dd></div><div><dt>May notify</dt><dd>${a.notifies}</dd></div></dl></div>
+      <div class="card"><div class="card-head" style="margin-bottom:8px"><div class="card-title">Waiting for approval</div></div>
+        ${pend.length ? pend.map(p => { const [l, t] = abbaStatus(p); return `<div style="font-size:13px">${p.short}</div><div style="margin-top:6px"><span class="cpill ${t}">${l}</span></div><div style="margin-top:10px;font-size:12.2px;color:var(--ink-dim)">${p.approverText} can approve.${me === p.owner ? ' You cannot: you own this agent.' : ''}</div><button type="button" class="linkbtn" style="margin-top:10px" onclick="abbaGoWaiting()">Open in Waiting for me ›</button>`; }).join('')
+          : `<div class="empty">Nothing is waiting for approval.</div>`}</div>
+    </div>
+    <div class="card"><div class="card-head" style="margin-bottom:2px"><div class="card-title">Activity</div></div><p class="abba-sub" style="margin-bottom:12px">Every run, with what woke it and what it did. A run is never only a status.</p>
+      ${runs.length ? runs.map((r, i) => abbaRunHtml(r, i === 0)).join('') : `<div class="empty">No runs yet. A saved draft does not run.</div>`}</div>`;
+}
+function renderMyAgents(){
+  const me = curName(), el = document.getElementById('myAgentsBody');
+  let h = abbaWhoHtml();
+  if(ABBA.openCase){ const c = abbaCaseList().find(x => x.id === ABBA.openCase); if(c) h += abbaCaseHtml(c); else { ABBA.openCase = null; h += abbaListHtml(me); } }
+  else if(ABBA.open){ const a = ABBA_AGENTS.find(x => x.id === ABBA.open); if(a) h += abbaAgentHtml(a, me); else { ABBA.open = null; h += abbaListHtml(me); } }
+  else h += abbaListHtml(me);
+  el.innerHTML = h;
+}
+
+/* ---- Admin: Ship › More › Agents ---- */
+function renderAbbaAdmin(){
+  const g = ABBA.global === 'paused';
+  const live = ABBA_AGENTS.filter(a => abbaEff(a) === 'live').length, cases = abbaCaseList();
+  const tile = (n, l) => `<div class="abba-tile"><b>${n}</b><span>${l}</span></div>`;
+  document.getElementById('abbaAdminBody').innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:stretch;margin-bottom:16px">
+      <div class="card" style="flex:2 1 420px;margin:0"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div class="card-title">All agents</div><span class="cpill ${g ? 'warn' : 'good'}">${g ? 'Paused' : 'Running'}</span></div>
+        <p class="abba-sub" style="margin:8px 0 12px">Pausing stops every agent on every replica and keeps each one's settings. The pause is written to the audit log. Switching the feature off entirely is a server setting.</p>
+        <button type="button" class="btn ${g ? 'primary' : 'danger'}" onclick="abbaPauseAll()">${g ? 'Resume all agents' : 'Pause all agents'}</button></div>
+      <div class="abba-tiles" style="flex:1 1 260px">${tile(ABBA_AGENTS.length, 'Agents')}${tile(live, 'Live')}${tile(abbaPending().length, 'Proposals waiting')}${tile(cases.filter(c => !ABBA.closed.has(c.id)).length, 'Open cases')}</div>
+    </div>
+    <div class="card"><div class="card-head"><div class="card-title">Agents</div><div class="card-note">${ABBA_AGENTS.length} agents across 3 workspaces</div></div>
+      <div class="tablewrap"><table><thead><tr><th>Agent</th><th>Owner</th><th>Wakes on</th><th>Mode</th><th>Last run</th><th></th></tr></thead><tbody>
+      ${ABBA_AGENTS.map(a => { const m = abbaEff(a); return `<tr><td><b>${a.name}</b><br>${groupPill(a.grp)}</td><td>${a.owner}</td><td>${a.wakes}</td><td>${abbaModePill(m)}</td><td class="pagesub" style="margin:0">${a.last}</td><td>${a.mode === 'draft' ? '' : `<button type="button" class="btn small" onclick="abbaToggleAgent('${a.id}')">${a.mode === 'paused' ? 'Resume' : 'Pause'}</button>`}</td></tr>`; }).join('')}
+      </tbody></table></div></div>
+    <div class="card"><div class="card-head"><div class="card-title">Cases</div><div class="card-note">every case, newest first</div></div>
+      <div class="abba-list">${cases.map(c => `<div><div class="grow"><b>${c.title}</b><div class="sub">${abbaCaseMeta(c)}</div></div><button type="button" class="btn small" onclick="abbaOpenCaseAs('${c.owner}','${c.id}')" title="Opens the case as ${c.owner}, in the Ask app">Open as ${c.owner.split(' ')[0]}</button></div>`).join('')}</div></div>`;
+}
+function renderAbbaRules(){
+  const rule = (kind, sub, tone, ceiling, approvers, count, timers) => `<tr><td><b>${kind}</b><br><span class="pagesub" style="margin:0">${sub}</span></td><td><span class="cpill ${tone}">${ceiling}</span></td><td>${approvers}</td><td>${count}</td><td>${timers}</td></tr>`;
+  const src = (title, status, tone, text, code) => `<div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>${title}</b><span class="cpill ${tone}">${status}</span></div><div style="margin-top:6px;color:var(--ink-dim)">${text}</div><div class="abba-code" style="margin-top:8px">${abbaEsc(code)}</div></div>`;
+  document.getElementById('abbaRulesBody').innerHTML = `
+    <div class="card"><div class="card-head" style="margin-bottom:4px"><div class="card-title">Approval rules and ceilings</div></div>
+      <p class="abba-sub" style="margin-bottom:10px">The owner of an agent can never approve its proposals. A waiting proposal sends reminders, escalates to backup approvers, then expires.</p>
+      <div class="tablewrap"><table><thead><tr><th>Kind of action</th><th>Ceiling</th><th>Approvers</th><th>Approvals</th><th>Remind · escalate · expire</th></tr></thead><tbody>
+        ${rule('Tell people', 'Slack, email, a dashboard', 'good', 'Allowed', 'No approval needed', '0', 'Only the destinations in the agent’s spec')}
+        ${rule('Release a credit hold', 'SAP credit-release endpoint', 'warn', 'Needs approval', 'Finance Ops, Controller (Sam Chen, Elena Ruiz)', '2, different people', 'Remind after 2 h · escalate after 6 h to Admin · expire after 3 d')}
+        ${rule('Write a problem record', 'ServiceNow', 'warn', 'Needs approval', 'Risk second line (Jon Park)', '1', 'Remind after 4 h · escalate after 8 h to Risk leadership · expire after 3 d')}
+        ${rule('Call any other HTTP system', 'Not registered below', 'bad', 'Blocked', 'Not available', 'Not available', 'Register the system first, then set a ceiling')}
+      </tbody></table></div></div>
+    <div class="card"><div class="card-head" style="margin-bottom:8px"><div class="card-title">Write targets</div></div>
+      <div class="abba-banner warn" style="margin:0 0 6px"><b>Dry run in this release.</b> Approving a write records the exact request. Nothing is written to the other system.</div>
+      <div class="abba-list"><div><b style="flex:1 1 200px">SAP credit-release endpoint</b><span style="flex:2 1 280px;color:var(--ink-dim)">An HTTP system you registered: POST /orders/{order}/release-credit-hold. Used by the Credit-hold watcher.</span><span class="cpill warn">dry run</span></div>
+        <div><b style="flex:1 1 200px">ServiceNow</b><span style="flex:2 1 280px;color:var(--ink-dim)">Problem record: short description, the reason, a link to the case. Used by the Limit-breach watcher.</span><span class="cpill warn">dry run</span></div></div></div>
+    <div class="card"><div class="card-head" style="margin-bottom:4px"><div class="card-title">What may wake an agent</div></div>
+      <p class="abba-sub" style="margin-bottom:12px">Text from outside is read by a separate reader with no tools. Secrets and personal data are redacted before anything is stored. Event payloads are kept for 30 days.</p>
+      <div class="abba-grid-rules">
+        ${src('Slack', 'Connected', 'good', 'Your own Slack app, read only. Channels: #rates-desk, #order-desk.', 'Request URL\nhttps://demo.thinkingsense.ai/agents/slack/events\nBot events: message.channels')}
+        ${src('Webhooks', '1 sender', 'good', 'Salesforce posts when an exception is approved. Each request is signed; the secret was shown once and is never shown again.', 'POST https://demo.thinkingsense.ai/agents/webhook\nSender: salesforce-exceptions')}
+        ${src('Mailboxes', '1 mailbox', 'good', 'credit-terms@novamart.example, over IMAP. Added with the name of the person who agreed agents may read it: Marcus Webb, Procurement.', 'Secret: vault://kv/agents/credit-terms#password\nConfirmation recorded by Admin')}
+        ${src('News and status feeds', 'None yet', 'warn', 'A feed is filtered by keyword and watchlist, then by a model, before any agent wakes.', 'No feed added')}
+      </div></div>`;
 }
 
 /* ---------------- start-up ---------------- */
