@@ -451,6 +451,20 @@
  <li><strong>Let people make agents.</strong> In the Ask app, the Agents page drafts an agent from a description. It runs in shadow first, and its owner makes it live. Proposals wait in the Ask app's inbox; each case shows the timeline of what the agents found and did.</li>
 </ol>
 <p>The pause switch on Ship › Agents stops every agent at once, on every replica, and <code>OMNIGATE_AGENTS=off</code> switches the feature off. Event payloads and finished runs' text are kept for <code>OMNIGATE_AGENTS_RETENTION_DAYS</code> (default 30), with secrets and personal data redacted. The free edition holds one agent per installation, in shadow only.</p>
+<h4 id="abba-swarms">Swarms (from 0.10.27)</h4>
+<p>On the Agents page, a person groups their agents into a swarm and gives each a role; Ship › Agents lets an administrator make a swarm of several people's agents. A template (IT risk, cash risk, supply chain) makes four draft agents and their swarm in one step and lists what is left to give them: a trigger, a write target or destination. Each swarm's limits (hand-offs per run and per case, a cooldown, runs and tokens per day) and today's use are on its panel, and pausing it stops its hand-offs and the runs they started.</p>
+<h3 id="workspace-context">Workspaces: schemas and their own context</h3>
+<p>From 0.10.27 a Workspace is a namespace for the whole semantic layer. In Settings → Groups, a Workspace can name schemas and tables of a data source, as well as whole data sources:</p>
+<pre><code>namespaces:
+  - id: treasury
+    name: Treasury
+    schemas: ["pg.treasury"]
+  - id: bom
+    name: BOM
+    schemas: ["pg.bom"]
+    tables: ["pg.treasury.accounts"]</code></pre>
+<p>A statement that reads a table outside the Workspace is refused, and a table name that two schemas hold must be written with its schema. The model sees only the Workspace's tables. The Default workspace still reads every schema of a source no Workspace names whole. This is enforced by ThinkingSense, not by the database: for strict isolation, give each Workspace its own database role.</p>
+<p>Choose a Workspace in the admin console's top bar, and the Context pages edit its own context: business terms, metrics, table settings, instructions, approved questions, and now its part of the ontology (entity descriptions, terms, relationships), join keys, value labels and data assets. Edits go into the Workspace's draft; publish them on the Versions page, where <em>Export context</em> and <em>Import into draft</em> move a Workspace's whole context as one file. Change sets on the ontology's Changes tab still change the shared ontology, from the Default workspace. In the Ask app, starter questions and suggestions follow the Workspace a person picks, and a question they save goes to that Workspace's draft.</p>
 <h3 id="sso-replicas">Running several replicas</h3>
 <p>An in-flight sign-in is carried in a signed browser cookie, so the provider's redirect can return to any replica and no sticky load balancing is needed. Set the <strong>same</strong> <code>OMNIGATE_OIDC_STATE_SECRET</code> (any long random string) on every replica; without it each replica signs with its own key and a login that returns to a different replica fails. A single node needs no setting. Fixed in 0.10.4.</p>
 <h3 id="sso-workspaces">Workspaces from provider groups</h3>
