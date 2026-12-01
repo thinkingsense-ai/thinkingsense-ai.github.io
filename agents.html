@@ -505,7 +505,7 @@
 
 <section id="abba" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">ABBA agents · from 0.10.26, swarms in 0.10.27</div><h2>Agents that wake on business events</h2></div>
+    <div class="section-head"><div class="kicker">ABBA agents · from 0.10.26, swarms in 0.10.27, measured in 0.10.28</div><h2>Agents that wake on business events</h2></div>
     <p class="section-sub">ABBA (Autonomous Business Bots &amp; Agents) is implemented from app version 0.10.26. An agent watches for an event, reads your systems with its owner’s access, works out what happened, and then notifies someone or proposes an action. A person approves every write.</p>
     <div class="wf"><ol class="wf-steps">
       <li><div class="wf-n">1</div><div><h4>Describe the agent in words</h4><p>A person with the “may create agents” grant writes what to watch for and what to do. The model drafts a spec: goal, triggers, tools, where it may send things, and how far it may act alone. The person reviews and saves it. Every agent starts as a draft, runs in shadow, and only then goes live.</p></div></li>
@@ -525,15 +525,20 @@
       <div class="feature"><div class="num">Limits</div><h3>A budget and a kill switch</h3><p>Each swarm caps hand-offs per run and per case, repeats (a cooldown), runs and tokens per day. A chain stops at three hand-offs and never loops back. Pausing a swarm stops new hand-offs and the runs they started.</p></div>
       <div class="feature"><div class="num">Templates</div><h3>Ready for three packs</h3><p>IT risk (outages to problem records), cash risk (payment exceptions) and supply chain (a supplier’s disruption to BOM exposure). Each makes four draft agents. Its critic checks the team’s claims against the rows it read, and stops a matter whose claims do not hold.</p></div>
     </div>
+    <div class="grid3" style="margin-top:16px">
+      <div class="feature"><div class="num">Rules · 0.10.28</div><h3>Your rules can say no</h3><p>An administrator registers your own rules service. It is sent each proposal, its case and what the agents read, and can block it outright or ask for more approvers by rating. A service that cannot be reached blocks. Approvers can also hold a proposal or send it back to its owner for a change.</p></div>
+      <div class="feature"><div class="num">Audit</div><h3>A read-only auditor and a signed record</h3><p>An auditor reads every case, its proposals and its decision record, and approves nothing. A case’s record downloads signed (Ed25519), and the public key is published, so anyone can check it was not altered. A case page can follow each agent’s state live.</p></div>
+      <div class="feature"><div class="num">Scorecard</div><h3>Measured against people</h3><p>Each agent’s page shows how often people agreed with it, its false positives and misses, the time to its first evidence and its cost per useful case. Any run can be kept as a test and replayed, with nothing sent. Owners are told at 80% and 100% of a daily budget, and an agent that keeps failing pauses itself.</p></div>
+    </div>
     <table class="cfg-table" style="margin-top:24px">
       <tr><td>Turning it on</td><td>Agents are off for everyone until an administrator gives a person the grant (admin console, Users &amp; access). A person may own 5 agents by default.</td></tr>
-      <tr><td>Editions</td><td>Free: 1 agent per installation, shadow only. Commercial: no installation cap unless the licence sets one.</td></tr>
+      <tr><td>Editions</td><td>Free, shadow only: 1 agent per installation running on its own, plus swarms (3 that people build and one from each template), whose agents count with their swarm. Commercial: no installation cap unless the licence sets one.</td></tr>
       <tr><td>Stopping everything</td><td>The pause switch on Ship › Agents stops every agent and keeps its settings. <code>OMNIGATE_AGENTS=off</code> switches the feature off.</td></tr>
       <tr><td>Administrators</td><td>Ship › Agents lists every agent and case, and holds the approval rules, the ceiling for each kind of action, write targets, mailboxes and the Slack connection.</td></tr>
       <tr><td>Swarms</td><td>A person makes a swarm of their own agents (5 at most); an administrator can make one that mixes people’s agents. On the bundled local 4B model, the cash-risk template passed 5 of 5 acceptance runs.</td></tr>
-      <tr><td>Not yet</td><td>Live write-back is not in this release.</td></tr>
+      <tr><td>Not yet</td><td>Live write-back is not in this release. Every action still needs a named person’s approval of the exact payload: there is no pre-approved envelope (T4).</td></tr>
     </table>
-    <ul class="linklist"><li><a href="guide.html#abba-agents">Setting up agents (admin guide)</a></li><li><a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.27">0.10.27 upgrade notes</a></li><li><a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.26">0.10.26 upgrade notes</a></li></ul>
+    <ul class="linklist"><li><a href="guide.html#abba-agents">Setting up agents (admin guide)</a></li><li><a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.28">0.10.28 upgrade notes</a></li><li><a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.27">0.10.27 upgrade notes</a></li><li><a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.26">0.10.26 upgrade notes</a></li></ul>
   </div>
 </section>
 
