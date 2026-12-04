@@ -1078,6 +1078,10 @@
     <p class="section-sub">Every capability below is a working part of <a href="demo.html" target="_blank">demo.html</a>: context checks before an answer, live charts instead of static numbers, and admin surfaces for the parts of the product that make answers trustworthy in the first place.</p>
 
     <div class="callout" style="margin:0 0 16px">
+      <b>New in 0.10.29: DuckDB runs questions that join sources.</b> A question that joins databases, REST APIs, S3/Parquet files or MCP tools has its join run in an embedded DuckDB, on single servers and clusters, after each source sends only the rows that can join. On TPC-H split across PostgreSQL, Oracle and object storage, all 22 queries return the reference results, and the slowest three-source query went from 60 seconds to 0.3. Oracle and MySQL tables can now be read in parallel slices too. <a href="guide.html#duckdb-engine">How it works and how to switch it off</a>.
+    </div>
+
+    <div class="callout" style="margin:0 0 16px">
       <b>New in 0.10.28: ABBA agents you can audit and measure.</b> Your own rules service can block an agent's proposal or ask for more approvers; approvers can hold a proposal or send it back. A read-only auditor downloads each case's decision record signed. Each agent is scored against what people decided, any run can be replayed as a test with nothing sent, cost is shown by agent and swarm with budget alerts, and an agent that keeps failing pauses itself. <a href="agents.html#abba">How it works</a>.
     </div>
 
