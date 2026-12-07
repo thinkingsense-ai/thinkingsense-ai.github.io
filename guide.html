@@ -489,6 +489,15 @@
  <li><strong>Agents.</strong> <code>check_exposure</code> and <code>suggest_code_change</code> act as the agent's owner, and the <code>code-risk</code> team template reads security news, checks exposure and drafts the change for a person to send.</li>
 </ul>
 <p>The full guide is <code>docs/CODE_RISK_GUIDE.md</code> in the server repository. Not yet built: code fixes written by a model, sending the pull request and ticket, and Gradle, Go, Cargo and NuGet manifests (upload an SBOM for these meanwhile). New in 0.10.31.</p>
+<h4 id="code-risk-agents">An agent that runs Code risk on its own (from 0.10.32)</h4>
+<p>An agent can keep the repositories you depend on under watch, wake when a new threat lands in them, and draft the fix, with no person starting it. A drafted change still waits for a person to send it for approval.</p>
+<ul>
+ <li><strong><code>watch_repositories</code>.</strong> Makes Code risk watch https repositories, or every public repository of a GitHub user or organisation (at most 20, no forks or archived ones). Repositories already watched are scanned again. It needs an owner with <em>Create agents</em> or <em>Approve workflows</em>.</li>
+ <li><strong>When Code risk finds new threats.</strong> A new trigger: each scan or advisory check that finds new threats wakes listening agents once per piece of software, with the threats as facts and no advisory text. Choose the least severity to wake for, exploited only, or software named. An exploited threat always wakes the agent.</li>
+ <li><strong>Hand-over to a stronger model.</strong> When a run's model gives unusable replies, gets nowhere, finishes without support or does not answer, the run is handed once to a stronger model, such as a 14B beside a 4B on the same machine (<code>OMNIGATE_AGENT_ESCALATION_PORT</code> or <code>_ENDPOINT</code>). The activity names both models and why.</li>
+ <li><strong>Run now.</strong> An agent's owner can run it at once from its page.</li>
+</ul>
+<p>Section 6 of <code>docs/CODE_RISK_GUIDE.md</code> has a worked example. New in 0.10.32.</p>
 <h3 id="workspace-context">Workspaces: schemas and their own context</h3>
 <p>From 0.10.27 a Workspace is a namespace for the whole semantic layer. In Settings → Groups, a Workspace can name schemas and tables of a data source, as well as whole data sources:</p>
 <pre><code>namespaces:

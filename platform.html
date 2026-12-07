@@ -1078,6 +1078,9 @@
     <p class="section-sub">Every capability below is a working part of <a href="demo.html" target="_blank">demo.html</a>: context checks before an answer, live charts instead of static numbers, and admin surfaces for the parts of the product that make answers trustworthy in the first place.</p>
 
     <div class="callout" style="margin:0 0 16px">
+      <b>New in 0.10.32: an agent that runs Code risk on its own.</b> An agent can watch the public repositories you depend on, wake when Code risk finds new threats in them, check each threat and draft the fix, on a small model on your own machine. When that model fails, the run is handed once to a stronger one. A person still sends each draft for approval. <a href="guide.html#code-risk-agents">How it works</a>.
+    </div>
+    <div class="callout" style="margin:0 0 16px">
       <b>New in 0.10.31: Code risk.</b> A page for IT risk analysts that matches the software you run against published vulnerabilities (OSV, NVD, CISA's exploited list, EPSS), shows whether your code actually uses each affected package, and plans a short, ranked set of changes into each team's change windows. Each change gets a build check and approval by a code owner and second-line risk, recorded in the decision record. <a href="guide.html#code-risk">How it works</a>.
     </div>
     <div class="callout" style="margin:0 0 16px">
