@@ -1078,6 +1078,9 @@
     <p class="section-sub">Every capability below is a working part of <a href="demo.html" target="_blank">demo.html</a>: context checks before an answer, live charts instead of static numbers, and admin surfaces for the parts of the product that make answers trustworthy in the first place.</p>
 
     <div class="callout" style="margin:0 0 16px">
+      <b>New in 0.10.33: agents on a hosted Claude model.</b> Agents, the agent drafter and feed checks now run on Anthropic's API as well as on a local model or any OpenAI-compatible server, with each reply held to the agent's schema. Approved questions that join many tables on a Postgres source answer for signed-in users again (one went from stopped at 125 s to 6 s), and a file you attached still answers after you switch Workspace. <a href="guide.html#agent-models">Which model runs an agent</a>.
+    </div>
+    <div class="callout" style="margin:0 0 16px">
       <b>New in 0.10.32: an agent that runs Code risk on its own.</b> An agent can watch the public repositories you depend on, wake when Code risk finds new threats in them, check each threat and draft the fix, on a small model on your own machine. When that model fails, the run is handed once to a stronger one. A person still sends each draft for approval. <a href="guide.html#code-risk-agents">How it works</a>.
     </div>
     <div class="callout" style="margin:0 0 16px">
