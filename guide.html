@@ -477,6 +477,14 @@
  <li><strong>The scorecard and tests.</strong> On an agent's page, review its runs (right, right but changed, should not have acted, missed something); approval decisions count too. Keep a run as a test to replay it, in shadow with nothing sent; tests also run with the answer tests on the Tests page and its schedule.</li>
  <li><strong>Cost and limits.</strong> The Agents page shows runs, tokens and cost by agent and swarm, in dollars where <code>OMNIGATE_LLM_PRICING</code> prices the model. Owners are told at 80% and 100% of a daily budget. An agent whose last <code>OMNIGATE_AGENT_BREAKER_RUNS</code> runs (default 5) all failed, or were all stopped by policy, is paused and its owner told. <code>OMNIGATE_AGENT_LEASE_SECONDS</code> (250 to 600, default 300) sets how soon another replica takes over a crashed replica's events.</li>
 </ul>
+<h4 id="agent-models">Which model runs an agent (from 0.10.33)</h4>
+<p>An agent's turns need replies held to a JSON schema. These connections give them:</p>
+<ul>
+ <li><strong>A local model</strong> through llama.cpp, vLLM or another OpenAI-compatible server on your own machines (the schema becomes a grammar or guided decoding).</li>
+ <li><strong>Anthropic's API</strong> (<code>OMNIGATE_LLM_API_KEY</code> with <code>OMNIGATE_LLM_MODE=cloud-first</code>, or <code>local-first</code> with escalation). The schema is sent as a structured output. The default model is <code>claude-opus-5-5</code>; set <code>OMNIGATE_LLM_MODEL</code> to choose another, for example <code>claude-sonnet-5-5</code> to halve the cost. A model name the API does not know fails with a message naming it.</li>
+ <li><strong>An OpenAI-compatible hosted endpoint.</strong> A reply wrapped in a code fence or a sentence is still read, and a reply that cannot be read is quoted on the failed run.</li>
+</ul>
+<p>From 0.10.32, a run whose model fails can be handed once to a stronger one (<a href="#code-risk-agents">hand-over</a>).</p>
 <h3 id="code-risk">Code risk: from published vulnerabilities to approved changes (from 0.10.31)</h3>
 <p><strong>Code risk</strong> in the Ask sidebar is for IT risk analysts, code owners and second-line risk. It lists the published vulnerabilities that affect the software you run and how your code uses each affected package. It then plans the week's changes into each team's change windows and takes each change through a build check and approvals into the decision record.</p>
 <ul>
