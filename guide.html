@@ -506,6 +506,20 @@
  <li><strong>Run now.</strong> An agent's owner can run it at once from its page.</li>
 </ul>
 <p>Section 6 of <code>docs/CODE_RISK_GUIDE.md</code> has a worked example. New in 0.10.32.</p>
+<h3 id="semantic-interop">Definitions from your other tools, Teams and cost limits (from 0.10.34)</h3>
+<p>Most estates already define their metrics somewhere: in dbt, in Power BI, in MicroStrategy, in a catalog. From 0.10.34 ThinkingSense reads those definitions instead of asking you to write them again, and keeps one meaning for each name across every tool that asks.</p>
+<ul>
+ <li><strong>Sources of meaning</strong> (Context &rarr; More). Each import is a proposal. New items are proposed as added, an item changed at its source as drift, and an item gone from its source is deprecated, not deleted. Anything that could not be read is listed with the reason.</li>
+ <li><strong>Checked by running.</strong> Every imported metric runs through the gateway before approval, and is compared with the source tool's own answer where it can give one (Power BI <code>executeQueries</code>, Snowflake <code>SEMANTIC_VIEW(...)</code>, a MicroStrategy report). A failed or mismatched check needs a stated reason to approve. The same name defined two ways becomes a conflict for a steward to settle.</li>
+ <li><strong>Readers.</strong> dbt Cloud (a job's latest manifest, on a schedule, including ratio, derived and cumulative metrics); Snowflake semantic views, Cortex Analyst YAML and Horizon tags; Power BI semantic models through the scanner API or TMDL in Git, with common DAX translated to SQL; Alation glossary, stewards and trust flags; MicroStrategy facts, attributes and metrics.</li>
+ <li><strong>Power BI measures that do not translate</strong> can be answered through Power BI itself, with the person's own token so its row-level security applies, and are labelled "computed by Power BI".</li>
+ <li><strong>Microsoft Teams.</strong> Ship &rarr; Teams sets up your Azure Bot and downloads the app package. People are matched to their SCIM-provisioned user by Entra id; answers come back as cards with the chart and SQL, and follow-ups stay in the thread.</li>
+ <li><strong>OneLake and ADLS Gen2.</strong> A <code>onelake</code> data source reads Delta and Iceberg tables directly through DuckDB with an Entra service principal, and joins them with your other sources. In the <code>ghcr.io</code> image, set <code>OMNIGATE_DUCKDB_EXTENSIONS_INSTALL=true</code> for now so the server can fetch DuckDB's lakehouse extensions.</li>
+ <li><strong>Power BI on the SQL endpoint.</strong> The PostgreSQL wire endpoint answers the catalog queries Power BI's connector (Npgsql) sends, filtered by each person's access. Clients now sign in with SCRAM-SHA-256; <code>OMNIGATE_PGWIRE_PASSWORD_AUTH=password</code> restores cleartext for an old client.</li>
+ <li><strong>Cost limits per group</strong> (Groups &rarr; Cost limits): a Snowflake warehouse, statement timeout, row cap, BigQuery bytes cap and a daily or monthly credit budget. People are warned at 80%; at 100% new questions are refused until the budget resets or an administrator overrides it, while cached and rollup answers still come back.</li>
+ <li><strong>Definitions as code.</strong> Export metrics, terms, policy and workspace instructions as YAML, plan a change on a pull request and apply it through the usual review. A sample Azure DevOps pipeline and the CLI are in <code>docs/guides/semantics-as-code.md</code> in the server repository. Certified metrics can be written back to Power BI and Alation.</li>
+</ul>
+<p>The readers and Teams have been tested against each vendor's documented examples and stand-in services; each has a live check (<code>scripts/*_check/check.py</code>) that runs against a real account when you give it one. New in 0.10.34.</p>
 <h3 id="workspace-context">Workspaces: schemas and their own context</h3>
 <p>From 0.10.27 a Workspace is a namespace for the whole semantic layer. In Settings → Groups, a Workspace can name schemas and tables of a data source, as well as whole data sources:</p>
 <pre><code>namespaces:
