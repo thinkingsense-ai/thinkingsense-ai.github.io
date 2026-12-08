@@ -500,7 +500,7 @@
 </ul>
 <p>The full guide is <code>docs/CODE_RISK_GUIDE.md</code> in the server repository. Not yet built: code fixes written by a model, sending the pull request and ticket, and Gradle, Go, Cargo and NuGet manifests (upload an SBOM for these meanwhile). New in 0.10.31.</p>
 <h4 id="code-risk-start">Start here: an administrator sets it up, analysts ask (from 0.10.35)</h4>
-<p>Step by step with screenshots: <a href="code-risk.html">Code risk: start here</a>.</p>
+<p>Step by step with screenshots: <a href="code-risk.html">Code risk: start here</a>, or the <a href="code-risk-demo.html">click-through demo</a>.</p>
 <p>Two people are enough to use all of it: an analyst and an approver. One analyst alone can see the threats, ask about them, make agents and raise changes; a second person is needed only to approve a change, because nobody approves a change they raised.</p>
 <ul>
  <li><strong>Administrator: Ship &rarr; Code risk on the admin console.</strong> Add the repositories you run (https addresses, or a GitHub organisation for all its public ones), a read-only token for each private Git host or organisation (kept encrypted or as a vault reference, used at once, never shown again), and a role for each person: analyst, approver, or auditor. The administrator never approves a change.</li>
