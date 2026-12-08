@@ -1078,6 +1078,9 @@
     <p class="section-sub">Every capability below is a working part of <a href="demo.html" target="_blank">demo.html</a>: context checks before an answer, live charts instead of static numbers, and admin surfaces for the parts of the product that make answers trustworthy in the first place.</p>
 
     <div class="callout" style="margin:0 0 16px">
+      <b>New in 0.10.34: the meaning your other tools already hold.</b> Metrics and glossary terms from dbt Cloud, Snowflake semantic views, Power BI, Alation and MicroStrategy arrive as proposals a steward approves, each metric checked by running it against the source tool's own answer. Ask also works in Microsoft Teams under each person's own identity, reads OneLake Delta and Iceberg tables directly, and serves Power BI over its PostgreSQL connector. Each group can have its own Snowflake warehouse, statement limits and credit budget, and definitions can be managed as code through Azure DevOps. <a href="guide.html#semantic-interop">How it works</a>.
+    </div>
+    <div class="callout" style="margin:0 0 16px">
       <b>New in 0.10.33: agents on a hosted Claude model.</b> Agents, the agent drafter and feed checks now run on Anthropic's API as well as on a local model or any OpenAI-compatible server, with each reply held to the agent's schema. Approved questions that join many tables on a Postgres source answer for signed-in users again (one went from stopped at 125 s to 6 s), and a file you attached still answers after you switch Workspace. <a href="guide.html#agent-models">Which model runs an agent</a>.
     </div>
     <div class="callout" style="margin:0 0 16px">
