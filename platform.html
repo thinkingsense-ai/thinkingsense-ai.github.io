@@ -1080,6 +1080,9 @@
     <p class="section-sub">Every capability below is a working part of <a href="demo.html" target="_blank">demo.html</a>: context checks before an answer, live charts instead of static numbers, and admin surfaces for the parts of the product that make answers trustworthy in the first place.</p>
 
     <div class="callout" style="margin:0 0 16px">
+      <b>New in 0.10.36: a read-only token for add-ons.</b> Scripts and add-ons that only read data can now use their own API token, which can run SQL but never change data, instead of the admin token. The workflow pods in the cloud stacks use it out of the box, and SQL an administrator runs that can change data is recorded in the audit log. <a href="guide.html#read-only-tokens">How it works</a>.
+    </div>
+    <div class="callout" style="margin:0 0 16px">
       <b>New in 0.10.35: Code risk in three steps.</b> An administrator adds the repositories you run, a token for private ones and a role for each person on one admin page. IT risk analysts then ask about it in Ask ("are we exposed to CVE-2021-44228?", "what should we patch this week?"), answered from Code risk's own facts, and make an agent that drafts the fixes with one click. Each change shows who can approve it. <a href="code-risk.html">Start here</a>.
     </div>
     <div class="callout" style="margin:0 0 16px">

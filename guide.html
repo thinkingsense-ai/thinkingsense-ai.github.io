@@ -420,6 +420,15 @@
   <li><strong>What it is not.</strong> It shows the current state and the last few minutes, kept in memory; they start again when a replica restarts. It is not saved history, an alerting system or a replacement for your cloud's own monitoring. Prometheus metrics at <code>/metrics</code> remain the way to feed those.</li>
  </ul>
 
+ <h3 id="read-only-tokens">Read-only API tokens for add-ons (from 0.10.36)</h3>
+ <p><code>POST /api/query</code> runs SQL for scripts and add-ons. With an admin token it can also change data. Give anything that only reads a <code>sql_reader</code> token instead: <code>OMNIGATE_AUTH_API_TOKENS="&lt;admin-token&gt;:admin,&lt;reader-token&gt;:sql_reader"</code>.</p>
+ <ul>
+  <li><strong>What it can do.</strong> Call <code>/api/query</code>, and nothing else: every other admin route answers 403. Every statement it sends runs with the same read-only checks as Ask, so an <code>UPDATE</code> or <code>DELETE</code> is refused with SQLSTATE <code>42501</code> and never reaches the database.</li>
+  <li><strong>For one call.</strong> An administrator can add <code>"readOnly": true</code> to the request body to get the same protection.</li>
+  <li><strong>Audit.</strong> When an administrator's <code>/api/query</code> statement can change data, the audit log records it as <code>ADMIN_SQL_WRITE</code>, with who ran it and the outcome.</li>
+  <li><strong>Cloud stacks.</strong> The charts make a <code>sql_reader</code> token from your admin token (or use <code>omnigate.sqlReaderApiToken</code>) and give it to the ABBA and payment workflow pods, which no longer get the admin token.</li>
+ </ul>
+ <p>Keep connecting each data source with a <code>SELECT</code>-only database account: the database's own permissions are the one control nothing can talk its way past.</p>
  <h3 id="sso">Sign in with your identity provider (OIDC)</h3>
  <p>Admins and business users can both use single sign-on — Microsoft Entra ID, Okta, Auth0, Google Workspace, Keycloak or any standard OIDC provider — alongside local accounts.</p>
  <figure class="g-fig"><img src="img/admin-login.jpg" alt="Admin sign-in page with a single sign-on button above the local form"><figcaption>/admin/login — provider button and the local form side by side. Keep one local admin as a break-glass account.</figcaption></figure>
