@@ -420,6 +420,24 @@
   <li><strong>What it is not.</strong> It shows the current state and the last few minutes, kept in memory; they start again when a replica restarts. It is not saved history, an alerting system or a replacement for your cloud's own monitoring. Prometheus metrics at <code>/metrics</code> remain the way to feed those.</li>
  </ul>
 
+ <h3 id="semantic-model">The semantic model and governed Ask (from 0.10.37)</h3>
+ <p>Metrics belong to a business model declared in the metrics YAML: <code>entities</code> (a table, typed dimensions with synonyms, segments such as "enterprise customers", joins with their cardinality, drill hierarchies), <code>views</code> (the members a question may use, with one join path) and a <code>calendar</code> (week start, fiscal year, custom periods). Existing metric files keep working: each metric's entity is implied.</p>
+ <ul>
+  <li><strong>Governed Ask, by default.</strong> For a question a view covers, the model writes a small semantic query using only the view's names, and the layer checks every name and writes the SQL. Measures are aggregated per entity before joining, so a total never doubles. The answer shows "📐 Metric: revenue · Certified", and a segment it applied as "🎯 Segment: enterprise". Other questions are answered as before and say "Not from a certified metric". <code>governedAsk: off</code> in the metrics YAML turns it off.</li>
+  <li><strong>Business words.</strong> A segment's name or synonym ("big accounts") applies its declared condition, and a dimension's synonym ("territory") is that dimension, also when Ask writes the SQL itself: the statement is checked to keep the condition.</li>
+  <li><strong>Time.</strong> Fiscal years and quarters (including 4-4-5), every period shown even when empty, and balances that take the last value over time.</li>
+  <li><strong>Drill down.</strong> "Break that down" or "drill into East" goes one level down a declared hierarchy.</li>
+  <li><strong>Admin › Metrics.</strong> The catalog shows each metric's steward status (certify, deprecate), and the playground tries a metric with grains, transforms, a chart, its SQL and a curl call.</li>
+ </ul>
+
+ <h3 id="attached-files">Files attached in Ask (from 0.10.37)</h3>
+ <p>A person allowed to upload can attach a CSV, TSV, Excel (every sheet), Parquet or JSON file to a question. It becomes tables the answer queries with SQL, every row with real types, and can join to the Workspace's data ("budget vs actual revenue by region last quarter"). The Sources line names the file and sheet.</p>
+ <ul>
+  <li><strong>Only theirs.</strong> Only the person who attached it can use it, in that conversation; nobody else, no other route and no admin can query its contents. Row filters and column rules still apply to the warehouse side of a join.</li>
+  <li><strong>Kept safely.</strong> Encrypted at rest in the control database, a directory, S3 or Azure Blob Storage (<code>OMNIGATE_ATTACHMENTS_STORE</code>), usable after a restart and on every replica, and deleted when the Workspace's retention (7 days unless set) runs out. Every upload, use and deletion is in the audit log.</li>
+  <li><strong>Checked.</strong> The type is read from the file's bytes; macro-enabled Office files and zip bombs are refused. Admins set the size limit and retention and can delete files on Users &amp; access › Attached files.</li>
+ </ul>
+
  <h3 id="read-only-tokens">Read-only API tokens for add-ons (from 0.10.36)</h3>
  <p><code>POST /api/query</code> runs SQL for scripts and add-ons. With an admin token it can also change data. Give anything that only reads a <code>sql_reader</code> token instead: <code>OMNIGATE_AUTH_API_TOKENS="&lt;admin-token&gt;:admin,&lt;reader-token&gt;:sql_reader"</code>.</p>
  <ul>
