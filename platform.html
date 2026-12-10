@@ -1080,6 +1080,10 @@
     <p class="section-sub">Every capability below is a working part of <a href="demo.html" target="_blank">demo.html</a>: context checks before an answer, live charts instead of static numbers, and admin surfaces for the parts of the product that make answers trustworthy in the first place.</p>
 
     <div class="callout" style="margin:0 0 16px">
+      <b>New in 0.10.38: rolling periods, worked out exactly.</b> A question over "the last 12 months" (or the last 30 days, the past 6 weeks) that the semantic model answers now runs from the same day a year back through today, worked out by the layer rather than left to the model, as "last quarter" already is. <a href="guide.html#semantic-model">How it works</a>.
+    </div>
+
+    <div class="callout" style="margin:0 0 16px">
       <b>New in 0.10.37: a semantic model, and files Ask can join.</b> Metrics now belong to a declared business model (entities, dimensions, segments, joins, views, hierarchies and fiscal calendars), and Ask answers from it by default: the model writes a small semantic query and the layer writes the SQL, so "revenue from enterprise customers" uses the segment as defined. Files attached in Ask (CSV, Excel, Parquet, JSON) are kept encrypted and become tables an answer can join to warehouse data ("budget vs actual by region"), only for the person who attached them. <a href="guide.html#semantic-model">How it works</a>.
     </div>
 
