@@ -1080,6 +1080,10 @@
     <p class="section-sub">Every capability below is a working part of <a href="demo.html" target="_blank">demo.html</a>: context checks before an answer, live charts instead of static numbers, and admin surfaces for the parts of the product that make answers trustworthy in the first place.</p>
 
     <div class="callout" style="margin:0 0 16px">
+      <b>New in 0.10.37: a semantic model, and files Ask can join.</b> Metrics now belong to a declared business model (entities, dimensions, segments, joins, views, hierarchies and fiscal calendars), and Ask answers from it by default: the model writes a small semantic query and the layer writes the SQL, so "revenue from enterprise customers" uses the segment as defined. Files attached in Ask (CSV, Excel, Parquet, JSON) are kept encrypted and become tables an answer can join to warehouse data ("budget vs actual by region"), only for the person who attached them. <a href="guide.html#semantic-model">How it works</a>.
+    </div>
+
+    <div class="callout" style="margin:0 0 16px">
       <b>New in 0.10.36: a read-only token for add-ons.</b> Scripts and add-ons that only read data can now use their own API token, which can run SQL but never change data, instead of the admin token. The workflow pods in the cloud stacks use it out of the box, and SQL an administrator runs that can change data is recorded in the audit log. <a href="guide.html#read-only-tokens">How it works</a>.
     </div>
     <div class="callout" style="margin:0 0 16px">
