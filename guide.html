@@ -338,6 +338,7 @@
           <a href="platform.html#capabilities">What's new</a>
           <a href="guide.html">Admin &amp; Ask guide</a>
           <a href="code-risk.html">Code risk: start here</a>
+          <a href="vendor-risk.html">Vendor risk: start here</a>
           <a href="admin-cheatsheet.html">Admin cheat sheet</a>
           <a href="demo-data.html">Demo data</a>
         </div>
@@ -358,6 +359,7 @@
           <a href="platform.html">Architecture</a>
           <a href="guide.html">Admin &amp; Ask guide</a>
           <a href="code-risk.html">Code risk: start here</a>
+          <a href="vendor-risk.html">Vendor risk: start here</a>
           <a href="admin-cheatsheet.html">Admin cheat sheet</a>
           <a href="demo.html">Demo</a>
         </div>
@@ -527,7 +529,8 @@
 </ul>
 <p>The full guide is <code>docs/CODE_RISK_GUIDE.md</code> in the server repository. Not yet built: code fixes written by a model, sending the pull request and ticket, and Gradle, Go, Cargo and NuGet manifests (upload an SBOM for these meanwhile). New in 0.10.31.</p>
 <h4 id="code-risk-start">Start here: an administrator sets it up, analysts ask (from 0.10.35)</h4>
-<p>Step by step with screenshots: <a href="code-risk.html">Code risk: start here</a>, or the <a href="code-risk-demo.html">click-through demo</a>.</p>
+<p>Step by step with screenshots: <a href="code-risk.html">Code risk: start here</a>
+          <a href="vendor-risk.html">Vendor risk: start here</a>, or the <a href="code-risk-demo.html">click-through demo</a>.</p>
 <p>Two people are enough to use all of it: an analyst and an approver. One analyst alone can see the threats, ask about them, make agents and raise changes; a second person is needed only to approve a change, because nobody approves a change they raised.</p>
 <ul>
  <li><strong>Administrator: Ship &rarr; Code risk on the admin console.</strong> Add the repositories you run (https addresses, or a GitHub organisation for all its public ones), a read-only token for each private Git host or organisation (kept encrypted or as a vault reference, used at once, never shown again), and a role for each person: analyst, approver, or auditor. The administrator never approves a change.</li>
@@ -544,6 +547,25 @@
  <li><strong>Run now.</strong> An agent's owner can run it at once from its page.</li>
 </ul>
 <p>Section 6 of <code>docs/CODE_RISK_GUIDE.md</code> has a worked example. New in 0.10.32.</p>
+<h3 id="vendor-risk">Vendor risk: vendors, their evidence and what is still open (from 0.10.45)</h3>
+<p>Vendor risk gives a third-party risk team one place for the companies they rely on. It reads what vendors send, what your own data says about them, and which of your services depend on them. <a href="vendor-risk.html">Start here</a> has the setup and screenshots.</p>
+<ul>
+ <li><strong>Admin console, Ship &rarr; Vendor risk.</strong> Holds:
+  <ul>
+   <li>a checklist and status;</li>
+   <li>people&rsquo;s roles: analyst, approver, auditor;</li>
+   <li>SecurityScorecard and UpGuard API keys, kept encrypted and never shown;</li>
+   <li>the rules: concentration thresholds, review interval per tier, link lifetime;</li>
+   <li>questionnaire templates, such as a licensed SIG;</li>
+   <li>the vendor lists read from data;</li>
+   <li>running the daily check.</li>
+  </ul></li>
+ <li><strong>Ask app, Vendor risk.</strong> Has tabs for the Overview (findings by severity, vendors by risk band, the score trend, what waits on you), Vendors, each vendor&rsquo;s page, Findings, Remediation, Questionnaires and Suppliers.</li>
+ <li><strong>Evidence.</strong> SOC 2 reports are read by rules for the opinion, period, exceptions, your own controls and carved-out suppliers. A model may add only what it quotes word for word.</li>
+ <li><strong>Questionnaires and remediation.</strong> Vendors answer through a link with no account. Waivers are decided by a second person and reopen on their end date.</li>
+ <li><strong>Agents.</strong> The read-only <code>check_vendor</code> tool answers &ldquo;which of our vendors and services depend on this supplier?&rdquo;.</li>
+</ul>
+<p>The full guide is <code>docs/VENDOR_RISK_GUIDE.md</code>. New in 0.10.45.</p>
 <h3 id="semantic-interop">Definitions from your other tools, Teams and cost limits (from 0.10.34)</h3>
 <p>Most estates already define their metrics somewhere: in dbt, in Power BI, in MicroStrategy, in a catalog. From 0.10.34 ThinkingSense reads those definitions instead of asking you to write them again, and keeps one meaning for each name across every tool that asks.</p>
 <ul>
