@@ -6157,7 +6157,7 @@ const SWX_SETUP = [
     result:[['Banking and cyber news', 'allowed · checked every 5 minutes'], ['IT status and outage news', 'allowed · checked every 5 minutes']],
     usedBy:'Alex and Ravi' },
   { id:'people', title:'Give each person a role', what:'Who may create agents, and who may approve what they propose.', action:'Save roles',
-    form:[['Alex Kim', 'cyber risk manager'], ['Dana Whitfield', 'IT risk analyst'], ['Ravi Menon', 'third-party risk manager'], ['Jon Park', 'risk, second line']],
+    form:[['Alex Kim', 'cyber risk manager'], ['Dana Whitfield', 'IT risk analyst'], ['Ravi Menon', 'third-party risk manager'], ['Jon Park', 'head of operational risk']],
     result:[['Alex Kim', 'may create agents (up to 5)'], ['Dana Whitfield', 'may create agents (up to 5)'], ['Ravi Menon', 'may create agents (up to 5)'], ['Jon Park', 'may approve; creates no agents']],
     usedBy:'everyone' },
   { id:'approve', title:'Decide who approves', what:'Nothing an agent proposes runs, and no brief reaches executives, without a named approver.', action:'Save rules',
@@ -6363,10 +6363,112 @@ renderDomainHealth();
 renderConvList();
 renderWaitingBadge();
 setMode('admin');
+/* ================= Meridian Bank's people (2026-12-14) =================
+   The console's own data is NovaMart's retail story (Sam Chen in Finance Ops, Priya Nair in Sales Ops, credit holds, SKUs). When the
+   demo opens as Meridian Bank, every person on every page is one of the bank's risk team with a bank title, and only the Risk Management
+   workspace is shown. The market-risk stories (limit breaches, desk chat) belong to Maya Ortiz, the market risk manager, so that Alex
+   Kim is the cyber risk manager everywhere. #novamart keeps the retail story untouched. */
+const MER_CAST = [ // name, title, avatar, what they do with agents, data access, the Viewing-as note
+  ['Alex Kim', 'Cyber risk manager', 'AK', 'Creates agents · owns the news exposure swarm', 'Cyber and cloud-account data, read-only', 'owns the news exposure swarm'],
+  ['Dana Whitfield', 'IT risk analyst', 'DW', 'Creates agents · owns the code repo swarm', 'Code risk: every repository, read-only', 'owns the code repo swarm'],
+  ['Ravi Menon', 'Third-party risk manager', 'RM', 'Creates agents · owns the vendor risk swarm', 'Vendor register, services and incidents', 'owns the vendor risk swarm'],
+  ['Jon Park', 'Head of operational risk', 'JP', 'Approves agent fixes and executive briefs · creates no agents', 'Read-only across all risk data', 'approves fixes and executive briefs'],
+  ['Maya Ortiz', 'Market risk manager', 'MO', 'Creates agents · owns the limit-breach watcher', 'Row-level: own desks only', 'owns the Limit-breach watcher'],
+];
+const MER_WHO = ['Alex Kim', 'Dana Whitfield', 'Ravi Menon', 'Jon Park'];
+function merSwap(n){ return n === 'Alex Kim' ? 'Maya Ortiz' : n; } // market-risk data only
+function merKeep(arr, key){ const keep = arr.filter(x => (x[key] || 'risk') === 'risk'); arr.splice(0, arr.length, ...keep); }
+function swxMeridian(){
+  // the people, their titles and what they may do
+  MER_CAST.forEach(([n, t, av, , , note]) => { ABBA_PEOPLE[n] = { avatar:av, role:t, grp:'Risk Management', note }; });
+  ['Priya Nair', 'Sam Chen', 'Elena Ruiz'].forEach(n => delete ABBA_PEOPLE[n]);
+  ABBA_APPROVER_AS['Jon Park'] = 'head of operational risk';
+  USERS.splice(0, USERS.length, ...MER_CAST.map(c => [c[0], c[1], ['risk'], c[4]]), ['Admin', 'Administrator', ['risk'], 'Full access']);
+  renderUsers = function(){
+    const role = Object.fromEntries(MER_CAST.map(c => [c[0], c[3]])); role.Admin = 'Sets up data, agents and approvers · sees every agent, pauses any';
+    document.getElementById('userRows').innerHTML = USERS.map(([name, r, groups, policy]) => `<tr><td><b>${name}</b></td><td class="pagesub" style="margin:0">${r}</td><td>${groups.map(groupPill).join(' ')}</td><td class="pagesub" style="margin:0">${policy}</td><td class="pagesub" style="margin:0">${role[name] || '—'}</td><td><button class="btn small" onclick="toast('Opened access editor for ${name} (mock).')">Edit</button></td></tr>`).join('');
+  };
+  renderUsers();
+  const attr = document.getElementById('attrUser'); if(attr) attr.innerHTML = USERS.map(u => `<option>${u[0]}</option>`).join('');
+  abbaWhoHtml = function(){
+    const me = curName(), p = ABBA_PEOPLE[me];
+    return `<div class="abba-who" role="group" aria-label="Demo: who you are viewing as"><span class="lbl">Viewing as</span>${MER_WHO.map(n => `<button type="button" aria-pressed="${n === me}" onclick="abbaSetWho('${n}')">${n}</button>`).join('')}<span>${p ? `${p.role} · ${p.note}` : TEAM_INFO[currentTeam].role}</span><button type="button" class="reset" onclick="abbaResetClick()">Reset the scene</button></div>`;
+  };
+  // the Ask app signs in as the market risk manager, whose questions those are; the swarm owners and Jon are "viewing as"
+  TEAM_INFO.risk = { name:'Maya Ortiz', role:'Market risk manager', group:'Risk Management', avatar:'MO' };
+  const tabs = document.querySelectorAll('#teamTabs .gtab');
+  if(tabs.length === 3){ tabs[0].hidden = true; tabs[1].hidden = true; tabs[2].textContent = 'Maya Ortiz · Market risk manager'; }
+  const askSub = document.querySelector('#view-ask .pagesub'); if(askSub) askSub.textContent = 'One place to ask, whatever your role in risk.';
+  // the risk workspace: its people, and the operational-risk sources the swarms read
+  GROUPS.risk.members = MER_CAST.map(c => [c[0], c[1]]);
+  GROUPS.risk.sources.push(
+    { kind:'JDBC · Postgres', name:'Risk Register', be:'risk_register', tables:'risks · controls · issues · owners' },
+    { kind:'JDBC · Postgres', name:'Security Platform Data', be:'security_platform', tables:'cloud_accounts · sign_in_policies · credentials · exposure_feed' },
+    { kind:'JDBC · Postgres', name:'Services and Incidents', be:'itsm', tables:'services · incidents · vendor_service_incidents · problems' });
+  // market-risk agents, cases and activity belong to Maya Ortiz
+  ABBA_AGENTS.forEach(a => { a.owner = merSwap(a.owner); });
+  const emfx = abbaEmfxProp; abbaEmfxProp = () => ({ ...emfx(), owner:'Maya Ortiz', approverText:'Jon Park (head of operational risk)' });
+  ABBA_PROPS = [abbaEmfxProp()];
+  const cases = abbaCaseList; abbaCaseList = () => cases().map(c => ({ ...c, owner:merSwap(c.owner), people:(c.people || []).map(merSwap), entries:(c.entries || []).map(e => e.who === 'Alex Kim' ? { ...e, who:'Maya Ortiz' } : e) }));
+  ACTIVITY.forEach(a => { a.user = merSwap(a.user); }); SLACK_CHANNELS.forEach(c => { c.linkedBy = merSwap(c.linkedBy); }); USER_ATTRIBUTES.forEach(u => { u.user = merSwap(u.user); });
+  // nothing from the retail workspaces
+  merKeep(ABBA_AGENTS, 'grp'); merKeep(ACTIVITY, 'group'); merKeep(NEGATIVE_FEEDBACK, 'group'); merKeep(SLACK_CHANNELS, 'group'); merKeep(AGENTS, 'group');
+  merKeep(CONTEXT_DOCS, 'group'); merKeep(SKILLS, 'group'); merKeep(TEMPLATES, 'group'); merKeep(TERMS, 'ws'); merKeep(BUILDER, 'ws'); merKeep(IMPROVEMENTS, 'ws');
+  const people = new Set(USERS.map(u => u[0])); USER_ATTRIBUTES.splice(0, USER_ATTRIBUTES.length, ...USER_ATTRIBUTES.filter(u => people.has(u.user)));
+  WF_RUNS.length = 0; WF_RECORD.splice(0, WF_RECORD.length, ...WF_RECORD.filter(e => !/SO-88|Priya|credit/i.test(e.text)));
+  const wfDef = document.querySelector('#view-workflows tbody:not([id])');
+  if(wfDef) wfDef.innerHTML = '<tr><td><b>Fix and executive brief</b> <span class="pill" style="background:var(--danger-soft);color:var(--danger)">Risk Management</span></td><td>An agent swarm\'s proposal</td><td>Head of operational risk (Jon Park): nobody approves their own agents</td><td class="mono" style="font-size:11px">ServiceNow · service desk · executive brief list</td></tr>';
+  renderWsSwitcher = function(){ const sel = document.getElementById('wsSwitcher'); sel.innerHTML = `<option value="risk">${GROUPS.risk.label}</option>`; sel.value = 'risk'; };
+  renderWsSwitcher(); currentWs = 'risk'; PG.group = 'risk';
+  const pgGroup = document.getElementById('pgGroup'); if(pgGroup){ [...pgGroup.options].forEach(o => { if(o.value !== 'risk') o.remove(); }); pgGroup.value = 'risk'; }
+  const health = renderDomainHealth; renderDomainHealth = function(){ health(); document.querySelectorAll('#healthCards .feature').forEach(f => { if(!f.textContent.includes(GROUPS.risk.short)) f.remove(); }); };
+  const usage = renderUsage; renderUsage = function(){ usage(); document.querySelectorAll('#usageCard .fbar').forEach(b => { const n = b.querySelector('.fbar-name')?.textContent || ''; if(n === GROUPS.bp.short || n === GROUPS.retail.short) b.remove(); }); };
+  renderAbbaRules = merRenderAbbaRules;
+  // the retail workspaces stay defined (old rows still name them) but no longer list anywhere
+  ['bp', 'retail'].forEach(k => { Object.defineProperty(GROUPS, k, { enumerable:false }); if(WS[k]) Object.defineProperty(WS, k, { enumerable:false }); });
+  document.querySelectorAll('#srcTabs .gtab').forEach(b => { if(/'(bp|retail)'/.test(b.getAttribute('onclick') || '')) b.hidden = true; });
+  const grant = document.getElementById('grantGroup'); if(grant) grant.innerHTML = `<option>${GROUPS.risk.label}</option>`;
+  const builder = renderBuilder; renderBuilder = function(){ builder(); const n = document.querySelector('#builderCards .card-note'); if(n) n.textContent = n.textContent.replace(/read .*$/, 'read risk_register, security_platform, itsm, positions_db'); };
+  try { renderUserAttributes(); } catch(e) {}
+  const tw = document.createTreeWalker(document.getElementById('view-agents') || document.body, NodeFilter.SHOW_TEXT); let tn;
+  while((tn = tw.nextNode())) if(tn.nodeValue.includes('Finance Ops')) tn.nodeValue = tn.nodeValue.replace(/Finance Ops/g, 'the risk team');
+  ['renderSkills', 'renderTemplates', 'renderSlackChannels', 'renderSlackTryOptions', 'renderAgents', 'renderContextDocs'].forEach(f => { try { window[f](); } catch(e) {} });
+  try { renderGroups(); } catch(e) {}
+  try { renderSources(); refreshSourceTabCounts(); } catch(e) {}
+  try { renderTerms(); } catch(e) {}
+  try { renderNegativeFeedback(); } catch(e) {}
+}
+function merRenderAbbaRules(){
+  const rule = (kind, sub, tone, ceiling, approvers, count, timers) => `<tr><td><b>${kind}</b><br><span class="pagesub" style="margin:0">${sub}</span></td><td><span class="cpill ${tone}">${ceiling}</span></td><td>${approvers}</td><td>${count}</td><td>${timers}</td></tr>`;
+  const src = (title, status, tone, text, code) => `<div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>${title}</b><span class="cpill ${tone}">${status}</span></div><div style="margin-top:6px;color:var(--ink-dim)">${text}</div><div class="abba-code" style="margin-top:8px">${abbaEsc(code)}</div></div>`;
+  const feeds = SWS.setup && SWS.setup.has('feeds');
+  document.getElementById('abbaRulesBody').innerHTML = `
+    <div class="card"><div class="card-head" style="margin-bottom:4px"><div class="card-title">Approval rules and ceilings</div></div>
+      <p class="abba-sub" style="margin-bottom:10px">The owner of an agent can never approve its proposals. A waiting proposal sends reminders, escalates to backup approvers, then expires.</p>
+      <div class="tablewrap"><table><thead><tr><th>Kind of action</th><th>Ceiling</th><th>Approvers</th><th>Approvals</th><th>Remind · escalate · expire</th></tr></thead><tbody>
+        ${rule('Tell people', 'Slack, email, a dashboard', 'good', 'Allowed', 'No approval needed', '0', 'Only the destinations in the agent’s spec')}
+        ${rule('Write a problem record or change request', 'ServiceNow, the service desk', 'warn', 'Needs approval', 'Head of operational risk (Jon Park)', '1', 'Remind after 4 h · escalate after 8 h to the CRO · expire after 3 d')}
+        ${rule('Send an executive brief', 'The executive brief list', 'warn', 'Needs approval', 'Head of operational risk (Jon Park)', '1', 'Remind after 4 h · escalate after 8 h to the CRO · expire after 3 d')}
+        ${rule('Call any other HTTP system', 'Not registered below', 'bad', 'Blocked', 'Not available', 'Not available', 'Register the system first, then set a ceiling')}
+      </tbody></table></div></div>
+    <div class="card"><div class="card-head" style="margin-bottom:8px"><div class="card-title">Write targets</div></div>
+      <div class="abba-list"><div><b style="flex:1 1 200px">ServiceNow</b><span style="flex:2 1 280px;color:var(--ink-dim)">Problem records: short description, the reason, a link to the case.</span><span class="cpill good">registered</span></div>
+        <div><b style="flex:1 1 200px">Service desk</b><span style="flex:2 1 280px;color:var(--ink-dim)">Change requests for the upgrades Code risk drafts.</span><span class="cpill good">registered</span></div>
+        <div><b style="flex:1 1 200px">Executive brief list</b><span style="flex:2 1 280px;color:var(--ink-dim)">The CRO, the CISO and the heads of technology and operations.</span><span class="cpill good">registered</span></div></div></div>
+    <div class="card"><div class="card-head" style="margin-bottom:4px"><div class="card-title">What may wake an agent</div></div>
+      <p class="abba-sub" style="margin-bottom:12px">Text from outside is read by a separate reader with no tools. Secrets and personal data are redacted before anything is stored. Event payloads are kept for 30 days.</p>
+      <div class="abba-grid-rules">
+        ${src('Slack', 'Connected', 'good', 'The bank’s own Slack app, read only. Channels: #rates-desk, #cyber-risk.', 'Request URL\nhttps://agents.meridian.internal/agents/slack/events\nBot events: message.channels')}
+        ${src('Webhooks', '1 sender', 'good', 'Code risk posts when it finds new critical threats in the code the bank runs. Each request is signed.', 'POST https://agents.meridian.internal/agents/webhook\nSender: code-risk')}
+        ${src('Alerts', '1 alert', 'good', 'Position over its approved limit, from the market risk workspace.', 'Alert: Position over its approved limit')}
+        ${src('News and status feeds', feeds ? '2 feeds' : 'None yet', feeds ? 'good' : 'warn', 'A feed is filtered by keyword and watchlist, then by a model, before any agent wakes.', feeds ? 'Banking and cyber news\nIT status and outage news' : 'Added by the administrator under Agent swarms')}
+      </div></div>`;
+}
+VIEW_RENDER.abbarules = () => renderAbbaRules();
 /* Meridian Bank is the default organisation, for the bank risk demos (2026-12-14); #novamart opens the retail story as before */
 if(location.hash !== '#novamart'){
-  currentOrgId = 'org2'; renderOrgSwitcher(); switchWorkspace('risk');
-  const riskTab = [...document.querySelectorAll('#teamTabs .gtab')].find(x => x.textContent.includes('Alex Kim')); if(riskTab) switchTeam('risk', riskTab);
+  currentOrgId = 'org2'; renderOrgSwitcher(); swxMeridian(); switchWorkspace('risk');
+  const riskTab = document.querySelectorAll('#teamTabs .gtab')[2]; if(riskTab) switchTeam('risk', riskTab);
   swxStart();
 }
 </script>
