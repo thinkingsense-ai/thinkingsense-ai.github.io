@@ -143,6 +143,16 @@
   .sw-ptabs button[aria-selected="true"]{ color:var(--ink); font-weight:650; border-bottom-color:var(--accent); }
   .abba-tile b.sw-red{ color:var(--danger); }
   .abba-tiles.sw-tiles4{ grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); }
+  .sw-form{ display:grid; gap:6px; margin-top:8px; max-width:760px; }
+  .sw-form label{ display:grid; grid-template-columns:190px 1fr; gap:10px; align-items:center; font-size:12.4px; color:var(--ink-dim); }
+  .sw-form input{ font:inherit; font-size:12.6px; color:var(--ink); background:var(--panel); border:1px solid var(--rule); border-radius:8px; padding:6px 9px; min-width:0; }
+  .sw-guide{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:8px 10px; margin:0 0 14px; border:1px solid var(--rule); border-radius:12px; background:var(--panel); box-shadow:var(--shadow); }
+  .sw-guide .lbl{ font-size:10.5px; font-weight:750; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-dim); margin-right:4px; }
+  .sw-guide button{ font:inherit; text-align:left; display:grid; gap:0; padding:5px 10px; border-radius:9px; border:1px solid transparent; background:transparent; color:var(--ink); cursor:pointer; }
+  .sw-guide button b{ font-size:12.4px; } .sw-guide button span{ font-size:11px; color:var(--ink-dim); }
+  .sw-guide button.on{ background:var(--accent-soft); border-color:var(--accent); }
+  .sw-guide .sep{ color:var(--ink-faint); } .sw-guide .btn{ margin-left:auto; }
+  @media (max-width:900px){ .sw-form label{ grid-template-columns:1fr; } }
   *{box-sizing:border-box;}
   html,body{height:100%;}
   body{ margin:0; background:var(--bg); color:var(--ink); font-family:'Instrument Sans',-apple-system,sans-serif; font-size:14.2px; line-height:1.55; overflow:hidden; }
@@ -6043,27 +6053,28 @@ const SWX = {
       ['critic', 'Code risk critic', 'Challenged', 'Ran the checks again on every claim instead of taking the investigator\'s word. All 7 hold.', [['supported', 'PyYAML 5.1 is used and affected by CVE-2020-1747'], ['supported', 'Pillow 8.0.0 and 12.1.0 are used; fixed in 13.0.0'], ['supported', 'none of the 7 is known to be exploited']]],
       ['actor', 'Code risk actor', 'Drafted', 'Upgrade PyYAML 5.1 to 5.4 and Pillow 8.0.0 to 13.0.0, drafted in Code risk. Change request proposed, and the executive brief drafted.'],
       ['check', 'Thinking Sense', 'Caught', 'The actor\'s first answer named "5.1 to 5.3.1", but the change it had drafted was "5.1 to 5.4". Not accepted: it had to restate the answer to match what its tools returned.'],
+      ['check', 'Code risk', 'Flagged', 'The same Pillow 8.0.0 is also affected by CVE-2023-4863 (libwebp), which is on CISA\'s list of exploited vulnerabilities. The drafted Pillow upgrade fixes it too, so it goes first.'],
     ],
     asks:[
       ['Are we exposed to CVE-2020-1747?', 'Yes: pygoat uses PyYAML 5.1, which is affected.', ['Software', 'Package', 'Fixed in', 'Exploited', 'Status'], [['pygoat (tier 2, internet-facing)', 'PyYAML 5.1', '5.3.1', 'not known', 'upgrade to 5.4 drafted']]],
-      ['What should we patch this week?', 'Three upgrades, most severe first.', ['Software', 'Upgrade', 'Fixes', 'Status'], [['pygoat', 'Pillow 8.0.0 → 13.0.0', 'CVE-2022-22817 and 5 more, critical', 'drafted'], ['pygoat', 'PyYAML 5.1 → 5.4', 'CVE-2020-1747, critical', 'drafted'], ['NodeGoat', 'underscore 1.9.1 → 1.13.8', 'CVE-2021-23358, critical', 'proposed']]],
+      ['What should we patch this week?', 'Pillow first: one of its flaws is exploited in the wild.', ['Software', 'Upgrade', 'Fixes', 'Status'], [['pygoat', 'Pillow 8.0.0 → 13.0.0', 'CVE-2023-4863 (exploited in the wild), CVE-2022-22817 and more', 'drafted'], ['pygoat', 'PyYAML 5.1 → 5.4', 'CVE-2020-1747, critical', 'drafted'], ['NodeGoat', 'underscore 1.9.1 → 1.13.8', 'CVE-2021-23358, critical', 'proposed']]],
     ],
-    fix:['open_change_request', 'Service desk', 'Update pygoat dependencies:\nPyYAML 5.1 to 5.4 (CVE-2020-1747, critical)\nPillow 8.0.0 to 13.0.0 (CVE-2022-22817 and 5 more, critical)\nNone known to be exploited. Upgrades drafted in Code risk.'],
+    fix:['open_change_request', 'Service desk', 'Update pygoat dependencies:\nPyYAML 5.1 to 5.4 (CVE-2020-1747, critical)\nPillow 8.0.0 to 13.0.0 (CVE-2022-22817 and 5 more, critical)\nNone of these seven is known to be exploited. Upgrades drafted in Code risk.'],
     fixDone:['sent', 'Sent to the service desk as CHG0088310', 'The request came only from Code risk\'s own lookups, so the approval sends it, once.'],
     brief:{
       title:'Code risk: critical flaws in open-source code we run', date:'The week to December 14, 2026',
-      summary:'Two open-source projects we run carry critical flaws in packages our code uses. In pygoat, an internet-facing service, seven critical advisories affect two packages, PyYAML and Pillow; fixes exist for all seven and none is known to be exploited. The team has drafted both upgrades and a change request. NodeGoat needs an upgrade of underscore for a critical code-execution flaw. A known exploit would move the timetable from weeks to days.',
-      question:'Can these upgrades ship in this month\'s release, and who would tell us within a day if one of these flaws were exploited?',
+      summary:'Two open-source projects we run carry critical flaws in packages our code uses. In pygoat, an internet-facing service, seven critical advisories affect two packages, PyYAML and Pillow, and fixes exist for all of them. The same Pillow version is also hit by a flaw that is already being exploited elsewhere, so that upgrade should not wait for the monthly release. The team has drafted both upgrades and a change request. NodeGoat needs an upgrade of underscore for a critical code-execution flaw.',
+      question:'Can the Pillow upgrade ship this week and the others in this month\'s release?',
       bullets:[['pygoat', 'Seven critical advisories in PyYAML 5.1 and Pillow 8.0.0 and 12.1.0. Upgrades to PyYAML 5.4 and Pillow 13.0.0 are drafted.'],
                ['NodeGoat', 'underscore 1.9.1 has a critical code-execution flaw, CVE-2021-23358. An upgrade to 1.13.8 is proposed.'],
                ['Checked twice', 'A critic re-ran every check before anything was drafted. The product rejected one answer that named a version the tools had not drafted.'],
-               ['Watching', 'Code risk re-reads the advisories daily. A listing on CISA\'s exploited list would wake the team at once.']],
-      matrix:[['Bottom line', 'Seven critical flaws in code we run, all fixable, none known to be exploited.', 'Code risk scan of pygoat; OSV advisories; CISA exploited list; EPSS', 'Fix on the release train, not as an emergency.'],
+               ['Exploited', 'CVE-2023-4863 in the same Pillow version is on CISA\'s exploited list. The drafted Pillow upgrade fixes it.']],
+      matrix:[['Bottom line', 'Critical flaws in code we run, all fixable; one Pillow flaw is exploited in the wild.', 'Code risk scan of pygoat; OSV advisories; CISA exploited list; EPSS', 'Ship the Pillow upgrade this week; the rest on the release train.'],
               ['Material risk', 'pygoat is internet-facing, and our code uses both affected packages.', 'Code risk: package used; tier 2; internet-facing', 'Comes before internal services.'],
               ['Thematic pattern', 'Every fix is an upgrade of a package pinned to an old version.', 'Drafted upgrades: PyYAML 5.1 to 5.4, Pillow 8.0.0 to 13.0.0, underscore 1.9.1 to 1.13.8', 'Ask how often pinned packages are reviewed.'],
-              ['Required action', 'Can these upgrades ship this month, and who tells us within a day of an exploit?', 'Change request proposed by the swarm', 'One question for the reader\'s team.']],
-      evidence:[['CVE-2020-1747 affects PyYAML 5.1; fixed in 5.3.1', 'OSV advisory, read live', 'confirmed'], ['CVE-2022-22817 and 5 more affect Pillow; fixed in 9.0.1 and 13.0.0', 'OSV advisories, read live', 'confirmed'],
-                ['None of the 7 is on the exploited list', 'CISA Known Exploited Vulnerabilities catalog', 'confirmed'], ['Our code uses both packages', 'Code risk usage scan of pygoat', 'confirmed']],
+              ['Required action', 'Can the Pillow upgrade ship this week and the others this month?', 'Change request proposed by the swarm', 'One question for the reader\'s team.']],
+      evidence:[['CVE-2020-1747 affects PyYAML 5.1; fixed in 5.3.1', 'OSV advisory, read live', 'confirmed'], ['CVE-2022-22817 and 5 more critical flaws affect Pillow; fixed by 13.0.0', 'OSV advisories, read live', 'confirmed'],
+                ['CVE-2023-4863 affects the same Pillow version and is exploited in the wild', 'CISA Known Exploited Vulnerabilities catalog, via Code risk', 'confirmed'], ['Our code uses both packages', 'Code risk usage scan of pygoat', 'confirmed']],
       unknown:['Whether the upgrades break the build: builds are off on this server', 'Whether other internal services pin the same packages'],
     },
   },
@@ -6120,43 +6131,88 @@ const SWX = {
 const SWX_ORDER = ['news', 'code', 'vendor'];
 const SWX_ROLE = { watcher:'Watcher', investigator:'Investigator', critic:'Critic', actor:'Actor', check:'Product check' };
 const SWX_TEMPLATES = ['IT risk: outages to problem records', 'Code risk: threat news to code changes', 'Cyber: breach news to our exposure', 'Executive risk brief: incidents to a weekly brief'];
-let SWS = { story:'news', admin:{}, stage:{}, shown:{}, asked:{}, decided:{}, playing:false, fresh:false, crTab:'week', vrTab:'vendors' };
-SWX_ORDER.forEach(k => { SWS.admin[k] = new Set(); SWS.stage[k] = 0; SWS.shown[k] = 0; SWS.asked[k] = null; SWS.decided[k] = null; });
+let SWS = { story:'news', stage:{}, shown:{}, asked:{}, decided:{}, playing:false, fresh:false, crTab:'week', vrTab:'vendors' };
+SWX_ORDER.forEach(k => { SWS.stage[k] = 0; SWS.shown[k] = 0; SWS.asked[k] = null; SWS.decided[k] = null; });
 // stage: 0 not made · 1 drafts · 2 shadow · 3 live
 function swxEsc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 function swxStoryOf(name){ return SWX_ORDER.find(k => SWX[k].owner === name); }
-function swxAdminDone(k){ return SWS.admin[k].size === SWX[k].admin.length; }
 function swxLive(){ return '<span class="cpill good">Follows a live run on local models, 14 Dec 2026</span>'; }
-function swxStart(k){ SWS.story = k; if(k === 'news') SWS.newsOn = true; setMode('admin'); showView('swarmadmin'); }
 
-/* ---- Administrator: Ship › Agent swarms ---- */
+/* ---- Administrator: Ship › Agent swarms, set up once for all three ---- */
+const SWX_SETUP = [
+  { id:'sources', title:'Connect the data sources', what:'Read-only connections. Agents query them with each person\'s own access, never more.', action:'Test and connect',
+    form:[['Risk register', 'PostgreSQL · risk-db.meridian.internal / risk · user ts_reader (read-only)'], ['Security platform data', 'PostgreSQL · secdata.meridian.internal / security · user ts_reader (read-only)'], ['Services and incidents', 'PostgreSQL · itsm-replica.meridian.internal / ops · user ts_reader (read-only)']],
+    result:[['Risk register', 'connected · 9 tables: risk_register, business_services, applications, incidents, controls, key_risk_indicators, …'], ['Security platform data', 'connected · 9 tables: data_platforms, platform_accounts, credential_exposures, access_checks, platform_exposure_summary, …'], ['Services and incidents', 'connected · business_services, applications, incidents, vendor_service_incidents']],
+    usedBy:'Alex and Ravi' },
+  { id:'repos', title:'Add the code repositories to Code risk', what:'Code risk clones each one read-only and matches every package to live advisories. Nothing in the code runs and nothing is pushed.', action:'Add and scan',
+    form:[['Repositories', 'https://github.com/OWASP/NodeGoat · https://github.com/adeyosemanputra/pygoat'], ['Tier', '2'], ['Internet-facing', 'yes']],
+    result:[['NodeGoat', 'scanned · 1,091 packages in 1 manifest · 219 threats'], ['pygoat', 'scanned · 65 packages in 24 manifests · 233 threats'], ['Across both', '327 threats affect our software · 1 exploited in the wild · advisories from OSV, CISA and EPSS, read live']],
+    usedBy:'Dana' },
+  { id:'vendors', title:'Import the vendor register into Vendor risk', what:'Each vendor, its tier, the services it supports, and its own suppliers (fourth parties).', action:'Import',
+    form:[['From', 'Services and incidents › applications.vendor, and the third-party team\'s register'], ['Fourth parties', 'named in each vendor\'s SOC 2 report, or added by hand']],
+    result:[['PayLink Processing', 'tier 1 · payment processing · critical function · supports Card Payments'], ['Ledgerly', 'tier 2 · finance software · supports General Ledger'], ['StaffDesk', 'tier 3 · HR software · supports HR Portal'], ['Nimbus Cloud', 'fourth party · hosts PayLink Processing and Ledgerly · flagged: behind a critical vendor']],
+    usedBy:'Ravi' },
+  { id:'feeds', title:'Allow the news feeds', what:'The only addresses agents may read. An agent cannot be talked into reading another.', action:'Allow',
+    form:[['Banking and cyber news', 'security press and regulator alerts'], ['IT status and outage news', 'status pages of our vendors and their suppliers']],
+    result:[['Banking and cyber news', 'allowed · checked every 5 minutes'], ['IT status and outage news', 'allowed · checked every 5 minutes']],
+    usedBy:'Alex and Ravi' },
+  { id:'people', title:'Give each person a role', what:'Who may create agents, and who may approve what they propose.', action:'Save roles',
+    form:[['Alex Kim', 'cyber risk manager'], ['Dana Whitfield', 'IT risk analyst'], ['Ravi Menon', 'third-party risk manager'], ['Jon Park', 'risk, second line']],
+    result:[['Alex Kim', 'may create agents (up to 5)'], ['Dana Whitfield', 'may create agents (up to 5)'], ['Ravi Menon', 'may create agents (up to 5)'], ['Jon Park', 'may approve; creates no agents']],
+    usedBy:'everyone' },
+  { id:'approve', title:'Decide who approves', what:'Nothing an agent proposes runs, and no brief reaches executives, without a named approver.', action:'Save rules',
+    form:[['A write to another system', 'approvers'], ['A brief to executives', 'approvers']],
+    result:[['A write to another system', '1 approval, from Jon Park · the agents\' owner may not approve'], ['A brief to executives', '1 approval, from Jon Park']],
+    usedBy:'everyone' },
+  { id:'targets', title:'Name the systems agents may write to', what:'Agents can write nowhere else, and only after an approval.', action:'Save',
+    form:[['ServiceNow', 'problem records'], ['Service desk', 'change requests'], ['Executive brief list', 'the CRO, CISO, CIO and COO']],
+    result:[['ServiceNow', 'problem records · Alex\'s and Ravi\'s agents'], ['Service desk', 'change requests · Dana\'s agents'], ['Executive brief list', 'briefs to the CRO, CISO, CIO and COO · all three swarms']],
+    usedBy:'everyone' },
+];
+SWS.setup = new Set();
+function swxAdminDone(){ return SWS.setup.size === SWX_SETUP.length; }
+function swxStart(k){ if(k) SWS.story = k; SWS.newsOn = true; setMode('admin'); showView('swarmadmin'); }
 function renderSwarmAdmin(){
-  const k = SWS.story, st = SWX[k], done = SWS.admin[k];
-  const steps = st.admin.map(([id, rows], i) => { const [t, d] = SWX_ADMIN[id], ok = done.has(id);
-    return `<div class="sw-astep ${ok ? 'done' : ''}"><div class="sw-num">${ok ? '✓' : i + 1}</div><div class="grow"><b>${t}</b><div class="sub">${d}</div>
-      ${ok ? `<table class="sw-mini">${rows.map(r => `<tr><td>${swxEsc(r[0])}</td><td>${swxEsc(r[1])}</td></tr>`).join('')}</table>` : ''}</div>
-      ${ok ? '<span class="cpill good">Set</span>' : `<button type="button" class="btn primary" onclick="SWS.admin[SWS.story].add('${id}');renderSwarmAdmin()">Set it</button>`}</div>`; }).join('');
-  document.getElementById('swarmAdminBody').innerHTML = `<div class="sw-tabs" role="tablist" aria-label="Swarm">${SWX_ORDER.map(x => `<button type="button" role="tab" aria-selected="${x === k}" onclick="SWS.story='${x}';renderSwarmAdmin()">${SWX[x].tab}<span class="sw-tabwho">for ${SWX[x].owner}</span></button>`).join('')}</div>
-    <div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="card-title">${st.title}</div>${swxLive()}</div>
-      <p class="pagesub" style="margin:6px 0 14px">Set up once by the administrator for ${st.owner}, ${st.who.toLowerCase()}. Then ${st.owner.split(' ')[0]} builds the team in the Ask app, and nothing it proposes or sends to executives goes out without ${SWX_APPROVER}'s approval.</p>
+  const done = SWS.setup;
+  const steps = SWX_SETUP.map((st, i) => { const ok = done.has(st.id);
+    return `<div class="sw-astep ${ok ? 'done' : ''}"><div class="sw-num">${ok ? '✓' : i + 1}</div><div class="grow"><b>${st.title}</b> <span class="cpill">for ${st.usedBy}</span><div class="sub">${st.what}</div>
+      ${ok ? `<table class="sw-mini">${st.result.map(r => `<tr><td>${swxEsc(r[0])}</td><td>${swxEsc(r[1])}</td></tr>`).join('')}</table>`
+           : `<div class="sw-form">${st.form.map(f => `<label><span>${swxEsc(f[0])}</span><input type="text" value="${swxEsc(f[1])}" readonly></label>`).join('')}</div>`}</div>
+      ${ok ? '<span class="cpill good">Done</span>' : `<button type="button" class="btn primary" onclick="SWS.setup.add('${st.id}');renderSwarmAdmin()">${st.action}</button>`}</div>`; }).join('');
+  document.getElementById('swarmAdminBody').innerHTML = swxGuide(0) + `
+    <div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="card-title">Set up once: Meridian Bank's risk swarms</div>${swxLive()}</div>
+      <p class="pagesub" style="margin:6px 0 14px">Before any business user builds a team of agents: connect the data, add the code and the vendors, allow the news feeds, and decide who may do what, who approves, and where agents may write.</p>
       <div class="sw-asteps">${steps}</div>
-      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">${swxAdminDone(k)
-        ? `<button type="button" class="btn primary" onclick="swxHandOver()">Hand over to ${st.owner} in the Ask app ›</button>`
-        : `<button type="button" class="btn" onclick="SWX[SWS.story].admin.forEach(a=>SWS.admin[SWS.story].add(a[0]));renderSwarmAdmin()">Set all ${st.admin.length - done.size} remaining</button>`}</div></div>`;
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">${swxAdminDone()
+        ? `<button type="button" class="btn primary" onclick="swxGo(1)">Hand over to the business users: Alex Kim first ›</button>`
+        : `<button type="button" class="btn" onclick="SWX_SETUP.forEach(x=>SWS.setup.add(x.id));renderSwarmAdmin()">Do all ${SWX_SETUP.length - done.size} remaining</button>`}</div></div>`;
 }
-function swxHandOver(){ const st = SWX[SWS.story]; if(SWS.story === 'news') SWS.newsOn = true; setMode('biz'); ABBA.open = null; ABBA.openCase = null; abbaSetWho(st.owner); showView('myagents'); }
+/* the demo guide: admin, three business users, the approver */
+const SWX_ACTS = [['Administrator', 'sets it up once'], ['Alex Kim', 'news exposure'], ['Dana Whitfield', 'code repos'], ['Ravi Menon', 'vendor risk'], ['Jon Park', 'approves, briefs go out']];
+function swxAct(){ if(mode === 'admin') return 0; const n = curName(); if(n === SWX_APPROVER) return 4; const k = swxStoryOf(n); return k ? SWX_ORDER.indexOf(k) + 1 : -1; }
+function swxGo(i){
+  if(i === 0) return swxStart();
+  if(mode !== 'biz') setMode('biz');
+  ABBA.open = null; ABBA.openCase = null; SWS.newsOn = true;
+  if(i === 4){ abbaSetWho(SWX_APPROVER); showView('waiting'); return; }
+  abbaSetWho(SWX[SWX_ORDER[i - 1]].owner); showView('myagents');
+}
+function swxGuide(cur){
+  const nxt = cur + 1 < SWX_ACTS.length ? `<button type="button" class="btn primary small" onclick="swxGo(${cur + 1})">Next: ${SWX_ACTS[cur + 1][0]} ›</button>` : '';
+  return `<div class="sw-guide" role="navigation" aria-label="Demo: the swarm story"><span class="lbl">The demo</span>${SWX_ACTS.map(([n, w], i) => `<button type="button" class="${i === cur ? 'on' : ''}" onclick="swxGo(${i})"><b>${i + 1}. ${n}</b><span>${w}</span></button>`).join('<span class="sep">›</span>')}${nxt}</div>`;
+}
 
 /* ---- Ask app › Agents: the owner builds the swarm and sees it work ---- */
 function swxMyAgentsHtml(k){
   const st = SWX[k], stage = SWS.stage[k], me = st.owner;
   let h = '';
-  if(!swxAdminDone(k)) h += `<div class="abba-banner warn" style="margin:0 0 14px">The administrator sets this up first: ${st.admin.map(([id]) => SWX_ADMIN[id][0].toLowerCase()).join(', ')}. <button type="button" class="linkbtn" onclick="swxStart('${k}')">Open the set-up ›</button> <button type="button" class="linkbtn" onclick="SWX['${k}'].admin.forEach(a=>SWS.admin['${k}'].add(a[0]));renderMyAgents()">or show it already set up</button></div>`;
+  if(!swxAdminDone()) h += `<div class="abba-banner warn" style="margin:0 0 14px">The administrator sets this up first: data sources, code repositories, the vendor register, news feeds, roles, approvers and write targets. <button type="button" class="linkbtn" onclick="swxStart()">Open the set-up ›</button> <button type="button" class="linkbtn" onclick="SWX_SETUP.forEach(x=>SWS.setup.add(x.id));renderMyAgents()">or show it already set up</button></div>`;
   h += `<div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="card-title">${st.title}</div>${swxLive()}</div><p class="pagesub" style="margin:6px 0 0">${st.lede}</p>${st.extra ? `<p class="sw-extra">${st.extra}</p>` : ''}</div>`;
   h += `<div class="card"><div class="sw-step-h">1. ${stage ? 'Your swarm' : 'Make a swarm'}</div>`;
   if(!stage){
     h += `<p class="pagesub" style="margin:0 0 10px">A swarm is a team of agents with roles. Start from a template: it makes four agents as drafts, owned by you, each handing work only to the next.</p>
       <div class="sw-templates">${SWX_TEMPLATES.map(t => { const pick = t === st.template; return `<div class="sw-tcard${pick ? ' pick' : ''}"><b>${t}</b><div class="sub">Watcher → investigator → critic → actor</div>
-        <button type="button" class="btn ${pick ? 'primary' : ''}" ${pick && swxAdminDone(k) ? `onclick="swxMake('${k}')"` : 'disabled'}>Use this template</button></div>`; }).join('')}</div>`;
+        <button type="button" class="btn ${pick ? 'primary' : ''}" ${pick && swxAdminDone() ? `onclick="swxMake('${k}')"` : 'disabled'}>Use this template</button></div>`; }).join('')}</div>`;
   } else {
     h += `<div class="sw-chain">${st.team.map((t, i) => `${i ? '<span class="sw-arrow">→</span>' : ''}<div class="sw-member"><small>${SWX_ROLE[t[0]]}</small><b>${t[1]}</b><span>${swxEsc(t[2])}</span></div>`).join('')}</div>
       <dl class="sw-trig"><dt>Wakes the watcher</dt><dd>${st.trigger}</dd><dt>Status</dt><dd>${{ 1:'<span class="cpill purple">Draft</span> nothing runs yet', 2:'<span class="cpill warn">Shadow</span> runs for real, writes nothing', 3:'<span class="cpill good">Live</span> works on its own, around the clock' }[stage]}</dd></dl>
@@ -6177,7 +6233,8 @@ function swxMyAgentsHtml(k){
   const d = SWS.decided[k];
   h += `<div class="card"><div class="sw-step-h">5. Waiting for approval</div><div class="sw-prop"><div><b>The fix</b> · ${st.fix[0]} on ${st.fix[1]}<br><b>The brief</b> · to the executive distribution list
     <div class="sub">${d === 'ok' ? `Approved by ${SWX_APPROVER}. ${st.fixDone[1]}; the brief was sent.` : d === 'back' ? `Sent back by ${SWX_APPROVER}.` : `Waiting for ${SWX_APPROVER}. You own the agents, so you cannot approve their proposals.`}</div></div>
-    ${d ? '' : `<button type="button" class="btn primary" onclick="abbaSetWho('${SWX_APPROVER}');showView('waiting')">View as ${SWX_APPROVER} in Waiting for me ›</button>`}</div></div>`;
+    ${d ? '' : `<button type="button" class="btn" onclick="swxGo(4)">View as ${SWX_APPROVER} in Waiting for me</button>`}</div>
+    ${SWX_ORDER.indexOf(k) < 2 ? `<div style="margin-top:12px"><button type="button" class="btn primary" onclick="swxGo(${SWX_ORDER.indexOf(k) + 2})">Next: ${SWX[SWX_ORDER[SWX_ORDER.indexOf(k) + 1]].owner}, ${SWX[SWX_ORDER[SWX_ORDER.indexOf(k) + 1]].tab.toLowerCase()} ›</button></div>` : `<div style="margin-top:12px"><button type="button" class="btn primary" onclick="swxGo(4)">Next: ${SWX_APPROVER} approves all three ›</button></div>`}</div>`;
   return h;
 }
 function swxPlayHtml(p, fresh){
@@ -6214,7 +6271,7 @@ renderMyAgents = function(){
   const k = swxStoryOf(curName());
   if(!k || (k === 'news' && !SWS.newsOn)) return swxOrigRenderMyAgents();
   SWS.story = k;
-  document.getElementById('myAgentsBody').innerHTML = abbaWhoHtml() + swxMyAgentsHtml(k);
+  document.getElementById('myAgentsBody').innerHTML = swxGuide(SWX_ORDER.indexOf(k) + 1) + abbaWhoHtml() + swxMyAgentsHtml(k);
 };
 VIEW_RENDER.myagents = () => renderMyAgents();
 
@@ -6243,8 +6300,9 @@ const swxOrigRenderWaiting = renderWaiting;
 renderWaiting = function(){
   swxOrigRenderWaiting();
   const html = swxWaitingHtml(); if(!html) return;
+  document.getElementById('waitingList').insertAdjacentHTML('afterbegin', swxGuide(4));
   const list = document.getElementById('waitingList'), who = list.querySelector('.abba-who');
-  if(who) who.insertAdjacentHTML('afterend', html); else list.insertAdjacentHTML('afterbegin', html);
+  if(who) who.insertAdjacentHTML('afterend', html); else list.insertAdjacentHTML('beforeend', html);
 };
 VIEW_RENDER.waiting = () => renderWaiting();
 const swxOrigBadge = renderWaitingBadge;
@@ -6261,20 +6319,21 @@ function renderCodeRiskPage(){
   const tab = SWS.crTab, tabs = [['week', 'This week'], ['threats', 'Threats'], ['changes', 'Changes'], ['software', 'Software']];
   const tile = (n, l, cls) => `<div class="abba-tile"><b class="${cls || ''}">${n}</b><span>${l}</span></div>`;
   let body = '';
-  if(tab === 'software') body = `<div class="sw-scroll"><table class="sw-tbl"><tr><th>Software</th><th>Tier</th><th>Internet-facing</th><th>Threats</th><th>Critical</th><th>Last read</th></tr>
-    <tr><td><b>pygoat</b><div class="sub">github.com/adeyosemanputra/pygoat</div></td><td>2</td><td>yes</td><td>58</td><td>7</td><td>today</td></tr>
-    <tr><td><b>NodeGoat</b><div class="sub">github.com/OWASP/NodeGoat</div></td><td>2</td><td>yes</td><td>269</td><td>8</td><td>today</td></tr></table></div>
+  if(tab === 'software') body = `<div class="sw-scroll"><table class="sw-tbl"><tr><th>Software</th><th>Tier</th><th>Internet-facing</th><th>Packages</th><th>Threats</th><th>Last read</th></tr>
+    <tr><td><b>pygoat</b><div class="sub">github.com/adeyosemanputra/pygoat</div></td><td>2</td><td>yes</td><td>65 in 24 manifests</td><td>233</td><td>today</td></tr>
+    <tr><td><b>NodeGoat</b><div class="sub">github.com/OWASP/NodeGoat</div></td><td>2</td><td>yes</td><td>1,091 in 1 manifest</td><td>219</td><td>today</td></tr></table></div>
     <div class="sub" style="margin-top:8px">Added by Dana's agent, Open-source repo watch. Read-only clones; manifests matched to OSV, CISA's exploited list and EPSS.</div>`;
   else if(tab === 'changes') body = drafted ? `<div class="sw-scroll"><table class="sw-tbl"><tr><th>Change</th><th>Software</th><th>Fixes</th><th>Raised by</th><th>Status</th></tr>
     <tr><td><b>Upgrade pyyaml 5.1 to 5.4</b></td><td>pygoat</td><td>CVE-2020-1747 and 2 more</td><td>Code risk actor, for Dana</td><td><span class="cpill ${approved ? 'good' : 'warn'}">${approved ? 'Change request sent' : 'Draft'}</span></td></tr>
-    <tr><td><b>Upgrade pillow 8.0.0 to 13.0.0</b></td><td>pygoat</td><td>CVE-2022-22817 and 5 more</td><td>Code risk actor, for Dana</td><td><span class="cpill ${approved ? 'good' : 'warn'}">${approved ? 'Change request sent' : 'Draft'}</span></td></tr></table></div>
+    <tr><td><b>Upgrade pillow 8.0.0 to 13.0.0</b></td><td>pygoat</td><td>CVE-2023-4863 (exploited), CVE-2022-22817 and more</td><td>Code risk actor, for Dana</td><td><span class="cpill ${approved ? 'good' : 'warn'}">${approved ? 'Change request sent' : 'Draft'}</span></td></tr></table></div>
     <div class="sub" style="margin-top:8px">Each draft holds the manifest edit and the pull request, drafted in full. Code risk does not push code.</div>` : '<div class="empty">No changes drafted yet. Dana\'s swarm drafts them when it finds a serious threat.</div>';
   else if(tab === 'threats') body = `<div class="sw-scroll"><table class="sw-tbl"><tr><th>Threat</th><th>Severity</th><th>Exploited</th><th>Affects</th><th>Fixed in</th></tr>
+    <tr><td>CVE-2023-4863 · Pillow (libwebp)</td><td>exploited</td><td><span class="cpill bad">in the wild</span></td><td>pygoat</td><td>Pillow 13.0.0</td></tr>
     <tr><td>CVE-2021-23358 · underscore</td><td>critical</td><td>not known</td><td>NodeGoat</td><td>1.12.1</td></tr>
     <tr><td>CVE-2020-1747 · PyYAML</td><td>critical</td><td>not known</td><td>pygoat</td><td>5.3.1</td></tr>
     <tr><td>CVE-2022-22817 · Pillow</td><td>critical</td><td>not known</td><td>pygoat</td><td>9.0.1</td></tr>
     <tr><td>CVE-2021-44906 · minimist</td><td>critical</td><td>not known</td><td>NodeGoat</td><td>1.2.6</td></tr></table></div>`;
-  else body = `<div class="sw-chips"><button type="button" class="sw-chip" onclick="toast('Ask: are we exposed to CVE-2021-23358? Yes: NodeGoat uses underscore 1.9.1; an upgrade is proposed.')">Are we exposed to CVE-2021-23358?</button><button type="button" class="sw-chip" onclick="toast('Ask: what should we patch this week? The pygoat Pillow and PyYAML upgrades first, then NodeGoat\\'s underscore.')">What should we patch this week?</button></div>
+  else body = `<div class="sw-chips"><button type="button" class="sw-chip" onclick="toast('Ask: are we exposed to CVE-2021-23358? Yes: NodeGoat uses underscore 1.9.1; an upgrade is proposed.')">Are we exposed to CVE-2021-23358?</button><button type="button" class="sw-chip" onclick="toast('Ask: what should we patch this week? Pillow in pygoat first: one of its flaws is exploited in the wild. Then PyYAML, then NodeGoat\\'s underscore.')">What should we patch this week?</button></div>
     <div class="sub" style="margin-top:10px">${drafted ? 'Dana\'s swarm drafted 2 changes this week. ' : ''}Agents that watch for new threats are made on the Agents page.</div>`;
   document.getElementById('codeRiskBody').innerHTML = `<div class="abba-tiles sw-tiles4" style="margin-bottom:14px">${tile(327, 'threats affect our software')}${tile(1, 'is exploited in the wild', 'sw-red')}${tile(drafted ? 2 : 0, 'changes planned this week')}${tile(0, 'wait for your approval')}</div>
     <div class="sw-ptabs" role="tablist">${tabs.map(([id, l]) => `<button type="button" role="tab" aria-selected="${tab === id}" onclick="SWS.crTab='${id}';renderCodeRiskPage()">${l}</button>`).join('')}</div><div class="card">${body}</div>`;
@@ -6304,5 +6363,10 @@ renderDomainHealth();
 renderConvList();
 renderWaitingBadge();
 setMode('admin');
-if(location.hash === '#swarms') swxStart('news');
+/* Meridian Bank is the default organisation, for the bank risk demos (2026-12-14); #novamart opens the retail story as before */
+if(location.hash !== '#novamart'){
+  currentOrgId = 'org2'; renderOrgSwitcher(); switchWorkspace('risk');
+  const riskTab = [...document.querySelectorAll('#teamTabs .gtab')].find(x => x.textContent.includes('Alex Kim')); if(riskTab) switchTeam('risk', riskTab);
+  swxStart();
+}
 </script>
