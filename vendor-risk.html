@@ -215,7 +215,7 @@
   .footer-bottom{ font-size:12.5px; color:var(--ink-faint); border-top:1px solid var(--rule); padding-top:20px; }
 
   .g-fig{margin:18px 0 8px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow)}
-  .g-fig img,.g-fig video{display:block;width:100%;height:auto}
+  .g-fig img{display:block;width:100%;height:auto}
   .g-fig figcaption{padding:10px 16px;font-size:13px;color:var(--ink-dim);border-top:1px solid var(--rule)}
   .g-sec h3{font-size:20px;margin:30px 0 8px}
   .g-sec p,.g-sec li{color:var(--ink-dim);max-width:720px}
@@ -374,9 +374,6 @@
 <section class="rule-top g-sec"><div class="wrap">
  <div class="section-head"><span class="eyebrow">Vendor risk</span><h2>Start here: Vendor risk</h2></div>
  <p class="section-sub">Vendor risk is third-party risk management built from the inside. It works from what your vendors send you, what your own systems say about them, and which of your services depend on them. It keeps the vendor register, reads SOC 2 reports and questionnaire answers into findings that quote their source, and tracks each finding until it is fixed or a second person accepts the risk. It also flags the suppliers that many of your critical vendors share. An administrator sets it up on one page; the team works in the Ask app. Every screenshot below is from a running build (0.10.45).</p>
-
- <div class="callout" style="margin:0 0 16px;max-width:760px"><b>See it at a bank under DORA.</b> Meridian Bank checks the processor behind its card payments: money at risk, DORA gaps article by article, an exploited flaw in a product the vendor makes, the vendor&rsquo;s answer through a link, a waiver a second person approves, and the board report. <a href="vendor-risk-demo.html">Open the click-through demo</a> (29 real screens, from the administrator to the approver, about five minutes) or watch the briefing below.</div>
- <figure class="g-fig" id="dora-demo" style="max-width:960px"><video controls preload="metadata" playsinline poster="img/vendor-risk-dora-briefing-poster.jpg"><source src="video/vendor-risk-dora-briefing.mp4" type="video/mp4"></video><figcaption>The one-minute briefing. <a href="video/vendor-risk-dora-full-briefing.mp4">Watch the full briefing</a> (3&frac12; minutes): the administrator&rsquo;s setup, the third-party risk manager&rsquo;s review, the vendor&rsquo;s answer and the approver&rsquo;s decision. Meridian Bank, its vendors, the people and the vulnerabilities are invented; every screen is from a running build.</figcaption></figure>
 
  <div class="callout" style="margin:0 0 16px;max-width:760px"><b>Who you need.</b> Two people are enough: an <b>analyst</b> and an <b>approver</b>. An analyst can do everything except accept a risk. That needs a second person, because nobody decides a waiver they asked for.</div>
 
