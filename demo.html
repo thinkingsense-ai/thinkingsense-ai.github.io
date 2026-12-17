@@ -42,6 +42,117 @@
       --code-bg:#08100f; --code-ink:#dcebea; --code-accent:#7fe3de; --code-string:#c9dd8f; --code-comment:#7a918f;
       --shadow:0 1px 2px rgba(0,0,0,.35), 0 8px 20px -12px rgba(0,0,0,.55);
   }
+
+  /* Colour palettes (the product's theme picker, 2026-12): Sea glass is the default above; each palette overrides the accent tokens. */
+  :root[data-palette="indigo"]{ --bg:#f6f7fd; --sidebar:#f6f7fd; --panel-2:#f6f7fd; --navy:#5b5bd6; --navy-soft:#ebedff; --accent:#5b5bd6; --accent-soft:#ebedff; --accent-ink:#302abc; --chart:#5b5bd6; --sidebar-mark:#ebedff; }
+  @media (prefers-color-scheme: dark){ :root[data-palette="indigo"]:not([data-theme="light"]){ --bg:#13142a; --panel:#1b1d33; --panel-2:#1b1d33; --sidebar:#13142a; --sidebar-2:#1b1d33; --sidebar-hover:#1b1d33; --navy:#8b8bff; --navy-soft:#2a2a5a; --accent:#8b8bff; --accent-soft:#2a2a5a; --accent-ink:#b4b3ff; --chart:#8b8bff; --sidebar-mark:#2a2a5a; --on-accent:#13142a; } }
+  :root[data-palette="indigo"][data-theme="dark"]{ --bg:#13142a; --panel:#1b1d33; --panel-2:#1b1d33; --sidebar:#13142a; --sidebar-2:#1b1d33; --sidebar-hover:#1b1d33; --navy:#8b8bff; --navy-soft:#2a2a5a; --accent:#8b8bff; --accent-soft:#2a2a5a; --accent-ink:#b4b3ff; --chart:#8b8bff; --sidebar-mark:#2a2a5a; --on-accent:#13142a; }
+  :root[data-palette="terracotta"]{ --bg:#fbf6f1; --sidebar:#fbf6f1; --panel-2:#fbf6f1; --navy:#c4674f; --navy-soft:#fbe7dc; --accent:#c4674f; --accent-soft:#fbe7dc; --accent-ink:#973b28; --chart:#c4674f; --sidebar-mark:#fbe7dc; }
+  @media (prefers-color-scheme: dark){ :root[data-palette="terracotta"]:not([data-theme="light"]){ --bg:#1a1311; --panel:#241a17; --panel-2:#241a17; --sidebar:#1a1311; --sidebar-2:#241a17; --sidebar-hover:#241a17; --navy:#f0906f; --navy-soft:#45261d; --accent:#f0906f; --accent-soft:#45261d; --accent-ink:#ffb79d; --chart:#f0906f; --sidebar-mark:#45261d; --on-accent:#1a1311; } }
+  :root[data-palette="terracotta"][data-theme="dark"]{ --bg:#1a1311; --panel:#241a17; --panel-2:#241a17; --sidebar:#1a1311; --sidebar-2:#241a17; --sidebar-hover:#241a17; --navy:#f0906f; --navy-soft:#45261d; --accent:#f0906f; --accent-soft:#45261d; --accent-ink:#ffb79d; --chart:#f0906f; --sidebar-mark:#45261d; --on-accent:#1a1311; }
+  :root[data-palette="forest"]{ --bg:#f3f7f2; --sidebar:#f3f7f2; --panel-2:#f3f7f2; --navy:#3f8f5f; --navy-soft:#e2f2e3; --accent:#3f8f5f; --accent-soft:#e2f2e3; --accent-ink:#22603f; --chart:#3f8f5f; --sidebar-mark:#e2f2e3; }
+  @media (prefers-color-scheme: dark){ :root[data-palette="forest"]:not([data-theme="light"]){ --bg:#0d1a15; --panel:#14241d; --panel-2:#14241d; --sidebar:#0d1a15; --sidebar-2:#14241d; --sidebar-hover:#14241d; --navy:#7fcf8f; --navy-soft:#1c3a28; --accent:#7fcf8f; --accent-soft:#1c3a28; --accent-ink:#b5eca0; --chart:#7fcf8f; --sidebar-mark:#1c3a28; --on-accent:#0d1a15; } }
+  :root[data-palette="forest"][data-theme="dark"]{ --bg:#0d1a15; --panel:#14241d; --panel-2:#14241d; --sidebar:#0d1a15; --sidebar-2:#14241d; --sidebar-hover:#14241d; --navy:#7fcf8f; --navy-soft:#1c3a28; --accent:#7fcf8f; --accent-soft:#1c3a28; --accent-ink:#b5eca0; --chart:#7fcf8f; --sidebar-mark:#1c3a28; --on-accent:#0d1a15; }
+  :root[data-palette="graphite"]{ --bg:#f5f5f4; --sidebar:#f5f5f4; --panel-2:#f5f5f4; --navy:#4a78e0; --navy-soft:#e8eefc; --accent:#4a78e0; --accent-soft:#e8eefc; --accent-ink:#2f5fd0; --chart:#4a78e0; --sidebar-mark:#e8eefc; }
+  @media (prefers-color-scheme: dark){ :root[data-palette="graphite"]:not([data-theme="light"]){ --bg:#121214; --panel:#1b1c1f; --panel-2:#1b1c1f; --sidebar:#121214; --sidebar-2:#1b1c1f; --sidebar-hover:#1b1c1f; --navy:#7d9fff; --navy-soft:#1f2a45; --accent:#7d9fff; --accent-soft:#1f2a45; --accent-ink:#a9c0ff; --chart:#7d9fff; --sidebar-mark:#1f2a45; --on-accent:#121214; } }
+  :root[data-palette="graphite"][data-theme="dark"]{ --bg:#121214; --panel:#1b1c1f; --panel-2:#1b1c1f; --sidebar:#121214; --sidebar-2:#1b1c1f; --sidebar-hover:#1b1c1f; --navy:#7d9fff; --navy-soft:#1f2a45; --accent:#7d9fff; --accent-soft:#1f2a45; --accent-ink:#a9c0ff; --chart:#7d9fff; --sidebar-mark:#1f2a45; --on-accent:#121214; }
+  :root[data-palette="plum"]{ --bg:#faf6fb; --sidebar:#faf6fb; --panel-2:#faf6fb; --navy:#a04bb5; --navy-soft:#f4e6f7; --accent:#a04bb5; --accent-soft:#f4e6f7; --accent-ink:#7a2a8c; --chart:#a04bb5; --sidebar-mark:#f4e6f7; }
+  @media (prefers-color-scheme: dark){ :root[data-palette="plum"]:not([data-theme="light"]){ --bg:#170f1a; --panel:#211724; --panel-2:#211724; --sidebar:#170f1a; --sidebar-2:#211724; --sidebar-hover:#211724; --navy:#d98ae6; --navy-soft:#3d2447; --accent:#d98ae6; --accent-soft:#3d2447; --accent-ink:#efb8f7; --chart:#d98ae6; --sidebar-mark:#3d2447; --on-accent:#170f1a; } }
+  :root[data-palette="plum"][data-theme="dark"]{ --bg:#170f1a; --panel:#211724; --panel-2:#211724; --sidebar:#170f1a; --sidebar-2:#211724; --sidebar-hover:#211724; --navy:#d98ae6; --navy-soft:#3d2447; --accent:#d98ae6; --accent-soft:#3d2447; --accent-ink:#efb8f7; --chart:#d98ae6; --sidebar-mark:#3d2447; --on-accent:#170f1a; }
+  .palpop{ position:absolute; right:0; top:calc(100% + 6px); z-index:60; width:260px; background:var(--panel); border:1px solid var(--rule); border-radius:12px; box-shadow:var(--shadow); padding:10px; display:grid; gap:4px; }
+  .palpop[hidden]{ display:none; }
+  .palpop .ph{ font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-dim); padding:2px 6px 6px; }
+  .palpop button{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; border:1px solid transparent; background:transparent; border-radius:8px; padding:7px 8px; font:inherit; color:var(--ink); cursor:pointer; }
+  .palpop button:hover{ background:var(--sidebar-hover); }
+  .palpop button[aria-pressed="true"]{ border-color:var(--accent); background:var(--accent-soft); }
+  .palpop .sw{ display:inline-flex; border-radius:6px; overflow:hidden; border:1px solid var(--rule); flex:none; }
+  .palpop .sw i{ width:14px; height:22px; display:block; }
+  .palpop small{ display:block; color:var(--ink-dim); font-size:11.5px; }
+  /* ---- Agent swarms (2026-12-14) ---- */
+  .sw-tabs{ display:flex; gap:6px; flex-wrap:wrap; margin:0 0 14px; }
+  .sw-tabs button{ font:inherit; font-size:12.8px; font-weight:650; padding:7px 13px; border-radius:999px; border:1px solid var(--rule-strong); background:var(--panel); color:var(--ink); cursor:pointer; display:inline-flex; gap:6px; align-items:center; }
+  .sw-tabs button[aria-selected="true"]{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+  .sw-tabs button[aria-selected="true"] .cpill{ background:transparent; color:inherit; border-color:currentColor; }
+  .sw-asteps{ display:grid; gap:10px; }
+  .sw-astep{ display:flex; gap:12px; align-items:flex-start; padding:12px 14px; border:1px solid var(--rule); border-radius:12px; background:var(--panel-2); }
+  .sw-astep.done{ border-color:var(--accent-soft); }
+  .sw-astep .grow{ flex:1; min-width:0; }
+  .sw-astep .sub, .sw-member span, .sw-event .sub, .sw-prop .sub, .sw-template .sub{ font-size:12.4px; color:var(--ink-dim); }
+  .sw-num{ width:26px; height:26px; flex:none; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:750; background:var(--accent-soft); color:var(--accent-ink); }
+  .sw-astep.done .sw-num{ background:var(--accent); color:var(--on-accent); }
+  .sw-mini{ margin-top:8px; border-collapse:collapse; font-size:12.4px; }
+  .sw-mini td{ padding:3px 12px 3px 0; vertical-align:top; } .sw-mini td:first-child{ font-weight:650; white-space:nowrap; }
+  .sw-step-h{ font-size:11px; font-weight:750; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-dim); margin:0 0 10px; }
+  .sw-template{ display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:12px 14px; border:1px dashed var(--rule-strong); border-radius:12px; }
+  .sw-chain{ display:flex; gap:8px; align-items:stretch; flex-wrap:wrap; }
+  .sw-member{ display:grid; gap:2px; padding:9px 12px; border:1px solid var(--rule); border-radius:10px; background:var(--panel-2); min-width:160px; flex:1 1 160px; }
+  .sw-member small{ font-size:10.5px; font-weight:750; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-ink); }
+  .sw-arrow{ align-self:center; color:var(--ink-faint); }
+  .sw-extra{ margin:10px 0 0; font-size:12.6px; color:var(--ink-dim); }
+  .sw-event{ display:grid; gap:4px; padding:12px 14px; border-radius:12px; background:var(--accent-soft); margin-bottom:12px; }
+  .sw-event .cpill{ justify-self:start; }
+  .sw-feed{ display:grid; gap:10px; margin-bottom:12px; }
+  .sw-item{ display:flex; gap:12px; padding:12px 14px; border:1px solid var(--rule); border-left:4px solid var(--accent); border-radius:10px; background:var(--panel); }
+  .sw-item.fresh{ animation:swIn .35s ease-out; }
+  .sw-item.critic{ border-left-color:var(--amber); } .sw-item.check{ border-left-color:var(--purple); }
+  .sw-item .grow{ flex:1; min-width:0; }
+  @keyframes swIn{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce){ .sw-item{ animation:none; } }
+  .sw-badge{ flex:none; align-self:flex-start; font-size:10.5px; font-weight:750; letter-spacing:.05em; text-transform:uppercase; padding:3px 8px; border-radius:999px; background:var(--accent-soft); color:var(--accent-ink); }
+  .sw-item.critic .sw-badge{ background:var(--amber-soft); color:var(--amber); } .sw-item.check .sw-badge{ background:var(--purple-soft); color:var(--purple); }
+  .sw-verb{ font-size:12px; color:var(--ink-dim); }
+  .sw-text{ font-size:13.2px; margin-top:3px; line-height:1.5; }
+  .sw-checks{ display:grid; gap:4px; margin-top:8px; font-size:12.6px; }
+  .sw-v{ display:inline-block; min-width:92px; margin-right:8px; font-size:10.8px; font-weight:750; text-transform:uppercase; letter-spacing:.04em; color:var(--teal); }
+  .sw-v.contradicted, .sw-v.struck{ color:var(--danger); } .sw-v.from-the-news, .sw-v.softened, .sw-v.name-withheld{ color:var(--amber); }
+  .sw-chips{ display:flex; gap:8px; flex-wrap:wrap; }
+  .sw-chip{ font:inherit; font-size:12.8px; padding:7px 12px; border-radius:999px; border:1px solid var(--rule-strong); background:var(--panel); color:var(--ink); cursor:pointer; text-align:left; }
+  .sw-chip:hover{ border-color:var(--accent); } .sw-chip.on{ background:var(--accent-soft); border-color:var(--accent); color:var(--accent-ink); }
+  .sw-answer{ margin-top:12px; padding:14px 16px; border:1px solid var(--rule); border-radius:12px; background:var(--panel-2); overflow-x:auto; }
+  .sw-ah{ font-size:15px; font-weight:700; margin-bottom:8px; }
+  .sw-answer .sub, .sw-feed .sub, .card .sw-prop .sub{ font-size:12.2px; color:var(--ink-dim); }
+  .sw-tbl{ border-collapse:collapse; width:100%; font-size:12.8px; }
+  .sw-tbl th{ text-align:left; font-size:11.5px; color:var(--ink-dim); font-weight:650; border-bottom:1px solid var(--rule); padding:6px 8px; }
+  .sw-tbl td{ border-bottom:1px solid var(--rule); padding:6px 8px; vertical-align:top; }
+  .sw-prop{ display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .sw-req .lbl{ font-size:11px; font-weight:750; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-dim); margin-bottom:6px; }
+  .sw-req pre{ margin:0; padding:12px 14px; border-radius:10px; background:var(--code-bg); color:var(--code-ink); font-size:12px; white-space:pre-wrap; word-break:break-word; }
+  .sw-page{ margin-top:12px; padding:18px 22px; border:1px solid var(--rule); border-radius:12px; background:var(--panel); font-family:Georgia,'Iowan Old Style',serif; font-size:15.5px; line-height:1.6; }
+  .sw-ph{ font-family:inherit; font-size:12px; color:var(--ink-dim); margin-bottom:8px; font-family:system-ui,sans-serif; }
+  .sw-q{ margin-top:10px; padding:8px 12px; border-left:4px solid var(--accent); background:var(--panel-2); }
+  .sw-tabs button .sw-tabwho{ font-size:11px; font-weight:500; opacity:.8; }
+  .sw-templates{ display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:10px; }
+  .sw-tcard{ display:grid; gap:6px; align-content:start; padding:12px 14px; border:1px solid var(--rule); border-radius:12px; background:var(--panel-2); }
+  .sw-tcard.pick{ border-color:var(--accent); background:var(--accent-soft); }
+  .sw-tcard .btn{ justify-self:start; }
+  .sw-trig{ display:grid; grid-template-columns:max-content 1fr; gap:4px 14px; margin:12px 0; font-size:12.8px; }
+  .sw-trig dt{ color:var(--ink-dim); font-weight:650; } .sw-trig dd{ margin:0; }
+  .sw-brief{ border:1px solid var(--rule); border-radius:12px; background:var(--panel); padding:18px 22px; }
+  .sw-brief h3{ font-size:19px; margin:4px 0 2px; letter-spacing:-.01em; }
+  .sw-bmeta{ font-size:11.5px; color:var(--ink-dim); } .sw-bdate{ font-size:12.5px; color:var(--ink-dim); margin-bottom:10px; }
+  .sw-brief p{ font-family:Georgia,'Iowan Old Style',serif; font-size:15.5px; line-height:1.6; margin:0; max-width:760px; }
+  .sw-brief .sw-q{ font-family:Georgia,'Iowan Old Style',serif; font-size:15px; margin-top:12px; max-width:760px; }
+  .sw-brief .sw-q span{ display:block; font-family:inherit; font-size:11px; font-weight:750; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-dim); font-family:system-ui,sans-serif; }
+  .sw-bullets{ list-style:none; padding:0; margin:12px 0 4px; max-width:820px; }
+  .sw-bullets li{ border-top:1px solid var(--rule); padding:7px 0; font-size:13.4px; }
+  .sw-bdet{ margin-top:10px; } .sw-bdet summary{ cursor:pointer; font-weight:650; font-size:13px; color:var(--accent-ink); }
+  .sw-bdet[open] summary{ margin-bottom:8px; }
+  .sw-scroll{ overflow-x:auto; }
+  .sw-ptabs{ display:flex; gap:2px; border-bottom:1px solid var(--rule); margin:0 0 14px; flex-wrap:wrap; }
+  .sw-ptabs button{ font:inherit; font-size:13px; padding:8px 14px; border:0; border-bottom:2px solid transparent; background:none; color:var(--ink-dim); cursor:pointer; }
+  .sw-ptabs button[aria-selected="true"]{ color:var(--ink); font-weight:650; border-bottom-color:var(--accent); }
+  .abba-tile b.sw-red{ color:var(--danger); }
+  .abba-tiles.sw-tiles4{ grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); }
+  .sw-form{ display:grid; gap:6px; margin-top:8px; max-width:760px; }
+  .sw-form label{ display:grid; grid-template-columns:190px 1fr; gap:10px; align-items:center; font-size:12.4px; color:var(--ink-dim); }
+  .sw-form input{ font:inherit; font-size:12.6px; color:var(--ink); background:var(--panel); border:1px solid var(--rule); border-radius:8px; padding:6px 9px; min-width:0; }
+  .sw-guide{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:8px 10px; margin:0 0 14px; border:1px solid var(--rule); border-radius:12px; background:var(--panel); box-shadow:var(--shadow); }
+  .sw-guide .lbl{ font-size:10.5px; font-weight:750; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-dim); margin-right:4px; }
+  .sw-guide button{ font:inherit; text-align:left; display:grid; gap:0; padding:5px 10px; border-radius:9px; border:1px solid transparent; background:transparent; color:var(--ink); cursor:pointer; }
+  .sw-guide button b{ font-size:12.4px; } .sw-guide button span{ font-size:11px; color:var(--ink-dim); }
+  .sw-guide button.on{ background:var(--accent-soft); border-color:var(--accent); }
+  .sw-guide .sep{ color:var(--ink-faint); } .sw-guide .btn{ margin-left:auto; }
+  @media (max-width:900px){ .sw-form label{ grid-template-columns:1fr; } }
   *{box-sizing:border-box;}
   html,body{height:100%;}
   body{ margin:0; background:var(--bg); color:var(--ink); font-family:'Instrument Sans',-apple-system,sans-serif; font-size:14.2px; line-height:1.55; overflow:hidden; }
@@ -743,6 +854,8 @@
       <button class="navitem" data-view="dashboards" onclick="showView('dashboards')"><span class="ico">📊</span><span class="nlabel">Dashboards</span></button>
       <button class="navitem" data-view="waiting" onclick="showView('waiting')"><span class="ico">🔀</span><span class="nlabel">Waiting for me</span><span class="railbadge" id="waitingBadge" hidden></span></button>
       <button class="navitem" data-view="myagents" onclick="ABBA.open=null;ABBA.openCase=null;showView('myagents')"><span class="ico">🤖</span><span class="nlabel">Agents</span></button>
+      <button class="navitem" data-view="coderisk" onclick="showView('coderisk')"><span class="ico">🛡️</span><span class="nlabel">Code risk</span></button>
+      <button class="navitem" data-view="vendorrisk" onclick="showView('vendorrisk')"><span class="ico">🤝</span><span class="nlabel">Vendor risk</span></button>
       <div class="navlabel">Conversations</div>
       <div class="convlist" id="convList"><div class="convempty">Ask a question to start one.</div></div>
       <div class="acct" id="acctChip" title="Signed in as sam.chen">
@@ -767,7 +880,7 @@
       <div class="topright">
         <button type="button" class="topsearch" onclick="openCmdk()" aria-label="Jump to anything (Command K)">🔍 <span>Jump to anything…</span><kbd>⌘K</kbd></button>
         <button type="button" class="topicon" id="bellBtn" onclick="setMode('admin'); showView('home')" aria-label="Needs attention" title="Nothing needs attention">🔔<span class="dot" id="bellDot" hidden></span></button>
-        <button type="button" class="topicon" onclick="toggleTheme()" aria-label="Switch light or dark theme" title="Light / dark">◐</button>
+        <span style="position:relative;display:inline-flex"><button type="button" class="topicon" id="palBtn" onclick="togglePalettes(event)" aria-label="Choose colours" aria-haspopup="true" aria-expanded="false" title="Colours">🎨</button><div class="palpop" id="palPop" role="menu" hidden></div></span><button type="button" class="topicon" onclick="toggleTheme()" aria-label="Switch light or dark theme" title="Light / dark">◐</button>
         <div class="who"><div class="avatar-badge" id="whoAvatar">A</div><span id="whoName">Admin</span></div>
       </div>
     </div>
@@ -862,6 +975,21 @@
     </div>
 
     <!-- ================= ASK › AGENTS (ABBA: a person's own agents, cases) ================= -->
+    <div class="view" id="view-coderisk">
+      <div class="pagehead"><h1>Code risk</h1></div>
+      <p class="pagesub">Threats that touch our software, and the changes worth making this week.</p>
+      <div id="codeRiskBody"></div>
+    </div>
+    <div class="view" id="view-vendorrisk">
+      <div class="pagehead"><h1>Vendor risk</h1></div>
+      <p class="pagesub">The vendors we rely on, what their evidence says, and what is still open with each.</p>
+      <div id="vendorRiskBody"></div>
+    </div>
+    <div class="view" id="view-swarmadmin">
+      <div class="pagehead"><h1>Agent swarms</h1></div>
+      <p class="pagesub">What the administrator sets up once, before a business user builds a team of agents: what they may read, who may do what, who approves, and the systems they may write to.</p>
+      <div id="swarmAdminBody"></div>
+    </div>
     <div class="view" id="view-myagents">
       <div class="pagehead"><h1>Agents</h1></div>
       <p class="pagesub">An agent watches for something and tells the right people. It reads your data with your own access, runs in shadow first so you can see what it would do, and only goes live when you say so.</p>
@@ -4105,6 +4233,7 @@ const NAV = [
     { id:'alerts', emoji:'🔔', label:'Alerts', more:true, views:['agents'], help:'Trusted questions, metrics and questions checked on a schedule as a chosen person, telling people when a condition is met.' },
   ]},
   { id:'ship', label:'Ship', blurb:'Put answers where people work: dashboards, shortcuts, alerts, embeds, API and MCP.', items:[
+    { id:'swarms', emoji:'🐝', label:'Agent swarms', views:['swarmadmin'], help:'Teams of agents that work for a risk manager around the clock: set up once what they may read, who may do what, who approves, and the one system they may write to.' },
     { id:'dashboards', emoji:'📊', label:'Dashboards', views:['dashboards'], help:'Saved collections of approved questions, re-run live each time they open.' },
     { id:'skills', emoji:'🧩', label:'Skills', views:['skills','templates'], tabs:['Skills','Prompt templates'], help:'Named shortcuts to a saved question that business users type as /name in Ask.' },
     { id:'developers', emoji:'🔌', label:'Embed, API & MCP', views:['developers'], help:'The MCP endpoints and embedding SDK this deployment exposes, with copy-paste client config.' },
@@ -4217,6 +4346,34 @@ function toggleNav(open){
   const want = open === undefined ? !document.body.classList.contains('navopen') : open;
   document.body.classList.toggle('navopen', want);
 }
+/* ---- colour palettes: the six the product offers each person (Sea glass is the default) ---- */
+const PALETTES = [
+  ['sea-glass', 'Sea glass', 'Teal, the default', ['#0f2224', '#3ba7a2', '#e2f1ef']],
+  ['indigo', 'Indigo', 'Deep blue-violet', ['#16163f', '#5b5bd6', '#ebedff']],
+  ['terracotta', 'Terracotta', 'Warm clay and peach', ['#2a1610', '#c4674f', '#fbe7dc']],
+  ['forest', 'Forest', 'Pine and lime', ['#10261d', '#3f8f5f', '#e2f2e3']],
+  ['graphite', 'Graphite', 'Neutral grey, blue accent', ['#18191c', '#4a78e0', '#e8eefc']],
+  ['plum', 'Plum', 'Berry and orchid', ['#24102b', '#a04bb5', '#f4e6f7']],
+];
+function setPalette(id){
+  if(id === 'sea-glass') delete document.documentElement.dataset.palette; else document.documentElement.dataset.palette = id;
+  try{ localStorage.setItem('ts-demo-palette', id); }catch(e){}
+  renderPalettes();
+  if(typeof toast === 'function') toast('Colours: ' + PALETTES.find(p => p[0] === id)[1] + '. Each person picks their own in the product; it follows them on every device.');
+}
+function renderPalettes(){
+  const cur = document.documentElement.dataset.palette || 'sea-glass';
+  document.getElementById('palPop').innerHTML = '<div class="ph">Colours</div>' + PALETTES.map(([id, name, note, sw]) =>
+    `<button type="button" role="menuitemradio" aria-pressed="${id === cur}" onclick="setPalette('${id}')"><span class="sw">${sw.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>${name}<small>${note}</small></span></button>`).join('');
+}
+function togglePalettes(e){
+  e.stopPropagation();
+  const pop = document.getElementById('palPop'), btn = document.getElementById('palBtn');
+  pop.hidden = !pop.hidden; btn.setAttribute('aria-expanded', String(!pop.hidden));
+  if(!pop.hidden) renderPalettes();
+}
+document.addEventListener('click', (e) => { const pop = document.getElementById('palPop'); if(pop && !pop.hidden && !e.target.closest('#palPop')){ pop.hidden = true; document.getElementById('palBtn').setAttribute('aria-expanded', 'false'); } });
+(function restorePalette(){ try{ const p = localStorage.getItem('ts-demo-palette'); if(p && p !== 'sea-glass' && PALETTES.some(x => x[0] === p)) document.documentElement.dataset.palette = p; }catch(e){} })();
 function toggleTheme(){
   const root = document.documentElement;
   const sysDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)').matches : false;
@@ -5358,7 +5515,7 @@ function abbaRefresh(){
 }
 function abbaWhoHtml(){
   const me = curName();
-  const names = [...new Set(['Priya Nair', 'Sam Chen', 'Elena Ruiz', 'Alex Kim', 'Jon Park', TEAM_INFO[currentTeam].name])];
+  const names = [...new Set(['Priya Nair', 'Sam Chen', 'Elena Ruiz', 'Alex Kim', 'Dana Whitfield', 'Ravi Menon', 'Jon Park', TEAM_INFO[currentTeam].name])];
   const p = ABBA_PEOPLE[me];
   return `<div class="abba-who" role="group" aria-label="Demo: who you are viewing as"><span class="lbl">Viewing as</span>${names.map(n => `<button type="button" aria-pressed="${n === me}" onclick="abbaSetWho('${n}')">${n}</button>`).join('')}<span>${p ? `${p.role} · ${p.note}` : TEAM_INFO[currentTeam].role}</span><button type="button" class="reset" onclick="abbaResetClick()">Reset the scene</button></div>`;
 }
@@ -5802,8 +5959,516 @@ refreshSourceTabCounts();
 renderTerms();
 renderInfra();
 renderNegativeFeedback();
+/* ================= Agent swarms (2026-12-14): three business users, three swarms, one executive brief each =================
+   The order a bank uses it: the administrator sets each swarm up once (Admin console › Ship › Agent swarms); then a business user creates
+   the swarm in the Ask app (Agents); it works on its own when something happens, and drafts the fix and an executive brief written to the
+   brief charter (summary of at most 120 words, one question, bullets, the briefing matrix, evidence); Jon Park approves both in Waiting
+   for me. The Ask app also has the product's Code risk and Vendor risk pages. Facts follow live runs of the product on local models on
+   14 December 2026 (cyber: a replay of public reporting from 2024; vendors fictional). */
+Object.assign(ABBA_PEOPLE, {
+  'Dana Whitfield': { avatar:'DW', role:'IT risk analyst', grp:'Risk Management', note:'owns the code repo swarm' },
+  'Ravi Menon':     { avatar:'RM', role:'Third-party risk manager', grp:'Risk Management', note:'owns the vendor risk swarm' },
+});
+ABBA_PEOPLE['Alex Kim'].note = 'owns the news exposure swarm';
+const SWX_APPROVER = 'Jon Park';
+const SWX_ADMIN = {
+  data:     ['Connect the data', 'What the agents may read, read-only, with the owner\'s own access.'],
+  coderisk: ['Switch on Code risk', 'Code risk reads the repositories the bank runs and matches every package to live advisories. Nothing is pushed.'],
+  vendorrisk:['Switch on Vendor risk', 'The vendor register, each vendor\'s services and its own suppliers, kept by the third-party risk team.'],
+  feed:     ['Allow the news feeds', 'The feeds agents may watch. The addresses are fixed here, so an agent cannot be talked into reading another.'],
+  people:   ['Give each person a role', 'Who may create agents and who may approve what they propose.'],
+  approve:  ['Decide who approves', 'Every write to another system, and every brief to executives, waits for one named approver.'],
+  target:   ['Name the systems agents may write to', 'Agents can write nowhere else, and only after an approval.'],
+};
+const SWX = {
+  news: {
+    owner:'Alex Kim', tab:'News exposure', who:'Cyber risk manager',
+    title:'A breach at another bank. Are we exposed to the same thing?',
+    lede:'Alex Kim builds a team that reads banking and cyber news day and night, checks the bank for the same weakness, and writes the executive brief.',
+    admin:[
+      ['data', [['risk', 'risk register: platforms, owners, controls'], ['security', 'platform accounts and sign-in settings, imported each morning']]],
+      ['feed', [['Banking and cyber news', 'security press and regulator feeds, checked every 5 minutes']]],
+      ['people', [['Alex Kim', 'may create agents'], ['Jon Park', 'approves fixes and executive briefs']]],
+      ['approve', [['A write to another system', '1 approval, from Jon Park'], ['A brief to executives', '1 approval, from Jon Park']]],
+      ['target', [['ServiceNow', 'problem records'], ['Executive distribution', 'the CRO and CISO brief list']]],
+    ],
+    template:'Cyber: breach news to our exposure',
+    team:[['watcher', 'Cyber watcher', 'Watch banking and cyber news for a breach at another bank or at a platform banks use. Hand over the platform named and the weaknesses reported.'],
+          ['investigator', 'Cyber investigator', 'Check our own accounts on that platform: sign-in protection, address limits, old or exposed credentials, customer data in reach.'],
+          ['critic', 'Cyber critic', 'Check every figure from our data again. What came from the news stays "from the news".'],
+          ['actor', 'Cyber actor', 'Propose the problem record with the fixes, and draft the executive brief.']],
+    trigger:'When banking and cyber news has new items (every 5 minutes)',
+    event:['Banking and cyber news', 'A bank\'s customer data was taken through a cloud data platform', 'Two stories, minutes apart: a bank says customer data was taken from a database at a third-party provider; a security firm says attackers used stolen passwords on cloud data platform accounts with no multi-factor sign-in. (A replay of public reporting from May and June 2024.)'],
+    play:[
+      ['watcher', 'Cyber watcher', 'Found', 'Attackers used stolen passwords on customer accounts at a cloud data platform (Snowflake), about 165 organisations. The platform was not breached; the accounts had no multi-factor sign-in, no network allow-list, and some passwords unchanged for up to four years.'],
+      ['check', 'Thinking Sense', 'Held back', 'The second story about the same breach woke the watcher again. The swarm\'s cooldown refused a second hand-off on the same case: one event, one investigation.'],
+      ['investigator', 'Cyber investigator', 'Checked', 'We use that platform: the Customer Analytics Warehouse, with customer data. 1 person signs in without multi-factor (contractor.patel); 2 service accounts can sign in from any address; 2 credentials are older than 90 days; 1 was seen in an exposure feed (svc-etl-nightly); 5 access checks failed.'],
+      ['critic', 'Cyber critic', 'Challenged', 'Read our data again and checked each figure. The findings hold.', [['supported', '1 interactive account without multi-factor sign-in: contractor.patel'], ['supported', 'svc-etl-nightly seen in an exposure feed'], ['from the news', 'about 165 organisations affected: not checked against our data']]],
+      ['actor', 'Cyber actor', 'Proposed', 'A direct match: we use the platform and have the reported weaknesses. Problem record proposed, and the executive brief drafted for the CRO and CISO.'],
+    ],
+    asks:[
+      ['Which of our accounts have the same weakness?', 'Three accounts on the Customer Analytics Warehouse.', ['Account', 'Weakness', 'Customer data in reach'], [['contractor.patel', 'person, no multi-factor sign-in', 'yes'], ['svc-etl-nightly', 'open to any address; credential over 90 days; seen in an exposure feed', 'yes'], ['svc-marketing-export', 'open to any address; credential over 90 days', 'yes']]],
+      ['Do we use any other cloud data platform?', 'One more, and our data cannot tell its settings yet.', ['Platform', 'Customer data', 'What we can tell'], [['Cash Forecasting Data Store (Google Cloud)', 'no', 'no configuration extract yet'], ['Regulatory Data Mart', 'no', 'not a third-party cloud platform']]],
+    ],
+    fix:['create_problem_record', 'ServiceNow', 'Possible exposure: the reported cloud data platform campaign matches our Customer Analytics Warehouse.\ncontractor.patel: no multi-factor sign-in.\nsvc-etl-nightly: open to any address; old credential; seen in an exposure feed.\nsvc-marketing-export: open to any address; old credential.\nMeasures: require multi-factor sign-in, add a network allow-list, rotate the old and exposed credentials, review sign-in logs.'],
+    fixDone:['person', 'Recorded; a person opens the record in ServiceNow', 'The run read news from outside the bank, so the agent does not send the write itself, even after approval.'],
+    brief:{
+      title:'Cyber exposure: a breach at another bank, checked against ours', date:'December 14, 2026',
+      summary:'Another bank\'s customer data was taken through accounts on a cloud data platform. The platform itself was not breached: attackers signed in with stolen passwords to accounts that had no multi-factor sign-in. We use the same platform for customer analytics, and three of our accounts there show the same gaps, with customer records in reach. One credential has already appeared in an exposure feed. This is a likely path in, not evidence that we were breached.',
+      question:'Can we put multi-factor sign-in and address limits on these three accounts this week, and replace the exposed credential today?',
+      bullets:[['Reported', 'A security firm says attackers used stolen passwords on about 165 organisations\' accounts on the platform. The platform says it was not breached.'],
+               ['Our accounts', 'contractor.patel signs in without multi-factor. Two service accounts can sign in from any address, with credentials older than 90 days.'],
+               ['Exposed credential', 'svc-etl-nightly\'s credential was seen in an exposure feed. Replacing it is the fastest single fix.'],
+               ['In reach', 'Customer contacts and customer records. Five access checks failed in the latest extract, of December 1.']],
+      matrix:[['Bottom line', 'The weakness that let attackers into another bank\'s data exists in three of our accounts.', 'Security firm\'s report (replayed); our platform extract of December 1', 'A likely path to customer data; no evidence of use.'],
+              ['Material risk', 'Customer records are reachable from accounts without multi-factor sign-in or address limits.', 'Platform exposure summary: 1 person without multi-factor, 2 open service accounts, 1 exposed credential', 'Fix access before anything else.'],
+              ['Thematic pattern', 'Breaches through valid logins on third-party platforms, not through the platform itself.', 'Platform statement: not breached; accounts reached with stolen credentials', 'Check every third-party platform for the same three settings.'],
+              ['Required action', 'Can we close these gaps this week, and replace the exposed credential today?', 'Problem record proposed by the swarm', 'One question for the reader\'s team.']],
+      evidence:[['Accounts on the platform reached with stolen passwords', 'Security firm\'s report, June 2024 (replayed)', 'reported'], ['The platform itself was not breached', 'Platform statement (replayed)', 'reported'],
+                ['Three of our accounts have the same gaps', 'Our security data, extract of December 1; checked by the critic', 'confirmed'], ['svc-etl-nightly in an exposure feed', 'Exposure feed match in our security data', 'confirmed']],
+      unknown:['Whether anyone else used these three accounts', 'The settings of the Google Cloud data store: no extract yet'],
+    },
+  },
+  code: {
+    owner:'Dana Whitfield', tab:'Code repos', who:'IT risk analyst',
+    title:'Who watches the open-source code we depend on?',
+    lede:'Dana Whitfield builds a team that wakes when Code risk finds a serious threat in the repositories the bank runs, challenges each finding, drafts the fix and writes the executive brief.',
+    admin:[
+      ['coderisk', [['Repositories', 'added by Dana\'s repo-watching agent: OWASP NodeGoat, pygoat'], ['Advisories', 'OSV, CISA exploited list, EPSS: read live'], ['Access', 'read-only clones; nothing runs, nothing is pushed']]],
+      ['people', [['Dana Whitfield', 'may create agents'], ['Jon Park', 'approves fixes and executive briefs']]],
+      ['approve', [['A write to another system', '1 approval, from Jon Park'], ['A brief to executives', '1 approval, from Jon Park']]],
+      ['target', [['Service desk', 'change requests'], ['Executive distribution', 'the CIO and CISO brief list']]],
+    ],
+    template:'Code risk: threat news to code changes',
+    team:[['watcher', 'Code risk watcher', 'When Code risk finds new critical threats, check each serious one and hand the investigator what is affected.'],
+          ['investigator', 'Code risk investigator', 'Find every piece of our software it affects: the version, whether our code uses the package, the fixed version, whether it is exploited.'],
+          ['critic', 'Code risk critic', 'Check each claim again with Code risk before anything is drafted.'],
+          ['actor', 'Code risk actor', 'Draft the upgrades, propose the change request, and draft the executive brief.']],
+    trigger:'When Code risk finds new critical threats',
+    extra:'Dana\'s first agent, <b>Open-source repo watch</b>, adds the repositories the bank depends on to <b>Code risk</b> each morning.',
+    event:['Code risk', 'New critical threats in pygoat', 'Dana\'s repo watcher put NodeGoat and pygoat under watch. The scan of pygoat matched its packages to live advisories and found new critical threats. Nobody started what follows.'],
+    play:[
+      ['watcher', 'Code risk watcher', 'Found', '7 critical vulnerabilities in packages pygoat uses: CVE-2020-1747 in PyYAML 5.1 (fixed in 5.3.1), CVE-2022-22817 in Pillow 8.0.0 (fixed in 9.0.1), and 5 more in Pillow, fixed in 13.0.0.'],
+      ['investigator', 'Code risk investigator', 'Checked', 'pygoat is tier 2 and internet-facing. For each threat: our code uses the package, a fixed version exists, none is known to be exploited, and no fix is planned yet.'],
+      ['critic', 'Code risk critic', 'Challenged', 'Ran the checks again on every claim instead of taking the investigator\'s word. All 7 hold.', [['supported', 'PyYAML 5.1 is used and affected by CVE-2020-1747'], ['supported', 'Pillow 8.0.0 and 12.1.0 are used; fixed in 13.0.0'], ['supported', 'none of the 7 is known to be exploited']]],
+      ['actor', 'Code risk actor', 'Drafted', 'Upgrade PyYAML 5.1 to 5.4 and Pillow 8.0.0 to 13.0.0, drafted in Code risk. Change request proposed, and the executive brief drafted.'],
+      ['check', 'Thinking Sense', 'Caught', 'The actor\'s first answer named "5.1 to 5.3.1", but the change it had drafted was "5.1 to 5.4". Not accepted: it had to restate the answer to match what its tools returned.'],
+      ['check', 'Code risk', 'Flagged', 'The same Pillow 8.0.0 is also affected by CVE-2023-4863 (libwebp), which is on CISA\'s list of exploited vulnerabilities. The drafted Pillow upgrade fixes it too, so it goes first.'],
+    ],
+    asks:[
+      ['Are we exposed to CVE-2020-1747?', 'Yes: pygoat uses PyYAML 5.1, which is affected.', ['Software', 'Package', 'Fixed in', 'Exploited', 'Status'], [['pygoat (tier 2, internet-facing)', 'PyYAML 5.1', '5.3.1', 'not known', 'upgrade to 5.4 drafted']]],
+      ['What should we patch this week?', 'Pillow first: one of its flaws is exploited in the wild.', ['Software', 'Upgrade', 'Fixes', 'Status'], [['pygoat', 'Pillow 8.0.0 → 13.0.0', 'CVE-2023-4863 (exploited in the wild), CVE-2022-22817 and more', 'drafted'], ['pygoat', 'PyYAML 5.1 → 5.4', 'CVE-2020-1747, critical', 'drafted'], ['NodeGoat', 'underscore 1.9.1 → 1.13.8', 'CVE-2021-23358, critical', 'proposed']]],
+    ],
+    fix:['open_change_request', 'Service desk', 'Update pygoat dependencies:\nPyYAML 5.1 to 5.4 (CVE-2020-1747, critical)\nPillow 8.0.0 to 13.0.0 (CVE-2022-22817 and 5 more, critical)\nNone of these seven is known to be exploited. Upgrades drafted in Code risk.'],
+    fixDone:['sent', 'Sent to the service desk as CHG0088310', 'The request came only from Code risk\'s own lookups, so the approval sends it, once.'],
+    brief:{
+      title:'Code risk: critical flaws in open-source code we run', date:'The week to December 14, 2026',
+      summary:'Two open-source projects we run carry critical flaws in packages our code uses. In pygoat, an internet-facing service, seven critical advisories affect two packages, PyYAML and Pillow, and fixes exist for all of them. The same Pillow version is also hit by a flaw that is already being exploited elsewhere, so that upgrade should not wait for the monthly release. The team has drafted both upgrades and a change request. NodeGoat needs an upgrade of underscore for a critical code-execution flaw.',
+      question:'Can the Pillow upgrade ship this week and the others in this month\'s release?',
+      bullets:[['pygoat', 'Seven critical advisories in PyYAML 5.1 and Pillow 8.0.0 and 12.1.0. Upgrades to PyYAML 5.4 and Pillow 13.0.0 are drafted.'],
+               ['NodeGoat', 'underscore 1.9.1 has a critical code-execution flaw, CVE-2021-23358. An upgrade to 1.13.8 is proposed.'],
+               ['Checked twice', 'A critic re-ran every check before anything was drafted. The product rejected one answer that named a version the tools had not drafted.'],
+               ['Exploited', 'CVE-2023-4863 in the same Pillow version is on CISA\'s exploited list. The drafted Pillow upgrade fixes it.']],
+      matrix:[['Bottom line', 'Critical flaws in code we run, all fixable; one Pillow flaw is exploited in the wild.', 'Code risk scan of pygoat; OSV advisories; CISA exploited list; EPSS', 'Ship the Pillow upgrade this week; the rest on the release train.'],
+              ['Material risk', 'pygoat is internet-facing, and our code uses both affected packages.', 'Code risk: package used; tier 2; internet-facing', 'Comes before internal services.'],
+              ['Thematic pattern', 'Every fix is an upgrade of a package pinned to an old version.', 'Drafted upgrades: PyYAML 5.1 to 5.4, Pillow 8.0.0 to 13.0.0, underscore 1.9.1 to 1.13.8', 'Ask how often pinned packages are reviewed.'],
+              ['Required action', 'Can the Pillow upgrade ship this week and the others this month?', 'Change request proposed by the swarm', 'One question for the reader\'s team.']],
+      evidence:[['CVE-2020-1747 affects PyYAML 5.1; fixed in 5.3.1', 'OSV advisory, read live', 'confirmed'], ['CVE-2022-22817 and 5 more critical flaws affect Pillow; fixed by 13.0.0', 'OSV advisories, read live', 'confirmed'],
+                ['CVE-2023-4863 affects the same Pillow version and is exploited in the wild', 'CISA Known Exploited Vulnerabilities catalog, via Code risk', 'confirmed'], ['Our code uses both packages', 'Code risk usage scan of pygoat', 'confirmed']],
+      unknown:['Whether the upgrades break the build: builds are off on this server', 'Whether other internal services pin the same packages'],
+    },
+  },
+  vendor: {
+    owner:'Ravi Menon', tab:'Vendor risk', who:'Third-party risk manager',
+    title:'Our vendor\'s supplier went down. Which of our services does it reach?',
+    lede:'Ravi Menon builds a team that reads IT status pages and outage news, follows a name through the vendor register to the bank\'s own services, challenges the findings and writes the executive brief.',
+    admin:[
+      ['vendorrisk', [['Vendor register', 'kept by Ravi Menon: PayLink Processing, Ledgerly, StaffDesk'], ['Fourth parties', 'Nimbus Cloud hosts PayLink Processing and Ledgerly']]],
+      ['data', [['company', 'business services, applications and our own incidents, read-only']]],
+      ['feed', [['IT status and outage news', 'vendor status pages and outage news, checked every 5 minutes']]],
+      ['people', [['Ravi Menon', 'may create agents, keeps the vendor register'], ['Jon Park', 'approves fixes and executive briefs']]],
+      ['approve', [['A write to another system', '1 approval, from Jon Park'], ['A brief to executives', '1 approval, from Jon Park']]],
+      ['target', [['Service desk', 'problem records'], ['Executive distribution', 'the CRO and COO brief list']]],
+    ],
+    template:'IT risk: outages to problem records',
+    team:[['watcher', 'IT risk watcher', 'Watch IT status pages and outage news for an outage at a vendor or at a supplier our vendors depend on.'],
+          ['investigator', 'IT risk investigator', 'Follow the name through the vendor register to our vendors, the business services they support, their tiers and recent incidents.'],
+          ['critic', 'IT risk critic', 'Check the claims against our own data before anything is proposed.'],
+          ['actor', 'IT risk actor', 'Propose the problem record, and draft the executive brief.']],
+    trigger:'When IT status and outage news has new items (every 5 minutes)',
+    extra:'Ravi keeps the <b>vendor register</b> in <b>Vendor risk</b>: PayLink Processing (tier 1, card payments) and Ledgerly (tier 2) both run on Nimbus Cloud, which is not our vendor.',
+    event:['IT status and outage news', 'Nimbus Cloud outage takes down its Frankfurt region', 'Nimbus Cloud said a power fault left compute and storage unavailable for about five hours overnight. (A staged item; the vendors are fictional.)'],
+    play:[
+      ['watcher', 'IT risk watcher', 'Found', 'Nimbus Cloud, a supplier of Ledgerly and PayLink Processing, had a power fault in its Frankfurt region: compute and storage unavailable for about five hours.'],
+      ['investigator', 'IT risk investigator', 'Traced', 'Nimbus Cloud is not our vendor, but Ledgerly and PayLink Processing depend on it. Services reached: Card Payments and General Ledger. It also said: no incidents on those services in the last 90 days.'],
+      ['critic', 'IT risk critic', 'Contradicted', 'Read the services\' incidents itself. The investigator was wrong about the history: both services had incidents within 90 days.', [['contradicted', '"no incidents in the last 90 days"'], ['supported', 'Card Payments, tier 1: card authorisation timeouts, November 24 (P2)'], ['supported', 'General Ledger, tier 2: month-end batch slow, October 30 (P3)']]],
+      ['actor', 'IT risk actor', 'Proposed', 'Problem record proposed: the outage may reach Card Payments (tier 1) and General Ledger (tier 2) through PayLink Processing and Ledgerly. Executive brief drafted.'],
+    ],
+    asks:[
+      ['Which of our services depend on Nimbus Cloud?', 'Two, through two of our vendors. One is tier 1.', ['Service', 'Tier', 'Through vendor', 'Application'], [['Card Payments', '1', 'PayLink Processing', 'Card Switch'], ['General Ledger', '2', 'Ledgerly', 'Ledger Core']]],
+      ['Which suppliers sit behind several of our vendors?', 'One: Nimbus Cloud hosts two of our vendors.', ['Supplier', 'Our vendors on it', 'For critical functions', 'Tier-1 services reached'], [['Nimbus Cloud', '2', '1', '1']]],
+    ],
+    fix:['open_problem_record', 'Service desk', 'Nimbus Cloud Frankfurt region outage may reach Card Payments (tier 1) and General Ledger (tier 2) through PayLink Processing and Ledgerly.\nOur own recent incidents, as context: Card Payments, November 24; General Ledger, October 30.'],
+    fixDone:['person', 'Recorded; a person opens the record', 'The run read an outside news item, so the agent does not send the write itself, even after approval.'],
+    brief:{
+      title:'Third-party risk: a supplier outage behind two of our vendors', date:'December 14, 2026',
+      summary:'A power fault took down Nimbus Cloud\'s Frankfurt region for about five hours overnight. Nimbus Cloud is not our vendor, but two of our vendors run on it: PayLink Processing, which runs card payments, a tier-1 service, and Ledgerly, which runs the general ledger. Only our vendor register links Nimbus Cloud to card payments. Both services already had incidents of their own in the last 90 days. One supplier behind two vendors is a concentration we had not named.',
+      question:'Which other suppliers sit behind more than one of our critical vendors, and do our recovery plans assume they fail together?',
+      bullets:[['Reach', 'Card Payments (tier 1) through PayLink Processing, and General Ledger (tier 2) through Ledgerly.'],
+               ['Our own history', 'Card authorisation timeouts on November 24, and a slow month-end batch on October 30. Both are ours, not the supplier\'s.'],
+               ['Challenged', 'The investigator first said there were no recent incidents. The critic checked our data and corrected it before anything was proposed.'],
+               ['Not yet known', 'Whether our customers saw failed card payments during the outage. The supplier\'s full report is due.']],
+      matrix:[['Bottom line', 'A supplier we do not contract with sits behind card payments.', 'Nimbus Cloud status page; our vendor register', 'Our exposure runs through our vendors\' suppliers.'],
+              ['Material risk', 'Card payments, a tier-1 service, depended on one cloud region during the outage.', 'Vendor register: PayLink Processing hosted by Nimbus Cloud, Frankfurt', 'Ask PayLink for its failover evidence.'],
+              ['Thematic pattern', 'One supplier behind two vendors: a concentration we had not named.', 'Vendor risk suppliers view: Nimbus Cloud, 2 vendors, 1 critical', 'Map fourth parties for every tier-1 vendor.'],
+              ['Required action', 'Which other suppliers sit behind more than one critical vendor?', 'Problem record proposed by the swarm', 'One question for the reader\'s team.']],
+      evidence:[['Frankfurt region unavailable for about five hours', 'Nimbus Cloud status page (staged item)', 'reported'], ['PayLink Processing and Ledgerly run on Nimbus Cloud', 'Our vendor register', 'confirmed'],
+                ['Card Payments incident on November 24; General Ledger on October 30', 'Our incident data; checked by the critic', 'confirmed']],
+      unknown:['Whether our customers saw failed card payments', 'The supplier\'s root cause and its full report'],
+    },
+  },
+};
+const SWX_ORDER = ['news', 'code', 'vendor'];
+const SWX_ROLE = { watcher:'Watcher', investigator:'Investigator', critic:'Critic', actor:'Actor', check:'Product check' };
+const SWX_TEMPLATES = ['IT risk: outages to problem records', 'Code risk: threat news to code changes', 'Cyber: breach news to our exposure', 'Executive risk brief: incidents to a weekly brief'];
+let SWS = { story:'news', stage:{}, shown:{}, asked:{}, decided:{}, playing:false, fresh:false, crTab:'week', vrTab:'vendors' };
+SWX_ORDER.forEach(k => { SWS.stage[k] = 0; SWS.shown[k] = 0; SWS.asked[k] = null; SWS.decided[k] = null; });
+// stage: 0 not made · 1 drafts · 2 shadow · 3 live
+function swxEsc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function swxStoryOf(name){ return SWX_ORDER.find(k => SWX[k].owner === name); }
+function swxLive(){ return '<span class="cpill good">Follows a live run on local models, 14 Dec 2026</span>'; }
+
+/* ---- Administrator: Ship › Agent swarms, set up once for all three ---- */
+const SWX_SETUP = [
+  { id:'sources', title:'Connect the data sources', what:'Read-only connections. Agents query them with each person\'s own access, never more.', action:'Test and connect',
+    form:[['Risk register', 'PostgreSQL · risk-db.meridian.internal / risk · user ts_reader (read-only)'], ['Security platform data', 'PostgreSQL · secdata.meridian.internal / security · user ts_reader (read-only)'], ['Services and incidents', 'PostgreSQL · itsm-replica.meridian.internal / ops · user ts_reader (read-only)']],
+    result:[['Risk register', 'connected · 9 tables: risk_register, business_services, applications, incidents, controls, key_risk_indicators, …'], ['Security platform data', 'connected · 9 tables: data_platforms, platform_accounts, credential_exposures, access_checks, platform_exposure_summary, …'], ['Services and incidents', 'connected · business_services, applications, incidents, vendor_service_incidents']],
+    usedBy:'Alex and Ravi' },
+  { id:'repos', title:'Add the code repositories to Code risk', what:'Code risk clones each one read-only and matches every package to live advisories. Nothing in the code runs and nothing is pushed.', action:'Add and scan',
+    form:[['Repositories', 'https://github.com/OWASP/NodeGoat · https://github.com/adeyosemanputra/pygoat'], ['Tier', '2'], ['Internet-facing', 'yes']],
+    result:[['NodeGoat', 'scanned · 1,091 packages in 1 manifest · 219 threats'], ['pygoat', 'scanned · 65 packages in 24 manifests · 233 threats'], ['Across both', '327 threats affect our software · 1 exploited in the wild · advisories from OSV, CISA and EPSS, read live']],
+    usedBy:'Dana' },
+  { id:'vendors', title:'Import the vendor register into Vendor risk', what:'Each vendor, its tier, the services it supports, and its own suppliers (fourth parties).', action:'Import',
+    form:[['From', 'Services and incidents › applications.vendor, and the third-party team\'s register'], ['Fourth parties', 'named in each vendor\'s SOC 2 report, or added by hand']],
+    result:[['PayLink Processing', 'tier 1 · payment processing · critical function · supports Card Payments'], ['Ledgerly', 'tier 2 · finance software · supports General Ledger'], ['StaffDesk', 'tier 3 · HR software · supports HR Portal'], ['Nimbus Cloud', 'fourth party · hosts PayLink Processing and Ledgerly · flagged: behind a critical vendor']],
+    usedBy:'Ravi' },
+  { id:'feeds', title:'Allow the news feeds', what:'The only addresses agents may read. An agent cannot be talked into reading another.', action:'Allow',
+    form:[['Banking and cyber news', 'security press and regulator alerts'], ['IT status and outage news', 'status pages of our vendors and their suppliers']],
+    result:[['Banking and cyber news', 'allowed · checked every 5 minutes'], ['IT status and outage news', 'allowed · checked every 5 minutes']],
+    usedBy:'Alex and Ravi' },
+  { id:'people', title:'Give each person a role', what:'Who may create agents, and who may approve what they propose.', action:'Save roles',
+    form:[['Alex Kim', 'cyber risk manager'], ['Dana Whitfield', 'IT risk analyst'], ['Ravi Menon', 'third-party risk manager'], ['Jon Park', 'head of operational risk']],
+    result:[['Alex Kim', 'may create agents (up to 5)'], ['Dana Whitfield', 'may create agents (up to 5)'], ['Ravi Menon', 'may create agents (up to 5)'], ['Jon Park', 'may approve; creates no agents']],
+    usedBy:'everyone' },
+  { id:'approve', title:'Decide who approves', what:'Nothing an agent proposes runs, and no brief reaches executives, without a named approver.', action:'Save rules',
+    form:[['A write to another system', 'approvers'], ['A brief to executives', 'approvers']],
+    result:[['A write to another system', '1 approval, from Jon Park · the agents\' owner may not approve'], ['A brief to executives', '1 approval, from Jon Park']],
+    usedBy:'everyone' },
+  { id:'targets', title:'Name the systems agents may write to', what:'Agents can write nowhere else, and only after an approval.', action:'Save',
+    form:[['ServiceNow', 'problem records'], ['Service desk', 'change requests'], ['Executive brief list', 'the CRO, CISO, CIO and COO']],
+    result:[['ServiceNow', 'problem records · Alex\'s and Ravi\'s agents'], ['Service desk', 'change requests · Dana\'s agents'], ['Executive brief list', 'briefs to the CRO, CISO, CIO and COO · all three swarms']],
+    usedBy:'everyone' },
+];
+SWS.setup = new Set();
+function swxAdminDone(){ return SWS.setup.size === SWX_SETUP.length; }
+function swxStart(k){ if(k) SWS.story = k; SWS.newsOn = true; setMode('admin'); showView('swarmadmin'); }
+function renderSwarmAdmin(){
+  const done = SWS.setup;
+  const steps = SWX_SETUP.map((st, i) => { const ok = done.has(st.id);
+    return `<div class="sw-astep ${ok ? 'done' : ''}"><div class="sw-num">${ok ? '✓' : i + 1}</div><div class="grow"><b>${st.title}</b> <span class="cpill">for ${st.usedBy}</span><div class="sub">${st.what}</div>
+      ${ok ? `<table class="sw-mini">${st.result.map(r => `<tr><td>${swxEsc(r[0])}</td><td>${swxEsc(r[1])}</td></tr>`).join('')}</table>`
+           : `<div class="sw-form">${st.form.map(f => `<label><span>${swxEsc(f[0])}</span><input type="text" value="${swxEsc(f[1])}" readonly></label>`).join('')}</div>`}</div>
+      ${ok ? '<span class="cpill good">Done</span>' : `<button type="button" class="btn primary" onclick="SWS.setup.add('${st.id}');renderSwarmAdmin()">${st.action}</button>`}</div>`; }).join('');
+  document.getElementById('swarmAdminBody').innerHTML = swxGuide(0) + `
+    <div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="card-title">Set up once: Meridian Bank's risk swarms</div>${swxLive()}</div>
+      <p class="pagesub" style="margin:6px 0 14px">Before any business user builds a team of agents: connect the data, add the code and the vendors, allow the news feeds, and decide who may do what, who approves, and where agents may write.</p>
+      <div class="sw-asteps">${steps}</div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">${swxAdminDone()
+        ? `<button type="button" class="btn primary" onclick="swxGo(1)">Hand over to the business users: Alex Kim first ›</button>`
+        : `<button type="button" class="btn" onclick="SWX_SETUP.forEach(x=>SWS.setup.add(x.id));renderSwarmAdmin()">Do all ${SWX_SETUP.length - done.size} remaining</button>`}</div></div>`;
+}
+/* the demo guide: admin, three business users, the approver */
+const SWX_ACTS = [['Administrator', 'sets it up once'], ['Alex Kim', 'news exposure'], ['Dana Whitfield', 'code repos'], ['Ravi Menon', 'vendor risk'], ['Jon Park', 'approves, briefs go out']];
+function swxAct(){ if(mode === 'admin') return 0; const n = curName(); if(n === SWX_APPROVER) return 4; const k = swxStoryOf(n); return k ? SWX_ORDER.indexOf(k) + 1 : -1; }
+function swxGo(i){
+  if(i === 0) return swxStart();
+  if(mode !== 'biz') setMode('biz');
+  ABBA.open = null; ABBA.openCase = null; SWS.newsOn = true;
+  if(i === 4){ abbaSetWho(SWX_APPROVER); showView('waiting'); return; }
+  abbaSetWho(SWX[SWX_ORDER[i - 1]].owner); showView('myagents');
+}
+function swxGuide(cur){
+  const nxt = cur + 1 < SWX_ACTS.length ? `<button type="button" class="btn primary small" onclick="swxGo(${cur + 1})">Next: ${SWX_ACTS[cur + 1][0]} ›</button>` : '';
+  return `<div class="sw-guide" role="navigation" aria-label="Demo: the swarm story"><span class="lbl">The demo</span>${SWX_ACTS.map(([n, w], i) => `<button type="button" class="${i === cur ? 'on' : ''}" onclick="swxGo(${i})"><b>${i + 1}. ${n}</b><span>${w}</span></button>`).join('<span class="sep">›</span>')}${nxt}</div>`;
+}
+
+/* ---- Ask app › Agents: the owner builds the swarm and sees it work ---- */
+function swxMyAgentsHtml(k){
+  const st = SWX[k], stage = SWS.stage[k], me = st.owner;
+  let h = '';
+  if(!swxAdminDone()) h += `<div class="abba-banner warn" style="margin:0 0 14px">The administrator sets this up first: data sources, code repositories, the vendor register, news feeds, roles, approvers and write targets. <button type="button" class="linkbtn" onclick="swxStart()">Open the set-up ›</button> <button type="button" class="linkbtn" onclick="SWX_SETUP.forEach(x=>SWS.setup.add(x.id));renderMyAgents()">or show it already set up</button></div>`;
+  h += `<div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="card-title">${st.title}</div>${swxLive()}</div><p class="pagesub" style="margin:6px 0 0">${st.lede}</p>${st.extra ? `<p class="sw-extra">${st.extra}</p>` : ''}</div>`;
+  h += `<div class="card"><div class="sw-step-h">1. ${stage ? 'Your swarm' : 'Make a swarm'}</div>`;
+  if(!stage){
+    h += `<p class="pagesub" style="margin:0 0 10px">A swarm is a team of agents with roles. Start from a template: it makes four agents as drafts, owned by you, each handing work only to the next.</p>
+      <div class="sw-templates">${SWX_TEMPLATES.map(t => { const pick = t === st.template; return `<div class="sw-tcard${pick ? ' pick' : ''}"><b>${t}</b><div class="sub">Watcher → investigator → critic → actor</div>
+        <button type="button" class="btn ${pick ? 'primary' : ''}" ${pick && swxAdminDone() ? `onclick="swxMake('${k}')"` : 'disabled'}>Use this template</button></div>`; }).join('')}</div>`;
+  } else {
+    h += `<div class="sw-chain">${st.team.map((t, i) => `${i ? '<span class="sw-arrow">→</span>' : ''}<div class="sw-member"><small>${SWX_ROLE[t[0]]}</small><b>${t[1]}</b><span>${swxEsc(t[2])}</span></div>`).join('')}</div>
+      <dl class="sw-trig"><dt>Wakes the watcher</dt><dd>${st.trigger}</dd><dt>Status</dt><dd>${{ 1:'<span class="cpill purple">Draft</span> nothing runs yet', 2:'<span class="cpill warn">Shadow</span> runs for real, writes nothing', 3:'<span class="cpill good">Live</span> works on its own, around the clock' }[stage]}</dd></dl>
+      ${stage < 3 ? `<button type="button" class="btn primary" onclick="swxStage('${k}')">${stage === 1 ? 'Give the watcher its trigger and start in shadow' : 'Go live'}</button>` : ''}`;
+  }
+  h += `</div>`;
+  if(stage < 3) return h;
+  const shown = SWS.shown[k];
+  h += `<div class="card"><div class="sw-step-h">2. What happened while nobody was watching</div>
+    <div class="sw-event"><span class="cpill">${st.event[0]}</span><b>${st.event[1]}</b><div class="sub">${st.event[2]}</div></div>
+    <div class="sw-feed">${st.play.slice(0, shown).map((p, i) => swxPlayHtml(p, i === shown - 1 && SWS.fresh)).join('')}</div>
+    ${shown < st.play.length ? `<button type="button" class="btn primary" onclick="swxPlay('${k}')" ${SWS.playing ? 'disabled' : ''}>${shown ? 'Next ›' : '▶ Show what the team did'}</button>` : ''}</div>`;
+  if(shown < st.play.length) return h;
+  h += `<div class="card"><div class="sw-step-h">3. The executive brief it drafted</div>${swxBriefHtml(k, SWS.decided[k] === 'ok')}</div>`;
+  const a = SWS.asked[k];
+  h += `<div class="card"><div class="sw-step-h">4. Ask about it</div><div class="sw-chips">${st.asks.map((q, i) => `<button type="button" class="sw-chip ${a === i ? 'on' : ''}" onclick="swxAsk('${k}',${i})">${swxEsc(q[0])}</button>`).join('')}</div>
+    ${a === null ? '<div class="sub" style="margin-top:8px">Ask in plain words. The answer comes from the bank\'s own data, with your access.</div>' : swxAnswerHtml(st.asks[a], me)}</div>`;
+  const d = SWS.decided[k];
+  h += `<div class="card"><div class="sw-step-h">5. Waiting for approval</div><div class="sw-prop"><div><b>The fix</b> · ${st.fix[0]} on ${st.fix[1]}<br><b>The brief</b> · to the executive distribution list
+    <div class="sub">${d === 'ok' ? `Approved by ${SWX_APPROVER}. ${st.fixDone[1]}; the brief was sent.` : d === 'back' ? `Sent back by ${SWX_APPROVER}.` : `Waiting for ${SWX_APPROVER}. You own the agents, so you cannot approve their proposals.`}</div></div>
+    ${d ? '' : `<button type="button" class="btn" onclick="swxGo(4)">View as ${SWX_APPROVER} in Waiting for me</button>`}</div>
+    ${SWX_ORDER.indexOf(k) < 2 ? `<div style="margin-top:12px"><button type="button" class="btn primary" onclick="swxGo(${SWX_ORDER.indexOf(k) + 2})">Next: ${SWX[SWX_ORDER[SWX_ORDER.indexOf(k) + 1]].owner}, ${SWX[SWX_ORDER[SWX_ORDER.indexOf(k) + 1]].tab.toLowerCase()} ›</button></div>` : `<div style="margin-top:12px"><button type="button" class="btn primary" onclick="swxGo(4)">Next: ${SWX_APPROVER} approves all three ›</button></div>`}</div>`;
+  return h;
+}
+function swxPlayHtml(p, fresh){
+  const [role, name, verb, text, checks] = p;
+  return `<div class="sw-item ${role}${fresh ? ' fresh' : ''}"><div class="sw-badge">${SWX_ROLE[role]}</div><div class="grow"><div><b>${name}</b> <span class="sw-verb">${verb}</span></div><div class="sw-text">${swxEsc(text)}</div>
+    ${checks ? `<div class="sw-checks">${checks.map(c => `<div><span class="sw-v ${c[0].replace(/ /g, '-')}">${c[0]}</span>${swxEsc(c[1])}</div>`).join('')}</div>` : ''}</div></div>`;
+}
+function swxBriefHtml(k, approved){
+  const b = SWX[k].brief, words = b.summary.split(/\s+/).length;
+  return `<div class="sw-brief"><div class="sw-bmeta">${approved ? `Sent to the executive distribution list · approved by ${SWX_APPROVER}` : 'Draft, awaiting approval'} · written to the brief charter · summary ${words} words of 120</div>
+    <h3>${swxEsc(b.title)}</h3><div class="sw-bdate">${swxEsc(b.date)}</div>
+    <p><b>All,</b><br>${swxEsc(b.summary)}</p><div class="sw-q"><span>One question for your team</span>${swxEsc(b.question)}</div>
+    <ul class="sw-bullets">${b.bullets.map(x => `<li><b>${swxEsc(x[0])}:</b> ${swxEsc(x[1])}</li>`).join('')}</ul>
+    <details class="sw-bdet"><summary>Briefing matrix</summary><div class="sw-scroll"><table class="sw-tbl"><tr><th>Section</th><th>Executive copy</th><th>Supporting intelligence</th><th>Implication or decision</th></tr>${b.matrix.map(r => `<tr>${r.map((c, i) => `<td>${i ? swxEsc(c) : `<b>${swxEsc(c)}</b>`}</td>`).join('')}</tr>`).join('')}</table></div></details>
+    <details class="sw-bdet"><summary>Evidence, and what is not yet known</summary><div class="sw-scroll"><table class="sw-tbl"><tr><th>Claim</th><th>Source</th><th>Corroboration</th></tr>${b.evidence.map(r => `<tr><td>${swxEsc(r[0])}</td><td>${swxEsc(r[1])}</td><td><span class="cpill ${r[2] === 'confirmed' ? 'good' : 'warn'}">${r[2]}</span></td></tr>`).join('')}</table></div>
+      <div class="sub" style="margin-top:8px"><b>Not yet known:</b> ${b.unknown.map(swxEsc).join('; ')}.</div></details></div>`;
+}
+function swxMake(k){ SWS.stage[k] = 1; renderMyAgents(); toast('Four draft agents and their swarm, owned by you. Nothing runs yet.'); }
+function swxStage(k){ SWS.stage[k] = Math.min(3, SWS.stage[k] + 1); renderMyAgents(); toast(SWS.stage[k] === 3 ? 'Live: the team now works on its own, around the clock.' : 'In shadow: it runs for real and writes nothing.'); }
+function swxPlay(k){
+  if(SWS.playing) return; SWS.playing = true; renderMyAgents();
+  setTimeout(() => { SWS.shown[k] = Math.min(SWS.shown[k] + 1, SWX[k].play.length); SWS.playing = false; SWS.fresh = true; if(currentView === 'myagents') renderMyAgents(); SWS.fresh = false; renderWaitingBadge();
+    const f = document.querySelector('.sw-feed .sw-item:last-child'); if(f) f.scrollIntoView({ block:'nearest', behavior:'smooth' }); }, 650);
+}
+function swxAsk(k, i){ SWS.asked[k] = 'loading'; renderMyAgents(); setTimeout(() => { SWS.asked[k] = i; if(currentView === 'myagents') renderMyAgents(); }, 700); }
+function swxAnswerHtml(q, me){
+  if(q === undefined) return `<div class="sw-answer"><div class="sub">Reading the data…</div></div>`;
+  const [, head, cols, rows] = q;
+  return `<div class="sw-answer"><div class="sw-ah">${swxEsc(head)}</div><div class="sw-scroll"><table class="sw-tbl"><tr>${cols.map(c => `<th>${swxEsc(c)}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${swxEsc(c)}</td>`).join('')}</tr>`).join('')}</table></div>
+    <div class="sub" style="margin-top:6px">Answered from the bank's data with ${swxEsc(me)}'s access · checks passed</div></div>`;
+}
+const swxOrigRenderMyAgents = renderMyAgents;
+renderMyAgents = function(){
+  const k = swxStoryOf(curName());
+  if(!k || (k === 'news' && !SWS.newsOn)) return swxOrigRenderMyAgents();
+  SWS.story = k;
+  document.getElementById('myAgentsBody').innerHTML = swxGuide(SWX_ORDER.indexOf(k) + 1) + abbaWhoHtml() + swxMyAgentsHtml(k);
+};
+VIEW_RENDER.myagents = () => renderMyAgents();
+
+/* ---- Waiting for me: the approver sees the fix and the brief ---- */
+function swxPending(){ return SWX_ORDER.filter(k => SWS.shown[k] >= SWX[k].play.length && !SWS.decided[k]); }
+function swxWaitingHtml(){
+  if(curName() !== SWX_APPROVER) return '';
+  const ks = SWX_ORDER.filter(k => SWS.shown[k] >= SWX[k].play.length);
+  if(!ks.length) return '';
+  return '<h3 class="abba-h">Agent swarms</h3>' + ks.map(k => { const st = SWX[k], d = SWS.decided[k];
+    return `<div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="card-title">${st.team[3][1]}: the fix and the executive brief</div>
+      <span class="cpill ${d === 'ok' ? 'good' : 'warn'}">${d === 'ok' ? 'Approved' : d === 'back' ? 'Sent back' : 'Waiting: 0 of 1 approval'}</span><span class="cpill">${st.owner}'s swarm</span></div>
+      <p class="pagesub" style="margin:6px 0 10px">Proposed on the case "${swxEsc(st.event[1])}". The approval is bound to this exact request and this exact text; any change needs approving again.</p>
+      <div class="sw-req"><div class="lbl">The fix · ${st.fix[0]} on ${st.fix[1]}</div><pre>${swxEsc(st.fix[2])}</pre></div>
+      <div class="sw-step-h" style="margin-top:12px">The brief to executives</div>${swxBriefHtml(k, d === 'ok')}
+      ${d === 'ok' ? `<div class="abba-banner ok"><b>Approved.</b> The brief went to the executive distribution list. The fix: ${st.fixDone[1]}. ${st.fixDone[2]}</div>`
+        : d === 'back' ? `<div class="abba-banner warn">Sent back to ${st.owner}'s team with your note. Nothing was sent. <button type="button" class="linkbtn" onclick="SWS.decided['${k}']=null;renderWaiting()">Undo</button></div>`
+        : `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn primary" onclick="swxDecide('${k}','ok')">Approve the fix and send the brief</button><button type="button" class="btn" onclick="swxDecide('${k}','back')">Send back</button></div>`}</div>`; }).join('');
+}
+function swxDecide(k, v){
+  SWS.decided[k] = v; const st = SWX[k];
+  if(v === 'ok') abbaRec(`${SWX_APPROVER} approved ${st.fix[0]} and the executive brief from ${st.owner}'s swarm (${st.tab})`, true);
+  renderWaiting(); renderWaitingBadge(); toast(v === 'ok' ? 'Approved: the brief was sent; ' + st.fixDone[1].charAt(0).toLowerCase() + st.fixDone[1].slice(1) + '.' : 'Sent back. Nothing was sent.');
+}
+const swxOrigRenderWaiting = renderWaiting;
+renderWaiting = function(){
+  swxOrigRenderWaiting();
+  const html = swxWaitingHtml(); if(!html) return;
+  document.getElementById('waitingList').insertAdjacentHTML('afterbegin', swxGuide(4));
+  const list = document.getElementById('waitingList'), who = list.querySelector('.abba-who');
+  if(who) who.insertAdjacentHTML('afterend', html); else list.insertAdjacentHTML('beforeend', html);
+};
+VIEW_RENDER.waiting = () => renderWaiting();
+const swxOrigBadge = renderWaitingBadge;
+renderWaitingBadge = function(){
+  swxOrigBadge();
+  if(curName() !== SWX_APPROVER) return;
+  const extra = swxPending().length, b = document.getElementById('waitingBadge');
+  if(b && extra){ const n = (b.hidden ? 0 : Number(b.textContent) || 0) + extra; b.hidden = false; b.textContent = n; }
+};
+
+/* ---- Ask app › Code risk (the product's page) ---- */
+function renderCodeRiskPage(){
+  const drafted = SWS.shown.code >= SWX.code.play.length, approved = SWS.decided.code === 'ok';
+  const tab = SWS.crTab, tabs = [['week', 'This week'], ['threats', 'Threats'], ['changes', 'Changes'], ['software', 'Software']];
+  const tile = (n, l, cls) => `<div class="abba-tile"><b class="${cls || ''}">${n}</b><span>${l}</span></div>`;
+  let body = '';
+  if(tab === 'software') body = `<div class="sw-scroll"><table class="sw-tbl"><tr><th>Software</th><th>Tier</th><th>Internet-facing</th><th>Packages</th><th>Threats</th><th>Last read</th></tr>
+    <tr><td><b>pygoat</b><div class="sub">github.com/adeyosemanputra/pygoat</div></td><td>2</td><td>yes</td><td>65 in 24 manifests</td><td>233</td><td>today</td></tr>
+    <tr><td><b>NodeGoat</b><div class="sub">github.com/OWASP/NodeGoat</div></td><td>2</td><td>yes</td><td>1,091 in 1 manifest</td><td>219</td><td>today</td></tr></table></div>
+    <div class="sub" style="margin-top:8px">Added by Dana's agent, Open-source repo watch. Read-only clones; manifests matched to OSV, CISA's exploited list and EPSS.</div>`;
+  else if(tab === 'changes') body = drafted ? `<div class="sw-scroll"><table class="sw-tbl"><tr><th>Change</th><th>Software</th><th>Fixes</th><th>Raised by</th><th>Status</th></tr>
+    <tr><td><b>Upgrade pyyaml 5.1 to 5.4</b></td><td>pygoat</td><td>CVE-2020-1747 and 2 more</td><td>Code risk actor, for Dana</td><td><span class="cpill ${approved ? 'good' : 'warn'}">${approved ? 'Change request sent' : 'Draft'}</span></td></tr>
+    <tr><td><b>Upgrade pillow 8.0.0 to 13.0.0</b></td><td>pygoat</td><td>CVE-2023-4863 (exploited), CVE-2022-22817 and more</td><td>Code risk actor, for Dana</td><td><span class="cpill ${approved ? 'good' : 'warn'}">${approved ? 'Change request sent' : 'Draft'}</span></td></tr></table></div>
+    <div class="sub" style="margin-top:8px">Each draft holds the manifest edit and the pull request, drafted in full. Code risk does not push code.</div>` : '<div class="empty">No changes drafted yet. Dana\'s swarm drafts them when it finds a serious threat.</div>';
+  else if(tab === 'threats') body = `<div class="sw-scroll"><table class="sw-tbl"><tr><th>Threat</th><th>Severity</th><th>Exploited</th><th>Affects</th><th>Fixed in</th></tr>
+    <tr><td>CVE-2023-4863 · Pillow (libwebp)</td><td>exploited</td><td><span class="cpill bad">in the wild</span></td><td>pygoat</td><td>Pillow 13.0.0</td></tr>
+    <tr><td>CVE-2021-23358 · underscore</td><td>critical</td><td>not known</td><td>NodeGoat</td><td>1.12.1</td></tr>
+    <tr><td>CVE-2020-1747 · PyYAML</td><td>critical</td><td>not known</td><td>pygoat</td><td>5.3.1</td></tr>
+    <tr><td>CVE-2022-22817 · Pillow</td><td>critical</td><td>not known</td><td>pygoat</td><td>9.0.1</td></tr>
+    <tr><td>CVE-2021-44906 · minimist</td><td>critical</td><td>not known</td><td>NodeGoat</td><td>1.2.6</td></tr></table></div>`;
+  else body = `<div class="sw-chips"><button type="button" class="sw-chip" onclick="toast('Ask: are we exposed to CVE-2021-23358? Yes: NodeGoat uses underscore 1.9.1; an upgrade is proposed.')">Are we exposed to CVE-2021-23358?</button><button type="button" class="sw-chip" onclick="toast('Ask: what should we patch this week? Pillow in pygoat first: one of its flaws is exploited in the wild. Then PyYAML, then NodeGoat\\'s underscore.')">What should we patch this week?</button></div>
+    <div class="sub" style="margin-top:10px">${drafted ? 'Dana\'s swarm drafted 2 changes this week. ' : ''}Agents that watch for new threats are made on the Agents page.</div>`;
+  document.getElementById('codeRiskBody').innerHTML = `<div class="abba-tiles sw-tiles4" style="margin-bottom:14px">${tile(327, 'threats affect our software')}${tile(1, 'is exploited in the wild', 'sw-red')}${tile(drafted ? 2 : 0, 'changes planned this week')}${tile(0, 'wait for your approval')}</div>
+    <div class="sw-ptabs" role="tablist">${tabs.map(([id, l]) => `<button type="button" role="tab" aria-selected="${tab === id}" onclick="SWS.crTab='${id}';renderCodeRiskPage()">${l}</button>`).join('')}</div><div class="card">${body}</div>`;
+}
+/* ---- Ask app › Vendor risk (the product's page) ---- */
+function renderVendorRiskPage(){
+  const tab = SWS.vrTab, tabs = [['overview', 'Overview'], ['vendors', 'Vendors (3)'], ['findings', 'Findings'], ['remediation', 'Remediation'], ['questionnaires', 'Questionnaires'], ['suppliers', 'Suppliers']];
+  let body = '';
+  if(tab === 'vendors') body = `<div class="sw-scroll"><table class="sw-tbl"><tr><th>Vendor</th><th>Tier</th><th>Supports</th><th>Open findings</th><th>Assurance</th><th>Next review</th></tr>
+    <tr><td><b>PayLink Processing</b><div class="sub">Payment processing · <span class="cpill warn">Critical function</span></div></td><td>1</td><td>Card Payments</td><td>None open</td><td>SOC 2 report requested</td><td>Dec 14, 2027</td></tr>
+    <tr><td><b>Ledgerly</b><div class="sub">Finance software</div></td><td>2</td><td>General Ledger</td><td>None open</td><td>SOC 2 report requested</td><td>Dec 14, 2027</td></tr>
+    <tr><td><b>StaffDesk</b><div class="sub">HR software</div></td><td>3</td><td>HR Portal</td><td>None open</td><td>None current</td><td>Dec 13, 2028</td></tr></table></div>`;
+  else if(tab === 'suppliers') body = `<p class="sub" style="margin:0 0 8px">Suppliers our vendors name, followed down the chain. Flagged when 2 or more vendors we rely on for critical functions, or 3 or more tier-1 services, depend on one.</p>
+    <div class="sw-scroll"><table class="sw-tbl"><tr><th>Supplier</th><th>Our vendors using it</th><th>For critical functions</th><th>Tier-1 services reached</th><th>Note</th></tr>
+    <tr><td><b>Nimbus Cloud</b></td><td>2 (PayLink Processing, Ledgerly)</td><td>1</td><td>1 (Card Payments)</td><td>hosting, Frankfurt region · not our vendor</td></tr></table></div>`;
+  else if(tab === 'overview') body = `<div class="abba-tiles sw-tiles4"><div class="abba-tile"><b>3</b><span>vendors in use</span></div><div class="abba-tile"><b>1</b><span>tier 1, most critical</span></div><div class="abba-tile"><b>1</b><span>supplier behind 2 vendors</span></div><div class="abba-tile"><b>${SWS.decided.vendor === 'ok' ? 1 : 0}</b><span>problem records this week</span></div></div>`;
+  else body = '<div class="empty">Not part of this demo. In the product: SOC 2 findings, remediation with waivers, and questionnaires in the bank\'s own wording.</div>';
+  document.getElementById('vendorRiskBody').innerHTML = `<div class="sw-ptabs" role="tablist">${tabs.map(([id, l]) => `<button type="button" role="tab" aria-selected="${tab === id}" onclick="SWS.vrTab='${id}';renderVendorRiskPage()">${l}</button>`).join('')}</div><div class="card">${body}</div>`;
+}
+VIEW_RENDER.coderisk = renderCodeRiskPage;
+VIEW_RENDER.vendorrisk = renderVendorRiskPage;
+VIEW_RENDER.swarmadmin = renderSwarmAdmin;
+BIZ_VIEWS.coderisk = 'Code risk';
+BIZ_VIEWS.vendorrisk = 'Vendor risk';
+
 renderDomainHealth();
 renderConvList();
 renderWaitingBadge();
 setMode('admin');
+/* ================= Meridian Bank's people (2026-12-14) =================
+   The console's own data is NovaMart's retail story (Sam Chen in Finance Ops, Priya Nair in Sales Ops, credit holds, SKUs). When the
+   demo opens as Meridian Bank, every person on every page is one of the bank's risk team with a bank title, and only the Risk Management
+   workspace is shown. The market-risk stories (limit breaches, desk chat) belong to Maya Ortiz, the market risk manager, so that Alex
+   Kim is the cyber risk manager everywhere. #novamart keeps the retail story untouched. */
+const MER_CAST = [ // name, title, avatar, what they do with agents, data access, the Viewing-as note
+  ['Alex Kim', 'Cyber risk manager', 'AK', 'Creates agents · owns the news exposure swarm', 'Cyber and cloud-account data, read-only', 'owns the news exposure swarm'],
+  ['Dana Whitfield', 'IT risk analyst', 'DW', 'Creates agents · owns the code repo swarm', 'Code risk: every repository, read-only', 'owns the code repo swarm'],
+  ['Ravi Menon', 'Third-party risk manager', 'RM', 'Creates agents · owns the vendor risk swarm', 'Vendor register, services and incidents', 'owns the vendor risk swarm'],
+  ['Jon Park', 'Head of operational risk', 'JP', 'Approves agent fixes and executive briefs · creates no agents', 'Read-only across all risk data', 'approves fixes and executive briefs'],
+  ['Maya Ortiz', 'Market risk manager', 'MO', 'Creates agents · owns the limit-breach watcher', 'Row-level: own desks only', 'owns the Limit-breach watcher'],
+];
+const MER_WHO = ['Alex Kim', 'Dana Whitfield', 'Ravi Menon', 'Jon Park'];
+function merSwap(n){ return n === 'Alex Kim' ? 'Maya Ortiz' : n; } // market-risk data only
+function merKeep(arr, key){ const keep = arr.filter(x => (x[key] || 'risk') === 'risk'); arr.splice(0, arr.length, ...keep); }
+function swxMeridian(){
+  // the people, their titles and what they may do
+  MER_CAST.forEach(([n, t, av, , , note]) => { ABBA_PEOPLE[n] = { avatar:av, role:t, grp:'Risk Management', note }; });
+  ['Priya Nair', 'Sam Chen', 'Elena Ruiz'].forEach(n => delete ABBA_PEOPLE[n]);
+  ABBA_APPROVER_AS['Jon Park'] = 'head of operational risk';
+  USERS.splice(0, USERS.length, ...MER_CAST.map(c => [c[0], c[1], ['risk'], c[4]]), ['Admin', 'Administrator', ['risk'], 'Full access']);
+  renderUsers = function(){
+    const role = Object.fromEntries(MER_CAST.map(c => [c[0], c[3]])); role.Admin = 'Sets up data, agents and approvers · sees every agent, pauses any';
+    document.getElementById('userRows').innerHTML = USERS.map(([name, r, groups, policy]) => `<tr><td><b>${name}</b></td><td class="pagesub" style="margin:0">${r}</td><td>${groups.map(groupPill).join(' ')}</td><td class="pagesub" style="margin:0">${policy}</td><td class="pagesub" style="margin:0">${role[name] || '—'}</td><td><button class="btn small" onclick="toast('Opened access editor for ${name} (mock).')">Edit</button></td></tr>`).join('');
+  };
+  renderUsers();
+  const attr = document.getElementById('attrUser'); if(attr) attr.innerHTML = USERS.map(u => `<option>${u[0]}</option>`).join('');
+  abbaWhoHtml = function(){
+    const me = curName(), p = ABBA_PEOPLE[me];
+    return `<div class="abba-who" role="group" aria-label="Demo: who you are viewing as"><span class="lbl">Viewing as</span>${MER_WHO.map(n => `<button type="button" aria-pressed="${n === me}" onclick="abbaSetWho('${n}')">${n}</button>`).join('')}<span>${p ? `${p.role} · ${p.note}` : TEAM_INFO[currentTeam].role}</span><button type="button" class="reset" onclick="abbaResetClick()">Reset the scene</button></div>`;
+  };
+  // the Ask app signs in as the market risk manager, whose questions those are; the swarm owners and Jon are "viewing as"
+  TEAM_INFO.risk = { name:'Maya Ortiz', role:'Market risk manager', group:'Risk Management', avatar:'MO' };
+  const tabs = document.querySelectorAll('#teamTabs .gtab');
+  if(tabs.length === 3){ tabs[0].hidden = true; tabs[1].hidden = true; tabs[2].textContent = 'Maya Ortiz · Market risk manager'; }
+  const askSub = document.querySelector('#view-ask .pagesub'); if(askSub) askSub.textContent = 'One place to ask, whatever your role in risk.';
+  // the risk workspace: its people, and the operational-risk sources the swarms read
+  GROUPS.risk.members = MER_CAST.map(c => [c[0], c[1]]);
+  GROUPS.risk.sources.push(
+    { kind:'JDBC · Postgres', name:'Risk Register', be:'risk_register', tables:'risks · controls · issues · owners' },
+    { kind:'JDBC · Postgres', name:'Security Platform Data', be:'security_platform', tables:'cloud_accounts · sign_in_policies · credentials · exposure_feed' },
+    { kind:'JDBC · Postgres', name:'Services and Incidents', be:'itsm', tables:'services · incidents · vendor_service_incidents · problems' });
+  // market-risk agents, cases and activity belong to Maya Ortiz
+  ABBA_AGENTS.forEach(a => { a.owner = merSwap(a.owner); });
+  const emfx = abbaEmfxProp; abbaEmfxProp = () => ({ ...emfx(), owner:'Maya Ortiz', approverText:'Jon Park (head of operational risk)' });
+  ABBA_PROPS = [abbaEmfxProp()];
+  const cases = abbaCaseList; abbaCaseList = () => cases().map(c => ({ ...c, owner:merSwap(c.owner), people:(c.people || []).map(merSwap), entries:(c.entries || []).map(e => e.who === 'Alex Kim' ? { ...e, who:'Maya Ortiz' } : e) }));
+  ACTIVITY.forEach(a => { a.user = merSwap(a.user); }); SLACK_CHANNELS.forEach(c => { c.linkedBy = merSwap(c.linkedBy); }); USER_ATTRIBUTES.forEach(u => { u.user = merSwap(u.user); });
+  // nothing from the retail workspaces
+  merKeep(ABBA_AGENTS, 'grp'); merKeep(ACTIVITY, 'group'); merKeep(NEGATIVE_FEEDBACK, 'group'); merKeep(SLACK_CHANNELS, 'group'); merKeep(AGENTS, 'group');
+  merKeep(CONTEXT_DOCS, 'group'); merKeep(SKILLS, 'group'); merKeep(TEMPLATES, 'group'); merKeep(TERMS, 'ws'); merKeep(BUILDER, 'ws'); merKeep(IMPROVEMENTS, 'ws');
+  const people = new Set(USERS.map(u => u[0])); USER_ATTRIBUTES.splice(0, USER_ATTRIBUTES.length, ...USER_ATTRIBUTES.filter(u => people.has(u.user)));
+  WF_RUNS.length = 0; WF_RECORD.splice(0, WF_RECORD.length, ...WF_RECORD.filter(e => !/SO-88|Priya|credit/i.test(e.text)));
+  const wfDef = document.querySelector('#view-workflows tbody:not([id])');
+  if(wfDef) wfDef.innerHTML = '<tr><td><b>Fix and executive brief</b> <span class="pill" style="background:var(--danger-soft);color:var(--danger)">Risk Management</span></td><td>An agent swarm\'s proposal</td><td>Head of operational risk (Jon Park): nobody approves their own agents</td><td class="mono" style="font-size:11px">ServiceNow · service desk · executive brief list</td></tr>';
+  renderWsSwitcher = function(){ const sel = document.getElementById('wsSwitcher'); sel.innerHTML = `<option value="risk">${GROUPS.risk.label}</option>`; sel.value = 'risk'; };
+  renderWsSwitcher(); currentWs = 'risk'; PG.group = 'risk';
+  const pgGroup = document.getElementById('pgGroup'); if(pgGroup){ [...pgGroup.options].forEach(o => { if(o.value !== 'risk') o.remove(); }); pgGroup.value = 'risk'; }
+  const health = renderDomainHealth; renderDomainHealth = function(){ health(); document.querySelectorAll('#healthCards .feature').forEach(f => { if(!f.textContent.includes(GROUPS.risk.short)) f.remove(); }); };
+  const usage = renderUsage; renderUsage = function(){ usage(); document.querySelectorAll('#usageCard .fbar').forEach(b => { const n = b.querySelector('.fbar-name')?.textContent || ''; if(n === GROUPS.bp.short || n === GROUPS.retail.short) b.remove(); }); };
+  renderAbbaRules = merRenderAbbaRules;
+  // the retail workspaces stay defined (old rows still name them) but no longer list anywhere
+  ['bp', 'retail'].forEach(k => { Object.defineProperty(GROUPS, k, { enumerable:false }); if(WS[k]) Object.defineProperty(WS, k, { enumerable:false }); });
+  document.querySelectorAll('#srcTabs .gtab').forEach(b => { if(/'(bp|retail)'/.test(b.getAttribute('onclick') || '')) b.hidden = true; });
+  const grant = document.getElementById('grantGroup'); if(grant) grant.innerHTML = `<option>${GROUPS.risk.label}</option>`;
+  const builder = renderBuilder; renderBuilder = function(){ builder(); const n = document.querySelector('#builderCards .card-note'); if(n) n.textContent = n.textContent.replace(/read .*$/, 'read risk_register, security_platform, itsm, positions_db'); };
+  try { renderUserAttributes(); } catch(e) {}
+  const tw = document.createTreeWalker(document.getElementById('view-agents') || document.body, NodeFilter.SHOW_TEXT); let tn;
+  while((tn = tw.nextNode())) if(tn.nodeValue.includes('Finance Ops')) tn.nodeValue = tn.nodeValue.replace(/Finance Ops/g, 'the risk team');
+  ['renderSkills', 'renderTemplates', 'renderSlackChannels', 'renderSlackTryOptions', 'renderAgents', 'renderContextDocs'].forEach(f => { try { window[f](); } catch(e) {} });
+  try { renderGroups(); } catch(e) {}
+  try { renderSources(); refreshSourceTabCounts(); } catch(e) {}
+  try { renderTerms(); } catch(e) {}
+  try { renderNegativeFeedback(); } catch(e) {}
+}
+function merRenderAbbaRules(){
+  const rule = (kind, sub, tone, ceiling, approvers, count, timers) => `<tr><td><b>${kind}</b><br><span class="pagesub" style="margin:0">${sub}</span></td><td><span class="cpill ${tone}">${ceiling}</span></td><td>${approvers}</td><td>${count}</td><td>${timers}</td></tr>`;
+  const src = (title, status, tone, text, code) => `<div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>${title}</b><span class="cpill ${tone}">${status}</span></div><div style="margin-top:6px;color:var(--ink-dim)">${text}</div><div class="abba-code" style="margin-top:8px">${abbaEsc(code)}</div></div>`;
+  const feeds = SWS.setup && SWS.setup.has('feeds');
+  document.getElementById('abbaRulesBody').innerHTML = `
+    <div class="card"><div class="card-head" style="margin-bottom:4px"><div class="card-title">Approval rules and ceilings</div></div>
+      <p class="abba-sub" style="margin-bottom:10px">The owner of an agent can never approve its proposals. A waiting proposal sends reminders, escalates to backup approvers, then expires.</p>
+      <div class="tablewrap"><table><thead><tr><th>Kind of action</th><th>Ceiling</th><th>Approvers</th><th>Approvals</th><th>Remind · escalate · expire</th></tr></thead><tbody>
+        ${rule('Tell people', 'Slack, email, a dashboard', 'good', 'Allowed', 'No approval needed', '0', 'Only the destinations in the agent’s spec')}
+        ${rule('Write a problem record or change request', 'ServiceNow, the service desk', 'warn', 'Needs approval', 'Head of operational risk (Jon Park)', '1', 'Remind after 4 h · escalate after 8 h to the CRO · expire after 3 d')}
+        ${rule('Send an executive brief', 'The executive brief list', 'warn', 'Needs approval', 'Head of operational risk (Jon Park)', '1', 'Remind after 4 h · escalate after 8 h to the CRO · expire after 3 d')}
+        ${rule('Call any other HTTP system', 'Not registered below', 'bad', 'Blocked', 'Not available', 'Not available', 'Register the system first, then set a ceiling')}
+      </tbody></table></div></div>
+    <div class="card"><div class="card-head" style="margin-bottom:8px"><div class="card-title">Write targets</div></div>
+      <div class="abba-list"><div><b style="flex:1 1 200px">ServiceNow</b><span style="flex:2 1 280px;color:var(--ink-dim)">Problem records: short description, the reason, a link to the case.</span><span class="cpill good">registered</span></div>
+        <div><b style="flex:1 1 200px">Service desk</b><span style="flex:2 1 280px;color:var(--ink-dim)">Change requests for the upgrades Code risk drafts.</span><span class="cpill good">registered</span></div>
+        <div><b style="flex:1 1 200px">Executive brief list</b><span style="flex:2 1 280px;color:var(--ink-dim)">The CRO, the CISO and the heads of technology and operations.</span><span class="cpill good">registered</span></div></div></div>
+    <div class="card"><div class="card-head" style="margin-bottom:4px"><div class="card-title">What may wake an agent</div></div>
+      <p class="abba-sub" style="margin-bottom:12px">Text from outside is read by a separate reader with no tools. Secrets and personal data are redacted before anything is stored. Event payloads are kept for 30 days.</p>
+      <div class="abba-grid-rules">
+        ${src('Slack', 'Connected', 'good', 'The bank’s own Slack app, read only. Channels: #rates-desk, #cyber-risk.', 'Request URL\nhttps://agents.meridian.internal/agents/slack/events\nBot events: message.channels')}
+        ${src('Webhooks', '1 sender', 'good', 'Code risk posts when it finds new critical threats in the code the bank runs. Each request is signed.', 'POST https://agents.meridian.internal/agents/webhook\nSender: code-risk')}
+        ${src('Alerts', '1 alert', 'good', 'Position over its approved limit, from the market risk workspace.', 'Alert: Position over its approved limit')}
+        ${src('News and status feeds', feeds ? '2 feeds' : 'None yet', feeds ? 'good' : 'warn', 'A feed is filtered by keyword and watchlist, then by a model, before any agent wakes.', feeds ? 'Banking and cyber news\nIT status and outage news' : 'Added by the administrator under Agent swarms')}
+      </div></div>`;
+}
+VIEW_RENDER.abbarules = () => renderAbbaRules();
+/* Meridian Bank is the default organisation, for the bank risk demos (2026-12-14); #novamart opens the retail story as before */
+if(location.hash !== '#novamart'){
+  currentOrgId = 'org2'; renderOrgSwitcher(); swxMeridian(); switchWorkspace('risk');
+  const riskTab = document.querySelectorAll('#teamTabs .gtab')[2]; if(riskTab) switchTeam('risk', riskTab);
+  swxStart();
+}
 </script>
