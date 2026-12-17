@@ -1,0 +1,51 @@
+# ThinkingSense documentation
+
+> ThinkingSense is a governed query and agent layer that sits between people, AI agents and the systems that hold the data. It answers questions in plain English or SQL by planning one statement across many sources where they live, applies each person's row and column rules before anything runs, records what ran, and routes agent actions to a person for approval.
+
+This site is the technical documentation: architecture, APIs, configuration, deployment and operations. Product information is on https://www.thinkingsense.ai/. The text of every page below is in one file at https://thinkingsense-ai.github.io/llms-full.txt.
+
+## Get started
+
+- [Quick start with Docker](https://thinkingsense-ai.github.io/deploy-docker.html): Run the free edition of ThinkingSense on your own machine with Docker Compose: clone, docker compose up, and ask your first question in minutes.
+- [Choose a deployment](https://thinkingsense-ai.github.io/deploy.html): Where to run ThinkingSense: local Docker, AWS, Azure, Google Cloud or Oracle Cloud, and which one suits what you want to do.
+- [Sample data](https://thinkingsense-ai.github.io/demo-data.html): The ready-made demo data you can choose when you deploy ThinkingSense: supply chain, IT and operational risk, BOM and sourcing, treasury, or all of them at once, with example questions for each.
+
+## Architecture
+
+- [Architecture overview](https://thinkingsense-ai.github.io/platform.html): ThinkingSense architecture: the components and ports, the ordered statement pipeline, how cross-source queries are planned and run in DuckDB, where access is enforced, how Ask answers, the ontology, the semantic model, agents and extension points.
+- [Ontology & knowledge graph](https://thinkingsense-ai.github.io/ontology.html): How ThinkingSense builds, reviews and uses business meaning: definitions, relationships, records and policy.
+- [Governed agents](https://thinkingsense-ai.github.io/agents.html): How ThinkingSense agents gather evidence, apply rules and route a proposed action to a named reviewer.
+- [Model tuning](https://thinkingsense-ai.github.io/models.html): How ThinkingSense captures decisions, tunes a small model, evaluates it on unseen cases and decides whether to promote it.
+
+## Reference
+
+- [APIs and protocols](https://thinkingsense-ai.github.io/api.html): ThinkingSense API reference: the SQL query API, Ask API, semantic layer REST and GraphQL, published answers, embed API and JavaScript SDK, workflows API, webhooks, MCP server and client, PostgreSQL, MySQL and Oracle wire protocols, the JDBC driver, SCIM and observability.
+- [Connectors](https://thinkingsense-ai.github.io/connectors.html): The data sources ThinkingSense reads in place: databases, lakehouse tables, NoSQL, Kafka, SaaS through the REST connector, object storage, and custom sources through the connector SDK.
+- [Release notes](https://thinkingsense-ai.github.io/releases.html): What changed in each ThinkingSense release, newest first, with links to the full notes.
+
+## Guides
+
+- [Administer ThinkingSense](https://thinkingsense-ai.github.io/guide.html): The administrator's guide to ThinkingSense, by task: sign-in and single sign-on, connecting sources, the semantic model, access control, answer quality, agents, deployment operations and troubleshooting.
+- [Admin cheat sheet](https://thinkingsense-ai.github.io/admin-cheatsheet.html): Every page of the ThinkingSense admin console on one page: where it is, what it is for, and the one thing to know.
+- [Use the Ask app](https://thinkingsense-ai.github.io/ask-guide.html): A short guide for business users: sign in, ask in plain words, check how an answer was built, save it, attach a file, and what to do when something looks wrong.
+- [Deployment operations](https://thinkingsense-ai.github.io/guide.html#operate): Health, replicas, upgrades and backups
+- [Troubleshooting](https://thinkingsense-ai.github.io/guide.html#troubleshooting): Common problems and what to do
+
+## Use cases
+
+- [All use cases](https://thinkingsense-ai.github.io/solutions.html): ThinkingSense use cases: the sources each one reads, what runs (federated queries, agents, workflows), and what the free and commercial editions cover. IT risk, code risk, vendor risk, treasury and supply chain.
+- [IT and operational risk](https://thinkingsense-ai.github.io/it-risk.html): A six-step walkthrough: one question across Postgres and MariaDB, the evidence, the rules, a named approver and a tamper-evident record.
+- [Code risk](https://thinkingsense-ai.github.io/code-risk.html): Set up Code risk in three steps: an administrator adds the repositories you run, Git sign-ins and roles; IT risk analysts ask about vulnerabilities in Ask and make an agent that drafts the fixes.
+- [Vendor risk](https://thinkingsense-ai.github.io/vendor-risk.html): Set up Vendor risk: an administrator gives the third-party risk team their roles and sets the rules; the team keeps the vendor register, reads SOC 2 reports, sends questionnaires vendors answer without an account, and tracks every finding to a fix or an approved waiver.
+
+## Security
+
+- [Security](https://thinkingsense-ai.github.io/security.html): How ThinkingSense keeps data safe: sign-in, row and column rules that follow the person, what AI models may see, encryption, audit, and how to set each one up.
+- [Evidence](https://thinkingsense-ai.github.io/evidence.html): How ThinkingSense results are measured, the published TPC-H routing benchmark, and the walkthroughs you can run yourself.
+
+## Optional
+
+- [Product tour](https://thinkingsense-ai.github.io/demo.html): 45 screens captured from a running server, the Ask app and the admin console.
+- [Code risk click-through](https://thinkingsense-ai.github.io/code-risk-demo.html): 13 screens of the code risk workflow.
+- [Recorded demos](https://thinkingsense-ai.github.io/Docker/video-demo/): narrated videos of the use cases.
+- [Docker repository](https://github.com/thinkingsense-ai/Docker): compose files, upgrade and backup guides for the free edition.

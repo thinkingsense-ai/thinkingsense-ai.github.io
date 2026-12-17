@@ -4,7 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Architecture overview — ThinkingSense</title>
-<meta name="description" content="How ThinkingSense answers across your systems: one governed layer, the pipeline every request passes through, the ontology it learns, the connectors it reaches and how to run it.">
+<!-- SITE-META:start (written by tools/site_nav.py) -->
+<link rel="canonical" href="https://thinkingsense-ai.github.io/platform.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ThinkingSense documentation">
+<meta property="og:title" content="Architecture overview — ThinkingSense">
+<meta property="og:description" content="ThinkingSense architecture: the components and ports, the ordered statement pipeline, how cross-source queries are planned and run in DuckDB, where access is enforced, how Ask answers, the ontology, the semantic model, agents and extension points.">
+<meta property="og:url" content="https://thinkingsense-ai.github.io/platform.html">
+<meta name="twitter:card" content="summary">
+<link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://thinkingsense-ai.github.io/platform.html#article",
+   "headline": "Architecture overview",
+   "name": "Architecture overview — ThinkingSense",
+   "description": "ThinkingSense architecture: the components and ports, the ordered statement pipeline, how cross-source queries are planned and run in DuckDB, where access is enforced, how Ask answers, the ontology, the semantic model, agents and extension points.",
+   "url": "https://thinkingsense-ai.github.io/platform.html",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://thinkingsense-ai.github.io/#website"
+   },
+   "publisher": {
+    "@id": "https://www.thinkingsense.ai/#organization"
+   },
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "ThinkingSense",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://www.thinkingsense.ai/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Docs",
+     "item": "https://thinkingsense-ai.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Architecture overview",
+     "item": "https://thinkingsense-ai.github.io/platform.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<!-- SITE-META:end -->
+<meta name="description" content="ThinkingSense architecture: the components and ports, the ordered statement pipeline, how cross-source queries are planned and run in DuckDB, where access is enforced, how Ask answers, the ontology, the semantic model, agents and extension points.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
@@ -18,36 +76,14 @@
     --shadow:0 1px 2px rgba(16,47,41,.05), 0 12px 28px -14px rgba(16,47,41,.2);
     --diagram-ink:#102f29; --diagram-line:#74877f;
   }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      color-scheme:dark;
-      --bg:#0b1d19; --panel:#12302a; --panel-2:#143630; --mist:#10282a; --ink:#e6f1ea; --ink-dim:#a9c2b5; --ink-faint:#86a193;
-      --rule:#25433a; --rule-strong:#3a5c50;
-      --forest:#0b1d19; --forest-2:#12302a; --mint:#c5efdc; --on-accent:#0b1d19; --logo-hex:#19d6d1; --logo-node:#61e8e1; --logo-hub:#0ca9a9;
-      --navy:#9edcba; --navy-soft:#173a31; --accent:#7fd3ab; --accent-soft:#17382f; --accent-strong:#c5efdc;
-      --teal:#7fd3ab; --teal-soft:#17382f; --amber:#e3b56a; --amber-soft:#33291a; --purple:#8fb0d8; --purple-soft:#1c2b3d;
-      --code-bg:#07130f; --code-ink:#d9ebe1; --code-accent:#9edcba; --code-string:#e6d38f; --code-comment:#7f9d90;
-      --shadow:0 1px 2px rgba(0,0,0,.35), 0 12px 28px -14px rgba(0,0,0,.55);
-      --diagram-ink:#dcebe3; --diagram-line:#5d7a6d;
-    }
-  }
-  :root[data-theme="dark"]{
-    color-scheme:dark;
-    --bg:#0b1d19; --panel:#12302a; --panel-2:#143630; --mist:#10282a; --ink:#e6f1ea; --ink-dim:#a9c2b5; --ink-faint:#86a193;
-    --rule:#25433a; --rule-strong:#3a5c50;
-    --forest:#0b1d19; --forest-2:#12302a; --mint:#c5efdc; --on-accent:#0b1d19; --logo-hex:#19d6d1; --logo-node:#61e8e1; --logo-hub:#0ca9a9;
-    --navy:#9edcba; --navy-soft:#173a31; --accent:#7fd3ab; --accent-soft:#17382f; --accent-strong:#c5efdc;
-    --teal:#7fd3ab; --teal-soft:#17382f; --amber:#e3b56a; --amber-soft:#33291a; --purple:#8fb0d8; --purple-soft:#1c2b3d;
-    --code-bg:#07130f; --code-ink:#d9ebe1; --code-accent:#9edcba; --code-string:#e6d38f; --code-comment:#7f9d90;
-    --shadow:0 1px 2px rgba(0,0,0,.35), 0 12px 28px -14px rgba(0,0,0,.55);
-    --diagram-ink:#dcebe3; --diagram-line:#5d7a6d;
-  }
+
+
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{ margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,sans-serif; font-size:16px; line-height:1.6; overflow-x:hidden; }
   code,.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;}
   kbd{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; font-size:.85em; background:var(--panel-2); border:1px solid var(--rule-strong); border-radius:4px; padding:1px 6px;}
-  h1,h2,h3{font-family:Georgia,"Times New Roman",serif; font-weight:600; margin:0; text-wrap:balance;}
+  h1,h2,h3{font-family:var(--display); font-weight:600; margin:0; text-wrap:balance;}
   p{margin:0 0 1em;}
   a{color:var(--accent);}
   .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
@@ -122,7 +158,7 @@
 
   .model-strip{ display:flex; align-items:stretch; gap:0; margin-bottom:16px; }
   .model-step{ flex:1; background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:18px 16px; box-shadow:var(--shadow); }
-  .model-step .model-num{ font-family:Georgia,"Times New Roman",serif; font-size:12px; font-weight:650; color:var(--accent); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
+  .model-step .model-num{ font-family:var(--display); font-size:12px; font-weight:650; color:var(--accent); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
   .model-step h4{ font-size:16.5px; font-weight:750; margin-bottom:6px; }
   .model-step p{ font-size:12.6px; color:var(--ink-dim); margin:0; }
   .model-arrow{ display:flex; align-items:center; justify-content:center; width:34px; flex:none; color:var(--ink-faint); font-size:20px; }
@@ -142,7 +178,7 @@
   @media (max-width:900px){ .grid4{grid-template-columns:repeat(2,1fr);} }
   @media (max-width:560px){ .grid4{grid-template-columns:1fr;} }
   .feature{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:22px 20px; box-shadow:var(--shadow); }
-  .feature .num{ font-family:Georgia,"Times New Roman",serif; font-size:13px; font-weight:650; color:var(--ink-faint); margin-bottom:10px; }
+  .feature .num{ font-family:var(--display); font-size:13px; font-weight:650; color:var(--ink-faint); margin-bottom:10px; }
   .feature h3{ font-family:'Inter'; font-size:15.5px; font-weight:700; margin-bottom:8px; }
   .feature p{ font-size:13.6px; color:var(--ink-dim); margin:0; }
 
@@ -150,14 +186,14 @@
   .grid3 > *{ min-width:0; }
   .usecase{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:22px 20px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:14px; }
   .usecase-label{ font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); }
-  .usecase-q{ font-family:Georgia,"Times New Roman",serif; font-size:17px; font-weight:650; line-height:1.35; color:var(--ink); }
+  .usecase-q{ font-family:var(--display); font-size:17px; font-weight:650; line-height:1.35; color:var(--ink); }
   .usecase-sys{ display:flex; flex-wrap:wrap; gap:6px; }
   .sys-pill{ font-size:11.5px; font-weight:650; padding:4px 10px; border-radius:999px; border:1px solid var(--rule-strong); color:var(--ink-dim); }
   .usecase-out{ font-size:13.6px; color:var(--ink-dim); margin-top:auto; padding-top:10px; border-top:1px solid var(--rule); }
 
   /* IT-risk workflow example */
   .wf{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; box-shadow:var(--shadow); padding:26px 24px; margin-top:26px; }
-  .wf-q{ font-family:Georgia,"Times New Roman",serif; font-size:21px; font-weight:650; line-height:1.35; margin:0 0 6px; }
+  .wf-q{ font-family:var(--display); font-size:21px; font-weight:650; line-height:1.35; margin:0 0 6px; }
   .wf-who{ font-size:13px; color:var(--ink-faint); margin-bottom:20px; }
   .wf-steps{ list-style:none; margin:0; padding:0; display:grid; gap:0; }
   .wf-steps li{ display:grid; grid-template-columns:44px 1fr; gap:14px; padding:16px 0; border-top:1px solid var(--rule); }
@@ -248,7 +284,7 @@
   html{ scroll-behavior:auto; }
   body{ font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
   code,.mono,kbd{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; }
-  h1,h2,h3,.model-step .model-num{ font-family:Georgia,"Times New Roman",serif; }
+  h1,h2,h3,.model-step .model-num{ font-family:var(--display); }
   h1,h2{ font-weight:500; letter-spacing:-.04em; line-height:1.06; }
   h3{ font-weight:600; letter-spacing:-.01em; }
   .wrap, nav.top .inner{ max-width:1160px; }
@@ -269,7 +305,7 @@
   .hero h1 em{ color:var(--accent); }
   .hero-ctas{ margin-bottom:40px; }
   .hero-stats{ border-radius:var(--radius); }
-  .hero-stat .v{ font-family:Georgia,"Times New Roman",serif; font-weight:500; font-size:1.55rem; letter-spacing:-.02em; }
+  .hero-stat .v{ font-family:var(--display); font-weight:500; font-size:1.55rem; letter-spacing:-.02em; }
   .hero-stat .l{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.05em; font-size:10.5px; }
   .section-head h2{ font-size:clamp(1.5rem,2.5vw,2.15rem); }
   section{ padding:clamp(48px,7vw,88px) 0; }
@@ -277,8 +313,8 @@
   .rule-top{ border-top:1px solid var(--rule); }
   .outcome, .role, .start-card, .stack-card, .hero-stat, .card, .panel, figure.diagram, .layer-wrap, .wf, .pack, .model-step, .conn-tile{ border-radius:var(--radius); }
   :root{ --hero-glow:#e5f1e7; }
-  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --hero-glow:#12392f; } }
-  :root[data-theme="dark"]{ --hero-glow:#12392f; }
+
+
   nav.top + .wrap{ background:radial-gradient(ellipse at 78% 20%, var(--hero-glow) 0, transparent 60%); max-width:none; padding:0; }
   nav.top + .wrap > .hero{ max-width:1160px; margin:0 auto; padding-left:28px; padding-right:28px; }
   pre.code{ background:var(--code-bg); border-radius:12px; }
@@ -364,7 +400,7 @@
   .part:hover{ border-color:var(--accent); }
   .part:hover .part-go{ text-decoration:underline; }
   .part-label{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; font-size:10.5px; font-weight:680; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); }
-  .part-t{ font-family:Georgia,"Times New Roman",serif; font-size:18px; font-weight:600; line-height:1.3; }
+  .part-t{ font-family:var(--display); font-size:18px; font-weight:600; line-height:1.3; }
   .part-d{ font-size:13.6px; color:var(--ink-dim); }
   .part-go{ margin-top:auto; padding-top:8px; font-size:13.2px; font-weight:680; color:var(--accent); }
   .qp{ background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); box-shadow:var(--shadow); padding:26px 24px; }
@@ -376,11 +412,49 @@
   .qp-src{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
   .perm{ display:inline-block; font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border-radius:6px; background:var(--amber-soft); color:var(--amber); border:1px solid var(--amber); white-space:nowrap; vertical-align:middle; }
   @media (max-width:560px){ .qp{ padding:20px 16px; } .qp-steps li{ grid-template-columns:36px 1fr; gap:10px; } }
+  .cfg-table.stages td:first-child{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; color:var(--ink-faint); font-weight:600; width:2.5em; }
+  .cfg-table.stages td:nth-child(2){ font-weight:650; white-space:nowrap; }
+  .onb-grid{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; margin-bottom:16px; }
+  .onb-grid .feature{ padding:18px 16px; }
+  .onb-grid .feature p{ font-size:13.2px; }
+  @media (max-width:1060px){ .onb-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:600px){ .onb-grid{ grid-template-columns:1fr; } .cfg-table.stages td:nth-child(2){ white-space:normal; } }
   /* PAGE:end */
 
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
-  .navlinks{ display:flex; align-items:center; gap:4px; font-size:13.5px; }
-  .navdrop-trigger{ padding:8px 10px; border-radius:8px; font-weight:660; color:var(--ink-dim); }
+  /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
+  :root{ color-scheme:light;
+    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f3f7f0; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#5f746b;
+    --rule:#d6e1d8; --rule-strong:#a8bcb0; --forest:#102f29; --forest-2:#194138; --mint:#c5efdc; --on-accent:#ffffff;
+    --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f; --navy:#102f29; --navy-soft:#edf5ef;
+    --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34; --teal:#2f7a62; --teal-soft:#dff0e6;
+    --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#0b6e70; --purple-soft:#e0f1ef;
+    --hero-dark:#102e34; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a5f3d5; --foot-text:#c9ddd5;
+    --hero-glow:transparent; --radius:14px;
+    --sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
+  body{ font-family:var(--sans); }
+  h1, h2, h3{ font-family:var(--display); font-weight:700; }
+  h1{ letter-spacing:-.03em; }
+  h2{ letter-spacing:-.02em; }
+  .eyebrow, .kicker{ font-family:var(--sans); font-weight:600; letter-spacing:.1em; color:var(--accent); }
+  .eyebrow{ background:none; border:0; border-radius:0; padding:0; font-size:12.5px; }
+  .btn{ font-weight:600; }
+  #main .btn, #main .btn.large{ border-radius:999px; }
+  nav.top .btn{ border-radius:8px; }
+  nav.top{ background:rgba(251,252,248,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  #main > section:nth-of-type(even){ background:var(--mist); }
+  #main > section.rule-top{ border-top:0; }
+  footer{ background:var(--forest); color:var(--foot-text); border-top:0; }
+  footer .brand span{ color:#fff; }
+  .footer-grid.site-footer h4{ color:#fff; letter-spacing:.1em; }
+  .footer-grid.site-footer a{ color:var(--foot-text); }
+  .footer-grid.site-footer a:hover{ color:#fff; }
+  .footer-blurb{ font-size:13.5px; color:var(--foot-text); max-width:300px; }
+  .footer-blurb a{ color:var(--hero-mint); }
+  footer .footer-bottom{ color:var(--foot-text); border-top-color:rgba(255,255,255,.14); }
+  .navlinks{ display:flex; align-items:center; gap:2px; font-size:13.5px; }
+  .navdrop-trigger{ padding:8px 9px; border-radius:8px; font-weight:560; color:var(--ink); }
   .navdrop-trigger:hover, .navdrop.open > .navdrop-trigger{ color:var(--accent); background:var(--mist); }
   .navdrop.current > .navdrop-trigger{ color:var(--accent); }
   .navdrop-menu{ margin-top:8px; min-width:292px; padding:6px; text-align:left; }
@@ -394,17 +468,35 @@
   .navdrop-menu a[aria-current="page"] b{ color:var(--accent); }
   .navdrop.open .navdrop-menu{ display:block; }
   .mobilenav-panel{ min-width:250px; max-height:calc(100vh - 90px); overflow-y:auto; padding:8px; }
-  .mobilenav-panel .mn-head{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); padding:10px 10px 4px; }
+  .mobilenav-panel .mn-head{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); padding:10px 10px 4px; }
   .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); margin-top:4px; }
   .mobilenav-panel a{ display:block; padding:7px 10px; }
   .mobilenav-panel a[aria-current="page"]{ color:var(--accent); }
   .mobilenav{ display:none; position:relative; margin-left:auto; }
-  @media (max-width:980px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
-  .footer-grid.site-footer{ grid-template-columns:1.5fr repeat(5,1fr); gap:22px; }
+  @media (max-width:1060px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
+  .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
+  .skip-link:focus{ left:12px; }
+  .section-head h1{ font-size:clamp(1.5rem,2.5vw,2.15rem); margin-bottom:14px; }
+  .toc{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin-top:26px; padding:14px 16px; border:1px solid var(--rule); border-radius:12px; background:var(--panel); font-size:13.5px; }
+  .toc .toc-h{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-right:4px; }
+  .toc a{ text-decoration:none; }
+  .toc a:hover{ text-decoration:underline; }
+  .tablewrap{ max-width:100%; overflow-x:auto; }
+  .cfg-table code{ font-size:12px; }
+  .cfg-table.plain td:first-child{ font-family:inherit; font-size:13px; white-space:normal; color:var(--ink); font-weight:650; }
+  .sub-h{ font-family:var(--display); font-size:17px; font-weight:700; letter-spacing:-.01em; margin:30px 0 12px; }
+  .tech-steps{ margin:6px 0 20px; padding-left:22px; display:grid; gap:10px; font-size:14.5px; color:var(--ink-dim); max-width:960px; }
+  .tech-steps b{ color:var(--ink); }
+  .tech-steps pre.code{ margin-top:10px; font-size:12.5px; }
+  .tech-list{ margin:6px 0 18px; padding-left:20px; display:grid; gap:9px; font-size:14.5px; color:var(--ink-dim); max-width:960px; }
+  .tech-list b{ color:var(--ink); }
+  .tech-steps, .tech-list{ grid-template-columns:minmax(0,1fr); }
+  .tech-steps li, .tech-list li{ min-width:0; overflow-wrap:anywhere; }
+  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(6,1fr); gap:20px; }
   .footer-grid.site-footer h4{ margin-bottom:10px; }
   .footer-grid.site-footer li{ margin-bottom:6px; line-height:1.35; }
   .footer-grid.site-footer a{ font-size:13px; }
-  @media (max-width:980px){ .footer-grid.site-footer{ grid-template-columns:repeat(3,1fr); } .footer-grid.site-footer > div:first-child{ grid-column:1 / -1; } }
+  @media (max-width:1060px){ .footer-grid.site-footer{ grid-template-columns:repeat(3,1fr); } .footer-grid.site-footer > div:first-child{ grid-column:1 / -1; } }
   @media (max-width:560px){ .footer-grid.site-footer{ grid-template-columns:1fr 1fr; } }
   /* SITE-NAV:end */
 </style>
@@ -412,9 +504,10 @@
 <body>
 
 <nav class="top" aria-label="Documentation">
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="inner">
     <div class="brandwrap">
-      <a class="brand" href="https://thinkingsense.ai" title="ThinkingSense home" style="text-decoration:none; color:var(--ink);">
+      <a class="brand" href="https://www.thinkingsense.ai/" title="ThinkingSense product site" style="text-decoration:none; color:var(--ink);">
         <svg class="logo" viewBox="150 124 724 740" aria-hidden="true" focusable="false"><polygon class="lg-hex" points="512,190 805,350 805,672 512,830 218,672 218,350" fill="none" stroke-width="36" stroke-linejoin="round"/><g class="lg-spoke" stroke-width="34"><line x1="512" y1="190" x2="512" y2="512"/><line x1="218" y1="672" x2="512" y2="512"/><line x1="805" y1="672" x2="512" y2="512"/></g><circle class="lg-node" cx="512" cy="192" r="53"/><circle class="lg-node" cx="218" cy="672" r="53"/><circle class="lg-node" cx="805" cy="672" r="53"/><circle class="lg-hub" cx="512" cy="512" r="93"/></svg><span>thinking sense</span>
       </a>
       <a class="brand-docs" href="index.html">Docs</a>
@@ -423,44 +516,51 @@
       <div class="navdrop">
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-start">Get started <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-start">
-          <a href="demo.html"><b>Product tour</b><span>See the product in a browser, no setup</span></a>
-          <a href="deploy-docker.html"><b>Run the free edition</b><span>Docker on your own machine, then a first question</span></a>
+          <a href="deploy-docker.html"><b>Quick start with Docker</b><span>The free edition on your machine, then a first question</span></a>
           <a href="deploy.html"><b>Choose a deployment</b><span>Local Docker, AWS, Azure, Google Cloud or Oracle Cloud</span></a>
-          <a href="demo-data.html"><b>Sample data</b><span>Ready-made data sets and what to ask them</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What you can open, try or pilot for each workflow</span></a>
-          <a href="it-risk.html"><b>IT and operational risk</b><span>From one question across two databases to an approved action</span></a>
-          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
-          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
+          <a href="demo-data.html"><b>Sample data</b><span>Data sets with approved questions, and what to ask them</span></a>
+          <a href="demo.html"><b>Product tour</b><span>45 screens from a running server, no setup</span></a>
         </div>
       </div>
       <div class="navdrop current">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">How it works <span class="caret" aria-hidden="true">▾</span></button>
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Architecture <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-how">
-          <a href="platform.html" aria-current="page"><b>Architecture overview</b><span>One governed layer between questions and systems</span></a>
-          <a href="ontology.html"><b>Ontology &amp; knowledge graph</b><span>How business meaning is built and reviewed</span></a>
-          <a href="agents.html"><b>Governed agents</b><span>From an investigation to a reviewed decision</span></a>
+          <a href="platform.html" aria-current="page"><b>Architecture overview</b><span>Components, the query path, and where permissions apply</span></a>
+          <a href="ontology.html"><b>Ontology &amp; knowledge graph</b><span>Entities, metrics and terms, and how they are reviewed</span></a>
+          <a href="agents.html"><b>Governed agents</b><span>Triggers, tools, rules and approvals</span></a>
           <a href="models.html"><b>Model tuning</b><span>Train a small model for a task you repeat</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-reference">Reference <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-reference">
+          <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
+          <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
+          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
         </div>
       </div>
       <div class="navdrop">
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-guides">
-          <a href="ask-guide.html"><b>Use the Ask app</b><span>For business users: ask, check, save, share</span></a>
           <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
           <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
+          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
           <a href="guide.html#operate"><b>Deployment operations</b><span>Health, replicas, upgrades and backups</span></a>
           <a href="guide.html#troubleshooting"><b>Troubleshooting</b><span>Common problems and what to do</span></a>
-          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
         </div>
       </div>
       <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-trust">Security &amp; evaluation <span class="caret" aria-hidden="true">▾</span></button>
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-usecases">
+          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
+          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
+          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
+          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-trust">Security <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-trust">
           <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
           <a href="evidence.html"><b>Evidence</b><span>Benchmark results and how they were measured</span></a>
@@ -472,10 +572,29 @@
         <summary>Menu</summary>
         <div class="mobilenav-panel">
           <div class="mn-group"><div class="mn-head">Get started</div>
-            <a href="demo.html">Product tour</a>
-            <a href="deploy-docker.html">Run the free edition</a>
+            <a href="deploy-docker.html">Quick start with Docker</a>
             <a href="deploy.html">Choose a deployment</a>
             <a href="demo-data.html">Sample data</a>
+            <a href="demo.html">Product tour</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">Architecture</div>
+            <a href="platform.html" aria-current="page">Architecture overview</a>
+            <a href="ontology.html">Ontology &amp; knowledge graph</a>
+            <a href="agents.html">Governed agents</a>
+            <a href="models.html">Model tuning</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">Reference</div>
+            <a href="api.html">APIs and protocols</a>
+            <a href="configuration.html">Configuration</a>
+            <a href="connectors.html">Connectors</a>
+            <a href="releases.html">Release notes</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">Guides</div>
+            <a href="guide.html">Administer ThinkingSense</a>
+            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+            <a href="ask-guide.html">Use the Ask app</a>
+            <a href="guide.html#operate">Deployment operations</a>
+            <a href="guide.html#troubleshooting">Troubleshooting</a>
           </div>
           <div class="mn-group"><div class="mn-head">Use cases</div>
             <a href="solutions.html">All use cases</a>
@@ -483,22 +602,7 @@
             <a href="code-risk.html">Code risk</a>
             <a href="vendor-risk.html">Vendor risk</a>
           </div>
-          <div class="mn-group"><div class="mn-head">How it works</div>
-            <a href="platform.html" aria-current="page">Architecture overview</a>
-            <a href="ontology.html">Ontology &amp; knowledge graph</a>
-            <a href="agents.html">Governed agents</a>
-            <a href="models.html">Model tuning</a>
-            <a href="connectors.html">Connectors</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Guides</div>
-            <a href="ask-guide.html">Use the Ask app</a>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
-            <a href="guide.html#operate">Deployment operations</a>
-            <a href="guide.html#troubleshooting">Troubleshooting</a>
-            <a href="releases.html">Release notes</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Security &amp; evaluation</div>
+          <div class="mn-group"><div class="mn-head">Security</div>
             <a href="security.html">Security</a>
             <a href="evidence.html">Evidence</a>
           </div>
@@ -510,15 +614,15 @@
     </div>
   </div>
 </nav>
-
+<main id="main">
 <div class="wrap">
   <div class="hero">
-    <span class="eyebrow">● How it works</span>
-    <h1>What sits <em>under</em> the answer</h1>
+    <span class="eyebrow">● Architecture</span>
+    <h1>Architecture overview</h1>
     <p class="lede">
       One governed layer in front of every system. It resolves business meaning, enforces identity and
       policy before anything executes, and speaks each backend's native protocol underneath, reaching
-      50+ data sources without moving your data. Start with the overview, then follow one question
+      50+ data sources without moving your data. Below: the components and ports, the statement pipeline, how cross-source queries run, where permissions are enforced, and one question followed
       from the Ask app to two databases.
     </p>
     <div class="hero-ctas">
@@ -532,6 +636,13 @@
       <div class="hero-stat"><div class="v">1</div><div class="l">shared pipeline</div></div>
       <div class="hero-stat"><div class="v">2</div><div class="l">editions, same code</div></div>
     </div>
+    <nav class="toc" aria-label="On this page">
+      <span class="toc-h">On this page</span>
+      <a href="#overview">Overview</a><a href="#components">Components and ports</a><a href="#architecture">Statement pipeline</a>
+      <a href="#federation">Cross-source queries</a><a href="#it-risk-workflow">One query, end to end</a><a href="#enforcement">Enforcement points</a>
+      <a href="#ask-pipeline">How Ask answers</a><a href="#ontology-generation">Ontology generation</a><a href="#semantic-model">Semantic model</a>
+      <a href="#flywheel">Feedback loop</a><a href="#agents-runtime">Agent runtime</a><a href="#extend">Extension points</a><a href="#connectors">Connectors</a>
+    </nav>
   </div>
 </div>
 
@@ -567,7 +678,7 @@
 <text class="ly-text ly-cap" x="820" y="94" text-anchor="middle">PLUG INTO YOUR APPS</text>
 <rect class="ly-shadow" x="695" y="107" width="260" height="104" rx="10"/>
 <rect class="ly-panel" x="690" y="102" width="260" height="104" rx="10"/>
-<text class="ly-text ly-dim ly-sub" x="820" y="194" text-anchor="middle">MCP · API · JDBC · React SDK</text>
+<text class="ly-text ly-dim ly-sub" x="820" y="194" text-anchor="middle">MCP · API · JDBC · JS SDK</text>
 <rect class="ly-ui" x="66" y="116" width="118" height="26" rx="8"/><line class="ly-ui-line" x1="76" y1="126" x2="150" y2="126"/><line class="ly-ui-line" x1="76" y1="134" x2="120" y2="134"/>
 <rect class="ly-chip-d" x="206" y="156" width="14" height="20" rx="2"/>
 <rect class="ly-chip-d" x="228" y="142" width="14" height="34" rx="2"/>
@@ -664,7 +775,7 @@
 <circle cx="71" cy="595" r="4.5" fill="#0faaff"/>
 <text class="ly-text ly-chip-t" x="82" y="599" text-anchor="start">SAP HANA</text>
 <rect class="ly-chip-d" x="180" y="584" width="114" height="22" rx="7"/>
-<text class="ly-text ly-chip-t" x="237" y="599" text-anchor="middle">65+ sources</text>
+<text class="ly-text ly-chip-t" x="237" y="599" text-anchor="middle">50+ sources</text>
 <text class="ly-text ly-cap" x="180" y="650" text-anchor="middle">WHERE DATA LIVES</text>
 <text class="ly-text ly-faint ly-sub" x="180" y="668" text-anchor="middle">Read in place, never copied</text>
 <rect class="ly-shadow" x="375" y="525" width="260" height="104" rx="10"/>
@@ -704,11 +815,11 @@
 <path class="ly-flow-g" d="M700 458 C700 486 890 490 890 516" marker-end="url(#ly-ar-g)"/>
 </svg>
       <div class="layer-stack">
-      <div class="ls-tier"><h4>People and AI agents, same rules</h4><div class="ls-chips"><span>Ask app</span><span>Slack</span><span>Dashboards</span><span>ABBA agents and workflows</span><span>MCP</span><span>API</span><span>JDBC</span><span>React SDK</span></div></div>
+      <div class="ls-tier"><h4>People and AI agents, same rules</h4><div class="ls-chips"><span>Ask app</span><span>Slack</span><span>Dashboards</span><span>ABBA agents and workflows</span><span>MCP</span><span>API</span><span>JDBC</span><span>JS SDK</span></div></div>
       <div class="ls-arrow" aria-hidden="true">↕</div>
       <div class="ls-core"><b>Meaning and rules</b><span>What the business means, who may see what, and the rules that apply, enforced before anything runs</span></div>
       <div class="ls-arrow" aria-hidden="true">↕</div>
-      <div class="ls-tier ls-d"><h4>Where data lives · read in place, never copied</h4><div class="ls-chips"><span>Salesforce</span><span>Oracle EBS</span><span>Fusion Apps</span><span>NetSuite</span><span>SAP HANA</span><span>65+ sources</span></div></div>
+      <div class="ls-tier ls-d"><h4>Where data lives · read in place, never copied</h4><div class="ls-chips"><span>Salesforce</span><span>Oracle EBS</span><span>Fusion Apps</span><span>NetSuite</span><span>SAP HANA</span><span>50+ sources</span></div></div>
       <div style="height:10px"></div>
       <div class="ls-tier ls-l"><h4>How answers are made · written once, checked, reused</h4><div class="ls-chips"><span>Approved SQL</span><span>Metrics</span><span>Business rules</span><span>Rollups</span><span>Language model</span><span>Policies</span></div></div>
       <div style="height:10px"></div>
@@ -745,427 +856,140 @@
   </div>
 </section>
 
-<!-- ================= USE CASES ================= -->
-<section id="use-cases" class="rule-top">
+<!-- ================= COMPONENTS ================= -->
+<section id="components" class="rule-top">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">The problem</div>
-      <h2>The question no single system can answer</h2>
+      <div class="kicker">What runs</div>
+      <h2>One server process, with models and stores beside it</h2>
     </div>
-    <p class="section-sub">
-      Three shapes of question that need more than one system to answer honestly — the kind that
-      today means a data-engineering ticket, a one-off ETL pipeline, and weeks or months of work
-      before anyone sees a number, just to answer one cross-system question a business user could
-      have typed in a sentence.
-    </p>
-
-    <div class="grid3">
-      <div class="usecase">
-        <div class="usecase-label">Ask across systems</div>
-        <div class="usecase-q">"Which customers are at risk because of delayed orders?"</div>
-        <div class="usecase-sys">
-          <span class="sys-pill">CRM</span>
-          <span class="sys-pill">ERP</span>
-          <span class="sys-pill">Support data</span>
-        </div>
-        <div class="usecase-out">→ one governed answer — grounded in real order and case records, not a guess stitched from three dashboards.</div>
-      </div>
-      <div class="usecase">
-        <div class="usecase-label">Investigate risk</div>
-        <div class="usecase-q">"Which applications and customers are exposed to this third-party incident?"</div>
-        <div class="usecase-sys">
-          <span class="sys-pill">CMDB</span>
-          <span class="sys-pill">Vendor data</span>
-          <span class="sys-pill">Policy documents</span>
-        </div>
-        <div class="usecase-out">→ impact and evidence — the exact systems and accounts touched, with the policy clause that governs the response.</div>
-      </div>
-      <div class="usecase">
-        <div class="usecase-label">Analyze operations</div>
-        <div class="usecase-q">"Why did order-to-cash increase this quarter?"</div>
-        <div class="usecase-sys">
-          <span class="sys-pill">ERP</span>
-          <span class="sys-pill">CRM</span>
-          <span class="sys-pill">Process data</span>
-        </div>
-        <div class="usecase-out">→ real drivers, not a hunch — ranked contributing factors with the underlying transactions behind each one.</div>
-      </div>
-    </div>
-
-    <div class="problem-callout">
-      <div class="pc-label">The obvious shortcut doesn't scale</div>
-      <p>The instinct is to wire an MCP server directly to every database, SaaS app, and document store an AI agent needs. That works for one source. It stops working past a handful: every system needs its own server built, patched, and kept running; every one is a new set of credentials an AI agent holds directly, with no shared access-control layer in between; and nothing stops a model that can reach ten different MCP servers from crossing into data no single team ever reviewed it to see.</p>
-      <p>That's integration and security debt that compounds with every new source — not a governance model. The fix isn't an MCP server per system; it's one governed layer in front of every system, enforcing identity and policy before anything executes, regardless of how many sources sit behind it.</p>
-    </div>
+    <p class="section-sub">A single Java 17 server does the work: the wire-protocol frontends, HTTP (the Ask app, the admin console, the REST API and MCP),
+      the statement pipeline, cross-source planning and execution, the semantic layer, the ontology, agents and workflows.
+      Calcite, DuckDB and, on a cluster, Apache Ignite are libraries inside that process, not separate services. Language models run beside it.</p>
+    <div class="tablewrap"><table class="cfg-table plain">
+      <thead><tr><th>Component</th><th>Runs as</th><th>What it does</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td>ThinkingSense server</td><td>One JVM on Java 17 (<code>java -jar omnigate.jar</code>)</td><td>Frontends, pipeline, federation (Calcite planning, embedded DuckDB), semantic layer, ontology, agents and workflows. It also serves the web UI.</td><td>Always</td></tr>
+        <tr><td>Web UI</td><td>A static React app served by the server</td><td>The Ask app at <code>/</code> and the admin console at <code>/admin</code></td><td>Always</td></tr>
+        <tr><td>Configuration store</td><td>An embedded database file in the data directory, or an external database (<code>OMNIGATE_CONFIG_DB</code>; Postgres when several replicas share it)</td><td>Sources, access policy, semantic model and metrics, rollups, model settings, ontology changes, agent state</td><td>Embedded</td></tr>
+        <tr><td>Audit log</td><td>An embedded database next to the configuration, or <code>OMNIGATE_AUDIT_LOG_DB</code></td><td>A hash-chained record of access decisions, configuration changes, questions and agent events, with optional webhook, syslog or OTLP forwarding</td><td>Embedded</td></tr>
+        <tr><td>Local model servers</td><td>llama.cpp <code>llama-server</code> containers with an OpenAI-style API</td><td>Writing SQL, planning and writing answers. The Docker quick start runs Qwen3-4B-Instruct (primary) and SmolLM3-3B (fast tier).</td><td>Quick start</td></tr>
+        <tr><td>Prediction service</td><td>A TabPFN container</td><td>Predictive questions and data profiling</td><td>Quick start</td></tr>
+        <tr><td>Embedding server</td><td><code>llama-server</code> in embeddings mode</td><td>Ontology vector search and similar-question matching</td><td>Off</td></tr>
+        <tr><td>Hosted model</td><td>Anthropic's Messages API, or any OpenAI-compatible endpoint</td><td>Primary or escalation model, depending on the <a href="#ask-pipeline">model mode</a></td><td>With an API key</td></tr>
+        <tr><td>Cluster peers</td><td>Apache Ignite embedded in each server, joined by a static seed list</td><td>Membership, shared caches and stores, cluster-wide rate limits, parallel join work</td><td>Off; commercial edition</td></tr>
+        <tr><td>Workflow engine</td><td>In-process (in memory or file-backed), or an HTTP gateway adapter</td><td>Facts, rules, recommendation, approval and write-back</td><td>Off; commercial edition</td></tr>
+        <tr><td>External MCP servers</td><td>Servers you register in <code>OMNIGATE_MCP_SERVERS</code></td><td>Read-only tools a question can call</td><td>Off</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="sub-h" id="ports">Ports</h3>
+    <div class="tablewrap"><table class="cfg-table">
+      <thead><tr><th>Port</th><th>Protocol</th><th>Serves</th></tr></thead>
+      <tbody>
+        <tr><td>8080</td><td>HTTP</td><td>The Ask app <code>/</code>, the admin console <code>/admin</code>, the REST API <code>/api/*</code>, MCP at <code>/mcp</code>, <code>/mcp/groups</code> and <code>/mcp/agent</code>, SCIM at <code>/scim/v2</code> (when a SCIM token is set) and Prometheus <code>/metrics</code></td></tr>
+        <tr><td>5433</td><td>PostgreSQL wire v3</td><td>SQL clients and BI tools, including the semantic views in schema <code>semantic</code></td></tr>
+        <tr><td>3306</td><td>MySQL wire</td><td>MySQL clients</td></tr>
+        <tr><td>1521</td><td>Oracle wire</td><td>Oracle clients</td></tr>
+        <tr><td>7070</td><td>gRPC</td><td>The native JDBC driver</td></tr>
+        <tr><td>8443, 2484</td><td>HTTPS, Oracle TCPS</td><td>Only when a keystore is configured</td></tr>
+        <tr><td>8081</td><td>HTTP</td><td>The Ask app on a port of its own, only when <code>OMNIGATE_ASK_PORT</code> is set</td></tr>
+      </tbody>
+    </table></div>
+    <p class="section-sub" style="margin-top:18px">Several replicas run behind a layer-4 load balancer (a layer-7 one can buffer the Ask app's event stream) and share a Postgres configuration database.
+      The free edition is the same server with limits: 100 connections, 3 named sources, one question in flight, 8 join worker threads, one autonomous agent and a single node.
+      Every setting: <a href="configuration.html">Configuration</a>. Every endpoint: <a href="api.html">APIs and protocols</a>.</p>
   </div>
 </section>
 
-<!-- ================= POSITIONING ================= -->
-<section id="positioning" class="rule-top">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">The stack</div>
-      <h2>One intelligence stack. Two specialized layers.</h2>
-    </div>
-    <p class="section-sub"><b>ThinkingSense</b> is the enterprise AI intelligence layer — it understands, governs, plans, and learns, then hands off to a dedicated execution layer underneath that connects, federates, routes, and actually runs the query (see the diagram below). Neither replaces the other; ThinkingSense decides <i>what</i> should happen, the layer beneath it makes it happen.</p>
 
-    <figure class="diagram">
-      <svg viewBox="0 0 640 390" role="img" aria-label="ThinkingSense, enterprise AI intelligence that understands, governs, plans, and learns, sits above a governed execution layer that connects, federates, routes, and executes, reaching databases, SaaS, and documents or APIs." style="color:var(--diagram-ink)">
-        <defs>
-          <marker id="arrowS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
-          </marker>
-        </defs>
-
-        <!-- ThinkingSense layer -->
-        <rect x="40" y="20" width="560" height="100" rx="14" fill="var(--accent)"/>
-        <text x="320" y="56" text-anchor="middle" font-size="20" font-weight="700" font-family="Source Serif 4, serif" fill="#fff">THINKINGSENSE</text>
-        <text x="320" y="78" text-anchor="middle" font-size="13" font-weight="600" fill="#dbe6fd">Enterprise AI Intelligence</text>
-        <text x="320" y="104" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="0.03em" fill="#fff">Understand · Govern · Plan · Learn</text>
-
-        <path d="M320,120 L320,156" stroke="var(--diagram-line)" stroke-width="1.6" fill="none" marker-end="url(#arrowS)"/>
-
-        <!-- Governed execution layer -->
-        <rect x="40" y="160" width="560" height="90" rx="14" fill="var(--navy)"/>
-        <text x="320" y="200" text-anchor="middle" font-size="20" font-weight="700" font-family="Source Serif 4, serif" fill="#fff">GOVERNED EXECUTION</text>
-        <text x="320" y="226" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="0.02em" fill="#c3d3ea">Connect · Federate · Route · Execute</text>
-
-        <path d="M320,250 L320,270" stroke="var(--diagram-line)" stroke-width="1.6" fill="none"/>
-        <path d="M320,270 C320,290 105,290 105,310" stroke="var(--diagram-line)" stroke-width="1.4" fill="none" marker-end="url(#arrowS)"/>
-        <path d="M320,270 L320,310" stroke="var(--diagram-line)" stroke-width="1.4" fill="none" marker-end="url(#arrowS)"/>
-        <path d="M320,270 C320,290 515,290 515,310" stroke="var(--diagram-line)" stroke-width="1.4" fill="none" marker-end="url(#arrowS)"/>
-
-        <g font-size="13" font-weight="700">
-          <rect x="20" y="314" width="170" height="50" rx="10" fill="var(--amber-soft)"/><text x="105" y="344" text-anchor="middle" fill="var(--amber)">Databases</text>
-          <rect x="235" y="314" width="170" height="50" rx="10" fill="var(--amber-soft)"/><text x="320" y="344" text-anchor="middle" fill="var(--amber)">SaaS</text>
-          <rect x="450" y="314" width="170" height="50" rx="10" fill="var(--amber-soft)"/><text x="535" y="344" text-anchor="middle" fill="var(--amber)">Documents / APIs</text>
-        </g>
-      </svg>
-      <figcaption>Fig. 1 — ThinkingSense (understand/govern/plan/learn) sits above a governed execution layer (connect/federate/route/execute) that reaches databases, SaaS, and documents/APIs.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ================= THE FLYWHEEL ================= -->
-<section id="flywheel" class="rule-top">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">The flywheel</div>
-      <h2>It gets smarter every time someone asks</h2>
-    </div>
-    <p class="section-sub">
-      This is the part that compounds. Every answer feeds evidence back into the ontology — a
-      question asked repeatedly promotes a candidate join into a reviewed rollup; a 👎 demotes a
-      bad one. The semantic layer improves with usage, not just with engineering time spent on it
-      directly — the longer it runs, the further ahead it gets.
-    </p>
-
-    <div class="flywheel-badges">
-      <div class="flywheel-badge">Repeated questions → promoted joins</div>
-      <div class="flywheel-badge">👎 feedback → demoted joins</div>
-      <div class="flywheel-badge">Every candidate reviewed, never auto-applied</div>
-    </div>
-
-    <figure class="diagram flywheel-diagram">
-      <svg viewBox="0 0 1000 362" role="img" aria-label="A business question is answered through NL2SQL guided by the ontology, planned into a federated query, executed, and fed back as evidence that improves the ontology and rollups for every question after it — a closed, compounding loop." style="color:var(--diagram-ink)">
-        <defs>
-          <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
-          </marker>
-          <marker id="arrowLoop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill="var(--teal)"/>
-          </marker>
-        </defs>
-
-        <text x="500" y="20" text-anchor="middle" font-size="14" font-weight="750" fill="var(--teal)">🔁 repeated questions promote better joins &amp; rollups — 👎 demotes bad ones</text>
-        <path d="M897,180 C897,46 289,46 289,60" stroke="var(--teal)" stroke-width="3" fill="none" marker-end="url(#arrowLoop)"/>
-
-        <rect x="20" y="124" width="150" height="56" rx="10" fill="var(--navy-soft)" stroke="none"/>
-        <text x="95" y="148" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--navy)">Business question</text>
-        <text x="95" y="166" text-anchor="middle" font-size="10" fill="var(--navy)" opacity=".85">Ask app or Claude via MCP</text>
-
-        <path d="M170,152 L210,152" stroke="var(--diagram-line)" stroke-width="1.5" fill="none" marker-end="url(#arrow2)"/>
-
-        <rect x="214" y="60" width="150" height="60" rx="10" fill="var(--teal)" stroke="none"/>
-        <text x="289" y="85" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Ontology</text>
-        <text x="289" y="105" text-anchor="middle" font-size="10" fill="#fff" opacity=".9">join keys, glossary</text>
-
-        <rect x="214" y="184" width="150" height="56" rx="10" fill="var(--panel-2)" stroke="var(--rule-strong)"/>
-        <text x="289" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">NL2SQL</text>
-        <text x="289" y="226" text-anchor="middle" font-size="10" fill="var(--ink-dim)">generate + judge</text>
-
-        <path d="M289,120 L289,184" stroke="var(--diagram-line)" stroke-width="1.4" fill="none" marker-end="url(#arrow2)"/>
-
-        <path d="M364,212 L410,212" stroke="var(--diagram-line)" stroke-width="1.5" fill="none" marker-end="url(#arrow2)"/>
-
-        <rect x="414" y="184" width="160" height="56" rx="10" fill="var(--accent)" stroke="none"/>
-        <text x="494" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Federated plan</text>
-        <text x="494" y="226" text-anchor="middle" font-size="10" fill="#fff" opacity=".85">semi-join pushdown</text>
-
-        <path d="M574,212 L616,212" stroke="var(--diagram-line)" stroke-width="1.5" fill="none" marker-end="url(#arrow2)"/>
-
-        <rect x="620" y="184" width="150" height="56" rx="10" fill="var(--purple-soft)" stroke="none"/>
-        <text x="695" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="var(--purple)">Backends</text>
-        <text x="695" y="226" text-anchor="middle" font-size="10" fill="var(--purple)" opacity=".85">JDBC + REST + S3</text>
-
-        <path d="M770,212 L810,212" stroke="var(--diagram-line)" stroke-width="1.5" fill="none" marker-end="url(#arrow2)"/>
-        <rect x="814" y="184" width="166" height="56" rx="10" fill="var(--amber-soft)" stroke="none"/>
-        <text x="897" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="var(--amber)">Sourced answer</text>
-        <text x="897" y="226" text-anchor="middle" font-size="10" fill="var(--amber)" opacity=".85">evidence + feedback</text>
-
-        <text x="95" y="276" font-size="11.5" fill="var(--ink-faint)" text-anchor="middle">ask once</text>
-        <text x="695" y="276" font-size="11.5" fill="var(--ink-faint)" text-anchor="middle">execute across every connected source</text>
-
-        <line x1="20" y1="308" x2="980" y2="308" stroke="var(--rule)" stroke-width="1"/>
-        <text x="500" y="338" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">Every question ever asked is training data for the next one.</text>
-      </svg>
-      <figcaption>Fig. 2 — the flywheel: a question is answered, and the answer becomes evidence — repeated patterns promote rollups, negative feedback demotes bad joins, and every candidate still lands in a reviewable queue rather than being auto-applied.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ================= ARCHITECTURE ================= -->
+<!-- ================= STATEMENT PIPELINE ================= -->
 <section id="architecture" class="rule-top">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Architecture</div>
-      <h2>Every request becomes the same shape, once</h2>
+      <div class="kicker">Statement pipeline</div>
+      <h2>Every request becomes one statement, run through one pipeline</h2>
     </div>
-    <p class="section-sub">
-      Four frontends, one canonical <code>Statement</code> record, one ordered pipeline. A Postgres
-      client that speaks Postgres wire v3 doesn't care whether the row behind it actually lives in
-      Oracle — that one seam is what lets the firewall, router, stats collector, access-control layer,
-      and NL2SQL translator each serve every protocol without quadrupling the logic.
-    </p>
-
-    <figure class="diagram">
-      <svg viewBox="0 0 1100 780" role="img" aria-label="Four wire-protocol frontends converge into one Statement record, flow through a shared six-stage pipeline, and fan out to any JDBC, REST, or object-storage backend." style="color:var(--diagram-ink)">
-        <defs>
-          <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
-          </marker>
-        </defs>
-
-        <!-- ===== FRONTENDS (left) ===== -->
-        <rect x="20" y="20" width="220" height="36" rx="8" fill="var(--navy)"/>
-        <text x="38" y="43" font-size="12" font-weight="700" letter-spacing="0.04em" fill="#fff">FRONTENDS</text>
-        <rect x="20" y="64" width="220" height="276" rx="10" fill="var(--panel)" stroke="var(--rule-strong)" stroke-width="1.3"/>
-
-        <g font-size="12.5" font-weight="700">
-          <rect x="32" y="76" width="196" height="48" rx="8" fill="var(--panel-2)" stroke="var(--rule)"/>
-          <circle cx="56" cy="100" r="15" fill="var(--navy-soft)"/><text x="56" y="104" font-size="10.5" font-weight="800" text-anchor="middle" fill="var(--navy)">PG</text>
-          <text x="82" y="97" fill="var(--ink)">Postgres wire</text>
-          <text x="82" y="113" font-size="10.5" font-weight="500" fill="var(--ink-faint)">:5433</text>
-
-          <rect x="32" y="140" width="196" height="48" rx="8" fill="var(--panel-2)" stroke="var(--rule)"/>
-          <circle cx="56" cy="164" r="15" fill="var(--navy-soft)"/><text x="56" y="168" font-size="10.5" font-weight="800" text-anchor="middle" fill="var(--navy)">My</text>
-          <text x="82" y="161" fill="var(--ink)">MySQL wire</text>
-          <text x="82" y="177" font-size="10.5" font-weight="500" fill="var(--ink-faint)">:3306</text>
-
-          <rect x="32" y="204" width="196" height="48" rx="8" fill="var(--panel-2)" stroke="var(--rule)"/>
-          <circle cx="56" cy="228" r="15" fill="var(--navy-soft)"/><text x="56" y="232" font-size="10.5" font-weight="800" text-anchor="middle" fill="var(--navy)">Or</text>
-          <text x="82" y="225" fill="var(--ink)">Oracle wire</text>
-          <text x="82" y="241" font-size="10.5" font-weight="500" fill="var(--ink-faint)">:1521</text>
-
-          <rect x="32" y="268" width="196" height="48" rx="8" fill="var(--panel-2)" stroke="var(--rule)"/>
-          <circle cx="56" cy="292" r="15" fill="var(--navy-soft)"/><text x="56" y="296" font-size="13" text-anchor="middle" fill="var(--navy)">⇄</text>
-          <text x="82" y="289" fill="var(--ink)">gRPC / MCP</text>
-          <text x="82" y="305" font-size="10.5" font-weight="500" fill="var(--ink-faint)">:7070</text>
-        </g>
-
-        <!-- merge curves -> single funnel, matching the diverge curves on the right -->
-        <g stroke="var(--diagram-line)" stroke-width="1.4" fill="none" opacity="0.8">
-          <path d="M228,100 C262,100 270,196 300,196"/>
-          <path d="M228,164 C262,164 270,196 300,196"/>
-          <path d="M228,228 C262,228 270,196 300,196"/>
-          <path d="M228,292 C262,292 270,196 300,196"/>
-        </g>
-        <path d="M300,196 L316,196" stroke="var(--diagram-line)" stroke-width="1.8" fill="none" marker-end="url(#arrow1)"/>
-
-        <!-- Statement -->
-        <rect x="320" y="170" width="118" height="52" rx="10" fill="var(--accent)"/>
-        <text x="379" y="193" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Statement</text>
-        <text x="379" y="210" text-anchor="middle" font-size="10" fill="#fff" opacity=".85">canonical record</text>
-        <path d="M438,196 L460,196" stroke="var(--diagram-line)" stroke-width="1.8" fill="none" marker-end="url(#arrow1)"/>
-
-        <!-- ===== SHARED PIPELINE (middle) ===== -->
-        <rect x="460" y="20" width="340" height="36" rx="8" fill="var(--accent-strong)"/>
-        <text x="478" y="43" font-size="12" font-weight="700" letter-spacing="0.04em" fill="#fff">SHARED PIPELINE</text>
-        <rect x="460" y="64" width="340" height="472" rx="10" fill="var(--panel)" stroke="var(--rule-strong)" stroke-width="1.3"/>
-
-        <g font-size="13" font-weight="700">
-          <rect x="472" y="76" width="316" height="64" rx="8" fill="var(--panel-2)" stroke="var(--rule)"/>
-          <circle cx="502" cy="108" r="15" fill="var(--navy)"/><text x="502" y="113" font-size="12" text-anchor="middle" fill="#fff">1</text>
-          <text x="528" y="103" fill="var(--ink)">Firewall</text>
-          <text x="528" y="121" font-size="10.5" font-weight="500" fill="var(--ink-faint)">Allow/deny, injection filter</text>
-
-          <rect x="472" y="152" width="316" height="64" rx="8" fill="var(--panel-2)" stroke="var(--rule)"/>
-          <circle cx="502" cy="184" r="15" fill="var(--navy)"/><text x="502" y="189" font-size="12" text-anchor="middle" fill="#fff">2</text>
-          <text x="528" y="179" fill="var(--ink)">Router</text>
-          <text x="528" y="197" font-size="10.5" font-weight="500" fill="var(--ink-faint)">Schema / predicate / shard select</text>
-
-          <rect x="472" y="228" width="316" height="64" rx="8" fill="var(--panel-2)" stroke="var(--rule)"/>
-          <circle cx="502" cy="260" r="15" fill="var(--navy)"/><text x="502" y="265" font-size="12" text-anchor="middle" fill="#fff">3</text>
-          <text x="528" y="255" fill="var(--ink)">Access control</text>
-          <text x="528" y="273" font-size="10.5" font-weight="500" fill="var(--ink-faint)">Row filter, column mask (RLS)</text>
-
-          <rect x="472" y="304" width="316" height="64" rx="8" fill="var(--panel-2)" stroke="var(--rule)"/>
-          <circle cx="502" cy="336" r="15" fill="var(--navy)"/><text x="502" y="341" font-size="12" text-anchor="middle" fill="#fff">4</text>
-          <text x="528" y="331" fill="var(--ink)">QoS + Stats</text>
-          <text x="528" y="349" font-size="10.5" font-weight="500" fill="var(--ink-faint)">Admission control, exec metrics</text>
-
-          <rect x="472" y="380" width="316" height="64" rx="8" fill="var(--teal-soft)"/>
-          <circle cx="502" cy="412" r="15" fill="var(--teal)"/><text x="502" y="417" font-size="12" text-anchor="middle" fill="#fff">5</text>
-          <text x="528" y="407" fill="var(--teal)">NL2SQL</text>
-          <text x="528" y="425" font-size="10.5" font-weight="500" fill="var(--teal)" opacity=".85">LLM generates SQL, judged before running</text>
-
-          <rect x="472" y="456" width="316" height="64" rx="8" fill="var(--purple-soft)"/>
-          <circle cx="502" cy="488" r="15" fill="var(--purple)"/><text x="502" y="493" font-size="12" text-anchor="middle" fill="#fff">6</text>
-          <text x="528" y="483" fill="var(--purple)">Federation</text>
-          <text x="528" y="501" font-size="10.5" font-weight="500" fill="var(--purple)" opacity=".85">Calcite planner — pushdown + in-process join</text>
-        </g>
-        <g stroke="var(--diagram-line)" stroke-width="1.8" marker-end="url(#arrow1)">
-          <line x1="630" y1="140" x2="630" y2="152"/>
-          <line x1="630" y1="216" x2="630" y2="228"/>
-          <line x1="630" y1="292" x2="630" y2="304"/>
-          <line x1="630" y1="368" x2="630" y2="380"/>
-          <line x1="630" y1="444" x2="630" y2="456"/>
-        </g>
-
-        <!-- ===== BACKENDS (right) ===== -->
-        <rect x="840" y="20" width="240" height="36" rx="8" fill="var(--purple)"/>
-        <text x="858" y="43" font-size="12" font-weight="700" letter-spacing="0.04em" fill="#fff">BACKENDS</text>
-        <rect x="840" y="64" width="240" height="276" rx="10" fill="var(--panel)" stroke="var(--rule-strong)" stroke-width="1.3"/>
-
-        <g font-size="12.5" font-weight="700">
-          <rect x="852" y="76" width="216" height="48" rx="8" fill="var(--panel-2)" stroke="var(--rule)"/>
-          <text x="872" y="97" fill="var(--ink)">Oracle · Postgres · MySQL</text>
-          <text x="872" y="113" font-size="10.5" font-weight="500" fill="var(--ink-faint)">native dialect pushdown</text>
-
-          <rect x="852" y="152" width="216" height="48" rx="8" fill="var(--panel-2)" stroke="var(--rule)"/>
-          <text x="872" y="173" fill="var(--ink)">Snowflake · BigQuery · Databricks</text>
-          <text x="872" y="189" font-size="10.5" font-weight="500" fill="var(--ink-faint)">native dialect pushdown</text>
-
-          <rect x="852" y="228" width="216" height="48" rx="8" fill="var(--amber-soft)"/>
-          <text x="872" y="249" fill="var(--amber)">REST / S3 (any source)</text>
-          <text x="872" y="265" font-size="10.5" font-weight="500" fill="var(--amber)" opacity=".85">via the Connector SDK</text>
-        </g>
-
-        <!-- diverge curves, symmetric with the merge curves on the left -->
-        <path d="M788,488 L810,488" stroke="var(--diagram-line)" stroke-width="1.8" fill="none"/>
-        <g stroke="var(--diagram-line)" stroke-width="1.4" fill="none" opacity="0.8">
-          <path d="M810,488 C850,488 800,100 852,100" marker-end="url(#arrow1)"/>
-          <path d="M810,488 C850,488 800,176 852,176" marker-end="url(#arrow1)"/>
-          <path d="M810,488 C850,488 800,252 852,252" marker-end="url(#arrow1)"/>
-        </g>
-
-        <!-- ===== SQL example, below ===== -->
-        <rect x="20" y="576" width="1060" height="180" rx="12" fill="var(--panel-2)" stroke="var(--rule)"/>
-        <text x="44" y="606" font-size="13" font-weight="700" fill="var(--ink)">A federated statement, concretely:</text>
-        <text x="44" y="634" font-family="JetBrains Mono, monospace" font-size="12.5" fill="var(--ink-dim)">SELECT o.reason, sf.status FROM sap_orders.credit_holds o</text>
-        <text x="44" y="656" font-family="JetBrains Mono, monospace" font-size="12.5" fill="var(--ink-dim)">JOIN salesforce.commercial_exceptions sf ON sf.account_id = o.account_id</text>
-        <text x="44" y="686" font-size="12" fill="var(--ink-faint)">→ SAP side pushed down as real SQL; Salesforce fetched via REST connector and joined in-process</text>
-        <text x="44" y="708" font-size="12" fill="var(--ink-faint)">→ measured per-backend timing captured in Federation Plans, real join key promoted via Ontology review</text>
-      </svg>
-      <figcaption>Fig. 3 — wire-protocol core: every frontend converges on one canonical statement, flows through the same six-stage pipeline, and fans out to any backend.</figcaption>
-    </figure>
-
-    <p class="section-sub">Every statement — every wire frontend, gRPC, the HTTP API — passes through <code>StatsCollectorStage</code> exactly once. That single point feeds three export surfaces, so a Prometheus scrape, the admin console, and an OTLP-speaking vendor are never looking at three different sets of numbers.</p>
-
-    <figure class="diagram">
-      <svg viewBox="0 0 1040 610" role="img" aria-label="StatsCollectorStage, the single point every statement passes through, feeds three export surfaces — a Prometheus /metrics endpoint, a JSON API, and an OTLP push over gRPC or HTTP — which reach scrapers, the admin console, and Datadog, New Relic, Grafana Cloud, CloudWatch, Azure Monitor, or GCP by their real ingest paths." style="color:var(--diagram-ink)">
-        <defs>
-          <marker id="arrow5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
-          </marker>
-        </defs>
-
-        <rect x="20" y="20" width="190" height="30" rx="8" fill="var(--navy)"/>
-        <text x="38" y="40" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#fff">SOURCE</text>
-        <rect x="380" y="20" width="230" height="30" rx="8" fill="var(--accent-strong)"/>
-        <text x="398" y="40" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#fff">EXPORT SURFACES</text>
-        <rect x="680" y="20" width="280" height="30" rx="8" fill="var(--teal)"/>
-        <text x="698" y="40" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#fff">CONSUMERS</text>
-
-        <!-- source -->
-        <rect x="20" y="245" width="190" height="90" rx="12" fill="var(--navy)"/>
-        <text x="40" y="278" font-size="13.5" font-weight="700" fill="#fff">StatsCollectorStage</text>
-        <text x="40" y="296" font-size="10.5" fill="#dbe6fd">one call site, every statement</text>
-        <text x="40" y="312" font-size="10.5" fill="#dbe6fd">protocol · read/write · backend</text>
-
-        <!-- fan-out: source -> surfaces -->
-        <path d="M210,290 L230,290" stroke="var(--diagram-line)" stroke-width="1.8" fill="none"/>
-        <g stroke="var(--diagram-line)" stroke-width="1.4" fill="none" opacity="0.85">
-          <path d="M230,290 C300,290 320,208 380,208" marker-end="url(#arrow5)"/>
-          <path d="M230,290 C300,290 320,290 380,290" marker-end="url(#arrow5)"/>
-          <path d="M230,290 C300,290 320,372 380,372" marker-end="url(#arrow5)"/>
-        </g>
-
-        <!-- surfaces -->
-        <rect x="380" y="176" width="230" height="64" rx="10" fill="var(--teal-soft)"/>
-        <text x="400" y="200" font-size="13" font-weight="700" fill="var(--teal)">/metrics</text>
-        <text x="400" y="218" font-size="10.5" fill="var(--teal)" opacity=".85">Prometheus text exposition</text>
-
-        <rect x="380" y="258" width="230" height="64" rx="10" fill="var(--panel-2)" stroke="var(--rule-strong)"/>
-        <text x="400" y="282" font-size="13" font-weight="700" fill="var(--ink)">/api/metrics.json</text>
-        <text x="400" y="300" font-size="10.5" fill="var(--ink-faint)">admin console + chat tool</text>
-
-        <rect x="380" y="340" width="230" height="64" rx="10" fill="var(--purple-soft)"/>
-        <text x="400" y="364" font-size="13" font-weight="700" fill="var(--purple)">OTLP push</text>
-        <text x="400" y="382" font-size="10.5" fill="var(--purple)" opacity=".85">gRPC or HTTP, opt-in</text>
-
-        <!-- surfaces -> consumers -->
-        <path d="M610,208 L680,208" stroke="var(--diagram-line)" stroke-width="1.6" fill="none" marker-end="url(#arrow5)"/>
-        <path d="M610,290 L680,290" stroke="var(--diagram-line)" stroke-width="1.6" fill="none" marker-end="url(#arrow5)"/>
-        <path d="M610,372 C645,372 660,442 680,442" stroke="var(--diagram-line)" stroke-width="1.6" fill="none" marker-end="url(#arrow5)"/>
-
-        <!-- consumers -->
-        <rect x="680" y="176" width="280" height="64" rx="10" fill="var(--panel-2)" stroke="var(--rule-strong)"/>
-        <text x="700" y="200" font-size="12.5" font-weight="700" fill="var(--ink)">Prometheus-compatible scraper</text>
-        <text x="700" y="218" font-size="10" fill="var(--ink-faint)">Prometheus · Datadog · CloudWatch agents</text>
-
-        <rect x="680" y="258" width="280" height="64" rx="10" fill="var(--panel-2)" stroke="var(--rule-strong)"/>
-        <text x="700" y="282" font-size="12.5" font-weight="700" fill="var(--ink)">Admin console + chat assistant</text>
-        <text x="700" y="300" font-size="10" fill="var(--ink-faint)">reads the same JSON shape</text>
-
-        <rect x="680" y="340" width="280" height="28" rx="8" fill="var(--purple)"/>
-        <text x="698" y="359" font-size="10" font-weight="700" letter-spacing="0.03em" fill="#fff">OMNIGATE_OTEL_VENDOR PRESET</text>
-        <rect x="680" y="372" width="280" height="218" rx="10" fill="var(--panel)" stroke="var(--rule-strong)" stroke-width="1.3"/>
-
-        <g font-size="10.3" font-weight="700">
-          <rect x="692" y="384" width="256" height="26" rx="6" fill="var(--panel-2)" stroke="var(--rule)"/>
-          <text x="704" y="398" fill="var(--ink)">otlp (default)</text>
-          <text x="704" y="407" font-size="8.6" font-weight="500" fill="var(--ink-faint)">any collector — gRPC or HTTP</text>
-
-          <rect x="692" y="412" width="256" height="26" rx="6" fill="var(--panel-2)" stroke="var(--rule)"/>
-          <text x="704" y="426" fill="var(--ink)">datadog / datadog-eu</text>
-          <text x="704" y="435" font-size="8.6" font-weight="500" fill="var(--ink-faint)">dd-api-key header</text>
-
-          <rect x="692" y="440" width="256" height="26" rx="6" fill="var(--panel-2)" stroke="var(--rule)"/>
-          <text x="704" y="454" fill="var(--ink)">newrelic / newrelic-eu</text>
-          <text x="704" y="463" font-size="8.6" font-weight="500" fill="var(--ink-faint)">api-key header</text>
-
-          <rect x="692" y="468" width="256" height="26" rx="6" fill="var(--panel-2)" stroke="var(--rule)"/>
-          <text x="704" y="482" fill="var(--ink)">grafana-cloud</text>
-          <text x="704" y="491" font-size="8.6" font-weight="500" fill="var(--ink-faint)">HTTP Basic auth, HTTP-only</text>
-
-          <rect x="692" y="496" width="256" height="26" rx="6" fill="var(--panel-2)" stroke="var(--rule)"/>
-          <text x="704" y="510" fill="var(--ink)">cloudwatch</text>
-          <text x="704" y="519" font-size="8.6" font-weight="500" fill="var(--ink-faint)">alias for otlp — via ADOT collector</text>
-
-          <rect x="692" y="524" width="256" height="26" rx="6" fill="var(--panel-2)" stroke="var(--rule)"/>
-          <text x="704" y="538" fill="var(--ink)">azure-monitor</text>
-          <text x="704" y="547" font-size="8.6" font-weight="500" fill="var(--ink-faint)">alias for otlp — via azuremonitor exporter</text>
-
-          <rect x="692" y="552" width="256" height="26" rx="6" fill="var(--panel-2)" stroke="var(--rule)"/>
-          <text x="704" y="566" fill="var(--ink)">gcp</text>
-          <text x="704" y="575" font-size="8.6" font-weight="500" fill="var(--ink-faint)">alias for otlp — via googlecloud exporter</text>
-        </g>
-      </svg>
-      <figcaption>Fig. 4 — observability: one collector, three export surfaces, reaching any scraper, the admin console, and Datadog/New Relic/Grafana Cloud directly, or CloudWatch/Azure Monitor/GCP via a collector — by their real ingest paths, not invented ones.</figcaption>
-    </figure>
+    <p class="section-sub">Every frontend turns a request into one <code>Statement</code> record that carries the caller's identity: the PostgreSQL, MySQL and Oracle
+      wire protocols, gRPC, and the HTTP paths (Ask, <code>/api/query</code> and MCP's <code>run_query</code>). Each statement runs through the same ordered chain of stages.
+      A stage may rewrite the statement, wrap the call, or answer it without calling the next stage. This is the order the server builds:</p>
+    <div class="tablewrap"><table class="cfg-table plain stages">
+      <thead><tr><th>#</th><th>Stage</th><th>What it does</th><th>Present when</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>NL2SQL</td><td>A <code>SELECT NL …</code> statement from a SQL client goes to the model, and the SQL that comes back re-enters the pipeline, so every later stage sees generated SQL</td><td>A model is configured</td></tr>
+        <tr><td>2</td><td>Column search</td><td><code>COLUMN_SEARCH(…)</code> over free-text columns becomes the matching keys</td><td>Always</td></tr>
+        <tr><td>3</td><td>Access control</td><td>Row filters and column grants, applied by rewriting the statement; fails closed (<a href="#enforcement">below</a>)</td><td>A policy is loaded</td></tr>
+        <tr><td>4</td><td>Firewall</td><td>Ordered allow and deny rules (allow by default) and a stacked-query injection check</td><td>Always</td></tr>
+        <tr><td>5</td><td>Group cost</td><td>Per-group cost limits</td><td>Always</td></tr>
+        <tr><td>6</td><td>Rollups</td><td>Answers from a matching pre-aggregation</td><td>Rollups are defined</td></tr>
+        <tr><td>7</td><td>Distributed scan</td><td>A parallel split scan of one large table</td><td><code>OMNIGATE_DISTRIBUTED_SCAN_LARGE_TABLE_ROW_THRESHOLD</code> is set</td></tr>
+        <tr><td>8</td><td>Federation</td><td>Plans and runs statements over two or more sources, MCP results or attached files, and answers them itself (<a href="#federation">below</a>)</td><td>A source is registered</td></tr>
+        <tr><td>9</td><td>Links and dialects</td><td><code>table@link</code> routing and translation between SQL dialects</td><td>Always</td></tr>
+        <tr><td>10</td><td>Router</td><td>Workload class and target source, by schema, predicate value or shard rule</td><td>Always</td></tr>
+        <tr><td>11</td><td>Workspace</td><td>The workspace boundary for single-source statements</td><td>Always</td></tr>
+        <tr><td>12</td><td>Result cache</td><td>Cache-aside, <code>SELECT</code> only</td><td><code>OMNIGATE_CACHE_TABLES</code> is set</td></tr>
+        <tr><td>13</td><td>Stats and QoS</td><td>Counters for <code>/metrics</code> and OTLP, and token-bucket admission per workspace and workload class</td><td>Always</td></tr>
+        <tr><td>—</td><td>Executor</td><td>Single-source execution on a pooled connection, with a 5,000-row default result cap</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+    <p class="section-sub" style="margin-top:18px">Stages that serve the ontology's virtual tables and the federation plan history sit in front of these. A statement over one source
+      passes the Federation stage untouched and is sent whole to that source, in its own SQL dialect.</p>
+    <h3 class="sub-h" id="observability">Observability</h3>
+    <div class="tablewrap"><table class="cfg-table">
+      <thead><tr><th>Surface</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td>/metrics</td><td>Prometheus text exposition, for any Prometheus-compatible scraper</td></tr>
+        <tr><td>/api/metrics.json</td><td>The same counters as JSON, read by the admin console</td></tr>
+        <tr><td>OTLP push</td><td>Opt-in, over gRPC or HTTP. <code>OMNIGATE_OTEL_VENDOR</code> presets: <code>otlp</code> (default), <code>datadog</code>, <code>datadog-eu</code>, <code>newrelic</code>, <code>newrelic-eu</code>, <code>grafana-cloud</code>, and <code>cloudwatch</code>, <code>azure-monitor</code> and <code>gcp</code> through a collector</td></tr>
+      </tbody>
+    </table></div>
   </div>
 </section>
+
+<!-- ================= CROSS-SOURCE QUERIES ================= -->
+<section id="federation" class="rule-top">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Cross-source queries</div>
+      <h2>How a statement over several sources is planned and run</h2>
+    </div>
+    <p class="section-sub">Only <code>SELECT</code> and <code>WITH</code> statements are federated. For two or more sources, the Federation stage checks the workspace
+      boundary, refuses an unconstrained cross product, and runs the statement on a worker under a time limit.</p>
+    <ol class="tech-steps">
+      <li><b>Plan.</b> Calcite parses and plans the statement: bind parameters are inlined, table names qualified, filters pushed into join inputs and unused columns trimmed.</li>
+      <li><b>Cut into leaves.</b> Each source's part becomes a leaf, rendered in that source's SQL dialect. A same-source join or aggregate stays inside one leaf when
+        statistics say it at least halves the data. REST, S3, MCP and other connector leaves are read through Calcite.</li>
+      <li><b>Run the leaves.</b> All leaves run at once, each on its own connection, streaming rows into an in-memory DuckDB created for this statement.</li>
+      <li><b>Narrow the large reads.</b> Small scans load whole (up to 100,000 rows in the first wave). A large scan is set aside and re-read with the join keys already
+        loaded (<code>col IN (…)</code>), so that source returns only rows that can join. The preserved side of a left join is never narrowed, and floating-point keys are never pushed.</li>
+      <li><b>Finish in DuckDB.</b> Joins, aggregates, sorting and limits run as SQL in DuckDB, and the rows go back through the caller's protocol.</li>
+    </ol>
+    <p class="section-sub">DuckDB has been the default engine since 0.10.29; <code>OMNIGATE_FEDERATION_ENGINE=standard</code> turns it off. It steps aside, all or nothing,
+      for statements it cannot run: unsupported column types, sub-queries, integer division, a plan it cannot render, a failure, or no free heavy-query slot.
+      The statement then runs on the standard engines: the embedded Calcite planner and a native parallel join engine. Each statement has its own DuckDB memory limit
+      and spill cap, and up to 10 heavy statements run at once (<code>OMNIGATE_MAX_CONCURRENT_HEAVY_QUERIES</code>). On a cluster, each statement runs on the replica that received it.</p>
+    <p class="section-sub">Access control is already in the plan when it is cut into leaves, because the access-control stage rewrites the statement first. Where native
+      row-level security is configured, each leaf opens with the caller's own database session.</p>
+    <h3 class="sub-h" id="time-limits">Time limits and cancellation</h3>
+    <ul class="tech-list">
+      <li>Cross-source statements run under <code>OMNIGATE_FEDERATION_TOTAL_TIMEOUT_SECONDS</code>, 120 seconds by default (0 turns it off). Past it the statement is
+        cancelled and the caller gets SQLSTATE <code>57014</code>; running out of memory returns <code>53200</code>.</li>
+      <li>The worker carries the question's id, so the Ask app's Stop button (<code>POST /api/ask/cancel</code>) and the memory-pressure guard reach a running statement.</li>
+      <li>Ask asks the person before running a query whose estimated row count is over a threshold.</li>
+    </ul>
+    <h3 class="sub-h" id="caches">Caches and statistics</h3>
+    <div class="tablewrap"><table class="cfg-table plain">
+      <thead><tr><th>Cache</th><th>Keyed on</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td>Federation leaf cache</td><td>The source and the leaf's SQL, plus the caller when the source applies the caller's session. Writes invalidate it.</td><td>On: leaves up to 200,000 rows, 5 minutes, 256 MB per node. <code>OMNIGATE_FEDERATION_LEAF_CACHE=off</code> turns it off.</td></tr>
+        <tr><td>Result cache</td><td>The exact SQL, target, workspace and caller</td><td>Off. <code>OMNIGATE_CACHE_TABLES</code> turns it on.</td></tr>
+        <tr><td>Ask semantic cache</td><td>The question's embedding (similarity 0.95), per workspace and caller attributes</td><td>Off. Needs an embedding model and <code>OMNIGATE_SEMANTIC_CACHE_ENABLED=true</code>.</td></tr>
+        <tr><td>Rollups</td><td>A metric query that fits a declared pre-aggregation, for callers no row or column rule narrows</td><td>Off until declared in the semantic model</td></tr>
+      </tbody>
+    </table></div>
+    <p class="section-sub" style="margin-top:18px">Row counts and distinct values per column are collected for each source when it is added and on a schedule, and the planner reads them.</p>
+  </div>
+</section>
+
 
 <!-- ================= ONE QUERY, END TO END ================= -->
 <section id="it-risk-workflow" class="rule-top">
@@ -1197,7 +1021,7 @@
         </div></li>
         <li><span class="qp-n">4</span><div>
           <h4>Split by source</h4>
-          <p>The planner sends the services and incidents part to Postgres and the vendors and vulnerabilities part to MariaDB, each in its own SQL dialect, with the filters pushed down. Each source returns only the rows that can join.</p>
+          <p>The planner sends the services and incidents part to Postgres and the vendors and vulnerabilities part to MariaDB, each in its own SQL dialect, with the filters pushed down. Small reads load whole; a large read is narrowed with the join keys already loaded, so it returns only rows that can join.</p>
           <div class="qp-src"><span class="sys-pill">Postgres · services, applications, incidents</span><span class="sys-pill">MariaDB · vendors, vulnerabilities</span></div>
         </div></li>
         <li><span class="qp-n">5</span><div>
@@ -1217,89 +1041,192 @@
   </div>
 </section>
 
+<!-- ================= ENFORCEMENT POINTS ================= -->
+<section id="enforcement" class="rule-top">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Enforcement points</div>
+      <h2>Where access is checked, in request order</h2>
+    </div>
+    <ol class="tech-steps">
+      <li><b>Identity.</b> Every statement carries the caller's user, roles and attributes. People sign in to the Ask app; the admin console takes local users, API tokens or OIDC; SCIM can provision users.</li>
+      <li><b>What the model is shown.</b> Columns the person may not read are left out of the schema in the prompt. Egress settings keep sample rows from classified sources and tagged columns out of prompts, with optional PII redaction.</li>
+      <li><b>Read-only gate</b> for questions, agents and MCP: one statement, no data or schema changes anywhere (including inside a CTE), no <code>INTO</code>, no side-effecting functions, and a read-only database transaction. A <code>sql_reader</code> token or <code>readOnly: true</code> forces it on <code>/api/query</code>.</li>
+      <li><b>Agent data-model switches.</b> Tables and columns switched off for agents are refused in agent SQL.</li>
+      <li><b>Row and column rules, by rewriting the statement.</b> Every table reference becomes a filtered sub-query, including inside sub-queries, CTEs and <code>UNION</code> branches, and outer joins stay outer. Column grants deny or mask (null, redact, partial, bucket). A statement it cannot parse, a table it cannot scope, or a caller missing a required attribute is refused, never run unfiltered.
+        <pre class="code"><span class="c">-- written</span>
+SELECT o.id, o.total FROM orders o
+<span class="c">-- run</span>
+SELECT o.id, o.total FROM (SELECT * FROM orders WHERE tenant_id = ?) AS o</pre></li>
+      <li><b>Firewall</b> allow and deny rules.</li>
+      <li><b>Workspace boundary</b>, checked by the Workspace stage for one source and inside the Federation stage for several.</li>
+      <li><b>The database's own rules</b> (optional). <code>OMNIGATE_ACCESS_NATIVE_RLS_DIALECT</code> passes the end user to Postgres session settings, an Oracle VPD context, SQL Server session context, MySQL or MariaDB variables, or a Snowflake role.</li>
+      <li><b>Semantic-layer members.</b> A hidden metric, dimension or view is left out of prompts, MCP tools, the API, the SQL endpoint and dashboard tiles, and asking for one is answered as if it did not exist.</li>
+      <li><b>External MCP tools.</b> A question calls a tool only if the tool declares <code>readOnlyHint=true</code>, unless an operator opts in to unannotated tools. Admins allow or deny each tool, and each call carries a signed identity assertion.</li>
+      <li><b>Audit.</b> Decisions are written to a hash-chained log you can verify.</li>
+    </ol>
+    <p class="section-sub">Each control in detail: <a href="security.html">Security</a>.</p>
+  </div>
+</section>
+
+<!-- ================= HOW ASK ANSWERS ================= -->
+<section id="ask-pipeline" class="rule-top">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Ask</div>
+      <h2>How Ask turns a question into an answer</h2>
+    </div>
+    <p class="section-sub"><code>POST /api/ask</code> returns a Server-Sent Events stream of trace events (<code>understanding</code>, <code>planned</code>, <code>sql</code>,
+      <code>check</code>, <code>executing</code>, <code>results</code>, <code>answering</code>, <code>done</code> and others). Agents get the same answers through MCP:
+      <code>ask_omnigate</code> on <code>/mcp/agent</code> and <code>ask_question</code> on <code>/mcp/groups</code>. Each early step either answers or passes the question on.</p>
+    <ol class="tech-steps">
+      <li><b>Route.</b> Register the question so Stop can cancel it, classify it (fast, agentic or predictive), scope the catalog to the asker's workspace, and answer small talk and questions about Ask without SQL. Predictive questions go to the prediction service when one is configured.</li>
+      <li><b>Deterministic answers first.</b> Approved parameterised templates (the model only picks a template and extracts values), drill-downs on a governed answer, and typed SQL from the admin console.</li>
+      <li><b>Governed answers.</b> If the question names a metric of a view in the workspace, the model fills a small JSON semantic query whose member names are an enum. The semantic layer checks every name and compiles the SQL. This is the default since 0.10.37.</li>
+      <li><b>Other sources.</b> External MCP tools when configured, glossary and catalog definitions, and policy documents the asker may read. Requests to change data are refused from their wording, before any model call.</li>
+      <li><b>Write SQL.</b> The model plans one SQL step, several steps, or a document search. The schema in its prompt carries the semantic model's joins and the measures the question names, and leaves out columns the asker may not read.</li>
+      <li><b>Check and repair before running.</b> Schema qualification and typo repair; a schema-fidelity check with one retry; a confidence score from 0 to 100 (schema fidelity, join grounding, column fidelity, ontology coverage); shape checks for grain, periods, segments, labels, row limits and ranks; and validation against the engine.</li>
+      <li><b>Run as the asker</b> through the shared pipeline. On a database error, one model repair, then an agentic fallback. An empty result behind a filter: explore the values and retry.</li>
+      <li><b>Write the answer, then check it.</b> Grounding checks drop an answer that states figures no row supports, denies rows that exist, or leaves out the single number returned. A truncated result says "at least N".</li>
+      <li><b>Record</b> the turn in the conversation and the audit log, and in the semantic cache when it is on.</li>
+    </ol>
+    <h3 class="sub-h" id="model-modes">Models</h3>
+    <div class="tablewrap"><table class="cfg-table">
+      <thead><tr><th>Setting</th><th>Behaviour</th></tr></thead>
+      <tbody>
+        <tr><td>OMNIGATE_LLM_MODE</td><td><code>cloud-first</code> is the server default. <code>local-first</code> (what the Docker quick start sets) scores the local model's SQL before it runs and asks the hosted model below 60; it falls back to the local answer if the hosted call fails. <code>local-only</code> and <code>customer-model-only</code> never call a hosted model.</td></tr>
+        <tr><td>Local models</td><td>Any OpenAI-compatible server. The quick start runs Qwen3-4B-Instruct as the primary and SmolLM3-3B as a fast tier that hands over to the primary below a score.</td></tr>
+        <tr><td>OMNIGATE_LLM_API_KEY</td><td>Turns on the hosted model: Anthropic's <code>claude-opus-5-5</code> by default, or any OpenAI-compatible endpoint. A daily token budget stops escalation.</td></tr>
+        <tr><td>Judge model</td><td>Optional: reviews the SQL once before it runs.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="section-sub" style="margin-top:18px">Model settings in full: <a href="configuration.html">Configuration</a>. Tuning a small model for one task: <a href="models.html">Model tuning</a>.</p>
+  </div>
+</section>
+
+
 
 <!-- ================= ONTOLOGY GENERATION ================= -->
 <section id="ontology-generation" class="rule-top">
   <div class="wrap">
     <div class="section-head">
       <div class="kicker">Ontology generation</div>
-      <h2>The moment you register a backend, ThinkingSense starts learning it</h2>
+      <h2>What happens when you register a source</h2>
     </div>
-    <p class="section-sub">
-      No manual data-dictionary work. Registering a backend triggers auto-onboarding immediately —
-      four independent signal sources build the ontology from what's actually there, not from a
-      schema a human had to describe by hand.
-    </p>
-
-    <div class="grid4">
-      <div class="feature">
-        <div class="num">01 · immediate</div>
-        <h3>Schema metadata</h3>
-        <p>Mechanical, not probabilistic — no LLM call. Every foreign key becomes a relationship; a detected junction table becomes a many-to-many edge. Runs the instant the backend is registered.</p>
-      </div>
-      <div class="feature">
-        <div class="num">02 · async</div>
-        <h3>Row data</h3>
-        <p>Samples actual column values across tables to catch joins no foreign key declares — two columns that share overlapping values are a join candidate, PII-typed columns get flagged for access policy.</p>
-      </div>
-      <div class="feature">
-        <div class="num">03 · continuous</div>
-        <h3>Query logs</h3>
-        <p>Mines the audit log of executed NL2SQL statements — a join pattern analysts actually use repeatedly is stronger evidence than a schema guess, and gets weighted accordingly.</p>
-      </div>
-      <div class="feature">
-        <div class="num">04 · on upload</div>
-        <h3>Policy &amp; reference documents</h3>
-        <p>Extracts computed business terms a schema alone can't express — "revenue" means <code>quantity × price</code>, a credit policy's threshold clause becomes a queryable term.</p>
-      </div>
+    <p class="section-sub">The ontology holds one entity per table, the relationships between them, and terms. Registering a source starts five independent,
+      asynchronous stages. The ontology is kept in memory (or in the cluster's caches); only its changes from the schema-built graph are saved to the configuration store.</p>
+    <div class="onb-grid">
+      <div class="feature"><div class="num">01 · metadata</div><h3>Schema</h3><p>No model call. Every foreign key becomes a relationship, and a junction table becomes a many-to-many edge.</p></div>
+      <div class="feature"><div class="num">02 · opt-in</div><h3>Row samples</h3><p>Value-overlap joins and PII candidates for review. Needs a profiling service and <code>OMNIGATE_ONTOLOGY_PROFILE_JOINS</code> or <code>_PII</code>.</p></div>
+      <div class="feature"><div class="num">03 · stats</div><h3>Statistics</h3><p>Row counts and distinct values per column, for the planner.</p></div>
+      <div class="feature"><div class="num">04 · discovery</div><h3>Join mining</h3><p>Join patterns from the source's own query log and from questions already run, plus view definitions on Postgres.</p></div>
+      <div class="feature"><div class="num">05 · draft</div><h3>Model draft</h3><p>A semantic-model draft filed as a pending proposal. Needs a model (<code>OMNIGATE_ONBOARDING_DRAFT</code>).</p></div>
     </div>
-
     <div class="card" style="margin-top:6px">
-      <div class="card-head"><div class="card-title">Every candidate lands in a review queue — never straight into production</div></div>
-      <p style="margin:0; font-size:13.6px; color:var(--ink-dim)">
-        None of these four sources write to the live ontology directly. Structural, mechanically-certain
-        candidates (a declared foreign key) can auto-accept; everything inferred — value-overlap joins, mined
-        query patterns, document-derived terms — lands in <b>Ontology review</b> for a human decision.
-        A bad join degrades one answer; a bad access-policy grant is a security decision — this project
-        never lets an inference make that second kind of call on its own.
-      </p>
+      <div class="card-head"><div class="card-title">Inferred candidates go to review</div></div>
+      <p style="margin:0; font-size:13.6px; color:var(--ink-dim)">Declared foreign keys are written to the ontology at onboarding. Everything inferred (value-overlap joins, mined join patterns,
+        terms extracted from uploaded documents) goes to <b>Ontology review</b> for a person. An opt-in threshold,
+        <code>OMNIGATE_ONTOLOGY_PROFILE_JOIN_AUTOACCEPT_THRESHOLD</code> (off by default), can accept high-confidence value-overlap joins automatically.
+        PII column grants are never applied automatically. More: <a href="ontology.html">Ontology &amp; knowledge graph</a>.</p>
     </div>
   </div>
 </section>
 
-
-<!-- ================= WHAT'S INSIDE ================= -->
-<section id="inside" class="rule-top">
+<!-- ================= SEMANTIC MODEL ================= -->
+<section id="semantic-model" class="rule-top">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">What's inside</div>
-      <h2>Four connected layers, each independently opt-in</h2>
+      <div class="kicker">Semantic model</div>
+      <h2>Entities, metrics and views, written or approved by people</h2>
     </div>
-    <p class="section-sub">A deployment that only wants the gateway never has to configure the rest.</p>
-    <div class="grid4">
-      <div class="feature">
-        <div class="num">01</div>
-        <h3>The gateway</h3>
-        <p>Four frontends sharing one pipeline — Oracle, Postgres, MySQL wire, and a native gRPC JDBC driver — plus an MCP frontend so AI agents get the identical firewall/routing/rate-limit path a human session does.</p>
-      </div>
-      <div class="feature">
-        <div class="num">02</div>
-        <h3>Governed evolving ontology</h3>
-        <p>Join keys and entity relationships inferred from real query logs and value overlap — every candidate lands in a reviewable queue, never silently applied to production.</p>
-      </div>
-      <div class="feature">
-        <div class="num">03</div>
-        <h3>Semantic model</h3>
-        <p>NL2SQL with a judge/self-correction pass, federated query planning with real measured per-backend timing, and an automatic Rollup Advisor that suggests pre-aggregations from repeated questions.</p>
-      </div>
-      <div class="feature">
-        <div class="num">04</div>
-        <h3>Admin console</h3>
-        <p>Groups (data-source access boundaries), row/column access control tied to real end-user identity, ontology review, rollups, federation plan history, and a question-activity log spanning every entry point.</p>
-      </div>
-    </div>
+    <p class="section-sub">The ontology is built automatically. The semantic model is separate: people write or approve it, and Ask, the APIs and the SQL endpoint all read it.</p>
+    <div class="tablewrap"><table class="cfg-table">
+      <thead><tr><th>Object</th><th>What it holds</th></tr></thead>
+      <tbody>
+        <tr><td>entity</td><td>A table, its primary key, a description and synonyms</td></tr>
+        <tr><td>dimension</td><td>Typed (<code>string</code>, <code>number</code>, <code>time</code>, <code>boolean</code>), with an optional SQL expression, display format and mask</td></tr>
+        <tr><td>segment</td><td>A named condition, such as online orders</td></tr>
+        <tr><td>join</td><td>A join to another entity with its cardinality (<code>many_to_one</code>, <code>one_to_many</code>, <code>one_to_one</code>). When two paths are possible the question is refused, never guessed.</td></tr>
+        <tr><td>metric</td><td>Entity, expression, aggregation, time column and filter; derived metrics and formula transforms; certified or deprecated</td></tr>
+        <tr><td>view, hierarchy, calendar</td><td>Curated sets of members, drill paths, and fiscal calendars with custom grains</td></tr>
+        <tr><td>pre-aggregation</td><td>Rollups stored as DuckDB files in the data directory</td></tr>
+        <tr><td>access</td><td>Member-level rules: who may see each metric, dimension or view</td></tr>
+      </tbody>
+    </table></div>
+    <p class="section-sub" style="margin-top:18px">The model is stored as one YAML document per layer in the configuration store. Workspace layers override organisation-wide ones by name,
+      with numbered versions, rollback and diffs, and every save is validated against the live schema. Drafts, proposals from SQL history and imports from other modelling
+      tools become pending proposals that a steward approves; drafted keys and joins are checked by running queries (the key is unique, at least 90% of rows match, no fan-out).
+      The same model can be kept in Git as files.</p>
+    <p class="section-sub">Read it through REST (<code>POST /api/semantic/query</code>), GraphQL (<code>POST /api/semantic/graphql</code>), the MCP tools
+      <code>list_views</code>, <code>describe_view</code> and <code>query_metrics</code>, or as tables in schema <code>semantic</code> over the PostgreSQL wire protocol with
+      <code>MEASURE()</code>. See <a href="api.html">APIs and protocols</a>.</p>
   </div>
 </section>
+
+<!-- ================= FEEDBACK LOOP ================= -->
+<section id="flywheel" class="rule-top">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Feedback loop</div>
+      <h2>How usage feeds back into the model</h2>
+    </div>
+    <ul class="tech-list">
+      <li>Thumbs-down votes, corrections, failed checks, failing tests and rephrased questions are grouped into suggested fixes in the <b>Improvements</b> queue. An admin accepts or dismisses each one.</li>
+      <li>The rollup advisor suggests pre-aggregations from repeated questions; an admin declares the ones to keep.</li>
+      <li>Join patterns mined from questions already run and from each source's query log become candidates in <b>Ontology review</b>.</li>
+    </ul>
+    <p class="section-sub">Nothing here changes the live model without a person, apart from the opt-in join auto-accept threshold described above.</p>
+  </div>
+</section>
+
+<!-- ================= AGENT RUNTIME ================= -->
+<section id="agents-runtime" class="rule-top">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Agent runtime</div>
+      <h2>How an agent run is bounded</h2>
+    </div>
+    <ul class="tech-list">
+      <li><b>Spec.</b> Versioned, with a status of draft, shadow, live or paused; a goal, triggers, allowed tools, an autonomy tier per action class, and budgets. Each run records the version it ran under.</li>
+      <li><b>Triggers.</b> Schedules, new rows in a source, HMAC-signed webhooks, RSS and Atom feeds, Slack events, IMAP mailboxes, and code-risk and vendor-risk triggers. Events go to a durable ledger and are claimed under a lease, so replicas never run one event twice and a crashed run resumes.</li>
+      <li><b>Loop.</b> A bounded loop of model turns and tool calls, each step written before the next. Budget, kill switch and status are checked before every turn and tool call. Outside text is read by a model call with no tools into typed fields; after reading outside text, an action goes one tier less far unless its values came from trusted reads.</li>
+      <li><b>Policy gate</b>, outside the model: each side-effecting call is allowed, needs approval, or is blocked. Approvals come from a person, never an agent, and are bound to the exact request.</li>
+      <li><b>Write-back.</b> Since 0.10.37, an operation an admin keeps from an OpenAPI description is sent once after approval, to allowed hosts only. <code>OMNIGATE_AGENT_WRITES=dry-run</code> keeps every write a dry run. The problem-record and payment-hold tools are still dry runs.</li>
+      <li><b>Budgets and breakers.</b> Daily run and token budgets per agent or team, with alerts at 80% and 100%. A breaker pauses an agent after 5 failed or blocked runs in a row.</li>
+    </ul>
+    <p class="section-sub">More: <a href="agents.html">Governed agents</a>.</p>
+  </div>
+</section>
+
+<!-- ================= EXTENSION POINTS ================= -->
+<section id="extend" class="rule-top">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Extend it</div>
+      <h2>Extension points</h2>
+    </div>
+    <div class="tablewrap"><table class="cfg-table plain">
+      <thead><tr><th>Extension</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td>Connector SDK</td><td>Implement <code>ConnectorProvider</code> (a Calcite <code>SchemaFactory</code>): <code>connectorId()</code>, <code>create(parent, name, operand)</code> and, for cost-based planning,
+          <code>statisticsFor(table, operand)</code>. Put the jar and a <code>connector.json</code> (<code>connectorId</code>, <code>factoryClass</code>, <code>jarFile</code>) in a folder under
+          <code>OMNIGATE_CONNECTORS_DIR</code> and restart. A source's Calcite model names it with <code>connectorId</code> inside <code>operand</code>. Connectors run with full JVM privileges,
+          and ones loaded this way are not yet in Ask's catalog (federated SQL and statistics work).</td></tr>
+        <tr><td>REST and object storage</td><td>No code: the generic REST connector (authentication, pagination) and S3-compatible storage. See <a href="connectors.html">Connectors</a>.</td></tr>
+        <tr><td>MCP server</td><td>Tools on <code>/mcp</code>, <code>/mcp/groups</code> and <code>/mcp/agent</code> over HTTP, or over stdio.</td></tr>
+        <tr><td>MCP client</td><td><code>OMNIGATE_MCP_SERVERS=id=url;…</code> registers servers whose read-only tools a question can call.</td></tr>
+        <tr><td>SQL clients</td><td>The PostgreSQL, MySQL and Oracle wire protocols and the gRPC JDBC driver, all through the same pipeline.</td></tr>
+        <tr><td>HTTP API and embedding</td><td><code>POST /api/ask</code>, <code>/api/query</code>, semantic REST and GraphQL, and <code>/omnigate-embed-sdk.js</code>, a dependency-free script for embedding questions, metrics and a chat widget.</td></tr>
+        <tr><td>Semantics as code</td><td>Export, plan and apply metrics, glossary, ontology and governance as files in Git.</td></tr>
+        <tr><td>Models</td><td>Any OpenAI-compatible server as the local or hosted model, and LoRA adapters for the local model.</td></tr>
+        <tr><td>Skills</td><td>Admin-curated slash shortcuts, such as <code>/revenue</code>, mapped to a question.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="section-sub" style="margin-top:18px">Endpoints, request shapes and authentication: <a href="api.html">APIs and protocols</a>.</p>
+  </div>
+</section>
+
+
 
 <!-- ================= CONNECTORS (summary) ================= -->
 <section id="connectors" class="rule-top">
@@ -1327,11 +1254,12 @@
   (function(){
     var moved = { '#capabilities':'releases.html', '#cap-ask':'releases.html', '#cap-analyze':'releases.html',
       '#cap-monitor':'releases.html', '#cap-act':'releases.html', '#cap-governed':'releases.html',
-      '#connectors':'connectors.html', '#demo':'demo.html', '#docs':'deploy-docker.html#own-database' };
+      '#connectors':'connectors.html', '#demo':'demo.html', '#use-cases':'solutions.html', '#positioning':'#components', '#inside':'#components', '#docs':'deploy-docker.html#own-database' };
     function go(){ var to = moved[location.hash]; if (to) location.replace(to); }
     go(); window.addEventListener('hashchange', go);
   })();
 </script>
+</main>
 
 <footer>
   <div class="wrap">
@@ -1340,16 +1268,45 @@
         <div class="brand" style="margin-bottom:12px">
           <svg class="logo" viewBox="150 124 724 740" aria-hidden="true" focusable="false"><polygon class="lg-hex" points="512,190 805,350 805,672 512,830 218,672 218,350" fill="none" stroke-width="36" stroke-linejoin="round"/><g class="lg-spoke" stroke-width="34"><line x1="512" y1="190" x2="512" y2="512"/><line x1="218" y1="672" x2="512" y2="512"/><line x1="805" y1="672" x2="512" y2="512"/></g><circle class="lg-node" cx="512" cy="192" r="53"/><circle class="lg-node" cx="218" cy="672" r="53"/><circle class="lg-node" cx="805" cy="672" r="53"/><circle class="lg-hub" cx="512" cy="512" r="93"/></svg><span>thinking sense</span>
         </div>
-        <p style="font-size:13.5px; color:var(--ink-dim); max-width:300px;">The ThinkingSense documentation: how to try it, what it does for each use case, how it works, and how to run it. The product site is <a href="https://thinkingsense.ai">thinkingsense.ai</a>.</p>
+        <p class="footer-blurb">Technical documentation for ThinkingSense: architecture, APIs, configuration, deployment and operations. Product information is on <a href="https://www.thinkingsense.ai/">thinkingsense.ai</a>.</p>
       </div>
       <div>
         <h4>Get started</h4>
         <ul>
-          <li><a href="demo.html">Product tour</a></li>
-          <li><a href="deploy-docker.html">Run the free edition</a></li>
+          <li><a href="deploy-docker.html">Quick start with Docker</a></li>
           <li><a href="deploy.html">Choose a deployment</a></li>
           <li><a href="demo-data.html">Sample data</a></li>
-          <li><a href="mailto:info@thinkingsense.ai">Commercial licence</a></li>
+          <li><a href="demo.html">Product tour</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Architecture</h4>
+        <ul>
+          <li><a href="platform.html" aria-current="page">Architecture overview</a></li>
+          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
+          <li><a href="agents.html">Governed agents</a></li>
+          <li><a href="models.html">Model tuning</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="api.html">APIs and protocols</a></li>
+          <li><a href="configuration.html">Configuration</a></li>
+          <li><a href="connectors.html">Connectors</a></li>
+          <li><a href="releases.html">Release notes</a></li>
+          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
+          <li><a href="llms.txt">llms.txt for AI tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="guide.html">Administer ThinkingSense</a></li>
+          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
+          <li><a href="ask-guide.html">Use the Ask app</a></li>
+          <li><a href="guide.html#operate">Deployment operations</a></li>
+          <li><a href="guide.html#troubleshooting">Troubleshooting</a></li>
         </ul>
       </div>
       <div>
@@ -1359,31 +1316,11 @@
           <li><a href="it-risk.html">IT and operational risk</a></li>
           <li><a href="code-risk.html">Code risk</a></li>
           <li><a href="vendor-risk.html">Vendor risk</a></li>
+          <li><a href="https://thinkingsense-ai.github.io/Docker/video-demo/">Recorded demos</a></li>
         </ul>
       </div>
       <div>
-        <h4>How it works</h4>
-        <ul>
-          <li><a href="platform.html" aria-current="page">Architecture overview</a></li>
-          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
-          <li><a href="agents.html">Governed agents</a></li>
-          <li><a href="models.html">Model tuning</a></li>
-          <li><a href="connectors.html">Connectors</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Guides</h4>
-        <ul>
-          <li><a href="ask-guide.html">Use the Ask app</a></li>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
-          <li><a href="guide.html#operate">Deployment operations</a></li>
-          <li><a href="guide.html#troubleshooting">Troubleshooting</a></li>
-          <li><a href="releases.html">Release notes</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Security &amp; evaluation</h4>
+        <h4>Security</h4>
         <ul>
           <li><a href="security.html">Security</a></li>
           <li><a href="evidence.html">Evidence</a></li>
