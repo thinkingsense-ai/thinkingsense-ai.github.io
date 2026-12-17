@@ -239,7 +239,7 @@ psql -h localhost -p 5433 -U myuser -d mydb
 
 Serve Ask on its own port, if you need to
 
-To expose the Ask app while keeping the admin console internal, set `OMNIGATE_ASK_PORT` (for example `8081`) alongside `OMNIGATE_HTTP_PORT`. Only the pages are split: the admin pages stay on the main port and the Ask app's pages move to the Ask port, while `/api`, `/app`, `/mcp`, `/auth` and `/scim` answer on both ports, and HTTPS is not split. Admin API calls still need an admin sign-in on either port. Leave it unset to keep one port.
+To expose the Ask app while keeping the admin console internal, set `OMNIGATE_ASK_PORT` (for example `8081`) alongside `OMNIGATE_HTTP_PORT`. It's a hard split: once set, the admin port stops serving Ask-app routes and the Ask port stops serving admin routes, the admin APIs included. Embedded answers, public dashboards, inbound agent webhooks and `/mcp/groups` carry their own credentials and answer on both. The HTTPS port follows the admin port. Leave it unset to keep one port.
 
 4
 
@@ -255,7 +255,7 @@ Everything else is additive: set only what you need.
 | OMNIGATE_STATS_REFRESH_INTERVAL_MINUTES | How often statistics for cost-based federated planning are refreshed. |
 | OMNIGATE_SQL_PLAN_HISTORY_SIZE | Turns on Federation Plans — measured per-backend leaf-scan timing. |
 | OMNIGATE_CONNECTORS_DIR | Drop-in directory for dynamically-loaded connector JARs — new sources with zero core rebuild. |
-| OMNIGATE_ASK_PORT | Serves the Ask app's pages on their own port; the APIs answer on both ports (see step 3). |
+| OMNIGATE_ASK_PORT | Serves the Ask app on its own port, hard-split from the admin console (see step 3). |
 | OMNIGATE_APP_USERS | Business-user accounts for the Ask app (distinct from admin login). |
 | OMNIGATE_INSIGHTS_INTERVAL_MINUTES | Turns on Proactive Insights — scheduled re-checks of approved questions, flags material changes. |
 | OMNIGATE_SLACK_WEBHOOK_URL | Sends Proactive Insights findings to a Slack channel. |
@@ -1457,7 +1457,7 @@ Overview
 | SCIM 2.0 | `/scim/v2/Users` | A SCIM bearer token | Free and commercial |
 | Observability | `/metrics`, `/api/metrics.json`, audit and OTLP export | Reader role, or push from the server | Free and commercial |
 
-All HTTP interfaces are on port 8080 by default (`OMNIGATE_HTTP_PORT`), and on 8443 (`OMNIGATE_HTTPS_PORT`) when `OMNIGATE_TLS_KEYSTORE` is set. With `OMNIGATE_ASK_PORT` set, the admin pages (`/admin`) stay on the main port and the Ask app's pages (`/`, `/login`, `/c/*`) move to the Ask port; `/api`, `/app`, `/mcp`, `/auth` and `/scim` answer on both, and the HTTPS port is not split. Every port: [Architecture → Ports](https://thinkingsense-ai.github.io/platform.html#ports).
+All HTTP interfaces are on port 8080 by default (`OMNIGATE_HTTP_PORT`), and on 8443 (`OMNIGATE_HTTPS_PORT`) when `OMNIGATE_TLS_KEYSTORE` is set. With `OMNIGATE_ASK_PORT` set it is a hard split: the main and HTTPS ports serve the admin console and its APIs, and the Ask port serves the Ask app (its pages, `/app/*` and `/api/ask`); each refuses the other's routes with a 404. Embedded answers (`/api/embed/*`), public dashboards (`/api/pub/*`), inbound agent webhooks and `/mcp/groups` answer on both. Every port: [Architecture → Ports](https://thinkingsense-ai.github.io/platform.html#ports).
 
 Authentication
 
@@ -1636,7 +1636,7 @@ The server speaks MCP over Streamable HTTP on the HTTP port, and over stdio. Shi
 | Endpoint | Who may call | Tools |
 |---|---|---|
 | `/mcp` | An API token with the `admin` role, or an admin session | `run_query {sql, workspaceId}` (no end-user identity), `list_backends`, `schema_catalog`, `ontology_search`, `ontology_hybrid_search`, `ontology_vector_search` (needs embeddings), `ontology_export`, `ontology_conflicts`, `ontology_resolve_conflict` |
-| `/mcp/agent` | Each request's end-user JWT decides the identity. With admin sign-in on and no end-user identity provider, a configured API token or a console session is required (`OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true` lifts that). `OMNIGATE_AGENT_MCP_ENABLED=false` turns the endpoint off. | `ask_omnigate {question, workspaceId, conversationId}` |
+| `/mcp/agent` | Each request's end-user JWT decides the identity. With admin sign-in on and no end-user identity provider, an admin API token (or an admin session) is required (`OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true` lifts that). `OMNIGATE_AGENT_MCP_ENABLED=false` turns the endpoint off. | `ask_omnigate {question, workspaceId, conversationId}` |
 | `/mcp/groups` | An end-user JWT is required (configure `OMNIGATE_ACCESS_JWT_*`); tools run as that person | `ask_question`, `run_sql`, `run_federated_query`, `list_my_groups`, `list_agents`, `get_ontology`, `get_technical_catalog`, `column_stats`, `correlation`, `search_question_bank`, `list_skills`, `run_skill`, `list_dashboards`, `run_dashboard`, `get_recent_findings`, `list_csv_uploads`, `browse_semantics`, `resolve_semantics`, `list_views`, `describe_view`, `query_metrics`, `render_chart` |
 | stdio | A local process: `java -cp omnigate.jar com.omnigate.mcp.OmniGateMcpServer` | The same tools as `/mcp` |
 
@@ -1750,7 +1750,7 @@ Basics
 
 - Environment variables, read at start-up. The server's settings are named `OMNIGATE_*`. In the Docker quick start they are set on the server service in `docker-compose.yml`; the cloud stacks' Helm charts set them on the server container. Settings that people change while the server runs (sources, workspaces, access rules, models) are kept in the metadata store, not here.
 - Defaults. The Default column is what the server does when the variable is unset. Where the Compose file or a Helm chart sets a different value, both are given.
-- Secrets. Rows tagged secret hold passwords, keys, tokens or connection strings with credentials. The ten tagged _FILE · enc:v1: · vault:// can also be given as `NAME_FILE=/path` (a mounted file), as an `enc:v1:` value made with `java -cp omnigate.jar com.omnigate.secrets.SecretEnv NAME value` (decrypted with `OMNIGATE_CONFIG_ENCRYPTION_KEY`), or as a `vault://` or `cyberark://` reference. The encryption key itself accepts a `_FILE` path or a reference. Every other setting is read as a plain value.
+- Secrets. Rows tagged secret hold passwords, keys, tokens or connection strings with credentials. Those tagged _FILE · enc:v1: · vault:// can also be given as `NAME_FILE=/path` (a mounted file), as an `enc:v1:` value made with `java -cp omnigate.jar com.omnigate.secrets.SecretEnv NAME value` (decrypted with `OMNIGATE_CONFIG_ENCRYPTION_KEY`), or as a `vault://` or `cyberark://` reference. The encryption key itself accepts a `_FILE` path or a reference; the previous keys, and the token and passwords the vault and CyberArk clients sign in with, accept a `_FILE` path only. Settings without a tag are read as plain values.
 - Scope. Listed here: the settings operators set, and the variables the images, the Compose files, the local model sidecar and the add-ons read. The server also reads internal tuning and test switches that are not listed; they can change between releases without notice.
 - Related. Each interface with its sign-in and limits: [APIs and protocols](https://thinkingsense-ai.github.io/api.html). Every port: [Architecture → Ports](https://thinkingsense-ai.github.io/platform.html#ports). Hardening a deployment: [Security](https://thinkingsense-ai.github.io/security.html).
 
@@ -1764,7 +1764,7 @@ Server
 |---|---|---|
 | OMNIGATE_HTTP_PORT | `8080`; compose publishes `8080:8080` | Port of the HTTP listener that serves the admin console (`/admin`), the Ask app (`/`), `/api`, `/app`, `/mcp`, `/auth` and `/scim`.Values: port number |
 | OMNIGATE_HTTPS_PORT | `8443` (listens only when `OMNIGATE_TLS_KEYSTORE` is set); compose has the `8443` mapping commented out | Port of the separate HTTPS listener for the same routes as the HTTP port.Values: port number |
-| OMNIGATE_ASK_PORT | unset (one port serves everything) | Starts a second HTTP listener for the Ask app; once set, the Ask pages (`/`, `/login`, `/c/*`) are refused on the main port and `/admin` pages are refused on the Ask port, while `/api`, `/app`, `/mcp`, `/auth` and `/scim` answer on both and HTTPS is not split.Values: port number |
+| OMNIGATE_ASK_PORT | unset (one port serves everything) | Starts a second HTTP listener for the Ask app, hard-split from the admin console: the main and HTTPS ports stop serving the Ask app's pages and routes, and the Ask port stops serving the admin console and its APIs. Embedded answers, public dashboards, inbound agent webhooks and `/mcp/groups` answer on both.Values: port number |
 | OMNIGATE_PGWIRE_PORT | `5433`; compose publishes `5433:5433` | Port of the PostgreSQL wire-protocol listener for SQL clients and BI tools.Values: port number |
 | OMNIGATE_MYWIRE_PORT | `3306`; compose publishes `3306:3306` | Port of the MySQL wire-protocol listener.Values: port number |
 | OMNIGATE_GRPC_PORT | `7070`; compose publishes `7070:7070` | Port of the gRPC listener used by the native JDBC driver (plaintext).Values: port number |
@@ -1778,7 +1778,7 @@ Note: the Oracle wire listener always listens on `1521`; no variable changes it.
 | Variable | Default | What it does |
 |---|---|---|
 | OMNIGATE_TLS_KEYSTORE | unset (TLS off); compose has it commented out; the cloud Helm charts set a self-signed keystore under the data volume, or the operator's certificate when one is supplied | Path to a PKCS12 keystore; setting it starts the HTTPS listener and the Oracle TCPS listener, and lets the PostgreSQL and MySQL listeners upgrade a client that asks for TLS.Values: file path |
-| OMNIGATE_TLS_KEYSTORE_PASSWORDsecret | unset | Password of the keystore named by `OMNIGATE_TLS_KEYSTORE` (keystore and key). |
+| OMNIGATE_TLS_KEYSTORE_PASSWORDsecret_FILE · enc:v1: · vault:// | unset | Password of the keystore named by `OMNIGATE_TLS_KEYSTORE` (keystore and key). |
 | OMNIGATE_WIRE_REQUIRE_TLS | `false` | When `true`, the PostgreSQL and MySQL wire listeners refuse a client that does not use TLS (needs `OMNIGATE_TLS_KEYSTORE`).Values: `true` / `false` |
 | OMNIGATE_WIRE_USERSsecret_FILE · enc:v1: · vault:// | unset (the shared development login applies, see `OMNIGATE_AUTH_USER` in the sign-in section) | Separate logins for the PostgreSQL, MySQL, Oracle and gRPC listeners, each running as that user's identity; setting it switches the shared development login off.Values: `user:password` pairs, comma-separated (first colon splits; a password cannot contain a comma); also accepts a `_FILE`, `enc:v1:` or vault reference |
 | OMNIGATE_PGWIRE_PASSWORD_AUTH | `scram-sha-256` | How the PostgreSQL listener asks for the password; `password` sends it in clear text for old clients.Values: `scram-sha-256` (also `scram`), `password` |
@@ -1821,7 +1821,7 @@ Note: the Oracle wire listener always listens on `1521`; no variable changes it.
 |---|---|---|
 | OMNIGATE_EDITION | Docker build argument, default `free`, written into the marker file `/opt/omnigate/EDITION`, which wins over the runtime variable; with no marker file and the variable unset the server runs as `commercial` | Selects the edition when the image has no edition marker; the free edition caps 100 connections, 3 sources, 1 question in flight, 8 join threads, 1 agent and no clustering.Values: `free`; anything else = `commercial` |
 | OMNIGATE_EDITION_FILE | `/opt/omnigate/EDITION` | Path of the edition marker file baked into the image.Values: file path |
-| OMNIGATE_LICENSEsecret | unset | A signed licence token that lets the free image run as the commercial edition; verified offline and re-checked every minute, and an invalid or expired licence falls back to free instead of stopping the server.Values: licence token |
+| OMNIGATE_LICENSEsecret_FILE · enc:v1: · vault:// | unset | A signed licence token that lets the free image run as the commercial edition; verified offline and re-checked every minute, and an invalid or expired licence falls back to free instead of stopping the server.Values: licence token |
 | OMNIGATE_LICENSE_FILE | `/opt/omnigate/license`; the cloud Helm charts set `/etc/omnigate-license/license` | File the licence token is read from when `OMNIGATE_LICENSE` is unset.Values: file path |
 
 ### Cluster and Kubernetes
@@ -1832,9 +1832,9 @@ Note: the Oracle wire listener always listens on `1521`; no variable changes it.
 | OMNIGATE_CLUSTER_SEED_NODES | unset; the OKE chart builds it from the replica count | Static list of peers to discover (discovery port 47500 unless given).Values: `host:port`, comma-separated |
 | OMNIGATE_CLUSTER_DISPATCH_TIMEOUT_SECONDS | `120` | How long work sent to another replica may take before it is cancelled and run locally.Values: seconds; `0` = no limit |
 | OMNIGATE_CLUSTER_TLS_KEYSTORE | unset (replica traffic unencrypted, with a warning) | PKCS12 keystore that encrypts and mutually authenticates traffic between replicas; needs `OMNIGATE_CLUSTER_TLS_TRUSTSTORE` too, or the server refuses to start.Values: file path |
-| OMNIGATE_CLUSTER_TLS_KEYSTORE_PASSWORDsecret | unset | Password of the cluster keystore. |
+| OMNIGATE_CLUSTER_TLS_KEYSTORE_PASSWORDsecret_FILE · enc:v1: · vault:// | unset | Password of the cluster keystore. |
 | OMNIGATE_CLUSTER_TLS_TRUSTSTORE | unset | PKCS12 truststore naming which peers a replica trusts.Values: file path |
-| OMNIGATE_CLUSTER_TLS_TRUSTSTORE_PASSWORDsecret | unset | Password of the cluster truststore. |
+| OMNIGATE_CLUSTER_TLS_TRUSTSTORE_PASSWORDsecret_FILE · enc:v1: · vault:// | unset | Password of the cluster truststore. |
 | OMNIGATE_EXPECTED_REPLICAS | unset; the Helm charts set it (`1`, or the replica count on OKE) | The replica count the deployment asked for, so the admin Infrastructure page can say when fewer replicas are live.Values: integer |
 | OMNIGATE_KUBERNETES_VIEW | unset (no Kubernetes section); the Helm charts set it from `observability.kubernetes.enabled` | Shows a read-only Kubernetes section on the admin Infrastructure page (pod states, restarts, events, storage, load balancer), read through the in-cluster API with the chart's Role.Values: `true` / `false` |
 | OMNIGATE_KUBERNETES_NODES | `false` | Also reads nodes (zones, room, drain impact) for that section, when the chart's Role grants it.Values: `true` / `false` |
@@ -1885,7 +1885,7 @@ Sources and queries
 | OMNIGATE_PG_PORT | `5432`; compose sets `5432` | Port of the default PostgreSQL connection. |
 | OMNIGATE_PG_DATABASE | `postgres`; compose sets `postgres?currentSchema=suppliers` | Database of the default PostgreSQL connection, appended to its JDBC URL as written, so URL parameters such as `?currentSchema=` can follow the name. |
 | OMNIGATE_PG_USER | unset (no user name, for a trust-authentication PostgreSQL); compose sets `postgres` | User name of the default PostgreSQL connection. |
-| OMNIGATE_PG_PASSWORDsecret | unset; demo value set in compose | Password of the default PostgreSQL connection. |
+| OMNIGATE_PG_PASSWORDsecret_FILE · enc:v1: · vault:// | unset; demo value set in compose | Password of the default PostgreSQL connection. |
 | OMNIGATE_ORACLE_HOST | `localhost`; compose has `oracle` in a commented-out line | Host of the real Oracle database that statements arriving on the Oracle-wire listener also run against when dual execution is on. |
 | OMNIGATE_ORACLE_PORT | `1521`; compose has `1521` in a commented-out line | Port of that Oracle database (not the gateway's own Oracle-wire listener, which is fixed at 1521). |
 | OMNIGATE_ORACLE_SERVICE | `orcl`; compose has `FREEPDB1` in a commented-out line | Service name of that Oracle database. |
@@ -1987,7 +1987,7 @@ Sign-in and audit
 |---|---|---|
 | OMNIGATE_CONFIG_ENCRYPTION_KEYsecret_FILE · vault:// | unset: stored settings are kept as plain text and a warning is logged; the cloud Helm charts generate one on first install | AES-GCM key that encrypts every value in the metadata store (source passwords, OAuth tokens, model keys, destination secrets), re-encrypting older plain values at the next start, and that decrypts `enc:v1:` environment values; a malformed key stops the server at start.Values: base64 of 16, 24 or 32 bytes (for example `openssl rand -base64 32`), or a `vault://` / `cyberark://` reference |
 | OMNIGATE_CONFIG_ENCRYPTION_KEY_FILE | unset | Path to a file holding the base64 key, read when `OMNIGATE_CONFIG_ENCRYPTION_KEY` itself is unset (a mounted Kubernetes secret or a Vault agent file); an unreadable file stops the server at start.Values: — (a file path) |
-| OMNIGATE_CONFIG_ENCRYPTION_KEY_PREVIOUSsecret | unset | Older keys tried after the current one, for rotation: set the new key, list the old one here and restart, and stored values are re-encrypted under the new key.Values: comma-separated base64 keys (plain base64 only; references are not resolved here) |
+| OMNIGATE_CONFIG_ENCRYPTION_KEY_PREVIOUSsecret_FILE | unset | Older keys tried after the current one, for rotation: set the new key, list the old one here and restart, and stored values are re-encrypted under the new key.Values: comma-separated base64 keys (plain base64 only; references are not resolved here) |
 | OMNIGATE_EXPORT_SIGNING_KEY_FILE | unset: an Ed25519 key is generated on first use and kept in the metadata store (encrypted when the store is) | Path to the Ed25519 private key (PKCS#8, base64 or PEM) that signs exported agent decision records, keeping the key out of the metadata store; its public key is published at `/app/agents/audit/key`.Values: — (a file path) |
 
 ### Admin console and API sign-in
@@ -2003,14 +2003,14 @@ Sign-in and audit
 
 | Variable | Default | What it does |
 |---|---|---|
-| OMNIGATE_APP_USERSsecret | unset: no password accounts from the environment (business users created in the console still work); the quick-start compose sets a demo account; the cloud Helm charts require a value | Business-user password accounts for the Ask app, separate from admin sign-in, written `user:saltB64:hashB64:roles:attributes` with users separated by `;`, roles by `\|` and attributes as `key=value\|key=value`, all five fields present (empty is allowed); roles and attributes feed row and column rules (plain value only). |
+| OMNIGATE_APP_USERSsecret_FILE · enc:v1: · vault:// | unset: no password accounts from the environment (business users created in the console still work); the quick-start compose sets a demo account; the cloud Helm charts require a value | Business-user password accounts for the Ask app, separate from admin sign-in, written `user:saltB64:hashB64:roles:attributes` with users separated by `;`, roles by `\|` and attributes as `key=value\|key=value`, all five fields present (empty is allowed); roles and attributes feed row and column rules (plain value only). |
 
 ### SQL listener development login
 
 | Variable | Default | What it does |
 |---|---|---|
 | OMNIGATE_AUTH_USER | `orapg` while `OMNIGATE_WIRE_USERS` is unset and the strict profile is off; otherwise no development login | User name of the single development login for the PostgreSQL, MySQL, Oracle and gRPC listeners (not the admin console, despite the name); it is switched off by `OMNIGATE_WIRE_USERS` unless this and `OMNIGATE_AUTH_PASSWORD` are both set, and always under `OMNIGATE_SECURITY_PROFILE=strict`. |
-| OMNIGATE_AUTH_PASSWORDsecret | built-in development default (same conditions as `OMNIGATE_AUTH_USER`) | Password of that development login (plain value only). |
+| OMNIGATE_AUTH_PASSWORDsecret_FILE · enc:v1: · vault:// | built-in development default (same conditions as `OMNIGATE_AUTH_USER`) | Password of that development login (plain value only). |
 
 ### Single sign-on (OIDC) and provisioning
 
@@ -2028,10 +2028,10 @@ The admin console reads `OMNIGATE_AUTH_OIDC_*`. The Ask app reads `OMNIGATE_APP_
 | OMNIGATE_AUTH_OIDC_ALLOWED_GROUPS | unset: anyone the provider signs in gets read-only access | When set, a provider sign-in is refused unless the user is in one of these groups or is made an admin by `_ADMIN_GROUPS` or `_ADMIN_USERS`.Values: — (comma-separated group values) |
 | OMNIGATE_APP_OIDC_ISSUER | falls back to `OMNIGATE_AUTH_OIDC_ISSUER` | Issuer for a separate Ask app registration; Ask app single sign-on is on when an issuer, client id and client secret resolve (from either prefix).Values: — (an https URL) |
 | OMNIGATE_APP_OIDC_CLIENT_ID | falls back to `OMNIGATE_AUTH_OIDC_CLIENT_ID` | Client id of a separate Ask app registration. |
-| OMNIGATE_APP_OIDC_CLIENT_SECRETsecret | falls back to the plain value of `OMNIGATE_AUTH_OIDC_CLIENT_SECRET` | Client secret of a separate Ask app registration (plain value only). |
+| OMNIGATE_APP_OIDC_CLIENT_SECRETsecret_FILE · enc:v1: · vault:// | falls back to the plain value of `OMNIGATE_AUTH_OIDC_CLIENT_SECRET` | Client secret of a separate Ask app registration (plain value only). |
 | OMNIGATE_APP_OIDC_SCOPES | falls back to `OMNIGATE_AUTH_OIDC_SCOPES`, then `openid email profile` | Scopes requested at Ask app sign-in; on Entra ID, adding `api://<client id>/access_as_user` lets Ask query Power BI datasets with row-level security as the signed-in user.Values: — (space-separated scopes) |
 | OMNIGATE_APP_OIDC_GROUPS_CLAIM | falls back to `OMNIGATE_AUTH_OIDC_GROUPS_CLAIM`, then `groups` | ID-token claim whose group names become the Ask user's roles at sign-in, so a workspace rule such as `access: { roles: [...] }` can admit a whole provider group.Values: — (a claim name) |
-| OMNIGATE_OIDC_STATE_SECRETsecret | unset: each process signs with its own random key (a warning is logged when clustering is on) | Key that signs the short-lived (10 minute) sign-in state cookie for both admin and Ask single sign-on; set the same value on every replica so a sign-in can start on one and finish on another (plain value only).Values: — (any long random string) |
+| OMNIGATE_OIDC_STATE_SECRETsecret_FILE · enc:v1: · vault:// | unset: each process signs with its own random key (a warning is logged when clustering is on) | Key that signs the short-lived (10 minute) sign-in state cookie for both admin and Ask single sign-on; set the same value on every replica so a sign-in can start on one and finish on another (plain value only).Values: — (any long random string) |
 | OMNIGATE_SCIM_BEARER_TOKENsecret_FILE · enc:v1: · vault:// | unset: the SCIM endpoint is not mounted at all | Bearer token your directory's SCIM connector sends to `/scim/v2` to provision users, roles and attributes; it accepts `_FILE`, `enc:v1:` and `vault://` forms. |
 
 ### End-user tokens for the API
@@ -2060,10 +2060,10 @@ The admin console reads `OMNIGATE_AUTH_OIDC_*`. The Ask app reads `OMNIGATE_APP_
 | OMNIGATE_AUDIT_LOG_DBsecret_FILE · enc:v1: · vault:// | unset: an embedded hash-chained database at `<OMNIGATE_DATA_DIR>/omnigate-audit` when `OMNIGATE_DATA_DIR` is set, otherwise memory only (last 1,000 events, lost at restart); the published images set the data directory | Durable, hash-chained audit store given as `jdbcUrl\|user\|password`, or `off` for the in-memory log only; if it cannot be reached at start the server keeps the in-memory (and file) log and logs a warning; it accepts `_FILE`, `enc:v1:` and `vault://` forms.Values: a connection string, or `off` |
 | OMNIGATE_AUDIT_LOG_FILE | unset (no file) | Also appends every audit event as one JSON line to this file.Values: — (a file path) |
 | OMNIGATE_AUDIT_LOG_WEBHOOK | unset | Also posts every audit event as JSON to this URL, in the background (a failure is logged, never blocks the request); an invalid URL disables it with a warning.Values: — (a URL; use https) |
-| OMNIGATE_AUDIT_LOG_WEBHOOK_AUTHORIZATIONsecret | unset | Value sent as the `Authorization` header with each webhook post, for example `Bearer <token>` (plain value only). |
+| OMNIGATE_AUDIT_LOG_WEBHOOK_AUTHORIZATIONsecret_FILE · enc:v1: · vault:// | unset | Value sent as the `Authorization` header with each webhook post, for example `Bearer <token>` (plain value only). |
 | OMNIGATE_AUDIT_LOG_SYSLOG | unset | Also sends every audit event as an RFC 5424 syslog message over UDP (facility `authpriv`) to this collector.Values: `host:port` (port defaults to 514) |
 | OMNIGATE_AUDIT_LOG_OTLP_ENDPOINT | unset | Also posts every audit event as an OpenTelemetry log record (OTLP/HTTP JSON) to `<endpoint>/v1/logs`.Values: — (a base URL, for example `https://collector:4318`) |
-| OMNIGATE_AUDIT_LOG_OTLP_HEADERSsecret | unset | Extra headers for those OTLP posts, typically a vendor key (plain value only).Values: `Name=value,Name2=value2` |
+| OMNIGATE_AUDIT_LOG_OTLP_HEADERSsecret_FILE · enc:v1: · vault:// | unset | Extra headers for those OTLP posts, typically a vendor key (plain value only).Values: `Name=value,Name2=value2` |
 
 ### Telemetry (OpenTelemetry metrics and traces)
 
@@ -2074,9 +2074,9 @@ The admin console reads `OMNIGATE_AUTH_OIDC_*`. The Ask app reads `OMNIGATE_APP_
 | OMNIGATE_OTEL_ENDPOINT | unset: export off unless `OMNIGATE_OTEL_VENDOR` is set, in which case the preset's endpoint, or `http://localhost:4317` (gRPC) / `http://localhost:4318` (HTTP) | Turns on OTLP export of metrics and traces to this collector or vendor endpoint; `disabled` switches export off even when a vendor is set.Values: a URL, or `disabled` |
 | OMNIGATE_OTEL_VENDOR | `otlp` (applies once export is on) | Preset for the target's endpoint, header and transport; an unrecognised value stops the server at start, and `grafana-cloud` needs an explicit endpoint.Values: `otlp`, `datadog`, `datadog-eu`, `newrelic`, `newrelic-eu`, `grafana-cloud`, `cloudwatch`, `azure-monitor`, `gcp` (the last three are aliases of `otlp`, through a local collector) |
 | OMNIGATE_OTEL_PROTOCOL | `grpc` | OTLP transport; `grafana-cloud` always uses HTTP, and an unrecognised value stops the server at start.Values: `grpc`, `http` |
-| OMNIGATE_OTEL_API_KEYsecret | unset | Credential for the preset's header (`dd-api-key` for `datadog`, `api-key` for `newrelic`) or the Basic-auth password for `grafana-cloud`; ignored by `otlp` and its aliases (plain value only). |
+| OMNIGATE_OTEL_API_KEYsecret_FILE · enc:v1: · vault:// | unset | Credential for the preset's header (`dd-api-key` for `datadog`, `api-key` for `newrelic`) or the Basic-auth password for `grafana-cloud`; ignored by `otlp` and its aliases (plain value only). |
 | OMNIGATE_OTEL_GRAFANA_INSTANCE_ID | unset | Basic-auth user name (instance id) for `grafana-cloud`, which refuses to start without both this and `OMNIGATE_OTEL_API_KEY`. |
-| OMNIGATE_OTEL_HEADERSsecret | unset | Extra headers added on top of any preset, for a target or auth scheme the presets do not cover (plain value only).Values: `key1=value1,key2=value2` |
+| OMNIGATE_OTEL_HEADERSsecret_FILE · enc:v1: · vault:// | unset | Extra headers added on top of any preset, for a target or auth scheme the presets do not cover (plain value only).Values: `key1=value1,key2=value2` |
 | OMNIGATE_OTEL_EXPORT_INTERVAL_MS | `5000` | How often metrics are pushed, in milliseconds.Values: — (milliseconds) |
 
 Models and Ask
@@ -2187,7 +2187,7 @@ Models and Ask
 | OMNIGATE_MEMORY_MODE | unset (the mode saved on the admin Knowledge page, else `user`) | What Ask remembers about people: `user` keeps each person's memories for that person, `workspace` also lets people propose facts for everyone that an administrator confirms, and `off` learns and uses nothing personal; when set, it fixes the mode on the admin page.Values: `user`, `workspace`, `off` (an invalid value is ignored) |
 | OMNIGATE_MEMORY_MAX_PER_USER | `50` | Most memories one person keeps per workspace (clamped to 1 to 500); past it, the oldest is dropped. |
 | OMNIGATE_WEBSEARCH_PROVIDER | unset (the console's choice; off until one is chosen) | Which web search service Ask, agents and Deep analysis use, overriding the admin console.Values: `brave`, `tavily`, `searxng`, `off` (also `none`, `false`) |
-| OMNIGATE_WEBSEARCH_KEYsecret | unset (the key saved on the console) | API key for the chosen web search service, overriding a key saved on the console. |
+| OMNIGATE_WEBSEARCH_KEYsecret_FILE · enc:v1: · vault:// | unset (the key saved on the console) | API key for the chosen web search service, overriding a key saved on the console. |
 | OMNIGATE_WEBSEARCH_URL | unset (the console's address, else the service's public address; SearXNG needs one) | Address of the web search service, such as your own SearXNG or a proxy, overriding the console. |
 | OMNIGATE_WEBSEARCH_RESULTS | `5` | Default number of results per search (clamped to 1 to 10), which the console may change. |
 | OMNIGATE_WEBSEARCH_DAILY_LIMIT | `50` | Default number of searches per person per day (clamped to 1 to 10,000), which the console may change. |
@@ -2233,7 +2233,7 @@ What is on when nothing is set:
 |---|---|---|
 | OMNIGATE_WORKFLOW_ENGINE | unset (workflows off: the `/app/workflows/*` routes do not exist) | Turns on AI decision workflows and picks their engine; the commercial edition is required, and so is `OMNIGATE_WORKFLOW_MANIFEST`.Values: `local` (built-in engine, runs in memory), `local:/path/runs.json` (built-in engine, state kept in that file), `http://…` or `https://…` (an engine gateway); any other value leaves workflows off |
 | OMNIGATE_WORKFLOW_MANIFEST | unset (workflows stay off even with an engine set) | Path to the JSON manifest of workflow definitions and their action steps.Values: file path |
-| OMNIGATE_WORKFLOW_ENGINE_TOKENsecret | unset (no `Authorization` header) | Bearer token the server sends to an `http(s)://` engine gateway. |
+| OMNIGATE_WORKFLOW_ENGINE_TOKENsecret_FILE · enc:v1: · vault:// | unset (no `Authorization` header) | Bearer token the server sends to an `http(s)://` engine gateway. |
 | OMNIGATE_WORKFLOW_DECISION_FILE | `<runs file>.decisions.jsonl` with `local:<file>`; otherwise in memory | File holding the hash-chained workflow decision record; every event is also written to the audit log.Values: file path |
 | OMNIGATE_WORKFLOW_LOCAL_STAGE_MILLIS | `1500` | Shortest time the built-in engine spends showing each stage of a run; an agentic stage also waits for its work.Values: milliseconds |
 | OMNIGATE_WORKFLOW_MODEL | unset (agentic runs ask the configured model, falling back to the fixed rule) | Set to `off` so that agentic runs on the built-in engine never call the model and the fixed rule always recommends.Values: `off` |
@@ -2251,7 +2251,7 @@ What is on when nothing is set:
 | Variable | Default | What it does |
 |---|---|---|
 | OMNIGATE_MCP_SERVERS | unset (MCP federation off: no tools are discovered or called) | The external MCP servers whose tools a question may call, discovered at startup; only tools an admin approved, or that declare themselves read-only, run without approval.Values: `id=url;id2=url2` (`;`-separated; a malformed entry is skipped). Credentials go in `OMNIGATE_MCP_SERVER_AUTH`, which uses the same `id=value;...` form. |
-| OMNIGATE_MCP_IDENTITY_SIGNING_SECRETsecret | unset (no signed identity is sent; the user id is passed as plain context) | Shared HMAC-SHA256 key that signs a short-lived, audience-bound assertion of the asking user's identity sent with each MCP tool call (per-server keys: `OMNIGATE_MCP_IDENTITY_SIGNING_SECRET_<SERVERID>`; issuer: `OMNIGATE_MCP_IDENTITY_ISSUER`, default `thinkingsense`).Values: any string |
+| OMNIGATE_MCP_IDENTITY_SIGNING_SECRETsecret_FILE · enc:v1: · vault:// | unset (no signed identity is sent; the user id is passed as plain context) | Shared HMAC-SHA256 key that signs a short-lived, audience-bound assertion of the asking user's identity sent with each MCP tool call (per-server keys: `OMNIGATE_MCP_IDENTITY_SIGNING_SECRET_<SERVERID>`; issuer: `OMNIGATE_MCP_IDENTITY_ISSUER`, default `thinkingsense`).Values: any string |
 | OMNIGATE_MCP_CONTEXT_SERVERS | unset (no context source) | Servers from `OMNIGATE_MCP_SERVERS` (others are left out) that Ask searches for definitions, such as Unity Ontology, while it answers, never running their tools as data steps.Values: comma-separated `id` or `id:searchTool:readTool` (default tools `ontology_search` and `ontology_get_asset_info`) |
 | OMNIGATE_MCP_CONTEXT_TIMEOUT_MS | `3000` | How long a question waits for context servers before it goes on with whatever came back.Values: milliseconds (at least 100) |
 | OMNIGATE_MCP_CONTEXT_CACHE_MINUTES | `10` | How long context-server searches and page reads are cached.Values: minutes (`0` = no cache) |
@@ -2264,7 +2264,7 @@ What is on when nothing is set:
 |---|---|---|
 | OMNIGATE_SMTP_HOST | unset (email off) | The SMTP server for email destinations and Vendor risk links, used only together with `OMNIGATE_SMTP_FROM` and the companion settings `_PORT` (587), `_USER`, `_PASSWORD`, `_STARTTLS` (true) and `_SSL` (false).Values: host name |
 | OMNIGATE_SMTP_FROM | unset (email off) | Sender address for every email the server sends; required with `OMNIGATE_SMTP_HOST`.Values: email address |
-| OMNIGATE_SLACK_WEBHOOK_URLsecret | unset (no deployment-wide Slack posts) | Deployment-wide Slack Incoming Webhook for Proactive Insights findings, alerts saved with the Slack channel, and infrastructure-failure alerts when `OMNIGATE_INFRA_ALERTS_WEBHOOK_URL` is unset.Values: URL |
+| OMNIGATE_SLACK_WEBHOOK_URLsecret_FILE · enc:v1: · vault:// | unset (no deployment-wide Slack posts) | Deployment-wide Slack Incoming Webhook for Proactive Insights findings, alerts saved with the Slack channel, and infrastructure-failure alerts when `OMNIGATE_INFRA_ALERTS_WEBHOOK_URL` is unset.Values: URL |
 | OMNIGATE_TEAMS_TOKEN_ISSUER | `https://api.botframework.com` | Issuer the server expects in Bot Framework tokens on Microsoft Teams messages; change it for a national cloud.Values: URL |
 | OMNIGATE_TEAMS_TOKEN_SCOPE | `https://api.botframework.com/.default` | Scope of the token the Teams bot requests in order to reply; change it for a national cloud.Values: URL scope |
 
@@ -2275,7 +2275,7 @@ What is on when nothing is set:
 | OMNIGATE_ATTACHMENTS_STORE | `database` when the control database is external (clusters); otherwise `dir:<OMNIGATE_DATA_DIR>/attachments` (the system temp folder's `omnigate-attachments` if `OMNIGATE_DATA_DIR` is unset) | Where the encrypted bytes of files attached in Ask are kept.Values: `database` (or `db`), `dir:/path`, `s3://bucket/prefix`, `azure://account.blob.core.windows.net/container/prefix` |
 | OMNIGATE_ATTACHMENTS_S3_REGION | `us-east-1` | AWS region for an `s3://` attachment store; credentials come from the default AWS chain.Values: AWS region |
 | OMNIGATE_ATTACHMENTS_S3_ENDPOINT | unset (AWS S3) | Endpoint of an S3-compatible store such as MinIO, used with path-style addressing.Values: URL |
-| OMNIGATE_ATTACHMENTS_AZURE_CONNECTION_STRINGsecret | unset (default Azure credential: managed identity, workload identity or CLI) | Connection string for an `azure://` attachment store. |
+| OMNIGATE_ATTACHMENTS_AZURE_CONNECTION_STRINGsecret_FILE · enc:v1: · vault:// | unset (default Azure credential: managed identity, workload identity or CLI) | Connection string for an `azure://` attachment store. |
 | OMNIGATE_ATTACHMENTS_MAX_MB | `100` | Size limit for one attached file until an admin sets one on the console.Values: megabytes, capped at 2 GB |
 | OMNIGATE_ATTACHMENTS_RETENTION_DAYS | `7` | How many days attached files are kept until an admin sets a retention, by default or per Workspace.Values: 1 to 365 (clamped) |
 | OMNIGATE_OCR_TESSERACT_PATH | unset (no OCR: scanned PDFs and images are not read) | Path to the `tesseract` binary used to read scanned PDFs and images in Ask attachments, knowledge sources and Vendor risk evidence (the published images do not include Tesseract).Values: file path |
@@ -2290,13 +2290,13 @@ What is on when nothing is set:
 | OMNIGATE_CODERISK | unset (on while agents are on) | Set to `off` to remove Code risk: its pages, its API and its two agent tools.Values: `off` |
 | OMNIGATE_CODERISK_OFFLINE | `false` | Set to `true` to stop all calls to the vulnerability sources (OSV, NVD, CISA's known-exploited list, FIRST EPSS), so advisories are never refreshed (even when `false`, nothing is called until software has been added).Values: `true` / `false` |
 | OMNIGATE_CODERISK_SYNC_HOURS | `6` | How often the vulnerability sources are checked.Values: 1 to 168 (clamped) |
-| OMNIGATE_NVD_API_KEYsecret | unset (NVD's anonymous rate, about one request every 6.5 s) | API key for NVD's higher request rate, which makes the first check of a large estate much faster. |
+| OMNIGATE_NVD_API_KEYsecret_FILE · enc:v1: · vault:// | unset (NVD's anonymous rate, about one request every 6.5 s) | API key for NVD's higher request rate, which makes the first check of a large estate much faster. |
 | OMNIGATE_CODERISK_OSV_URL | `https://api.osv.dev` | Base URL of OSV, or of a mirror.Values: URL |
 | OMNIGATE_CODERISK_NVD_URL | `https://services.nvd.nist.gov` | Base URL of NVD, or of a mirror.Values: URL |
 | OMNIGATE_CODERISK_KEV_URL | `https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json` | Address of CISA's known-exploited-vulnerabilities feed, or of a mirror.Values: URL |
 | OMNIGATE_CODERISK_EPSS_URL | `https://api.first.org` | Base URL of FIRST EPSS (the chance of exploitation in the next 30 days), or of a mirror.Values: URL |
 | OMNIGATE_CODERISK_FOLDERS | unset (reading server folders is off) | Folders on the server that software may be read from, for code the server cannot clone.Values: comma-separated absolute paths |
-| OMNIGATE_CODERISK_GIT_CREDENTIALSsecret | unset | Read-only tokens for private Git repositories, one per host or host-and-path prefix (longest match wins), used beside the admin console's Git sign-ins and winning over them for the same prefix.Values: one per line or `;;`-separated: `prefix=token` or `prefix=user:token` (for example `github.com/acme=TOKEN`); a bare token is sent as user `x-access-token` |
+| OMNIGATE_CODERISK_GIT_CREDENTIALSsecret_FILE · enc:v1: · vault:// | unset | Read-only tokens for private Git repositories, one per host or host-and-path prefix (longest match wins), used beside the admin console's Git sign-ins and winning over them for the same prefix.Values: one per line or `;;`-separated: `prefix=token` or `prefix=user:token` (for example `github.com/acme=TOKEN`); a bare token is sent as user `x-access-token` |
 | OMNIGATE_CODERISK_GIT_CREDENTIALS_FILE | unset | Path to a file, such as a mounted secret, that holds Git sign-ins in the same format; it is read in addition to `OMNIGATE_CODERISK_GIT_CREDENTIALS`.Values: file path |
 | OMNIGATE_CODERISK_ALLOW_PRIVATE_GIT | `false` | Set to `true` to allow Git hosts that resolve to loopback, private or link-local addresses, such as a self-hosted GitLab or a GitHub Enterprise Server inside the network.Values: `true` / `false` |
 | OMNIGATE_CODERISK_WORKDIR | `<java.io.tmpdir>/omnigate-coderisk` | Folder where Git checkouts and working copies for build checks are kept.Values: directory path |
@@ -2993,7 +2993,7 @@ Keep connecting each data source with a `SELECT`-only database account: the data
 
 ### Securing /mcp/agent
 
-When admin sign-in is on and no end-user identity provider is configured, `/mcp/agent` requires a configured API token (`Authorization: Bearer ...`) or a console session. Set `OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true` to restore anonymous access, or `OMNIGATE_AGENT_MCP_ENABLED=false` to switch the endpoint off. Changed in 0.10.5.
+When admin sign-in is on and no end-user identity provider is configured, `/mcp/agent` requires an admin API token (`Authorization: Bearer ...`). Set `OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true` to restore anonymous access, or `OMNIGATE_AGENT_MCP_ENABLED=false` to switch the endpoint off. Changed in 0.10.5.
 
 Quality
 

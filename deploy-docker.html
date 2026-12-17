@@ -560,7 +560,7 @@ open http://localhost:8080/admin</pre>
 
         <div class="step" style="margin-top:26px">
           <div class="num">3</div>
-          <div><div class="t">Serve Ask on its own port, if you need to</div><div class="d">To expose the Ask app while keeping the admin console internal, set <code>OMNIGATE_ASK_PORT</code> (for example <code>8081</code>) alongside <code>OMNIGATE_HTTP_PORT</code>. Only the pages are split: the admin pages stay on the main port and the Ask app's pages move to the Ask port, while <code>/api</code>, <code>/app</code>, <code>/mcp</code>, <code>/auth</code> and <code>/scim</code> answer on both ports, and HTTPS is not split. Admin API calls still need an admin sign-in on either port. Leave it unset to keep one port.</div></div>
+          <div><div class="t">Serve Ask on its own port, if you need to</div><div class="d">To expose the Ask app while keeping the admin console internal, set <code>OMNIGATE_ASK_PORT</code> (for example <code>8081</code>) alongside <code>OMNIGATE_HTTP_PORT</code>. It's a hard split: once set, the admin port stops serving Ask-app routes and the Ask port stops serving admin routes, the admin APIs included. Embedded answers, public dashboards, inbound agent webhooks and <code>/mcp/groups</code> carry their own credentials and answer on both. The HTTPS port follows the admin port. Leave it unset to keep one port.</div></div>
         </div>
       </div>
       <div>
@@ -578,7 +578,7 @@ open http://localhost:8080/admin</pre>
             <tr><td>OMNIGATE_STATS_REFRESH_INTERVAL_MINUTES</td><td>How often statistics for cost-based federated planning are refreshed.</td></tr>
             <tr><td>OMNIGATE_SQL_PLAN_HISTORY_SIZE</td><td>Turns on Federation Plans — measured per-backend leaf-scan timing.</td></tr>
             <tr><td>OMNIGATE_CONNECTORS_DIR</td><td>Drop-in directory for dynamically-loaded connector JARs — new sources with zero core rebuild.</td></tr>
-            <tr><td>OMNIGATE_ASK_PORT</td><td>Serves the Ask app's pages on their own port; the APIs answer on both ports (see step 3).</td></tr>
+            <tr><td>OMNIGATE_ASK_PORT</td><td>Serves the Ask app on its own port, hard-split from the admin console (see step 3).</td></tr>
             <tr><td>OMNIGATE_APP_USERS</td><td>Business-user accounts for the Ask app (distinct from admin login).</td></tr>
             <tr><td>OMNIGATE_INSIGHTS_INTERVAL_MINUTES</td><td>Turns on Proactive Insights — scheduled re-checks of approved questions, flags material changes.</td></tr>
             <tr><td>OMNIGATE_SLACK_WEBHOOK_URL</td><td>Sends Proactive Insights findings to a Slack channel.</td></tr>
