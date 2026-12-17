@@ -1079,7 +1079,7 @@
       <div class="kicker">The product model</div>
       <h2>Ask → Analyze → Monitor → Act — governed end to end</h2>
     </div>
-    <p class="section-sub">Every capability below is a working part of <a href="demo.html" target="_blank">demo.html</a>: context checks before an answer, live charts instead of static numbers, and admin surfaces for the parts of the product that make answers trustworthy in the first place.</p>
+    <p class="section-sub">Context checks before an answer, live charts instead of static numbers, and admin surfaces for the parts of the product that make answers trustworthy in the first place. The <a href="demo.html" target="_blank">product tour</a> shows the main screens, captured from a running server.</p>
 
     <div class="callout" style="margin:0 0 16px">
       <b>New in 0.10.53: Databricks Unity Ontology, both ways, and Ask reads definitions written in words.</b> ThinkingSense now reads Unity Ontology&rsquo;s published pages, and OWL or SKOS ontology files, as proposals a steward approves, and exports its own ontology in the shape Unity imports. Ask can search Unity Ontology while it answers, for words nothing here defines, and a definition certified here always keeps its meaning. Certified metrics and terms can be written to Unity as drafts for its stewards to publish. A word defined only in words, such as &ldquo;churn&rdquo;, no longer stops Ask: it writes the query from the definition, and answers &ldquo;what does churn mean?&rdquo; from the certified definition as written. <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.53" target="_blank">Release notes</a>.
@@ -1188,7 +1188,7 @@
         <li><b>Questions over MCP tools and databases that finish or say why.</b> Paged tools are read to the end, inputs stage to disk, a question can resume after a source fails, and an incomplete input is named rather than half-answered.</li>
         <li><b>Fixes.</b> Same-named tables in two MySQL or MariaDB databases stay apart, timestamps keep their time zone in results, and outer and ASOF joins across sources no longer drop unmatched rows.</li>
       </ul>
-      <p style="margin:8px 0 0">0.10.23 brought the answer cards with trust chips, charts that fit the data, Deep Analysis as one investigation, draft-and-publish with Tests, and the simpler console (<a href="admin-cheatsheet.html">admin cheat sheet</a>). All of it is in the <a href="demo.html" target="_blank">demo</a>.</p>
+      <p style="margin:8px 0 0">0.10.23 brought the answer cards with trust chips, charts that fit the data, Deep Analysis as one investigation, draft-and-publish with Tests, and the simpler console (<a href="admin-cheatsheet.html">admin cheat sheet</a>). The <a href="demo.html" target="_blank">product tour</a> shows them on a running server.</p>
     </div>
 
     <div class="model-strip">
@@ -1447,23 +1447,22 @@
 <section id="demo" class="rule-top">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Live demo</div>
-      <h2>Click through the admin console yourself</h2>
+      <div class="kicker">Product tour</div>
+      <h2>Click through the product yourself</h2>
     </div>
     <p class="section-sub">
-      A scripted, self-contained mockup — no server behind it — covering the full admin console
-      (data-source groups, LLM settings, Skills, Slack, RLS/CLS policies, ontology review, rollups,
-      federation plans, SQL Playground, Evaluation, Agents, and Developers/embedding) plus a live
-      Ask experience with live charts, Deep Analysis, and Dashboards — see
-      <a href="#capabilities">What's new</a> for the full list.
+      Screens captured from a running ThinkingSense 0.10.52 server with sample data: the Ask app as a
+      business user sees it (answers and how they were built, alerts, dashboards, attached files, Deep
+      analysis), then the admin console (context, tests, review, usage, agents, people and security).
+      Nothing in it is a mockup.
     </p>
     <div class="demo-frame-wrap">
       <div class="demo-frame-bar">
         <span class="dots"><span></span><span></span><span></span></span>
-        demo.html — click-through prototype
+        demo.html — product tour
         <a class="btn small" style="margin-left:auto" href="demo.html" target="_blank">Open full-screen ↗</a>
       </div>
-      <iframe class="demo" src="demo.html" title="ThinkingSense admin console click-through demo" loading="lazy"></iframe>
+      <iframe class="demo" src="demo.html" title="ThinkingSense product tour" loading="lazy"></iframe>
     </div>
   </div>
 </section>
