@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How it works — ThinkingSense</title>
+<title>Architecture overview — ThinkingSense</title>
 <meta name="description" content="How ThinkingSense answers across your systems: one governed layer, the pipeline every request passes through, the ontology it learns, the connectors it reaches and how to run it.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
@@ -307,11 +307,111 @@
     .brand{ font-size:1.05rem; }
     .wrap{ padding-left:20px; padding-right:20px; }
   }
+
+  /* PAGE:start */
+  /* ---------------- home: governed-layer diagram ---------------- */
+  .layer-wrap{ background:var(--panel); border:1px solid var(--rule); border-radius:16px; box-shadow:var(--shadow); padding:22px 18px 14px; }
+  .layer-svg{ display:block; width:100%; height:auto; }
+  .layer-stack{ display:none; }
+  .layer-note{ font-size:12.8px; color:var(--ink-faint); margin:12px 4px 0; }
+  .ly-text{ font-family:'Inter',sans-serif; fill:var(--ink); }
+  .ly-dim{ fill:var(--ink-dim); }
+  .ly-faint{ fill:var(--ink-faint); }
+  .ly-cap{ font-size:12.5px; font-weight:700; letter-spacing:.09em; }
+  .ly-sub{ font-size:11.5px; }
+  .ly-chip-t{ font-size:11.5px; font-weight:600; }
+  .ly-panel{ fill:var(--panel-2); stroke:var(--rule-strong); stroke-width:1.2; }
+  .ly-shadow{ fill:var(--rule); }
+  .ly-slab{ fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.4; }
+  .ly-slab-edge{ fill:var(--accent); opacity:.35; }
+  .ly-grid{ stroke:var(--accent); opacity:.14; stroke-width:1; }
+  .ly-link{ stroke:var(--accent); stroke-width:1.5; opacity:.6; fill:none; }
+  .ly-flow{ stroke:var(--accent); stroke-width:1.3; opacity:.5; fill:none; }
+  .ly-flow-g{ stroke:var(--teal); stroke-width:1.3; opacity:.65; fill:none; }
+  .ly-flow-p{ stroke:var(--purple); stroke-width:1.3; opacity:.6; fill:none; }
+  .ly-node{ fill:var(--panel); stroke:var(--accent); stroke-width:1.6; }
+  .ly-act{ fill:var(--teal-soft); stroke:var(--teal); stroke-width:1.4; }
+  .ly-chip-d{ fill:var(--accent-soft); stroke:var(--accent); stroke-width:1; }
+  .ly-chip-l{ fill:var(--purple-soft); stroke:var(--purple); stroke-width:1; }
+  .ly-chip-a{ fill:var(--teal-soft); stroke:var(--teal); stroke-width:1; }
+  .ly-who{ fill:var(--panel); stroke:var(--rule-strong); stroke-width:1; }
+  .ly-ui{ fill:var(--accent-soft); stroke:none; }
+  .ly-ui-line{ stroke:var(--ink-faint); stroke-width:1.6; stroke-linecap:round; opacity:.7; }
+  .ls-tier{ border:1px solid var(--rule); border-radius:12px; padding:14px 14px 12px; background:var(--panel-2); }
+  .ls-tier h4{ margin:0 0 8px; font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-dim); }
+  .ls-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+  .ls-chips span{ font-size:12px; font-weight:600; padding:4px 10px; border-radius:8px; border:1px solid var(--rule-strong); color:var(--ink); background:var(--panel); }
+  .ls-d span{ background:var(--accent-soft); border-color:var(--accent); }
+  .ls-l span{ background:var(--purple-soft); border-color:var(--purple); }
+  .ls-a span{ background:var(--teal-soft); border-color:var(--teal); }
+  .ls-core{ border:1.5px solid var(--accent); border-radius:12px; padding:14px; background:var(--accent-soft); text-align:center; }
+  .ls-core b{ display:block; font-size:14.5px; margin-bottom:4px; }
+  .ls-core span{ font-size:12.8px; color:var(--ink-dim); }
+  .ls-arrow{ text-align:center; color:var(--ink-faint); font-size:18px; line-height:1; padding:6px 0; }
+  @media (max-width:760px){ .layer-svg{ display:none; } .layer-stack{ display:grid; gap:0; } .layer-wrap{ padding:16px 14px 12px; } }
+  .ly-chip-d{ fill:var(--purple-soft); stroke:var(--purple); }
+  .ls-d span{ background:var(--purple-soft); border-color:var(--purple); }
+  .ly-chip-l{ fill:var(--amber-soft); stroke:var(--amber); }
+  .ls-l span{ background:var(--amber-soft); border-color:var(--amber); }
+  .ly-flow-p{ stroke:var(--amber); }
+  .ly-node-s{ fill:var(--accent-soft); stroke:var(--accent); stroke-width:2.4; }
+  .ly-dom{ font-size:10px; font-weight:700; letter-spacing:.12em; }
+  .layer-wrap{ border-radius:var(--radius); margin-bottom:22px; }
+  .parts-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  @media (max-width:980px){ .parts-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .parts-grid{ grid-template-columns:1fr; } }
+  .part{ display:flex; flex-direction:column; gap:8px; padding:20px 18px; background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); box-shadow:var(--shadow); text-decoration:none; color:var(--ink); min-width:0; }
+  .part:hover{ border-color:var(--accent); }
+  .part:hover .part-go{ text-decoration:underline; }
+  .part-label{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; font-size:10.5px; font-weight:680; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); }
+  .part-t{ font-family:Georgia,"Times New Roman",serif; font-size:18px; font-weight:600; line-height:1.3; }
+  .part-d{ font-size:13.6px; color:var(--ink-dim); }
+  .part-go{ margin-top:auto; padding-top:8px; font-size:13.2px; font-weight:680; color:var(--accent); }
+  .qp{ background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); box-shadow:var(--shadow); padding:26px 24px; }
+  .qp-steps{ list-style:none; margin:14px 0 0; padding:0; display:grid; }
+  .qp-steps li{ display:grid; grid-template-columns:44px 1fr; gap:14px; padding:16px 0; border-top:1px solid var(--rule); }
+  .qp-n{ width:30px; height:30px; border-radius:50%; background:var(--accent-soft); color:var(--accent-strong); font-weight:750; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  .qp-steps h4{ margin:0 0 4px; font-size:15px; display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
+  .qp-steps p{ margin:0; font-size:14.2px; color:var(--ink-dim); max-width:820px; }
+  .qp-src{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .perm{ display:inline-block; font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border-radius:6px; background:var(--amber-soft); color:var(--amber); border:1px solid var(--amber); white-space:nowrap; vertical-align:middle; }
+  @media (max-width:560px){ .qp{ padding:20px 16px; } .qp-steps li{ grid-template-columns:36px 1fr; gap:10px; } }
+  /* PAGE:end */
+
+  /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
+  .navlinks{ display:flex; align-items:center; gap:4px; font-size:13.5px; }
+  .navdrop-trigger{ padding:8px 10px; border-radius:8px; font-weight:660; color:var(--ink-dim); }
+  .navdrop-trigger:hover, .navdrop.open > .navdrop-trigger{ color:var(--accent); background:var(--mist); }
+  .navdrop.current > .navdrop-trigger{ color:var(--accent); }
+  .navdrop-menu{ margin-top:8px; min-width:292px; padding:6px; text-align:left; }
+  .navdrop-menu::before{ top:-10px; height:10px; }
+  .navdrop:last-child .navdrop-menu{ left:auto; right:0; transform:none; }
+  .navdrop-menu a{ display:block; padding:8px 10px; border-radius:7px; white-space:normal; text-decoration:none; color:var(--ink); }
+  .navdrop-menu a b{ display:block; font-size:13.5px; font-weight:680; }
+  .navdrop-menu a span{ display:block; font-size:12px; font-weight:500; color:var(--ink-faint); line-height:1.35; margin-top:1px; }
+  .navdrop-menu a:hover{ background:var(--panel-2); }
+  .navdrop-menu a:hover b{ color:var(--accent); }
+  .navdrop-menu a[aria-current="page"] b{ color:var(--accent); }
+  .navdrop.open .navdrop-menu{ display:block; }
+  .mobilenav-panel{ min-width:250px; max-height:calc(100vh - 90px); overflow-y:auto; padding:8px; }
+  .mobilenav-panel .mn-head{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); padding:10px 10px 4px; }
+  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); margin-top:4px; }
+  .mobilenav-panel a{ display:block; padding:7px 10px; }
+  .mobilenav-panel a[aria-current="page"]{ color:var(--accent); }
+  .mobilenav{ display:none; position:relative; margin-left:auto; }
+  @media (max-width:980px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
+  .footer-grid.site-footer{ grid-template-columns:1.5fr repeat(5,1fr); gap:22px; }
+  .footer-grid.site-footer h4{ margin-bottom:10px; }
+  .footer-grid.site-footer li{ margin-bottom:6px; line-height:1.35; }
+  .footer-grid.site-footer a{ font-size:13px; }
+  @media (max-width:980px){ .footer-grid.site-footer{ grid-template-columns:repeat(3,1fr); } .footer-grid.site-footer > div:first-child{ grid-column:1 / -1; } }
+  @media (max-width:560px){ .footer-grid.site-footer{ grid-template-columns:1fr 1fr; } }
+  /* SITE-NAV:end */
 </style>
 </head>
 <body>
 
-<nav class="top">
+<nav class="top" aria-label="Documentation">
   <div class="inner">
     <div class="brandwrap">
       <a class="brand" href="https://thinkingsense.ai" title="ThinkingSense home" style="text-decoration:none; color:var(--ink);">
@@ -320,55 +420,88 @@
       <a class="brand-docs" href="index.html">Docs</a>
     </div>
     <div class="navlinks">
-      <a href="ontology.html">Ontology &amp; graph</a>
-      <a href="agents.html">Agents</a>
-      <a href="models.html">Model tuning</a>
-      <a href="solutions.html">Solutions</a>
-      <a href="evidence.html">Evidence</a>
       <div class="navdrop">
-        <button class="navdrop-trigger" aria-haspopup="true">Security &amp; deploy <span class="caret">▾</span></button>
-        <div class="navdrop-menu">
-          <a href="security.html">Security</a>
-          <a href="deploy-docker.html">Docker image</a>
-          <a href="deploy-oci.html">Oracle Cloud (OCI)</a>
-          <a href="deploy-aws.html">AWS (EKS)</a>
-          <a href="deploy-gcp.html">Google Cloud (GKE)</a>
-          <a href="deploy-azure.html">Microsoft Azure (AKS)</a>
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-start">Get started <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-start">
+          <a href="demo.html"><b>Product tour</b><span>See the product in a browser, no setup</span></a>
+          <a href="deploy-docker.html"><b>Run the free edition</b><span>Docker on your own machine, then a first question</span></a>
+          <a href="deploy.html"><b>Choose a deployment</b><span>Local Docker, AWS, Azure, Google Cloud or Oracle Cloud</span></a>
+          <a href="demo-data.html"><b>Sample data</b><span>Ready-made data sets and what to ask them</span></a>
         </div>
       </div>
       <div class="navdrop">
-        <button class="navdrop-trigger" aria-haspopup="true">Reference <span class="caret">▾</span></button>
-        <div class="navdrop-menu">
-          <a href="platform.html">Architecture</a>
-          <a href="platform.html#connectors">Connectors</a>
-          <a href="platform.html#flywheel">Learning loop</a>
-          <a href="platform.html#capabilities">What's new</a>
-          <a href="guide.html">Admin &amp; Ask guide</a>
-          <a href="code-risk.html">Code risk: start here</a>
-          <a href="vendor-risk.html">Vendor risk: start here</a>
-          <a href="admin-cheatsheet.html">Admin cheat sheet</a>
-          <a href="demo-data.html">Demo data</a>
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-usecases">
+          <a href="solutions.html"><b>All use cases</b><span>What you can open, try or pilot for each workflow</span></a>
+          <a href="it-risk.html"><b>IT and operational risk</b><span>From one question across two databases to an approved action</span></a>
+          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
+          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
         </div>
       </div>
-      <a href="demo.html">Demo</a>
+      <div class="navdrop current">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">How it works <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-how">
+          <a href="platform.html" aria-current="page"><b>Architecture overview</b><span>One governed layer between questions and systems</span></a>
+          <a href="ontology.html"><b>Ontology &amp; knowledge graph</b><span>How business meaning is built and reviewed</span></a>
+          <a href="agents.html"><b>Governed agents</b><span>From an investigation to a reviewed decision</span></a>
+          <a href="models.html"><b>Model tuning</b><span>Train a small model for a task you repeat</span></a>
+          <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-guides">
+          <a href="ask-guide.html"><b>Use the Ask app</b><span>For business users: ask, check, save, share</span></a>
+          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
+          <a href="guide.html#operate"><b>Deployment operations</b><span>Health, replicas, upgrades and backups</span></a>
+          <a href="guide.html#troubleshooting"><b>Troubleshooting</b><span>Common problems and what to do</span></a>
+          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-trust">Security &amp; evaluation <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-trust">
+          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
+          <a href="evidence.html"><b>Evidence</b><span>Benchmark results and how they were measured</span></a>
+        </div>
+      </div>
     </div>
     <div class="mobilenav">
       <details>
         <summary>Menu</summary>
         <div class="mobilenav-panel">
-          <a href="ontology.html">Ontology &amp; graph</a>
-          <a href="agents.html">Governed agents</a>
-          <a href="models.html">Model tuning</a>
-          <a href="solutions.html">Solutions</a>
-          <a href="evidence.html">Evidence</a>
-          <a href="security.html">Security</a>
-          <a href="deploy-docker.html">Docker image</a>
-          <a href="platform.html">Architecture</a>
-          <a href="guide.html">Admin &amp; Ask guide</a>
-          <a href="code-risk.html">Code risk: start here</a>
-          <a href="vendor-risk.html">Vendor risk: start here</a>
-          <a href="admin-cheatsheet.html">Admin cheat sheet</a>
-          <a href="demo.html">Demo</a>
+          <div class="mn-group"><div class="mn-head">Get started</div>
+            <a href="demo.html">Product tour</a>
+            <a href="deploy-docker.html">Run the free edition</a>
+            <a href="deploy.html">Choose a deployment</a>
+            <a href="demo-data.html">Sample data</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">Use cases</div>
+            <a href="solutions.html">All use cases</a>
+            <a href="it-risk.html">IT and operational risk</a>
+            <a href="code-risk.html">Code risk</a>
+            <a href="vendor-risk.html">Vendor risk</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">How it works</div>
+            <a href="platform.html" aria-current="page">Architecture overview</a>
+            <a href="ontology.html">Ontology &amp; knowledge graph</a>
+            <a href="agents.html">Governed agents</a>
+            <a href="models.html">Model tuning</a>
+            <a href="connectors.html">Connectors</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">Guides</div>
+            <a href="ask-guide.html">Use the Ask app</a>
+            <a href="guide.html">Administer ThinkingSense</a>
+            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+            <a href="guide.html#operate">Deployment operations</a>
+            <a href="guide.html#troubleshooting">Troubleshooting</a>
+            <a href="releases.html">Release notes</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">Security &amp; evaluation</div>
+            <a href="security.html">Security</a>
+            <a href="evidence.html">Evidence</a>
+          </div>
         </div>
       </details>
     </div>
@@ -385,13 +518,13 @@
     <p class="lede">
       One governed layer in front of every system. It resolves business meaning, enforces identity and
       policy before anything executes, and speaks each backend's native protocol underneath, reaching
-      50+ data sources without moving your data. This page is the technical detail behind the outcomes
-      on the home page.
+      50+ data sources without moving your data. Start with the overview, then follow one question
+      from the Ask app to two databases.
     </p>
     <div class="hero-ctas">
-      <a class="btn primary" href="index.html">← Back to outcomes</a>
-      <a class="btn" href="#demo">Try the click-through demo</a>
-      <a class="btn" href="#docs">Quick start</a>
+      <a class="btn primary" href="#overview">Start with the overview ↓</a>
+      <a class="btn" href="#it-risk-workflow">Follow one query</a>
+      <a class="btn" href="connectors.html">Connector catalog</a>
     </div>
     <div class="hero-stats">
       <div class="hero-stat"><div class="v">4</div><div class="l">wire protocols</div></div>
@@ -401,6 +534,216 @@
     </div>
   </div>
 </div>
+
+<!-- ================= OVERVIEW ================= -->
+<section id="overview" class="rule-top">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Overview</div>
+      <h2>One governed layer between every question and every system</h2>
+    </div>
+    <p class="section-sub">
+      People and AI agents come in at the top. Your systems sit at the bottom. In the middle, ThinkingSense holds what the
+      business means and who may see what, and applies it before anything runs.
+    </p>
+    <div class="layer-wrap">
+      <svg class="layer-svg" viewBox="0 0 1000 680" role="img" aria-labelledby="ly-t ly-d" xmlns="http://www.w3.org/2000/svg">
+<title id="ly-t">One governed layer between every question and every system</title>
+<desc id="ly-d">People and AI agents use the Ask app, ABBA workflow agents, automations and APIs at the top. In the middle sits a layer of meaning and rules that applies access and policy. Underneath, one tier shows where the data lives, one shows how answers are made, and one shows where approved decisions land.</desc>
+<defs><marker id="ly-ar-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="var(--accent)"/></marker><marker id="ly-ar-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="var(--teal)"/></marker></defs>
+<text class="ly-text ly-dim ly-cap" x="500" y="22" text-anchor="middle">PEOPLE AND AI AGENTS, SAME RULES</text>
+<rect class="ly-who" x="232" y="34" width="128" height="24" rx="12"/><text class="ly-text ly-chip-t" x="296" y="50" text-anchor="middle">Business users</text>
+<rect class="ly-who" x="370" y="34" width="128" height="24" rx="12"/><text class="ly-text ly-chip-t" x="434" y="50" text-anchor="middle">Analysts</text>
+<rect class="ly-who" x="508" y="34" width="128" height="24" rx="12"/><text class="ly-text ly-chip-t" x="572" y="50" text-anchor="middle">Developers</text>
+<rect class="ly-who" x="646" y="34" width="128" height="24" rx="12"/><text class="ly-text ly-chip-t" x="710" y="50" text-anchor="middle">AI agents</text>
+<text class="ly-text ly-cap" x="180" y="94" text-anchor="middle">ASK AND EXPLORE</text>
+<rect class="ly-shadow" x="55" y="107" width="260" height="104" rx="10"/>
+<rect class="ly-panel" x="50" y="102" width="260" height="104" rx="10"/>
+<text class="ly-text ly-dim ly-sub" x="180" y="194" text-anchor="middle">Ask app · ABBA · Slack · dashboards</text>
+<text class="ly-text ly-cap" x="500" y="94" text-anchor="middle">RUN ON ITS OWN</text>
+<rect class="ly-shadow" x="375" y="107" width="260" height="104" rx="10"/>
+<rect class="ly-panel" x="370" y="102" width="260" height="104" rx="10"/>
+<text class="ly-text ly-dim ly-sub" x="500" y="194" text-anchor="middle">ABBA · scheduled agents · workflows</text>
+<text class="ly-text ly-cap" x="820" y="94" text-anchor="middle">PLUG INTO YOUR APPS</text>
+<rect class="ly-shadow" x="695" y="107" width="260" height="104" rx="10"/>
+<rect class="ly-panel" x="690" y="102" width="260" height="104" rx="10"/>
+<text class="ly-text ly-dim ly-sub" x="820" y="194" text-anchor="middle">MCP · API · JDBC · React SDK</text>
+<rect class="ly-ui" x="66" y="116" width="118" height="26" rx="8"/><line class="ly-ui-line" x1="76" y1="126" x2="150" y2="126"/><line class="ly-ui-line" x1="76" y1="134" x2="120" y2="134"/>
+<rect class="ly-chip-d" x="206" y="156" width="14" height="20" rx="2"/>
+<rect class="ly-chip-d" x="228" y="142" width="14" height="34" rx="2"/>
+<rect class="ly-chip-d" x="250" y="150" width="14" height="26" rx="2"/>
+<rect class="ly-chip-d" x="272" y="134" width="14" height="42" rx="2"/>
+<rect class="ly-ui" x="66" y="150" width="104" height="18" rx="6"/><line class="ly-ui-line" x1="76" y1="159" x2="140" y2="159"/>
+<rect class="ly-act" x="384" y="128" width="52" height="24" rx="7"/><text class="ly-text ly-chip-t" x="410" y="144" text-anchor="middle" style="font-size:10.5px">Trigger</text>
+<line class="ly-link" x1="436" y1="140" x2="446" y2="140"/>
+<rect class="ly-act" x="446" y="128" width="52" height="24" rx="7"/><text class="ly-text ly-chip-t" x="472" y="144" text-anchor="middle" style="font-size:10.5px">Query</text>
+<line class="ly-link" x1="498" y1="140" x2="508" y2="140"/>
+<rect class="ly-act" x="508" y="128" width="52" height="24" rx="7"/><text class="ly-text ly-chip-t" x="534" y="144" text-anchor="middle" style="font-size:10.5px">Approve</text>
+<line class="ly-link" x1="560" y1="140" x2="570" y2="140"/>
+<rect class="ly-act" x="570" y="128" width="52" height="24" rx="7"/><text class="ly-text ly-chip-t" x="596" y="144" text-anchor="middle" style="font-size:10.5px">Act</text>
+<line class="ly-ui-line" x1="384" y1="168" x2="610" y2="168"/>
+<line class="ly-ui-line" x1="706" y1="120" x2="800" y2="120"/><line class="ly-ui-line" x1="714" y1="130" x2="828" y2="130"/><line class="ly-ui-line" x1="714" y1="140" x2="780" y2="140"/>
+<rect class="ly-chip-d" x="706" y="154" width="44" height="20" rx="6"/><text class="ly-text ly-chip-t" x="728" y="168" text-anchor="middle" style="font-size:10.5px">MCP</text>
+<rect class="ly-chip-d" x="758" y="154" width="44" height="20" rx="6"/><text class="ly-text ly-chip-t" x="780" y="168" text-anchor="middle" style="font-size:10.5px">API</text>
+<rect class="ly-chip-d" x="810" y="154" width="44" height="20" rx="6"/><text class="ly-text ly-chip-t" x="832" y="168" text-anchor="middle" style="font-size:10.5px">SDK</text>
+<path class="ly-flow" d="M110 212 C110 256.0 300 256.0 300 300" />
+<path class="ly-flow" d="M140 212 C140 256.0 330 256.0 330 300" />
+<path class="ly-flow" d="M170 212 C170 256.0 360 256.0 360 300" />
+<path class="ly-flow" d="M200 212 C200 256.0 395 256.0 395 300" />
+<path class="ly-flow" d="M230 212 C230 256.0 430 256.0 430 300" />
+<path class="ly-flow-g" d="M450 212 C450 256.0 455 256.0 455 300" />
+<path class="ly-flow-g" d="M480 212 C480 256.0 485 256.0 485 300" />
+<path class="ly-flow-g" d="M510 212 C510 256.0 515 256.0 515 300" />
+<path class="ly-flow-g" d="M540 212 C540 256.0 545 256.0 545 300" />
+<path class="ly-flow-g" d="M570 212 C570 256.0 575 256.0 575 300" />
+<path class="ly-flow" d="M770 212 C770 256.0 570 256.0 570 300" />
+<path class="ly-flow" d="M800 212 C800 256.0 605 256.0 605 300" />
+<path class="ly-flow" d="M830 212 C830 256.0 640 256.0 640 300" />
+<path class="ly-flow" d="M860 212 C860 256.0 675 256.0 675 300" />
+<path class="ly-flow" d="M890 212 C890 256.0 700 256.0 700 300" />
+<polygon class="ly-slab-edge" points="90,440 910,440 910,456 90,456"/>
+<polygon class="ly-slab" points="250,300 750,300 910,440 90,440"/>
+<line class="ly-grid" x1="223" y1="323" x2="777" y2="323"/>
+<line class="ly-grid" x1="197" y1="347" x2="803" y2="347"/>
+<line class="ly-grid" x1="170" y1="370" x2="830" y2="370"/>
+<line class="ly-grid" x1="143" y1="393" x2="857" y2="393"/>
+<line class="ly-grid" x1="117" y1="417" x2="883" y2="417"/>
+<line class="ly-grid" x1="312" y1="300" x2="192" y2="440"/>
+<line class="ly-grid" x1="375" y1="300" x2="295" y2="440"/>
+<line class="ly-grid" x1="438" y1="300" x2="398" y2="440"/>
+<line class="ly-grid" x1="500" y1="300" x2="500" y2="440"/>
+<line class="ly-grid" x1="562" y1="300" x2="602" y2="440"/>
+<line class="ly-grid" x1="625" y1="300" x2="705" y2="440"/>
+<line class="ly-grid" x1="688" y1="300" x2="808" y2="440"/>
+<text class="ly-text ly-dim ly-dom" x="262" y="318">IT RISK</text>
+<text class="ly-text ly-dim ly-dom" x="738" y="318" text-anchor="end">FINANCE RISK</text>
+<text class="ly-text ly-dim ly-dom" x="500" y="318" text-anchor="middle">SHARED</text>
+<line class="ly-link" x1="275" y1="338" x2="365" y2="338"/>
+<line class="ly-link" x1="365" y1="338" x2="500" y2="338"/>
+<line class="ly-link" x1="365" y1="338" x2="345" y2="370"/>
+<line class="ly-link" x1="345" y1="370" x2="245" y2="370"/>
+<line class="ly-link" x1="345" y1="370" x2="500" y2="370"/>
+<line class="ly-link" x1="500" y1="370" x2="500" y2="402"/>
+<line class="ly-link" x1="500" y1="338" x2="500" y2="370"/>
+<line class="ly-link" x1="500" y1="338" x2="635" y2="338"/>
+<line class="ly-link" x1="635" y1="338" x2="725" y2="338"/>
+<line class="ly-link" x1="635" y1="338" x2="655" y2="370"/>
+<line class="ly-link" x1="725" y1="338" x2="655" y2="370"/>
+<line class="ly-link" x1="655" y1="370" x2="755" y2="370"/>
+<line class="ly-link" x1="500" y1="370" x2="655" y2="370"/>
+<line class="ly-link" x1="500" y1="402" x2="655" y2="370"/>
+<rect class="ly-node" x="243" y="327" width="64" height="22" rx="7"/><text class="ly-text ly-chip-t" x="275" y="342" text-anchor="middle" style="font-size:11px">Incident</text>
+<rect class="ly-node" x="333" y="327" width="64" height="22" rx="7"/><text class="ly-text ly-chip-t" x="365" y="342" text-anchor="middle" style="font-size:11px">Service</text>
+<rect class="ly-node-s" x="468" y="327" width="64" height="22" rx="7"/><text class="ly-text ly-chip-t" x="500" y="342" text-anchor="middle" style="font-size:11px">Vendor</text>
+<rect class="ly-node" x="603" y="327" width="64" height="22" rx="7"/><text class="ly-text ly-chip-t" x="635" y="342" text-anchor="middle" style="font-size:11px">Invoice</text>
+<rect class="ly-node" x="693" y="327" width="64" height="22" rx="7"/><text class="ly-text ly-chip-t" x="725" y="342" text-anchor="middle" style="font-size:11px">Payment</text>
+<rect class="ly-node" x="202" y="359" width="86" height="22" rx="7"/><text class="ly-text ly-chip-t" x="245" y="374" text-anchor="middle" style="font-size:11px">Vulnerability</text>
+<rect class="ly-node" x="302" y="359" width="86" height="22" rx="7"/><text class="ly-text ly-chip-t" x="345" y="374" text-anchor="middle" style="font-size:11px">Application</text>
+<rect class="ly-node-s" x="468" y="359" width="64" height="22" rx="7"/><text class="ly-text ly-chip-t" x="500" y="374" text-anchor="middle" style="font-size:11px">Control</text>
+<rect class="ly-node" x="612" y="359" width="86" height="22" rx="7"/><text class="ly-text ly-chip-t" x="655" y="374" text-anchor="middle" style="font-size:11px">Counterparty</text>
+<rect class="ly-node" x="723" y="359" width="64" height="22" rx="7"/><text class="ly-text ly-chip-t" x="755" y="374" text-anchor="middle" style="font-size:11px">Hedge</text>
+<rect class="ly-node-s" x="468" y="391" width="64" height="22" rx="7"/><text class="ly-text ly-chip-t" x="500" y="406" text-anchor="middle" style="font-size:11px">Risk</text>
+<rect class="ly-act" x="284" y="393" width="92" height="18" rx="9"/><text class="ly-text ly-chip-t" x="330" y="406" text-anchor="middle" style="font-size:10px">Reassess vendor</text>
+<rect class="ly-act" x="624" y="393" width="92" height="18" rx="9"/><text class="ly-text ly-chip-t" x="670" y="406" text-anchor="middle" style="font-size:10px">Hold payment</text>
+<text class="ly-text ly-cap" x="500" y="429" text-anchor="middle" style="font-size:12px">MEANING AND RULES</text>
+<rect class="ly-shadow" x="55" y="525" width="260" height="104" rx="10"/>
+<rect class="ly-panel" x="50" y="520" width="260" height="104" rx="10"/>
+<rect class="ly-chip-d" x="58" y="530" width="114" height="22" rx="7"/>
+<circle cx="71" cy="541" r="4.5" fill="#00a1e0"/>
+<text class="ly-text ly-chip-t" x="82" y="545" text-anchor="start">Salesforce</text>
+<rect class="ly-chip-d" x="180" y="530" width="114" height="22" rx="7"/>
+<circle cx="193" cy="541" r="4.5" fill="#c74634"/>
+<text class="ly-text ly-chip-t" x="204" y="545" text-anchor="start">Oracle EBS</text>
+<rect class="ly-chip-d" x="58" y="557" width="114" height="22" rx="7"/>
+<circle cx="71" cy="568" r="4.5" fill="#c74634"/>
+<text class="ly-text ly-chip-t" x="82" y="572" text-anchor="start">Fusion Apps</text>
+<rect class="ly-chip-d" x="180" y="557" width="114" height="22" rx="7"/>
+<circle cx="193" cy="568" r="4.5" fill="#2e7d5b"/>
+<text class="ly-text ly-chip-t" x="204" y="572" text-anchor="start">NetSuite</text>
+<rect class="ly-chip-d" x="58" y="584" width="114" height="22" rx="7"/>
+<circle cx="71" cy="595" r="4.5" fill="#0faaff"/>
+<text class="ly-text ly-chip-t" x="82" y="599" text-anchor="start">SAP HANA</text>
+<rect class="ly-chip-d" x="180" y="584" width="114" height="22" rx="7"/>
+<text class="ly-text ly-chip-t" x="237" y="599" text-anchor="middle">65+ sources</text>
+<text class="ly-text ly-cap" x="180" y="650" text-anchor="middle">WHERE DATA LIVES</text>
+<text class="ly-text ly-faint ly-sub" x="180" y="668" text-anchor="middle">Read in place, never copied</text>
+<rect class="ly-shadow" x="375" y="525" width="260" height="104" rx="10"/>
+<rect class="ly-panel" x="370" y="520" width="260" height="104" rx="10"/>
+<rect class="ly-chip-l" x="378" y="530" width="114" height="22" rx="7"/><text class="ly-text ly-chip-t" x="435" y="545" text-anchor="middle">Approved SQL</text>
+    <rect class="ly-chip-l" x="500" y="530" width="114" height="22" rx="7"/><text class="ly-text ly-chip-t" x="557" y="545" text-anchor="middle">Metrics</text>
+    <rect class="ly-chip-l" x="378" y="557" width="114" height="22" rx="7"/><text class="ly-text ly-chip-t" x="435" y="572" text-anchor="middle">Business rules</text>
+    <rect class="ly-chip-l" x="500" y="557" width="114" height="22" rx="7"/><text class="ly-text ly-chip-t" x="557" y="572" text-anchor="middle">Rollups</text>
+    <rect class="ly-chip-l" x="378" y="584" width="114" height="22" rx="7"/><text class="ly-text ly-chip-t" x="435" y="599" text-anchor="middle">Language model</text>
+    <rect class="ly-chip-l" x="500" y="584" width="114" height="22" rx="7"/><text class="ly-text ly-chip-t" x="557" y="599" text-anchor="middle">Policies</text>
+<text class="ly-text ly-cap" x="500" y="650" text-anchor="middle">HOW ANSWERS ARE MADE</text>
+<text class="ly-text ly-faint ly-sub" x="500" y="668" text-anchor="middle">Written once, checked, reused</text>
+<rect class="ly-shadow" x="695" y="525" width="260" height="104" rx="10"/>
+<rect class="ly-panel" x="690" y="520" width="260" height="104" rx="10"/>
+<rect class="ly-chip-a" x="698" y="530" width="114" height="22" rx="7"/><text class="ly-text ly-chip-t" x="755" y="545" text-anchor="middle">ServiceNow</text>
+<rect class="ly-chip-a" x="820" y="530" width="114" height="22" rx="7"/><text class="ly-text ly-chip-t" x="877" y="545" text-anchor="middle">Jira</text>
+<rect class="ly-chip-a" x="698" y="557" width="114" height="22" rx="7"/><text class="ly-text ly-chip-t" x="755" y="572" text-anchor="middle">Slack</text>
+<rect class="ly-chip-a" x="820" y="557" width="114" height="22" rx="7"/><text class="ly-text ly-chip-t" x="877" y="572" text-anchor="middle">Email</text>
+<rect class="ly-chip-a" x="698" y="584" width="114" height="22" rx="7"/><text class="ly-text ly-chip-t" x="755" y="599" text-anchor="middle">NetSuite</text>
+<rect class="ly-chip-a" x="820" y="584" width="114" height="22" rx="7"/><text class="ly-text ly-chip-t" x="877" y="599" text-anchor="middle">Your APIs</text>
+<text class="ly-text ly-cap" x="820" y="650" text-anchor="middle">WHERE DECISIONS LAND</text>
+<text class="ly-text ly-faint ly-sub" x="820" y="668" text-anchor="middle">After a person approves</text>
+<path class="ly-flow" d="M110 520 C110 490 300 486 300 458" marker-end="url(#ly-ar-a)"/>
+<path class="ly-flow" d="M140 520 C140 490 330 486 330 458" marker-end="url(#ly-ar-a)"/>
+<path class="ly-flow" d="M170 520 C170 490 360 486 360 458" marker-end="url(#ly-ar-a)"/>
+<path class="ly-flow" d="M200 520 C200 490 395 486 395 458" marker-end="url(#ly-ar-a)"/>
+<path class="ly-flow" d="M230 520 C230 490 430 486 430 458" marker-end="url(#ly-ar-a)"/>
+<path class="ly-flow-p" d="M450 520 C450 490 455 486 455 458"/>
+<path class="ly-flow-p" d="M480 520 C480 490 485 486 485 458"/>
+<path class="ly-flow-p" d="M510 520 C510 490 515 486 515 458"/>
+<path class="ly-flow-p" d="M540 520 C540 490 545 486 545 458"/>
+<path class="ly-flow-p" d="M570 520 C570 490 575 486 575 458"/>
+<path class="ly-flow-g" d="M570 458 C570 486 770 490 770 516" marker-end="url(#ly-ar-g)"/>
+<path class="ly-flow-g" d="M605 458 C605 486 800 490 800 516" marker-end="url(#ly-ar-g)"/>
+<path class="ly-flow-g" d="M640 458 C640 486 830 490 830 516" marker-end="url(#ly-ar-g)"/>
+<path class="ly-flow-g" d="M675 458 C675 486 860 490 860 516" marker-end="url(#ly-ar-g)"/>
+<path class="ly-flow-g" d="M700 458 C700 486 890 490 890 516" marker-end="url(#ly-ar-g)"/>
+</svg>
+      <div class="layer-stack">
+      <div class="ls-tier"><h4>People and AI agents, same rules</h4><div class="ls-chips"><span>Ask app</span><span>Slack</span><span>Dashboards</span><span>ABBA agents and workflows</span><span>MCP</span><span>API</span><span>JDBC</span><span>React SDK</span></div></div>
+      <div class="ls-arrow" aria-hidden="true">↕</div>
+      <div class="ls-core"><b>Meaning and rules</b><span>What the business means, who may see what, and the rules that apply, enforced before anything runs</span></div>
+      <div class="ls-arrow" aria-hidden="true">↕</div>
+      <div class="ls-tier ls-d"><h4>Where data lives · read in place, never copied</h4><div class="ls-chips"><span>Salesforce</span><span>Oracle EBS</span><span>Fusion Apps</span><span>NetSuite</span><span>SAP HANA</span><span>65+ sources</span></div></div>
+      <div style="height:10px"></div>
+      <div class="ls-tier ls-l"><h4>How answers are made · written once, checked, reused</h4><div class="ls-chips"><span>Approved SQL</span><span>Metrics</span><span>Business rules</span><span>Rollups</span><span>Language model</span><span>Policies</span></div></div>
+      <div style="height:10px"></div>
+      <div class="ls-tier ls-a"><h4>Where decisions land · after a person approves</h4><div class="ls-chips"><span>ServiceNow</span><span>Jira</span><span>Slack</span><span>Email</span><span>NetSuite</span><span>Your APIs</span></div></div>
+    </div>
+      <p class="layer-note">Illustration. The object names come from the invented IT-risk and finance-risk sample sets, and the systems shown are examples of what can be connected. Actions run through the workflow API (commercial edition), and the systems shown at the bottom right are examples.</p>
+    </div>
+    <div class="parts-grid">
+      <a class="part" href="ontology.html">
+        <span class="part-label">Ontology &amp; knowledge graph</span>
+        <span class="part-t">Define business meaning once, and link records across sources</span>
+        <span class="part-d">Definitions, relationships and policy are learned from schemas, sampled values, query logs and documents, and nothing inferred goes live without a person.</span>
+        <span class="part-go">Read the ontology guide →</span>
+      </a>
+      <a class="part" href="agents.html">
+        <span class="part-label">Governed agents</span>
+        <span class="part-t">Gather facts, check rules, and put a reviewer in charge</span>
+        <span class="part-d">An agent can only propose from the actions your policy allows. A named person approves, and every step lands in a tamper-evident record.</span>
+        <span class="part-go">Read the agents guide →</span>
+      </a>
+      <a class="part" href="models.html">
+        <span class="part-label">Small-model tuning</span>
+        <span class="part-t">Train for one repeatable task, then measure it on unseen cases</span>
+        <span class="part-d">Recorded decisions become a dataset, a LoRA adapter is trained and served locally, and a promotion gate compares it with your current path.</span>
+        <span class="part-go">Read the tuning guide →</span>
+      </a>
+      <a class="part" href="connectors.html">
+        <span class="part-label">Connectors</span>
+        <span class="part-t">Read each source where it is, in its own protocol</span>
+        <span class="part-d">Databases, lakehouse tables, NoSQL, Kafka, object storage, any authenticated REST API, and your own sources through the connector SDK.</span>
+        <span class="part-go">Open the connector catalog →</span>
+      </a>
+    </div>
+  </div>
+</section>
 
 <!-- ================= USE CASES ================= -->
 <section id="use-cases" class="rule-top">
@@ -824,6 +1167,57 @@
   </div>
 </section>
 
+<!-- ================= ONE QUERY, END TO END ================= -->
+<section id="it-risk-workflow" class="rule-top">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">One query, end to end</div>
+      <h2>How one question reaches Postgres and MariaDB</h2>
+    </div>
+    <p class="section-sub">
+      The question from the <a href="it-risk.html">IT and operational risk walkthrough</a>, followed from the Ask app to both
+      databases and back. Services, applications and incidents are in Postgres; vendors and vulnerabilities are in MariaDB.
+      The steps marked <span class="perm">Permissions</span> are where each person's access is enforced.
+    </p>
+
+    <div class="qp">
+      <p class="wf-q">"Which tier-1 services have both an open critical vulnerability and an outage in the last 90 days?"</p>
+      <ol class="qp-steps">
+        <li><span class="qp-n">1</span><div>
+          <h4>Who is asking <span class="perm">Permissions</span></h4>
+          <p>The analyst signs in to the Ask app with single sign-on or a local account. Their user, roles and attributes (team, region, clearance) travel with every statement the question produces.</p>
+        </div></li>
+        <li><span class="qp-n">2</span><div>
+          <h4>From words to one SQL statement <span class="perm">Permissions</span></h4>
+          <p>Picked from the starters, the question runs its approved SQL, written once and checked against the data. Asked in other words, the model writes the SQL, and the schema it is shown leaves out every column this person may not read.</p>
+        </div></li>
+        <li><span class="qp-n">3</span><div>
+          <h4>Checked before it runs <span class="perm">Permissions</span></h4>
+          <p>The statement must be a single read-only query. Row and column rules from the policy file are applied to every table it reads, including inside joins and subqueries. A rule that cannot be applied refuses the statement; it never lets it through unfiltered.</p>
+        </div></li>
+        <li><span class="qp-n">4</span><div>
+          <h4>Split by source</h4>
+          <p>The planner sends the services and incidents part to Postgres and the vendors and vulnerabilities part to MariaDB, each in its own SQL dialect, with the filters pushed down. Each source returns only the rows that can join.</p>
+          <div class="qp-src"><span class="sys-pill">Postgres · services, applications, incidents</span><span class="sys-pill">MariaDB · vendors, vulnerabilities</span></div>
+        </div></li>
+        <li><span class="qp-n">5</span><div>
+          <h4>Each database's own rules <span class="perm">Permissions</span></h4>
+          <p>Each connection should use a SELECT-only account; ThinkingSense warns at start-up when a PostgreSQL or MySQL account can do more. With native row-level security turned on, Postgres also receives the user in session settings its own policies read, and MariaDB in session variables for filtering views. These apply in addition to the gateway's rules, never instead.</p>
+        </div></li>
+        <li><span class="qp-n">6</span><div>
+          <h4>Joined, then answered</h4>
+          <p>The two result sets are joined inside ThinkingSense, by default in an embedded DuckDB; nothing is copied into a new store. Masked columns come back masked, the answer names both sources, and the audit log records who asked.</p>
+        </div></li>
+      </ol>
+    </div>
+    <p class="section-sub" style="margin:22px 0 0">Each control is described on the Security page: <a href="security.html#identity">sign-in</a>,
+      <a href="security.html#ai">what a model is shown</a>, <a href="security.html#policy">row and column rules</a>,
+      <a href="security.html#sources">the database's own rules</a> and <a href="security.html#audit">audit</a>. What happens after the
+      answer (evidence, rules, a named approver) is in the <a href="it-risk.html#walkthrough">six-step walkthrough</a>.</p>
+  </div>
+</section>
+
+
 <!-- ================= ONTOLOGY GENERATION ================= -->
 <section id="ontology-generation" class="rule-top">
   <div class="wrap">
@@ -907,698 +1301,92 @@
   </div>
 </section>
 
-<!-- ================= CONNECTORS ================= -->
+<!-- ================= CONNECTORS (summary) ================= -->
 <section id="connectors" class="rule-top">
   <div class="wrap">
     <div class="section-head">
       <div class="kicker">Connectors</div>
-      <h2>65+ data sources, extensible with zero core rebuild</h2>
+      <h2>Every source read where it lives</h2>
     </div>
     <p class="section-sub">
-      Named JDBC presets for every major database including SAP HANA, real lakehouse table-format
-      readers for Iceberg, Delta Lake, Apache Hudi, and Delta Sharing (the open protocol behind SAP
-      Business Data Cloud and Databricks Marketplace — schema evolution, partition pruning, and
-      snapshot metadata, not just flat files), NoSQL connectors for MongoDB/Cassandra/DynamoDB, a
-      real bounded-snapshot Kafka connector, a generic REST connector that reaches any authenticated
-      JSON API, object-storage connectors for S3/Azure Blob, and a dynamic
-      <code>ConnectorProvider</code> SPI — drop a connector JAR in a directory, no restart, no
-      rebuild, to register a new source.
+      Named JDBC presets for the major databases, lakehouse table formats (Iceberg, Delta Lake, Hudi, Delta Sharing), MongoDB,
+      Cassandra and DynamoDB, a bounded-snapshot Kafka connector, a generic REST connector for any authenticated JSON API,
+      object storage, and a <code>ConnectorProvider</code> SDK for anything else, loaded with no core rebuild.
     </p>
-
-    <h3 style="font-family:'Inter'; font-size:14.5px; margin-bottom:12px">Databases — named JDBC presets, cost-based federated planning</h3>
-    <div class="conn-grid" style="margin-bottom:32px">
-      <div class="conn-tile"><div class="conn-badge" style="background:#c74634">OR</div><div class="conn-label">Oracle</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#336791">PG</div><div class="conn-label">Postgres</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#00758f">My</div><div class="conn-label">MySQL / MariaDB</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#cc2927">MS</div><div class="conn-label">SQL Server</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#29b5e8">SF</div><div class="conn-label">Snowflake</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#8c4fff">RS</div><div class="conn-label">Redshift</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#4285f4">BQ</div><div class="conn-label">BigQuery</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#ff3621">DB</div><div class="conn-label">Databricks</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#527fff">AU</div><div class="conn-label">Aurora</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#669df6">AD</div><div class="conn-label">AlloyDB</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#3ecf8e">SB</div><div class="conn-label">Supabase</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#ffcc01;color:#1c2b4a">CH</div><div class="conn-label">ClickHouse</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#6933ff">CR</div><div class="conn-label">CockroachDB</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#003b57">Sq</div><div class="conn-label">SQLite</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#2a2a2a">Dr</div><div class="conn-label">Druid</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#3b6cf6">Pn</div><div class="conn-label">Pinot</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#054ada">Db</div><div class="conn-label">IBM Db2</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#0091da">Vt</div><div class="conn-label">Vertica</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#aa00ff">Ss</div><div class="conn-label">SingleStore</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#0faaff">HA</div><div class="conn-label">SAP HANA</div></div>
-    </div>
-
-    <h3 style="font-family:'Inter'; font-size:14.5px; margin-bottom:6px">Lakehouse table formats — real schema evolution and partition pruning, not flat files</h3>
-    <p style="font-size:12.6px; color:var(--ink-faint); margin-bottom:12px">Beyond flat Parquet/CSV objects: real table metadata, snapshots, and schema evolution, read directly — no separate query engine required.</p>
-    <div class="conn-grid" style="margin-bottom:32px">
-      <div class="conn-tile"><div class="conn-badge" style="background:#0b6cb3">Ic</div><div class="conn-label">Apache Iceberg</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#00add4">De</div><div class="conn-label">Delta Lake</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#c62a88">Hu</div><div class="conn-label">Apache Hudi</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#00294d">DS</div><div class="conn-label">Delta Sharing</div></div>
-    </div>
-
-    <h3 style="font-family:'Inter'; font-size:14.5px; margin-bottom:6px">NoSQL &amp; document stores</h3>
-    <div class="conn-grid" style="margin-bottom:32px">
-      <div class="conn-tile"><div class="conn-badge" style="background:#00684a">Mo</div><div class="conn-label">MongoDB</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#1287b1">Ca</div><div class="conn-label">Cassandra</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#4053d6">Dy</div><div class="conn-label">DynamoDB</div></div>
-    </div>
-
-    <h3 style="font-family:'Inter'; font-size:14.5px; margin-bottom:6px">Streaming</h3>
-    <p style="font-size:12.6px; color:var(--ink-faint); margin-bottom:12px">A real bounded-snapshot scan per query — each partition's watermark captured once, same semantics Trino's own Kafka connector uses.</p>
-    <div class="conn-grid" style="margin-bottom:32px">
-      <div class="conn-tile"><div class="conn-badge" style="background:#000000">Ka</div><div class="conn-label">Apache Kafka</div></div>
-    </div>
-
-    <h3 style="font-family:'Inter'; font-size:14.5px; margin-bottom:6px">SaaS &amp; productivity — via the generic REST connector</h3>
-    <p style="font-size:12.6px; color:var(--ink-faint); margin-bottom:12px">One connector reaches any authenticated JSON API — these are real, working examples, not a fixed list.</p>
-    <div class="conn-grid" style="margin-bottom:32px">
-      <div class="conn-tile"><div class="conn-badge" style="background:#00a1e0">SF</div><div class="conn-label">Salesforce</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#ff7a59">Hu</div><div class="conn-label">HubSpot</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#62d84e">SN</div><div class="conn-label">ServiceNow</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#4a154b">Sl</div><div class="conn-label">Slack</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#181717">Gh</div><div class="conn-label">GitHub</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#0078d4">Sp</div><div class="conn-label">SharePoint</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#000000">No</div><div class="conn-label">Notion</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#fcb400;color:#1c2b4a">At</div><div class="conn-label">Airtable</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#0079bf">Tr</div><div class="conn-label">Trello</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#f06a6a">As</div><div class="conn-label">Asana</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#0052cc">Ji</div><div class="conn-label">Jira</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#2684ff">Co</div><div class="conn-label">Confluence</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#003d2b">NS</div><div class="conn-label">NetSuite</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#c74634">OF</div><div class="conn-label">Oracle Fusion Apps</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#03363d">Ze</div><div class="conn-label">Zendesk</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#95bf47">Sh</div><div class="conn-label">Shopify</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#635bff">St</div><div class="conn-label">Stripe</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#5865f2">Di</div><div class="conn-label">Discord</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#ff0000">Yt</div><div class="conn-label">YouTube</div></div>
-      <div class="conn-tile ghost"><div class="conn-badge" style="background:var(--rule-strong);color:var(--ink-dim)">+</div><div class="conn-label">any REST API</div></div>
-    </div>
-
-    <h3 style="font-family:'Inter'; font-size:14.5px; margin-bottom:12px">Storage &amp; custom sources</h3>
-    <div class="conn-grid">
-      <div class="conn-tile"><div class="conn-badge" style="background:#ff9900">S3</div><div class="conn-label">Amazon S3</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#c9a227">S3</div><div class="conn-label">S3-compatible</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#0078d4">Az</div><div class="conn-label">Azure Blob</div></div>
-      <div class="conn-tile ghost"><div class="conn-badge" style="background:var(--purple);color:#fff">+</div><div class="conn-label">custom via SDK</div></div>
-    </div>
-
-    <div class="problem-callout" style="margin-top:32px">
-      <div class="pc-label">Don't see your source? Add it — no core rebuild</div>
-      <p>Every connector above ships with the product. When one genuinely doesn't exist yet, a
-        <code class="mono" style="font-size:12.6px">ConnectorProvider</code> implementation dropped
-        into a directory (<code class="mono" style="font-size:12.6px">OMNIGATE_CONNECTORS_DIR</code>)
-        is picked up at startup with no ThinkingSense rebuild and no core product change — the same
-        mechanism the built-in connectors themselves are written against, not a separate, lesser
-        extension API.</p>
-      <p>Honestly scoped: this is a real engineering task — implement a small interface, package it
-        as a jar — for your own team or a partner, not a no-code upload button in the admin console.
-        For most new sources, the generic REST connector already reaches them with zero code at all;
-        this path exists for the genuine exceptions.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ================= IT-RISK WORKFLOW EXAMPLE ================= -->
-<section id="it-risk-workflow" class="rule-top">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">From answer to action · IT and operational risk</div>
-      <h2>Ask a question. Take an informed action.</h2>
-    </div>
-    <p class="section-sub">
-      A risk team's data sits in more than one system: incidents, services and the risk register in one database, vendors and
-      vulnerabilities in another. ThinkingSense reads both where they are, applies each person's access, and carries the answer into a
-      governed workflow. A person decides, and every step is recorded. Nothing is copied into a new store.
-    </p>
-
-    <div class="wf">
-      <p class="wf-q">"Which tier-1 services have both an open critical vulnerability and an outage in the last 90 days?"</p>
-      <div class="wf-who">
-        <span class="sys-pill">Postgres · services, applications, incidents, risk register</span>
-        <span class="sys-pill">MariaDB · vendors, vulnerabilities</span>
-      </div>
-      <ol class="wf-steps">
-        <li><span class="wf-n">1</span><div>
-          <h4>Ask in plain language</h4>
-          <p>One question, answered by a single query that joins the two systems at the time you ask. It runs with your permissions, so you see only what you are allowed to see.</p>
-          <div class="wf-facts"><span class="wf-fact"><b>Payments Processing</b> · 2 critical open · 178 min of outage</span><span class="wf-fact"><b>Online Banking</b> · 1 · 238 min</span><span class="wf-fact"><b>Treasury Management</b> · 1 · 79 min</span></div>
-        </div></li>
-        <li><span class="wf-n">2</span><div>
-          <h4>Gather the evidence for one service</h4>
-          <p>Pick Treasury Management and the workflow collects the facts from both sources, with the source named beside each.</p>
-          <div class="wf-facts"><span class="wf-fact"><b>Vulnerability</b> · CVE-2026-0871, CVSS 9.9, 56 days past its patch deadline</span><span class="wf-fact"><b>Vendor</b> · Helix Treasury Software, tier 1, last assessed 520 days ago, rated High</span><span class="wf-fact"><b>Outage</b> · 64 minutes against a 45-minute recovery objective</span><span class="wf-fact"><b>Revenue at risk</b> · about $341,000 at $320,000 an hour</span><span class="wf-fact"><b>Open risk</b> · "Treasury software vendor not assessed in over a year"</span></div>
-        </div></li>
-        <li><span class="wf-n">3</span><div>
-          <h4>Check it against your rules</h4>
-          <p>Fixed rules decide what is allowed, not the model: critical and overdue, vendor assessment older than 12 months, outage longer than the recovery objective. Each rule shows whether it held.</p>
-        </div></li>
-        <li><span class="wf-n">4</span><div>
-          <h4>Recommend, within the allowed actions</h4>
-          <p>The model proposes an action, such as raising a remediation exception with the vendor owner and bringing the vendor assessment forward. It can only choose from the actions your policy permits, and it explains why.</p>
-        </div></li>
-        <li><span class="wf-n">5</span><div>
-          <h4>A person approves</h4>
-          <p>The approval is tied to the exact facts shown. The person who started the workflow cannot approve it, and an AI identity cannot approve at all. Above a limit, two approvers are required.</p>
-        </div></li>
-        <li><span class="wf-n">6</span><div>
-          <h4>Act, and keep the record</h4>
-          <p>The action is sent to the system that owns it, or shown as a dry run first. Every step is written to a tamper-evident decision record you can check later.</p>
-        </div></li>
-      </ol>
-      <p class="wf-note"><b>About this example.</b> The data is invented and the figures come from the IT and operational risk sample set, so the dates move with the day it is loaded. The workflow is the product's workflow API (commercial edition): rules, a recommendation limited to the allowed actions, named approvers and a hash-chained record. The IT-risk definition is built and unit-tested; the figures here were worked out from the sample data, not taken from a recorded run, and the final step is a dry run because the demo has no ticketing tool connected.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CAPABILITIES / WHAT'S NEW ================= -->
-<section id="capabilities" class="rule-top">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">The product model</div>
-      <h2>Ask → Analyze → Monitor → Act — governed end to end</h2>
-    </div>
-    <p class="section-sub">Context checks before an answer, live charts instead of static numbers, and admin surfaces for the parts of the product that make answers trustworthy in the first place. The <a href="demo.html" target="_blank">product tour</a> shows the main screens, captured from a running server.</p>
-
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.55: saving a data source keeps the others&rsquo; credentials, and Test connection works for files and APIs.</b> Adding or changing one source on the Data sources page no longer removes the saved passwords and secret keys of the sources already there: a field left blank keeps what was saved, and a value typed replaces it. Test connection now works for object storage, REST and SaaS sources and lists the schemas they set up; their files and APIs are first read by a query, so run one to check the credentials. <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.55" target="_blank">Release notes</a>.
-    </div>
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.54: Ask answers from Unity Ontology pages, and SQL stays with the people allowed to see it.</b> A question worded only in a published Unity Ontology page&rsquo;s terms, such as &ldquo;how many win-backs happened?&rdquo;, is now answered: the page&rsquo;s words pick the tables shown to the model, and when no query can be written the answer gives the page&rsquo;s definition and says where it came from. A definition certified here still wins. People without the SQL grant no longer see SQL anywhere in Ask. The Reader role can now look through the admin console without changing anything, and code-risk and vendor-risk roles are kept apart from everything else. When the model server is down, Ask and the Tests page name it instead of failing with &ldquo;null&rdquo;. <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.54" target="_blank">Release notes</a>.
-    </div>
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.53: Databricks Unity Ontology, both ways, and Ask reads definitions written in words.</b> ThinkingSense now reads Unity Ontology&rsquo;s published pages, and OWL or SKOS ontology files, as proposals a steward approves, and exports its own ontology in the shape Unity imports. Ask can search Unity Ontology while it answers, for words nothing here defines, and a definition certified here always keeps its meaning. Certified metrics and terms can be written to Unity as drafts for its stewards to publish. A word defined only in words, such as &ldquo;churn&rdquo;, no longer stops Ask: it writes the query from the definition, and answers &ldquo;what does churn mean?&rdquo; from the certified definition as written. <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.53" target="_blank">Release notes</a>.
-    </div>
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.52: Ask writes SQL with your semantic model, and vendor risk in board terms.</b> Ask&rsquo;s SQL now follows the joins and measures your stewards approved, including joins between sources: on three-source TPC-H with a local model, English questions went from 7 of 22 to 9 of 22, with no losses. <a href="vendor-risk.html">Vendor risk</a> now shows how far each vendor&rsquo;s evidence covers NIST CSF 2.0, ISO 27001, the SOC 2 criteria and DORA, and asks for only what&rsquo;s missing. It checks the products you use against vulnerabilities exploited in the wild, every day, estimates the money at risk with each vendor, and prints a board report. <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.52" target="_blank">Release notes</a>.
-    </div>
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.51: sanctions screening, and semantic models in and out.</b> <a href="vendor-risk.html">Vendor risk</a> now checks every vendor against the US, EU and UK sanctions lists, read daily, and flags vendors incorporated or operating in the countries your firm chooses. A match is never a decision: an approver confirms or rules it out, and it is never sent to the vendor. It also adds an ISO 27001-aligned questionnaire, reads scanned SOC 2 reports by OCR, and can email vendors their links. Apache Ossie semantic models can be imported as proposals, and the live model exported as an Ossie file that round-trips unchanged. An imported entity that clashes with a live one is now a conflict for a steward to settle. Ask keeps a value written next to a field&rsquo;s name, such as &ldquo;tier-1&rdquo;, as a filter. <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.51" target="_blank">Release notes</a>.
-    </div>
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.50: catalog drafts that find keys and joins on their own.</b> Drafts now find keys and joins in sources that declare none, such as Parquet files, and check each against the data. Key columns are never added up as measures. After a source's draft is approved, joins between your sources are proposed, each tried across both sources. Proposals no longer go stale when another is approved first. Queries that repeat a condition in every branch of an OR run much faster: TPC-H Q19 went from 16 s to 0.04 s. <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.50" target="_blank">Release notes</a>.
-    </div>
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.49: the catalog builds itself, and Ask reaches further.</b> Connecting a source drafts its model. Metrics, segments and joins are suggested from the SQL your people already run, from SQL and dbt projects in Git, from Tableau, Metabase and Superset, and from the data catalogs you keep, each as a proposal a steward approves. In Ask, <i>Include the web</i> answers beside your data with numbered sources, and only words from the question are sent out. <a href="vendor-risk.html">Vendor risk</a> now watches vendors' status pages and the news. Ask remembers what each person tells it, such as their region. Joins across sources run more inside each source, with a cache: one test query over a slow link went from 21 s to 2.1 s. Rollups now build themselves. <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.49" target="_blank">Release notes</a>.
-    </div>
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.48: the IT risk swarm, tested on a local model.</b> A new acceptance kit runs a supplier-outage story through the four-agent swarm end to end. The fixes it led to keep the problem record about the outage, with your own incidents shown as context and labelled as yours, and every agent now knows today's date. Five runs on the local 4B model scored 19, 19, 18, 19 and 19 of 19 checks. <a href="vendor-risk.html">Vendor risk</a> &middot; <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.48" target="_blank">Release notes</a>.
-    </div>
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.47: the IT risk swarm reads the vendor register.</b> Its watcher, investigator and critic now use Vendor risk's read-only <code>check_vendor</code> tool. An outage at a vendor, or at a supplier your vendors depend on such as a cloud provider, is traced to the vendors and tier-1 services it reaches before a problem record is proposed. <a href="vendor-risk.html">Vendor risk</a> &middot; <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.47" target="_blank">Release notes</a>.
-    </div>
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.46: documentation update.</b> The guides and release notes describe other vendors' products by kind instead of by name, and the admin console's Vendor risk page now talks about "a security ratings service". There are no behaviour changes and no settings to change. <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.46" target="_blank">Release notes</a>.
-    </div>
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.45: Vendor risk.</b> Third-party risk management built from the inside, in four parts:
-      <ul style="margin:6px 0 0">
-        <li><b>A vendor register</b> with tiers, critical functions, the services each vendor supports and a lifecycle.</li>
-        <li><b>SOC 2 reports and questionnaires read into findings</b> that quote their source. There are built-in DORA and NIST CSF 2.0 templates, and vendors answer through a link with no account.</li>
-        <li><b>Remediation and waivers</b> decided by a second person.</li>
-        <li><b>The suppliers behind your vendors</b>, with the ones many critical vendors share flagged.</li>
-      </ul>
-      A vendor score shows its parts and alerts the vendor's owner when it falls. Administrators set roles, ratings-provider keys and rules on Ship &rarr; Vendor risk. <a href="vendor-risk.html">Start here</a> &middot; <a href="https://github.com/thinkingsense-ai/Server/releases/tag/v0.10.45" target="_blank">Release notes</a>.
-    </div>
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.44: color themes that follow each person.</b> Ask and the admin console now come in six palettes (Sea glass, Indigo, Terracotta, Forest, Graphite and Plum), each in light and dark. A pick applies at once for the current tab, so anyone can try a look before keeping it; "Save as my default" stores it with their account, so it follows them to any browser. <a href="https://github.com/thinkingsense-ai/Server/releases/tag/v0.10.44" target="_blank">Release notes</a>.
-    </div>
-
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.43: answers that come from your definitions, with no benchmark tuning.</b> The product no longer carries prompt examples, checks or definitions fitted to a benchmark or to sample data, and every model, host and endpoint is a setting. A small local model now leans on your own domain description instead: when it can't plan a question, it is given the terms and computed columns the question uses. Plans can compare a date with today less a number of days a column holds ("not tested within its interval"), a "what if we started on the order date" question moves that date by the days the work takes, and a list of things with a related row that meets a condition shows those rows, so each answer says why it is there. <a href="https://github.com/thinkingsense-ai/Server/releases/tag/v0.10.43" target="_blank">Release notes</a>.
-    </div>
-
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.41 and 0.10.42: the semantic layer in every tool.</b> AI assistants over MCP, apps over a REST and GraphQL API, and BI tools or psql over SQL with <code>MEASURE()</code> all get the layer's own numbers, as the person asking. Metrics, dimensions and views can be hidden or masked per group, and pre-aggregations answer metric questions over large tables from summaries built ahead of time. Metric tests check the numbers before a change is published, semantic models from other modeling tools can be imported, and Ask reads attached documents and images, runs Python analysis in a locked-down container, and keeps an attached file as a workspace table once an admin approves. <a href="https://github.com/thinkingsense-ai/Server/releases/tag/v0.10.41" target="_blank">0.10.41</a> and <a href="https://github.com/thinkingsense-ai/Server/releases/tag/v0.10.42" target="_blank">0.10.42</a> release notes.
-    </div>
-
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.40: skills in Ask, and dashboards that chart.</b> Typing <code>/</code> in Ask now lists the skills an admin defined, and <code>/name</code> asks the skill's question. Dashboards built in Ask draw a measure over time as a line per region or segment, with plain column names and rounded numbers, and building the same dashboard again no longer adds draft trusted questions for an admin to review. Answers built from a defined metric no longer carry a "not fully verified" note. <a href="https://github.com/thinkingsense-ai/Server/releases/tag/v0.10.40" target="_blank">Release notes</a>.
-    </div>
-
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.38: rolling periods, worked out exactly.</b> A question over "the last 12 months" (or the last 30 days, the past 6 weeks) that the semantic model answers now runs from the same day a year back through today, worked out by the layer rather than left to the model, as "last quarter" already is. <a href="guide.html#semantic-model">How it works</a>.
-    </div>
-
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.37: a semantic model, and files Ask can join.</b> Metrics now belong to a declared business model (entities, dimensions, segments, joins, views, hierarchies and fiscal calendars), and Ask answers from it by default: the model writes a small semantic query and the layer writes the SQL, so "revenue from enterprise customers" uses the segment as defined. Files attached in Ask (CSV, Excel, Parquet, JSON) are kept encrypted and become tables an answer can join to warehouse data ("budget vs actual by region"), only for the person who attached them. <a href="guide.html#semantic-model">How it works</a>.
-    </div>
-
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.36: a read-only token for add-ons.</b> Scripts and add-ons that only read data can now use their own API token, which can run SQL but never change data, instead of the admin token. The workflow pods in the cloud stacks use it out of the box, and SQL an administrator runs that can change data is recorded in the audit log. <a href="guide.html#read-only-tokens">How it works</a>.
-    </div>
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.35: Code risk in three steps.</b> An administrator adds the repositories you run, a token for private ones and a role for each person on one admin page. IT risk analysts then ask about it in Ask ("are we exposed to CVE-2021-44228?", "what should we patch this week?"), answered from Code risk's own facts, and make an agent that drafts the fixes with one click. Each change shows who can approve it. <a href="code-risk.html">Start here</a>.
-    </div>
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.34: the meaning your other tools already hold.</b> Metrics and glossary terms from dbt Cloud, Snowflake semantic views, Power BI, Alation and MicroStrategy arrive as proposals a steward approves, each metric checked by running it against the source tool's own answer. Ask also works in Microsoft Teams under each person's own identity, reads OneLake Delta and Iceberg tables directly, and serves Power BI over its PostgreSQL connector. Each group can have its own Snowflake warehouse, statement limits and credit budget, and definitions can be managed as code through Azure DevOps. <a href="guide.html#semantic-interop">How it works</a>.
-    </div>
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.33: agents on a hosted Claude model.</b> Agents, the agent drafter and feed checks now run on Anthropic's API as well as on a local model or any OpenAI-compatible server, with each reply held to the agent's schema. Approved questions that join many tables on a Postgres source answer for signed-in users again (one went from stopped at 125 s to 6 s), and a file you attached still answers after you switch Workspace. <a href="guide.html#agent-models">Which model runs an agent</a>.
-    </div>
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.32: an agent that runs Code risk on its own.</b> An agent can watch the public repositories you depend on, wake when Code risk finds new threats in them, check each threat and draft the fix, on a small model on your own machine. When that model fails, the run is handed once to a stronger one. A person still sends each draft for approval. <a href="guide.html#code-risk-agents">How it works</a>.
-    </div>
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.31: Code risk.</b> A page for IT risk analysts that matches the software you run against published vulnerabilities (OSV, NVD, CISA's exploited list, EPSS), shows whether your code actually uses each affected package, and plans a short, ranked set of changes into each team's change windows. Each change gets a build check and approval by a code owner and second-line risk, recorded in the decision record. <a href="guide.html#code-risk">How it works</a>.
-    </div>
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.30: Ask on a local model asks before it guesses.</b> When a question leaves out a value, or offers two definitions without choosing one ("we track effort in jobs or labour hours"), Ask asks one short question first and then answers the original question. The small local model now builds analytical questions in stages (shares, distributions, ties, amounts net of adjustments), and a cross-source ranking fix makes "tied for the most" questions return the right rows on DuckDB. <a href="guide.html#local-model-ask">What changed</a>.
-    </div>
-
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.29: DuckDB runs questions that join sources.</b> A question that joins databases, REST APIs, S3/Parquet files or MCP tools has its join run in an embedded DuckDB, on single servers and clusters, after each source sends only the rows that can join. On TPC-H split across PostgreSQL, Oracle and object storage, all 22 queries return the reference results, and the slowest three-source query went from 60 seconds to 0.3. Oracle and MySQL tables can now be read in parallel slices too. <a href="guide.html#duckdb-engine">How it works and how to switch it off</a>.
-    </div>
-
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.28: ABBA agents you can audit and measure.</b> Your own rules service can block an agent's proposal or ask for more approvers; approvers can hold a proposal or send it back. A read-only auditor downloads each case's decision record signed. Each agent is scored against what people decided, any run can be replayed as a test with nothing sent, cost is shown by agent and swarm with budget alerts, and an agent that keeps failing pauses itself. <a href="agents.html#abba">How it works</a>.
-    </div>
-
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.27: a Workspace is a namespace for the semantic layer.</b> A Workspace can be limited to schemas and tables of a shared database, and statements outside them are refused. Each Workspace has its own part of the ontology (descriptions, terms, relationships), its own approved questions, join keys, value labels and data assets, drafted and published with its context, and exportable as one file. <a href="guide.html#workspace-context">Setting it up</a>.
-      <p style="margin:8px 0 0"><b>ABBA agent swarms:</b> agents hand each other tasks as a team, with the intersection of everyone's authority, per-swarm limits and a kill switch, and templates for IT risk, cash risk and supply chain. <a href="agents.html#abba">How it works</a>.</p>
-    </div>
-
-    <div class="callout" style="margin:0 0 16px">
-      <b>New in 0.10.26: ABBA agents.</b> Agents that wake on business events (rows changing in an ERP or SaaS table, signed webhooks, news and status feeds, Slack, business mail), read your systems with their owner's access, and notify people or propose actions. A policy gate decides how far each action goes, proposals wait in an inbox for a person to approve, and every step is written to a hash-chained record. Agents working on the same matter share a case. Write-back is a dry run in this release. <a href="agents.html#abba">How it works</a>.
-      <p style="margin:8px 0 0">Ask also got better at "for each region", "most common per group" with ties, two-period questions, and messages that are not data questions.</p>
-    </div>
-
-    <div class="callout" style="margin:0 0 28px">
-      <b>New in 0.10.24 and 0.10.25.</b> In the product:
-      <ul style="margin:8px 0 0 18px; padding:0">
-        <li><b>Generated SQL is checked before it runs.</b> The database or federation engine that will run a query validates it first. A rejected query is repaired using facts from the schema, such as which table really has a column, with the cloud model as the last attempt.</li>
-        <li><b>A cross-source optimizer.</b> Statistics are collected by default, filters reach S3, REST and Iceberg, tables of one source are joined inside it, and grouping happens in a source when its measured link makes sending rows the slower choice.</li>
-        <li><b>Parallel workers for signed-in users.</b> Joins across workers apply each person's database row policy, and large aggregates split by key range across workers.</li>
-        <li><b>Questions over MCP tools and databases that finish or say why.</b> Paged tools are read to the end, inputs stage to disk, a question can resume after a source fails, and an incomplete input is named rather than half-answered.</li>
-        <li><b>Fixes.</b> Same-named tables in two MySQL or MariaDB databases stay apart, timestamps keep their time zone in results, and outer and ASOF joins across sources no longer drop unmatched rows.</li>
-      </ul>
-      <p style="margin:8px 0 0">0.10.23 brought the answer cards with trust chips, charts that fit the data, Deep Analysis as one investigation, draft-and-publish with Tests, and the simpler console (<a href="admin-cheatsheet.html">admin cheat sheet</a>). The <a href="demo.html" target="_blank">product tour</a> shows them on a running server.</p>
-    </div>
-
-    <div class="model-strip">
-      <div class="model-step"><div class="model-num">1 · Ask</div><h4>Ask</h4><p>A question in plain language, across every connected system — one governed, sourced answer back.</p></div>
-      <div class="model-arrow">→</div>
-      <div class="model-step"><div class="model-num">2 · Analyze</div><h4>Analyze</h4><p>Go deeper on that answer — a real query console, PDF extraction, evaluation runs, domain health.</p></div>
-      <div class="model-arrow">→</div>
-      <div class="model-step"><div class="model-num">3 · Monitor</div><h4>Monitor</h4><p>Turn an answer into an ongoing view — live dashboards, shared links, dashboard-to-chat and back.</p></div>
-      <div class="model-arrow">→</div>
-      <div class="model-step"><div class="model-num">4 · Act</div><h4>Act</h4><p>Automate the response — scheduled agents that run on a trigger, deliver, and get reviewed.</p></div>
-    </div>
-    <div class="model-governed"><b>Governed end to end</b> — access control, sensitivity classification, and an audit trail enforced at every step above, not bolted on after.</div>
-
-    <nav class="capjump" aria-label="Jump to a capability group">
-      <a href="#cap-ask" onclick="document.getElementById('cap-ask').classList.add('open')">Ask</a>
-      <a href="#cap-analyze" onclick="document.getElementById('cap-analyze').classList.add('open')">Analyze</a>
-      <a href="#cap-monitor" onclick="document.getElementById('cap-monitor').classList.add('open')">Monitor</a>
-      <a href="#cap-act" onclick="document.getElementById('cap-act').classList.add('open')">Act</a>
-      <a href="#cap-governed" onclick="document.getElementById('cap-governed').classList.add('open')">Govern</a>
-    </nav>
-
-    <div class="capgroup open" id="cap-ask">
-      <button type="button" class="capgroup-head" onclick="this.parentElement.classList.toggle('open')">Ask <span class="n">14</span><span class="chev">&#9656;</span></button>
-      <div class="grid4">
-        <div class="feature">
-          <div class="num">Ask</div>
-          <h3>Free-text Ask</h3>
-          <p>Type any question instead of only clicking a preset chip — matched against the demo's own scenarios by keyword overlap, with an honest "not covered by this demo" fallback rather than a fabricated answer.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Ask</div>
-          <h3>Context checks &amp; validated answers</h3>
-          <p>Every answer runs through five visible checks — entity/metric resolution, access, routing, conflict detection, validation — before a <b>Validated</b> badge appears, mirroring how governed-analytics tools show their work instead of just a number.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Ask</div>
-          <h3>Chart engine</h3>
-          <p>Gradient bar charts, a smooth cubic-bezier trend/area view, and a table view — with grid lines, animated draw-in, value labels, and hover tooltips. Heterogeneous KPIs are chart-scaled honestly, never silently misleading.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Ask</div>
-          <h3>AI Workstream &amp; command palette</h3>
-          <p>"View workstream" opens the generated SQL, checks, and backends touched for any answer. <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> jumps to any admin view, team, or question from anywhere.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Skills</div>
-          <h3>Reusable admin-authored skills</h3>
-          <p>Admins define a name, trigger description, and instructions once; business users invoke it with <code class="mono">/skill-name</code> or it loads automatically when a question matches its trigger — full CRUD in the admin console.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Ask</div>
-          <h3>Prompt templates</h3>
-          <p>Reusable question phrasings, lighter than a Skill — no matching logic, just a starting shape with <code class="mono">{placeholder}</code>s the user fills in themselves, never auto-filled.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Ask</div>
-          <h3>Knowledge signals from chat</h3>
-          <p>"Extract knowledge from this conversation" surfaces a candidate fact grounded in what an answer already states — reviewed and accepted in admin, then visible per-answer via a new "Knowledge" button.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Slack</div>
-          <h3>Data query on Slack</h3>
-          <p>Link a channel to a group's data area, then anyone in it can ask by mentioning ThinkingSense — the answer posts as a thread so the channel stays clean, with the same access control as Ask.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Deep Analysis</div>
-          <h3>Plan, approve, then investigate</h3>
-          <p>A toggle in Ask switches from the fast path to a proposed investigation plan you approve before it runs — producing a full report with an executive summary, key findings, visualizations, and a suggested next step.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Ask</div>
-          <h3>Ghost-text autocomplete</h3>
-          <p>Typing a prefix of a known question shows the rest greyed out inline — <kbd>Tab</kbd> to accept.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Ask</div>
-          <h3>Auto-detect group</h3>
-          <p>A toggle that searches across every team's questions instead of just the current one, and switches your active group automatically when a question matches a different team's.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Ask</div>
-          <h3>Web search fallback</h3>
-          <p>When nothing internal matches, an honest toggle explains this demo has no live web connector — never a fabricated external-results answer blended in as if it were internal data.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Ask</div>
-          <h3>File attachments</h3>
-          <p>A paperclip button attaches a CSV/TXT/XLSX file, shown as a chip in the composer and carried into the sent message.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Ask</div>
-          <h3>Request help from admin</h3>
-          <p>A "🆘 Ask an admin for help" button opens a message form landing in a dedicated admin view — distinct from 👎 feedback: "I'm stuck," not "this answer was wrong."</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="capgroup" id="cap-analyze">
-      <button type="button" class="capgroup-head" onclick="this.parentElement.classList.toggle('open')">Analyze <span class="n">7</span><span class="chev">&#9656;</span></button>
-      <div class="grid4">
-        <div class="feature">
-          <div class="num">Explore</div>
-          <h3>SQL Playground &amp; Evaluation</h3>
-          <p>A manual query console against any registered backend, plus prompt sets with expected SQL and scored run history — the admin-facing counterpart to this project's own internal NL2SQL eval suite.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Explore</div>
-          <h3>Context builder</h3>
-          <p>Upload a document once and it becomes part of a group's <b>permanent</b> knowledge base — different from a chat attachment, which only applies to that one message.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Explore</div>
-          <h3>Reviewed queries</h3>
-          <p>Every question shown as an NL ↔ SQL pair, mark/unmark reviewed, plus a CSV import — the admin surface for this project's own <code class="mono">QuestionBankGenerator</code>.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Explore</div>
-          <h3>Negative feedback monitor</h3>
-          <p>A 👎 plus a tag in Ask now records a real, resolvable entry — question, group, tag, timestamp — in one aggregated admin view, not just a toast that vanishes.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Explore</div>
-          <h3>Domain health</h3>
-          <p>A composite 0-100 score per group from live counts — ontology backlog, open negative feedback, rollup coverage, skills defined — not a fabricated number.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Explore</div>
-          <h3>Knowledge playground</h3>
-          <p>An isolated draft → refine → run workspace for turning a question into a trusted query — "Mark as reviewed" writes into the same store Reviewed queries reads from, not a disconnected mock.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Explore</div>
-          <h3>PDF Extract</h3>
-          <p>Reconciles POs stored as PDF/OCR in S3 against SAP via a working <code class="mono">PDF_EXTRACT()</code> table function — every value is independently checked against the document's own text before a join is allowed to trust it.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="capgroup" id="cap-monitor">
-      <button type="button" class="capgroup-head" onclick="this.parentElement.classList.toggle('open')">Monitor <span class="n">7</span><span class="chev">&#9656;</span></button>
-      <div class="grid4">
-        <div class="feature">
-          <div class="num">Dashboards</div>
-          <h3>Pin any answer to a dashboard</h3>
-          <p>"+ Add to dashboard" on any chat answer creates a live widget using the same chart engine — an actual chat-answer-to-dashboard round trip, not a mockup screenshot.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Dashboards</div>
-          <h3>Share with pre-auth &amp; authenticated links</h3>
-          <p>Share to specific people, your org, or just yourself, with two distinct link types: an authenticated link that honors each viewer's own row/column-level security, and a pre-auth link safe to hand outside the org — both served from a pre-computed Rollup snapshot, not a live re-query.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Dashboards</div>
-          <h3>Tabs &amp; instant filters</h3>
-          <p>Organize widgets into named tabs (move any widget between them), and filter what's visible by group with no re-query — the same "no live re-query" posture as sharing.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Dashboards</div>
-          <h3>Version history</h3>
-          <p>"Save version" snapshots the full dashboard and its tabs with a label and timestamp; "Version history" lists and restores any saved version.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Dashboards</div>
-          <h3>Dual-axis charts</h3>
-          <p>A new chart mode — left axis is each KPI's raw, unscaled value (bars); right axis is a 0-100 relative index (line) — two axes because the units genuinely differ, not for decoration.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Dashboards</div>
-          <h3>DashChat</h3>
-          <p>An "Ask this dashboard" box scoped by the instant filter, producing an inline result with a one-click "Pin to tab" — the dashboard-to-chat direction, not just chat-to-dashboard.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Dashboards</div>
-          <h3>MCP-sourced widgets</h3>
-          <p>Question activity rows that came from Claude via MCP get a "+ Pin" action too — the resulting widget carries a visible "via MCP" badge, not just internal Ask answers.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="capgroup" id="cap-act">
-      <button type="button" class="capgroup-head" onclick="this.parentElement.classList.toggle('open')">Act <span class="n">4</span><span class="chev">&#9656;</span></button>
-      <div class="grid4">
-        <div class="feature">
-          <div class="num">Agents</div>
-          <h3>Scheduled agents</h3>
-          <p>A running-agents table plus a read-only node-graph preview (Schedule → Data → Summary → Email) — the same trigger/data/reasoning/delivery node shape as production workflow builders.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Agents</div>
-          <h3>Parameterized runs</h3>
-          <p>"Run with parameters" on an agent produces a one-off preview using the same chart engine — labeled honestly when this demo has no backend to actually segment by the chosen parameters.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Agents</div>
-          <h3>Full agent CRUD</h3>
-          <p>Add/edit/delete agent definitions — name, trigger, delivery, group — the same admin pattern already established for Skills and Prompt templates.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Agents</div>
-          <h3>Reviewed runs</h3>
-          <p>Approve or flag an agent's individual past runs to vouch for that exact output — distinct from a one-off parameterized preview, this is trust in a specific, already-delivered result.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="capgroup" id="cap-governed">
-      <button type="button" class="capgroup-head" onclick="this.parentElement.classList.toggle('open')">Govern <span class="n">8</span><span class="chev">&#9656;</span></button>
-      <div class="grid4">
-        <div class="feature">
-          <div class="num">Security</div>
-          <h3>Row &amp; column-level security</h3>
-          <p>Per-table policies using <code class="mono">USER_ATTRIBUTE()</code>-style conditions, enforced by rewriting SQL before it reaches the backend — configured per group in Users &amp; access, not bolted on after the fact.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Security</div>
-          <h3>Sensitivity-gated sharing approval</h3>
-          <p>Every source is classified L0 (Public) through L4 (Highly Restricted); sharing a dashboard that touches a sensitive one is blocked behind an approval DAG — Data owner, Manager, and Security &amp; Privacy as the classification escalates — with a timestamped audit trail, not just a label.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Security</div>
-          <h3>Explorer &amp; Observer roles</h3>
-          <p>A "Viewing as" selector that actually gates the UI — Observer hides Skills/Templates entirely, Explorer keeps them but can't reach Admin console.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Security</div>
-          <h3>Limited context</h3>
-          <p>A safety knob separate from RLS — Full context / Schema only / Metadata only — restricting what the AI can even see for a group, not which rows come back.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Security</div>
-          <h3>User attributes editor</h3>
-          <p>The key/value pairs an RLS policy's <code class="mono">USER_ATTRIBUTE('desk')</code> reads from — previously only implied in policy text, now an editable table per user.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Dev</div>
-          <h3>Multi-org</h3>
-          <p>An org switcher in the topbar plus an Organizations admin view — plan, seats, created date, and a "Current" badge that follows whichever org is active.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Dev</div>
-          <h3>API keys &amp; embedding</h3>
-          <p>Generate/revoke API keys, and embed snippets for both an <code class="mono">&lt;iframe&gt;</code> and the <code class="mono">@thinkingsense/react</code> SDK — the two ways this would actually get embedded in another product.</p>
-        </div>
-        <div class="feature">
-          <div class="num">Dev</div>
-          <h3>SSO &amp; SCIM provisioning</h3>
-          <p>Require-SSO toggle, an SSO-group-to-ThinkingSense-group mapping table, and a SCIM base URL — new members provisioned into their mapped group automatically on next login.</p>
-        </div>
-      </div>
-    </div>
+    <p><a class="btn primary" href="connectors.html">Open the connector catalog →</a></p>
   </div>
 </section>
 
 
-<!-- ================= DEMO ================= -->
-<section id="demo" class="rule-top">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Product tour</div>
-      <h2>Click through the product yourself</h2>
-    </div>
-    <p class="section-sub">
-      Screens captured from a running ThinkingSense 0.10.52 server with sample data: the Ask app as a
-      business user sees it (answers and how they were built, alerts, dashboards, attached files, Deep
-      analysis), then the admin console (context, tests, review, usage, agents, people and security).
-      Nothing in it is a mockup.
-    </p>
-    <div class="demo-frame-wrap">
-      <div class="demo-frame-bar">
-        <span class="dots"><span></span><span></span><span></span></span>
-        demo.html — product tour
-        <a class="btn small" style="margin-left:auto" href="demo.html" target="_blank">Open full-screen ↗</a>
-      </div>
-      <iframe class="demo" src="demo.html" title="ThinkingSense product tour" loading="lazy"></iframe>
-    </div>
-  </div>
-</section>
 
-<!-- ================= DOCS / SETUP ================= -->
-<section id="docs" class="rule-top">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Docs &amp; setup</div>
-      <h2>Running in under five minutes</h2>
-    </div>
-    <p class="section-sub">ThinkingSense's source is proprietary — the free edition ships as a ready-to-run Docker image, no source access required. <a href="mailto:info@thinkingsense.ai">Contact us</a> for a commercial license and full source/docs access.</p>
 
-    <div class="docs-grid">
-      <div>
-        <div class="step">
-          <div class="num">1</div>
-          <div><div class="t">Get the free-edition image</div><div class="d">Public build recipe — Docker Compose brings up ThinkingSense and a demo Postgres together.</div></div>
-        </div>
-        <pre class="code"><span class="k">git clone</span> https://github.com/thinkingsense-ai/Docker.git
-<span class="k">cd</span> Docker
-docker compose up --build</pre>
 
-        <div class="step" style="margin-top:26px">
-          <div class="num">2</div>
-          <div><div class="t">Open the console</div><div class="d">Same container, same port by default, for both surfaces.</div></div>
-        </div>
-        <pre class="code"><span class="c"># admin console</span>
-open http://localhost:8080/admin
-<span class="c"># business-user Ask app</span>
-open http://localhost:8080/</pre>
-        <p style="font-size:13px; color:var(--ink-faint); margin-top:10px">
-          Want them on separate ports instead — e.g. to expose the Ask app publicly while keeping
-          the admin console internal-only? Set <code>OMNIGATE_ASK_PORT</code> (e.g. <code>8081</code>)
-          alongside <code>OMNIGATE_HTTP_PORT</code>. It's a hard split: once set, the admin port
-          stops serving Ask-app routes and the Ask port stops serving admin routes. Leave it unset
-          to keep the single-port default above.
-        </p>
 
-        <div class="step" style="margin-top:26px">
-          <div class="num">3</div>
-          <div><div class="t">Connect like it's a genuine Postgres</div><div class="d">Because, on the wire, it is one.</div></div>
-        </div>
-        <pre class="code">psql -h localhost -p 5433 -U myuser -d mydb</pre>
-      </div>
-
-      <div>
-        <div class="step">
-          <div class="num">4</div>
-          <div><div class="t">Point at your own backend</div><div class="d">Minimal single-backend run — proxy Postgres wire traffic straight through to an actual database.</div></div>
-        </div>
-        <pre class="code"><span class="k">export</span> OMNIGATE_BACKENDS=<span class="s">"primary=jdbc:postgresql://host:5432/mydb|user|pass"</span></pre>
-        <p style="font-size:13px; color:var(--ink-faint); margin-top:10px">
-          Set this as an environment variable on the <code>omnigate</code> service in
-          <code>docker-compose.yml</code> before <code>docker compose up --build</code>.
-        </p>
-
-        <div class="step" style="margin-top:26px">
-          <div class="num">5</div>
-          <div><div class="t">Key configuration</div><div class="d">Everything else is additive — set only what you need.</div></div>
-        </div>
-        <div class="table-scroll">
-        <table class="cfg-table">
-          <thead><tr><th>Variable</th><th>What it does</th></tr></thead>
-          <tbody>
-            <tr><td>OMNIGATE_BACKENDS</td><td>Named backend connections, <code>name=jdbcUrl|user|pass</code>, semicolon-separated.</td></tr>
-            <tr><td>OMNIGATE_ROUTER_SCHEMA_RULES</td><td>Schema-prefix → backend routing, and what triggers federation across 2+ backends.</td></tr>
-            <tr><td>OMNIGATE_LLM_API_KEY</td><td>Enables NL2SQL generation via an external provider (or run fully local via a bundled llama-server).</td></tr>
-            <tr><td>OMNIGATE_STATS_REFRESH_INTERVAL_MINUTES</td><td>Turns on statistics collection that feeds cost-based federated planning.</td></tr>
-            <tr><td>OMNIGATE_SQL_PLAN_HISTORY_SIZE</td><td>Turns on Federation Plans — measured per-backend leaf-scan timing.</td></tr>
-            <tr><td>OMNIGATE_CONNECTORS_DIR</td><td>Drop-in directory for dynamically-loaded connector JARs — new sources with zero core rebuild.</td></tr>
-            <tr><td>OMNIGATE_ASK_PORT</td><td>Serves the Ask app on its own port, hard-split from the admin console (see step 2).</td></tr>
-            <tr><td>OMNIGATE_APP_USERS</td><td>Business-user accounts for the Ask app (distinct from admin login).</td></tr>
-            <tr><td>OMNIGATE_INSIGHTS_INTERVAL_MINUTES</td><td>Turns on Proactive Insights — scheduled re-checks of approved questions, flags material changes.</td></tr>
-            <tr><td>OMNIGATE_SLACK_WEBHOOK_URL</td><td>Sends Proactive Insights findings to a Slack channel.</td></tr>
-          </tbody>
-        </table>
-        </div>
-      </div>
-    </div>
-
-    <div class="callout" style="margin-top:36px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;">
-      <div>
-        <b>Want it running in the cloud instead of on your own machine?</b><br>
-        A one-click stack brings up a right-sized cluster, Postgres, and ThinkingSense — no local tools required.
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <a class="btn small primary" href="deploy-oci.html">Deploy to Oracle Cloud →</a>
-        <a class="btn small primary" href="deploy-aws.html">Deploy to AWS →</a>
-        <a class="btn small primary" href="deploy-azure.html">Deploy to Azure →</a>
-      </div>
-    </div>
-  </div>
-</section>
+<script>
+  // Old links into this page whose content now has its own page.
+  (function(){
+    var moved = { '#capabilities':'releases.html', '#cap-ask':'releases.html', '#cap-analyze':'releases.html',
+      '#cap-monitor':'releases.html', '#cap-act':'releases.html', '#cap-governed':'releases.html',
+      '#connectors':'connectors.html', '#demo':'demo.html', '#docs':'deploy-docker.html#own-database' };
+    function go(){ var to = moved[location.hash]; if (to) location.replace(to); }
+    go(); window.addEventListener('hashchange', go);
+  })();
+</script>
 
 <footer>
   <div class="wrap">
-    <div class="footer-grid">
+    <div class="footer-grid site-footer">
       <div>
         <div class="brand" style="margin-bottom:12px">
           <svg class="logo" viewBox="150 124 724 740" aria-hidden="true" focusable="false"><polygon class="lg-hex" points="512,190 805,350 805,672 512,830 218,672 218,350" fill="none" stroke-width="36" stroke-linejoin="round"/><g class="lg-spoke" stroke-width="34"><line x1="512" y1="190" x2="512" y2="512"/><line x1="218" y1="672" x2="512" y2="512"/><line x1="805" y1="672" x2="512" y2="512"/></g><circle class="lg-node" cx="512" cy="192" r="53"/><circle class="lg-node" cx="218" cy="672" r="53"/><circle class="lg-node" cx="805" cy="672" r="53"/><circle class="lg-hub" cx="512" cy="512" r="93"/></svg><span>thinking sense</span>
         </div>
-        <p style="font-size:13.5px; color:var(--ink-dim); max-width:320px;">The technical guide, one level below <a href="https://thinkingsense.ai">thinkingsense.ai</a>. How each part works, what you configure, and how to run it.</p>
+        <p style="font-size:13.5px; color:var(--ink-dim); max-width:300px;">The ThinkingSense documentation: how to try it, what it does for each use case, how it works, and how to run it. The product site is <a href="https://thinkingsense.ai">thinkingsense.ai</a>.</p>
       </div>
       <div>
-        <h4>The three parts</h4>
+        <h4>Get started</h4>
         <ul>
-          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
-          <li><a href="agents.html">Governed agents</a></li>
-          <li><a href="models.html">Small-model tuning</a></li>
-          <li><a href="solutions.html">Solutions</a></li>
+          <li><a href="demo.html">Product tour</a></li>
+          <li><a href="deploy-docker.html">Run the free edition</a></li>
+          <li><a href="deploy.html">Choose a deployment</a></li>
+          <li><a href="demo-data.html">Sample data</a></li>
+          <li><a href="mailto:info@thinkingsense.ai">Commercial licence</a></li>
         </ul>
       </div>
       <div>
-        <h4>Trust</h4>
+        <h4>Use cases</h4>
+        <ul>
+          <li><a href="solutions.html">All use cases</a></li>
+          <li><a href="it-risk.html">IT and operational risk</a></li>
+          <li><a href="code-risk.html">Code risk</a></li>
+          <li><a href="vendor-risk.html">Vendor risk</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>How it works</h4>
+        <ul>
+          <li><a href="platform.html" aria-current="page">Architecture overview</a></li>
+          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
+          <li><a href="agents.html">Governed agents</a></li>
+          <li><a href="models.html">Model tuning</a></li>
+          <li><a href="connectors.html">Connectors</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="ask-guide.html">Use the Ask app</a></li>
+          <li><a href="guide.html">Administer ThinkingSense</a></li>
+          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
+          <li><a href="guide.html#operate">Deployment operations</a></li>
+          <li><a href="guide.html#troubleshooting">Troubleshooting</a></li>
+          <li><a href="releases.html">Release notes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Security &amp; evaluation</h4>
         <ul>
           <li><a href="security.html">Security</a></li>
           <li><a href="evidence.html">Evidence</a></li>
-          <li><a href="platform.html#architecture">Architecture</a></li>
-          <li><a href="platform.html#connectors">Connectors</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Get it</h4>
-        <ul>
-          <li><a href="deploy-docker.html">Free-edition Docker image</a></li>
-          <li><a href="deploy-oci.html">Deploy to Oracle Cloud</a></li>
-          <li><a href="deploy-aws.html">Deploy to AWS</a></li>
-          <li><a href="deploy-azure.html">Deploy to Azure</a></li>
-          <li><a href="mailto:info@thinkingsense.ai">Commercial license</a></li>
         </ul>
       </div>
     </div>
@@ -1606,5 +1394,27 @@ open http://localhost:8080/</pre>
   </div>
 </footer>
 
+<!-- SITE-NAV:js:start (written by tools/site_nav.py) -->
+<script>
+(function(){
+  var drops = document.querySelectorAll('nav.top .navdrop');
+  function closeAll(except){
+    drops.forEach(function(d){ if(d!==except){ d.classList.remove('open'); var b=d.querySelector('.navdrop-trigger'); if(b) b.setAttribute('aria-expanded','false'); } });
+  }
+  drops.forEach(function(d){
+    var b = d.querySelector('.navdrop-trigger');
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = !d.classList.contains('open');
+      closeAll(d);
+      d.classList.toggle('open', open);
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  document.addEventListener('click', function(e){ if(!e.target.closest('nav.top .navdrop')) closeAll(null); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeAll(null); });
+})();
+</script>
+<!-- SITE-NAV:js:end -->
 </body>
 </html>
