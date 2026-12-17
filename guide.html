@@ -743,7 +743,7 @@ OMNIGATE_AUTH_OIDC_ADMIN_USERS=alice@example.com</code></pre>
  <p>Keep connecting each data source with a <code>SELECT</code>-only database account: the database's own permissions are the one control nothing can talk its way past.</p>
 
 <h3 id="agent-mcp">Securing /mcp/agent</h3>
-<p>When admin sign-in is on and no end-user identity provider is configured, <code>/mcp/agent</code> requires a configured API token (<code>Authorization: Bearer ...</code>) or a console session. Set <code>OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true</code> to restore anonymous access, or <code>OMNIGATE_AGENT_MCP_ENABLED=false</code> to switch the endpoint off. Changed in 0.10.5.</p>
+<p>When admin sign-in is on and no end-user identity provider is configured, <code>/mcp/agent</code> requires an admin API token (<code>Authorization: Bearer ...</code>). Set <code>OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true</code> to restore anonymous access, or <code>OMNIGATE_AGENT_MCP_ENABLED=false</code> to switch the endpoint off. Changed in 0.10.5.</p>
 </div></section>
 
 <section class="rule-top g-sec" id="quality"><div class="wrap">

@@ -669,9 +669,9 @@
       </tbody>
     </table></div>
     <p class="section-sub" style="margin-top:18px">All HTTP interfaces are on port 8080 by default (<code>OMNIGATE_HTTP_PORT</code>), and on 8443 (<code>OMNIGATE_HTTPS_PORT</code>) when
-      <code>OMNIGATE_TLS_KEYSTORE</code> is set. With <code>OMNIGATE_ASK_PORT</code> set, the admin pages (<code>/admin</code>) stay on the main port and the Ask app's pages
-      (<code>/</code>, <code>/login</code>, <code>/c/*</code>) move to the Ask port; <code>/api</code>, <code>/app</code>, <code>/mcp</code>, <code>/auth</code> and <code>/scim</code> answer on both,
-      and the HTTPS port is not split. Every port: <a href="platform.html#ports">Architecture → Ports</a>.</p>
+      <code>OMNIGATE_TLS_KEYSTORE</code> is set. With <code>OMNIGATE_ASK_PORT</code> set it is a hard split: the main and HTTPS ports serve the admin console and its APIs, and the Ask port
+      serves the Ask app (its pages, <code>/app/*</code> and <code>/api/ask</code>); each refuses the other's routes with a 404. Embedded answers
+      (<code>/api/embed/*</code>), public dashboards (<code>/api/pub/*</code>), inbound agent webhooks and <code>/mcp/groups</code> answer on both. Every port: <a href="platform.html#ports">Architecture → Ports</a>.</p>
   </div>
 </section>
 
@@ -894,7 +894,7 @@
       <thead><tr><th>Endpoint</th><th>Who may call</th><th>Tools</th></tr></thead>
       <tbody>
         <tr><td><code>/mcp</code></td><td>An API token with the <code>admin</code> role, or an admin session</td><td><code>run_query {sql, workspaceId}</code> (no end-user identity), <code>list_backends</code>, <code>schema_catalog</code>, <code>ontology_search</code>, <code>ontology_hybrid_search</code>, <code>ontology_vector_search</code> (needs embeddings), <code>ontology_export</code>, <code>ontology_conflicts</code>, <code>ontology_resolve_conflict</code></td></tr>
-        <tr><td><code>/mcp/agent</code></td><td>Each request's end-user JWT decides the identity. With admin sign-in on and no end-user identity provider, a configured API token or a console session is required (<code>OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true</code> lifts that). <code>OMNIGATE_AGENT_MCP_ENABLED=false</code> turns the endpoint off.</td><td><code>ask_omnigate {question, workspaceId, conversationId}</code></td></tr>
+        <tr><td><code>/mcp/agent</code></td><td>Each request's end-user JWT decides the identity. With admin sign-in on and no end-user identity provider, an admin API token (or an admin session) is required (<code>OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true</code> lifts that). <code>OMNIGATE_AGENT_MCP_ENABLED=false</code> turns the endpoint off.</td><td><code>ask_omnigate {question, workspaceId, conversationId}</code></td></tr>
         <tr><td><code>/mcp/groups</code></td><td>An end-user JWT is required (configure <code>OMNIGATE_ACCESS_JWT_*</code>); tools run as that person</td><td><code>ask_question</code>, <code>run_sql</code>, <code>run_federated_query</code>, <code>list_my_groups</code>, <code>list_agents</code>, <code>get_ontology</code>, <code>get_technical_catalog</code>, <code>column_stats</code>, <code>correlation</code>, <code>search_question_bank</code>, <code>list_skills</code>, <code>run_skill</code>, <code>list_dashboards</code>, <code>run_dashboard</code>, <code>get_recent_findings</code>, <code>list_csv_uploads</code>, <code>browse_semantics</code>, <code>resolve_semantics</code>, <code>list_views</code>, <code>describe_view</code>, <code>query_metrics</code>, <code>render_chart</code></td></tr>
         <tr><td>stdio</td><td>A local process: <code>java -cp omnigate.jar com.omnigate.mcp.OmniGateMcpServer</code></td><td>The same tools as <code>/mcp</code></td></tr>
       </tbody>
