@@ -73,14 +73,14 @@
 <style>
   :root{
     color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f3f7f0; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#5f746b;
+    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
     --rule:#d6e1d8; --rule-strong:#a8bcb0;
-    --forest:#102f29; --forest-2:#194138; --mint:#c5efdc; --on-accent:#ffffff; --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f;
+    --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff; --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f;
     --navy:#102f29; --navy-soft:#edf5ef; --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34;
-    --teal:#2f7a62; --teal-soft:#dff0e6; --amber:#8a5a14; --amber-soft:#fcf1d9; --purple:#3f5f86; --purple-soft:#e4ecf5;
-    --code-bg:#102f29; --code-ink:#d9ebe1; --code-accent:#9edcba; --code-string:#e6d38f; --code-comment:#7f9d90;
+    --teal:#205b51; --teal-soft:#e6f0ec; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
+    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
     --shadow:0 1px 2px rgba(16,47,41,.05), 0 12px 28px -14px rgba(16,47,41,.2);
-    --diagram-ink:#102f29; --diagram-line:#74877f;
+    --diagram-ink:#102f29; --diagram-line:#78988d;
   }
 
 
@@ -295,7 +295,7 @@
   .btn:hover{ background:var(--mist); color:var(--ink); border-color:var(--rule-strong); }
   .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
   .btn.primary:hover{ background:var(--accent-strong); border-color:var(--accent-strong); color:var(--on-accent); opacity:1; }
-  :focus-visible{ outline:3px solid #987219; outline-offset:4px; }
+  :focus-visible{ outline:3px solid #185c4b; outline-offset:4px; }
   .eyebrow, .kicker{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.085em; font-weight:680; }
   .eyebrow{ background:var(--accent-soft); border:1px solid var(--rule); border-radius:6px; font-size:11px; }
   .kicker{ font-size:12px; }
@@ -311,7 +311,7 @@
   section.rule-top:nth-of-type(even){ background:var(--mist); }
   .rule-top{ border-top:1px solid var(--rule); }
   .outcome, .role, .start-card, .stack-card, .hero-stat, .card, .panel, figure.diagram, .layer-wrap, .wf, .pack, .model-step, .conn-tile{ border-radius:var(--radius); }
-  :root{ --hero-glow:#e5f1e7; }
+  :root{ --hero-glow:#e3f1e8; }
 
 
   nav.top + .wrap{ background:radial-gradient(ellipse at 78% 20%, var(--hero-glow) 0, transparent 60%); max-width:none; padding:0; }
@@ -346,11 +346,13 @@
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
   :root{ color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f3f7f0; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#5f746b;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0; --forest:#102f29; --forest-2:#194138; --mint:#c5efdc; --on-accent:#ffffff;
+    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
+    --rule:#d6e1d8; --rule-strong:#a8bcb0; --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff;
     --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f; --navy:#102f29; --navy-soft:#edf5ef;
-    --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34; --teal:#2f7a62; --teal-soft:#dff0e6;
-    --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#0b6e70; --purple-soft:#e0f1ef;
+    --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34; --teal:#205b51; --teal-soft:#e6f0ec;
+    --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
+    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
+    --diagram-ink:#102f29; --diagram-line:#78988d;
     --hero-dark:#102e34; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a5f3d5; --foot-text:#c9ddd5;
     --hero-glow:transparent; --radius:14px;
     --sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;

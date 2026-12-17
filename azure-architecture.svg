@@ -1,22 +1,7 @@
 <svg viewBox="0 0 860 660" xmlns="http://www.w3.org/2000/svg" role="img"
      aria-label="An Ask App user sends an HTTPS request to an Azure Load Balancer, which routes into the AKS cluster to the omnigate Deployment pod. The omnigate pod queries the postgres StatefulSet pod over JDBC on port 5432 across the suppliers, inventory, and procurement schemas. Both pods have their own persistent volume claim on the managed-csi StorageClass.">
   <style>
-    :root {
-      --bg:#ffffff; --panel:#fbfbf9; --panel-2:#f5f6f4; --ink:#191d24; --ink-dim:#565f6e; --ink-faint:#8992a1;
-      --rule:#c9cbc6; --rule-strong:#8992a1;
-      --accent:#3457d5; --accent-soft:#e7ecfc;
-      --navy:#1c2b4a; --navy-soft:#e8ecf4;
-      --teal:#2f6f63; --teal-soft:#e2f0ec;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg:#12141a; --panel:#1b1e26; --panel-2:#1f222b; --ink:#ecedf1; --ink-dim:#a7adba; --ink-faint:#757c8a;
-        --rule:#3a3e4a; --rule-strong:#4c515e;
-        --accent:#7f9cd6; --accent-soft:#1c2740;
-        --navy:#7f9cd6; --navy-soft:#212b40;
-        --teal:#7cbfae; --teal-soft:#182b26;
-      }
-    }
+    :root { --bg:#ffffff; --panel:#fbfcf8; --panel-2:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c; --rule:#d6e1d8; --rule-strong:#a8bcb0; --accent:#185c4b; --accent-soft:#e3f1e8; --navy:#102f29; --navy-soft:#edf5ef; --teal:#205b51; --teal-soft:#e6f0ec; }
     text { font-family: 'Inter', -apple-system, Helvetica, Arial, sans-serif; fill: var(--ink); }
     .title { font-size: 16px; font-weight: 700; }
     .h { font-size: 13.5px; font-weight: 700; }
