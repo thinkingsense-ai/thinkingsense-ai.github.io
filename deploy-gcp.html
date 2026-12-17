@@ -451,6 +451,67 @@
   </div>
 </section>
 
+<section class="rule-top" id="infra-manager">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Prefer the Console</div>
+      <h2>Deploy with Infrastructure Manager</h2>
+    </div>
+    <p class="section-sub">Google's Infrastructure Manager runs the same Terraform for you, keeps the state, and lets you update or
+      delete the deployment from the Console. Nothing to install on your machine. It takes plain key and value pairs rather than a
+      form, so you type the variable names below.</p>
+
+    <div class="grid2">
+      <div>
+        <div class="stepcard" style="border:none; padding:0;">
+          <div class="n">1</div>
+          <div><h3>Prepare the project</h3><p>Turn on the Infrastructure Manager, Cloud Build, Kubernetes Engine and Compute Engine APIs, and make a service account for the deployment. We used the roles Config Agent, Compute Admin, Kubernetes Engine Admin and Service Account User. A narrower set has not been worked out. You need Config Admin to create the deployment.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="stepcard" style="border:none; padding:0;">
+          <div class="n">2</div>
+          <div><h3>Create the deployment</h3><p>In the Console open <b>Infrastructure Manager</b> &rarr; <b>Create</b>. Choose a region such as <code>us-central1</code>, your service account, and the source <b>Git repository</b>.</p></div>
+        </div>
+        <pre class="code"><span class="k">Repository</span>  <span class="s">https://github.com/thinkingsense-ai/Docker.git</span>
+<span class="k">Directory</span>   <span class="s">resource-manager/omnigategkestack</span>
+<span class="k">Ref</span>         <span class="s">gke-stack-v1.0.22</span></pre>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:20px">
+      <div>
+        <div class="stepcard" style="border:none; padding:0;">
+          <div class="n">3</div>
+          <div><h3>Enter the variables</h3><p>On the <b>Terraform details</b> page add these as keys and values. The rest have defaults.</p></div>
+        </div>
+        <pre class="code"><span class="k">gcp_project_id</span>          your project ID
+<span class="k">omnigate_llm_api_key</span>    your Anthropic API key
+<span class="k">omnigate_app_password</span>   the Ask-app login password
+<span class="c"># optional</span>
+<span class="k">omnigate_admin_password</span>
+<span class="k">allowed_client_cidrs</span>    203.0.113.7/32
+<span class="k">node_machine_type</span>       t2a-standard-2</pre>
+      </div>
+      <div>
+        <div class="stepcard" style="border:none; padding:0;">
+          <div class="n">4</div>
+          <div><h3>Deploy, then find the address</h3><p>Allow 10 to 15 minutes. When it is active, open Cloud Shell and run the command below to see the Ask-app address. Sign in as <code>demo</code> with the password you entered.</p></div>
+        </div>
+        <pre class="code"><span class="k">gcloud container clusters get-credentials</span> omnigate-gke --zone us-central1-a
+<span class="k">kubectl get svc</span> omnigate-omnigate-http</pre>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:28px">
+      <b>Two things to know.</b> Infrastructure Manager shows the values you typed, including the password and API key, to anyone who
+      can view the deployment in the project, so give that access only to people who may see them. And a cluster created this way is
+      deleted from the same page: choose <b>Delete</b> on the deployment and it removes the cluster, the network, the load balancer and
+      the data disks. To change a setting or move to a new release, edit the deployment, change the values or the Ref, and update it.
+    </div>
+  </div>
+</section>
+
 <section class="rule-top" id="manage">
   <div class="wrap">
     <div class="section-head">
