@@ -3,8 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin &amp; Ask guide — ThinkingSense</title>
-<meta name="description" content="How the ThinkingSense admin console and Ask app work: areas, sign-in with SSO, and what each page is for.">
+<title>Administer ThinkingSense — ThinkingSense</title>
+<!-- SITE-META:start (written by tools/site_nav.py) -->
+<link rel="canonical" href="https://thinkingsense-ai.github.io/guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ThinkingSense documentation">
+<meta property="og:title" content="Administer ThinkingSense — ThinkingSense">
+<meta property="og:description" content="The administrator&#x27;s guide to ThinkingSense, by task: sign-in and single sign-on, connecting sources, the semantic model, access control, answer quality, agents, deployment operations and troubleshooting.">
+<meta property="og:url" content="https://thinkingsense-ai.github.io/guide.html">
+<meta name="twitter:card" content="summary">
+<link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://thinkingsense-ai.github.io/guide.html#article",
+   "headline": "Administer ThinkingSense",
+   "name": "Administer ThinkingSense — ThinkingSense",
+   "description": "The administrator's guide to ThinkingSense, by task: sign-in and single sign-on, connecting sources, the semantic model, access control, answer quality, agents, deployment operations and troubleshooting.",
+   "url": "https://thinkingsense-ai.github.io/guide.html",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://thinkingsense-ai.github.io/#website"
+   },
+   "publisher": {
+    "@id": "https://www.thinkingsense.ai/#organization"
+   },
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "ThinkingSense",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://www.thinkingsense.ai/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Docs",
+     "item": "https://thinkingsense-ai.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Administer ThinkingSense",
+     "item": "https://thinkingsense-ai.github.io/guide.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<!-- SITE-META:end -->
+<meta name="description" content="The administrator's guide to ThinkingSense, by task: sign-in and single sign-on, connecting sources, the semantic model, access control, answer quality, agents, deployment operations and troubleshooting.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
@@ -18,36 +76,14 @@
     --shadow:0 1px 2px rgba(16,47,41,.05), 0 12px 28px -14px rgba(16,47,41,.2);
     --diagram-ink:#102f29; --diagram-line:#74877f;
   }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      color-scheme:dark;
-      --bg:#0b1d19; --panel:#12302a; --panel-2:#143630; --mist:#10282a; --ink:#e6f1ea; --ink-dim:#a9c2b5; --ink-faint:#86a193;
-      --rule:#25433a; --rule-strong:#3a5c50;
-      --forest:#0b1d19; --forest-2:#12302a; --mint:#c5efdc; --on-accent:#0b1d19; --logo-hex:#19d6d1; --logo-node:#61e8e1; --logo-hub:#0ca9a9;
-      --navy:#9edcba; --navy-soft:#173a31; --accent:#7fd3ab; --accent-soft:#17382f; --accent-strong:#c5efdc;
-      --teal:#7fd3ab; --teal-soft:#17382f; --amber:#e3b56a; --amber-soft:#33291a; --purple:#8fb0d8; --purple-soft:#1c2b3d;
-      --code-bg:#07130f; --code-ink:#d9ebe1; --code-accent:#9edcba; --code-string:#e6d38f; --code-comment:#7f9d90;
-      --shadow:0 1px 2px rgba(0,0,0,.35), 0 12px 28px -14px rgba(0,0,0,.55);
-      --diagram-ink:#dcebe3; --diagram-line:#5d7a6d;
-    }
-  }
-  :root[data-theme="dark"]{
-    color-scheme:dark;
-    --bg:#0b1d19; --panel:#12302a; --panel-2:#143630; --mist:#10282a; --ink:#e6f1ea; --ink-dim:#a9c2b5; --ink-faint:#86a193;
-    --rule:#25433a; --rule-strong:#3a5c50;
-    --forest:#0b1d19; --forest-2:#12302a; --mint:#c5efdc; --on-accent:#0b1d19; --logo-hex:#19d6d1; --logo-node:#61e8e1; --logo-hub:#0ca9a9;
-    --navy:#9edcba; --navy-soft:#173a31; --accent:#7fd3ab; --accent-soft:#17382f; --accent-strong:#c5efdc;
-    --teal:#7fd3ab; --teal-soft:#17382f; --amber:#e3b56a; --amber-soft:#33291a; --purple:#8fb0d8; --purple-soft:#1c2b3d;
-    --code-bg:#07130f; --code-ink:#d9ebe1; --code-accent:#9edcba; --code-string:#e6d38f; --code-comment:#7f9d90;
-    --shadow:0 1px 2px rgba(0,0,0,.35), 0 12px 28px -14px rgba(0,0,0,.55);
-    --diagram-ink:#dcebe3; --diagram-line:#5d7a6d;
-  }
+
+
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{ margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,sans-serif; font-size:16px; line-height:1.6; overflow-x:hidden; }
   code,.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;}
   kbd{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; font-size:.85em; background:var(--panel-2); border:1px solid var(--rule-strong); border-radius:4px; padding:1px 6px;}
-  h1,h2,h3{font-family:Georgia,"Times New Roman",serif; font-weight:600; margin:0; text-wrap:balance;}
+  h1,h2,h3{font-family:var(--display); font-weight:600; margin:0; text-wrap:balance;}
   p{margin:0 0 1em;}
   a{color:var(--accent);}
   .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
@@ -122,7 +158,7 @@
 
   .model-strip{ display:flex; align-items:stretch; gap:0; margin-bottom:16px; }
   .model-step{ flex:1; background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:18px 16px; box-shadow:var(--shadow); }
-  .model-step .model-num{ font-family:Georgia,"Times New Roman",serif; font-size:12px; font-weight:650; color:var(--accent); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
+  .model-step .model-num{ font-family:var(--display); font-size:12px; font-weight:650; color:var(--accent); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
   .model-step h4{ font-size:16.5px; font-weight:750; margin-bottom:6px; }
   .model-step p{ font-size:12.6px; color:var(--ink-dim); margin:0; }
   .model-arrow{ display:flex; align-items:center; justify-content:center; width:34px; flex:none; color:var(--ink-faint); font-size:20px; }
@@ -142,7 +178,7 @@
   @media (max-width:900px){ .grid4{grid-template-columns:repeat(2,1fr);} }
   @media (max-width:560px){ .grid4{grid-template-columns:1fr;} }
   .feature{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:22px 20px; box-shadow:var(--shadow); }
-  .feature .num{ font-family:Georgia,"Times New Roman",serif; font-size:13px; font-weight:650; color:var(--ink-faint); margin-bottom:10px; }
+  .feature .num{ font-family:var(--display); font-size:13px; font-weight:650; color:var(--ink-faint); margin-bottom:10px; }
   .feature h3{ font-family:'Inter'; font-size:15.5px; font-weight:700; margin-bottom:8px; }
   .feature p{ font-size:13.6px; color:var(--ink-dim); margin:0; }
 
@@ -150,7 +186,7 @@
   .grid3 > *{ min-width:0; }
   .usecase{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:22px 20px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:14px; }
   .usecase-label{ font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); }
-  .usecase-q{ font-family:Georgia,"Times New Roman",serif; font-size:17px; font-weight:650; line-height:1.35; color:var(--ink); }
+  .usecase-q{ font-family:var(--display); font-size:17px; font-weight:650; line-height:1.35; color:var(--ink); }
   .usecase-sys{ display:flex; flex-wrap:wrap; gap:6px; }
   .sys-pill{ font-size:11.5px; font-weight:650; padding:4px 10px; border-radius:999px; border:1px solid var(--rule-strong); color:var(--ink-dim); }
   .usecase-out{ font-size:13.6px; color:var(--ink-dim); margin-top:auto; padding-top:10px; border-top:1px solid var(--rule); }
@@ -241,7 +277,7 @@
   html{ scroll-behavior:auto; }
   body{ font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
   code,.mono,kbd{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; }
-  h1,h2,h3,.model-step .model-num{ font-family:Georgia,"Times New Roman",serif; }
+  h1,h2,h3,.model-step .model-num{ font-family:var(--display); }
   h1,h2{ font-weight:500; letter-spacing:-.04em; line-height:1.06; }
   h3{ font-weight:600; letter-spacing:-.01em; }
   .wrap, nav.top .inner{ max-width:1160px; }
@@ -262,7 +298,7 @@
   .hero h1 em{ color:var(--accent); }
   .hero-ctas{ margin-bottom:40px; }
   .hero-stats{ border-radius:var(--radius); }
-  .hero-stat .v{ font-family:Georgia,"Times New Roman",serif; font-weight:500; font-size:1.55rem; letter-spacing:-.02em; }
+  .hero-stat .v{ font-family:var(--display); font-weight:500; font-size:1.55rem; letter-spacing:-.02em; }
   .hero-stat .l{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.05em; font-size:10.5px; }
   .section-head h2{ font-size:clamp(1.5rem,2.5vw,2.15rem); }
   section{ padding:clamp(48px,7vw,88px) 0; }
@@ -270,8 +306,8 @@
   .rule-top{ border-top:1px solid var(--rule); }
   .outcome, .role, .start-card, .stack-card, .hero-stat, .card, .panel, figure.diagram, .layer-wrap, .wf, .pack, .model-step, .conn-tile{ border-radius:var(--radius); }
   :root{ --hero-glow:#e5f1e7; }
-  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --hero-glow:#12392f; } }
-  :root[data-theme="dark"]{ --hero-glow:#12392f; }
+
+
   nav.top + .wrap{ background:radial-gradient(ellipse at 78% 20%, var(--hero-glow) 0, transparent 60%); max-width:none; padding:0; }
   nav.top + .wrap > .hero{ max-width:1160px; margin:0 auto; padding-left:28px; padding-right:28px; }
   pre.code{ background:var(--code-bg); border-radius:12px; }
@@ -300,68 +336,210 @@
     .brand{ font-size:1.05rem; }
     .wrap{ padding-left:20px; padding-right:20px; }
   }
+
+  /* PAGE:start */
+  .g-sec{ scroll-margin-top:70px; }
+  .g-sec h2{ font-size:clamp(1.5rem,2.4vw,2.05rem); margin-bottom:12px; }
+  .g-sec h3{ scroll-margin-top:80px; }
+  .g-sec h4{ scroll-margin-top:80px; }
+  .task-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  @media (max-width:980px){ .task-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .task-grid{ grid-template-columns:1fr; } }
+  .task{ display:flex; flex-direction:column; gap:4px; padding:16px; border:1px solid var(--rule); border-radius:var(--radius); background:var(--panel); box-shadow:var(--shadow); text-decoration:none; color:var(--ink); }
+  .task:hover{ border-color:var(--accent); }
+  .task b{ font-size:14.5px; }
+  .task:hover b{ color:var(--accent); }
+  .task span{ font-size:12.8px; color:var(--ink-dim); }
+  .ops-links{ margin:0 0 18px; padding:0 0 0 18px; display:grid; gap:8px; max-width:760px; }
+  .g-table.ts td:first-child{ width:34%; color:var(--ink); font-weight:600; }
+  .g-table.ts td{ color:var(--ink-dim); }
+  /* PAGE:end */
+
+  /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
+  /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
+  :root{ color-scheme:light;
+    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f3f7f0; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#5f746b;
+    --rule:#d6e1d8; --rule-strong:#a8bcb0; --forest:#102f29; --forest-2:#194138; --mint:#c5efdc; --on-accent:#ffffff;
+    --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f; --navy:#102f29; --navy-soft:#edf5ef;
+    --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34; --teal:#2f7a62; --teal-soft:#dff0e6;
+    --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#0b6e70; --purple-soft:#e0f1ef;
+    --hero-dark:#102e34; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a5f3d5; --foot-text:#c9ddd5;
+    --hero-glow:transparent; --radius:14px;
+    --sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
+  body{ font-family:var(--sans); }
+  h1, h2, h3{ font-family:var(--display); font-weight:700; }
+  h1{ letter-spacing:-.03em; }
+  h2{ letter-spacing:-.02em; }
+  .eyebrow, .kicker{ font-family:var(--sans); font-weight:600; letter-spacing:.1em; color:var(--accent); }
+  .eyebrow{ background:none; border:0; border-radius:0; padding:0; font-size:12.5px; }
+  .btn{ font-weight:600; }
+  #main .btn, #main .btn.large{ border-radius:999px; }
+  nav.top .btn{ border-radius:8px; }
+  nav.top{ background:rgba(251,252,248,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  #main > section:nth-of-type(even){ background:var(--mist); }
+  #main > section.rule-top{ border-top:0; }
+  footer{ background:var(--forest); color:var(--foot-text); border-top:0; }
+  footer .brand span{ color:#fff; }
+  .footer-grid.site-footer h4{ color:#fff; letter-spacing:.1em; }
+  .footer-grid.site-footer a{ color:var(--foot-text); }
+  .footer-grid.site-footer a:hover{ color:#fff; }
+  .footer-blurb{ font-size:13.5px; color:var(--foot-text); max-width:300px; }
+  .footer-blurb a{ color:var(--hero-mint); }
+  footer .footer-bottom{ color:var(--foot-text); border-top-color:rgba(255,255,255,.14); }
+  .navlinks{ display:flex; align-items:center; gap:2px; font-size:13.5px; }
+  .navdrop-trigger{ padding:8px 9px; border-radius:8px; font-weight:560; color:var(--ink); }
+  .navdrop-trigger:hover, .navdrop.open > .navdrop-trigger{ color:var(--accent); background:var(--mist); }
+  .navdrop.current > .navdrop-trigger{ color:var(--accent); }
+  .navdrop-menu{ margin-top:8px; min-width:292px; padding:6px; text-align:left; }
+  .navdrop-menu::before{ top:-10px; height:10px; }
+  .navdrop:last-child .navdrop-menu{ left:auto; right:0; transform:none; }
+  .navdrop-menu a{ display:block; padding:8px 10px; border-radius:7px; white-space:normal; text-decoration:none; color:var(--ink); }
+  .navdrop-menu a b{ display:block; font-size:13.5px; font-weight:680; }
+  .navdrop-menu a span{ display:block; font-size:12px; font-weight:500; color:var(--ink-faint); line-height:1.35; margin-top:1px; }
+  .navdrop-menu a:hover{ background:var(--panel-2); }
+  .navdrop-menu a:hover b{ color:var(--accent); }
+  .navdrop-menu a[aria-current="page"] b{ color:var(--accent); }
+  .navdrop.open .navdrop-menu{ display:block; }
+  .mobilenav-panel{ min-width:250px; max-height:calc(100vh - 90px); overflow-y:auto; padding:8px; }
+  .mobilenav-panel .mn-head{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); padding:10px 10px 4px; }
+  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); margin-top:4px; }
+  .mobilenav-panel a{ display:block; padding:7px 10px; }
+  .mobilenav-panel a[aria-current="page"]{ color:var(--accent); }
+  .mobilenav{ display:none; position:relative; margin-left:auto; }
+  @media (max-width:1060px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
+  .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
+  .skip-link:focus{ left:12px; }
+  .section-head h1{ font-size:clamp(1.5rem,2.5vw,2.15rem); margin-bottom:14px; }
+  .toc{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin-top:26px; padding:14px 16px; border:1px solid var(--rule); border-radius:12px; background:var(--panel); font-size:13.5px; }
+  .toc .toc-h{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-right:4px; }
+  .toc a{ text-decoration:none; }
+  .toc a:hover{ text-decoration:underline; }
+  .tablewrap{ max-width:100%; overflow-x:auto; }
+  .cfg-table code{ font-size:12px; }
+  .cfg-table.plain td:first-child{ font-family:inherit; font-size:13px; white-space:normal; color:var(--ink); font-weight:650; }
+  .sub-h{ font-family:var(--display); font-size:17px; font-weight:700; letter-spacing:-.01em; margin:30px 0 12px; }
+  .tech-steps{ margin:6px 0 20px; padding-left:22px; display:grid; gap:10px; font-size:14.5px; color:var(--ink-dim); max-width:960px; }
+  .tech-steps b{ color:var(--ink); }
+  .tech-steps pre.code{ margin-top:10px; font-size:12.5px; }
+  .tech-list{ margin:6px 0 18px; padding-left:20px; display:grid; gap:9px; font-size:14.5px; color:var(--ink-dim); max-width:960px; }
+  .tech-list b{ color:var(--ink); }
+  .tech-steps, .tech-list{ grid-template-columns:minmax(0,1fr); }
+  .tech-steps li, .tech-list li{ min-width:0; overflow-wrap:anywhere; }
+  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(6,1fr); gap:20px; }
+  .footer-grid.site-footer h4{ margin-bottom:10px; }
+  .footer-grid.site-footer li{ margin-bottom:6px; line-height:1.35; }
+  .footer-grid.site-footer a{ font-size:13px; }
+  @media (max-width:1060px){ .footer-grid.site-footer{ grid-template-columns:repeat(3,1fr); } .footer-grid.site-footer > div:first-child{ grid-column:1 / -1; } }
+  @media (max-width:560px){ .footer-grid.site-footer{ grid-template-columns:1fr 1fr; } }
+  /* SITE-NAV:end */
 </style>
 </head>
 <body>
 
-<nav class="top">
+<nav class="top" aria-label="Documentation">
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="inner">
     <div class="brandwrap">
-      <a class="brand" href="https://thinkingsense.ai" title="ThinkingSense home" style="text-decoration:none; color:var(--ink);">
+      <a class="brand" href="https://www.thinkingsense.ai/" title="ThinkingSense product site" style="text-decoration:none; color:var(--ink);">
         <svg class="logo" viewBox="150 124 724 740" aria-hidden="true" focusable="false"><polygon class="lg-hex" points="512,190 805,350 805,672 512,830 218,672 218,350" fill="none" stroke-width="36" stroke-linejoin="round"/><g class="lg-spoke" stroke-width="34"><line x1="512" y1="190" x2="512" y2="512"/><line x1="218" y1="672" x2="512" y2="512"/><line x1="805" y1="672" x2="512" y2="512"/></g><circle class="lg-node" cx="512" cy="192" r="53"/><circle class="lg-node" cx="218" cy="672" r="53"/><circle class="lg-node" cx="805" cy="672" r="53"/><circle class="lg-hub" cx="512" cy="512" r="93"/></svg><span>thinking sense</span>
       </a>
       <a class="brand-docs" href="index.html">Docs</a>
     </div>
     <div class="navlinks">
-      <a href="ontology.html">Ontology &amp; graph</a>
-      <a href="agents.html">Agents</a>
-      <a href="models.html">Model tuning</a>
-      <a href="solutions.html">Solutions</a>
-      <a href="evidence.html">Evidence</a>
       <div class="navdrop">
-        <button class="navdrop-trigger" aria-haspopup="true">Security &amp; deploy <span class="caret">▾</span></button>
-        <div class="navdrop-menu">
-          <a href="security.html">Security</a>
-          <a href="deploy-docker.html">Docker image</a>
-          <a href="deploy-oci.html">Oracle Cloud (OCI)</a>
-          <a href="deploy-aws.html">AWS (EKS)</a>
-          <a href="deploy-gcp.html">Google Cloud (GKE)</a>
-          <a href="deploy-azure.html">Microsoft Azure (AKS)</a>
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-start">Get started <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-start">
+          <a href="deploy-docker.html"><b>Quick start with Docker</b><span>The free edition on your machine, then a first question</span></a>
+          <a href="deploy.html"><b>Choose a deployment</b><span>Local Docker, AWS, Azure, Google Cloud or Oracle Cloud</span></a>
+          <a href="demo-data.html"><b>Sample data</b><span>Data sets with approved questions, and what to ask them</span></a>
+          <a href="demo.html"><b>Product tour</b><span>45 screens from a running server, no setup</span></a>
         </div>
       </div>
       <div class="navdrop">
-        <button class="navdrop-trigger" aria-haspopup="true">Reference <span class="caret">▾</span></button>
-        <div class="navdrop-menu">
-          <a href="platform.html">Architecture</a>
-          <a href="platform.html#connectors">Connectors</a>
-          <a href="platform.html#flywheel">Learning loop</a>
-          <a href="platform.html#capabilities">What's new</a>
-          <a href="guide.html">Admin &amp; Ask guide</a>
-          <a href="code-risk.html">Code risk: start here</a>
-          <a href="vendor-risk.html">Vendor risk: start here</a>
-          <a href="admin-cheatsheet.html">Admin cheat sheet</a>
-          <a href="demo-data.html">Demo data</a>
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Architecture <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-how">
+          <a href="platform.html"><b>Architecture overview</b><span>Components, the query path, and where permissions apply</span></a>
+          <a href="ontology.html"><b>Ontology &amp; knowledge graph</b><span>Entities, metrics and terms, and how they are reviewed</span></a>
+          <a href="agents.html"><b>Governed agents</b><span>Triggers, tools, rules and approvals</span></a>
+          <a href="models.html"><b>Model tuning</b><span>Train a small model for a task you repeat</span></a>
         </div>
       </div>
-      <a href="demo.html">Demo</a>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-reference">Reference <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-reference">
+          <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
+          <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
+          <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
+          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
+        </div>
+      </div>
+      <div class="navdrop current">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-guides">
+          <a href="guide.html" aria-current="page"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
+          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
+          <a href="guide.html#operate"><b>Deployment operations</b><span>Health, replicas, upgrades and backups</span></a>
+          <a href="guide.html#troubleshooting"><b>Troubleshooting</b><span>Common problems and what to do</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-usecases">
+          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
+          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
+          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
+          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-trust">Security <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-trust">
+          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
+          <a href="evidence.html"><b>Evidence</b><span>Benchmark results and how they were measured</span></a>
+        </div>
+      </div>
     </div>
     <div class="mobilenav">
       <details>
         <summary>Menu</summary>
         <div class="mobilenav-panel">
-          <a href="ontology.html">Ontology &amp; graph</a>
-          <a href="agents.html">Governed agents</a>
-          <a href="models.html">Model tuning</a>
-          <a href="solutions.html">Solutions</a>
-          <a href="evidence.html">Evidence</a>
-          <a href="security.html">Security</a>
-          <a href="deploy-docker.html">Docker image</a>
-          <a href="platform.html">Architecture</a>
-          <a href="guide.html">Admin &amp; Ask guide</a>
-          <a href="code-risk.html">Code risk: start here</a>
-          <a href="vendor-risk.html">Vendor risk: start here</a>
-          <a href="admin-cheatsheet.html">Admin cheat sheet</a>
-          <a href="demo.html">Demo</a>
+          <div class="mn-group"><div class="mn-head">Get started</div>
+            <a href="deploy-docker.html">Quick start with Docker</a>
+            <a href="deploy.html">Choose a deployment</a>
+            <a href="demo-data.html">Sample data</a>
+            <a href="demo.html">Product tour</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">Architecture</div>
+            <a href="platform.html">Architecture overview</a>
+            <a href="ontology.html">Ontology &amp; knowledge graph</a>
+            <a href="agents.html">Governed agents</a>
+            <a href="models.html">Model tuning</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">Reference</div>
+            <a href="api.html">APIs and protocols</a>
+            <a href="configuration.html">Configuration</a>
+            <a href="connectors.html">Connectors</a>
+            <a href="releases.html">Release notes</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">Guides</div>
+            <a href="guide.html" aria-current="page">Administer ThinkingSense</a>
+            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+            <a href="ask-guide.html">Use the Ask app</a>
+            <a href="guide.html#operate">Deployment operations</a>
+            <a href="guide.html#troubleshooting">Troubleshooting</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">Use cases</div>
+            <a href="solutions.html">All use cases</a>
+            <a href="it-risk.html">IT and operational risk</a>
+            <a href="code-risk.html">Code risk</a>
+            <a href="vendor-risk.html">Vendor risk</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">Security</div>
+            <a href="security.html">Security</a>
+            <a href="evidence.html">Evidence</a>
+          </div>
         </div>
       </details>
     </div>
@@ -370,15 +548,40 @@
     </div>
   </div>
 </nav>
+<main id="main">
+<div class="wrap">
+  <div class="hero">
+    <span class="eyebrow">● Guides · For administrators</span>
+    <h1>Administer ThinkingSense</h1>
+    <p class="lede">The admin console (<code>/admin</code>) is where you connect data, set who can see what and check that answers are
+      right. Business users work in the Ask app; their guide is <a href="ask-guide.html">Use the Ask app</a>. Every page of the console
+      is on the <a href="admin-cheatsheet.html">admin cheat sheet</a>.</p>
+  </div>
+</div>
 
-<section class="rule-top g-sec"><div class="wrap">
- <div class="section-head"><span class="eyebrow">Guide</span><h2>The admin console and the Ask app</h2></div>
- <p class="section-sub">ThinkingSense has two front doors on the same gateway: the <strong>admin console</strong> (<code>/admin</code>) where you connect data and curate meaning, and the <strong>Ask app</strong> (<code>/</code>) where business users ask questions in plain English. Every screenshot below is from a running build.</p>
+<section class="rule-top" id="tasks"><div class="wrap">
+ <div class="kicker">I want to…</div>
+ <div class="task-grid">
+  <a class="task" href="#setup"><b>Sign in and set up single sign-on</b><span>First sign-in, the console's layout, identity providers, licence</span></a>
+  <a class="task" href="#connect"><b>Connect a source</b><span>Databases, APIs, files, SaaS apps and MCP tools</span></a>
+  <a class="task" href="#meaning"><b>Define what the data means</b><span>Metrics, the semantic model, definitions from other tools, Workspaces</span></a>
+  <a class="task" href="#access"><b>Control who sees what</b><span>Users, groups, column tags, policy history, read-only tokens</span></a>
+  <a class="task" href="#quality"><b>Check answer quality</b><span>Review, fixes, tests, models, how generated SQL is checked</span></a>
+  <a class="task" href="#agents"><b>Set up agents and risk workflows</b><span>Agents on business events, Code risk, Vendor risk</span></a>
+  <a class="task" href="#operate"><b>Keep the deployment healthy</b><span>Infrastructure, upgrades, backups, joins across sources</span></a>
+  <a class="task" href="#troubleshooting"><b>Fix a problem</b><span>Common problems and what to do</span></a>
+ </div>
+</div></section>
+
+<section class="rule-top g-sec" id="setup"><div class="wrap">
+ <div class="kicker">Sign in</div>
+ <h2>Sign in and find your way</h2>
+ <p class="section-sub">The first sign-in, the console's layout, single sign-on for administrators and business users, and the licence.</p>
 
  <h3 id="first-signin">Signing in for the first time</h3>
  <p>The first time ThinkingSense starts with no sign-in configured, it does not run open. It creates an <code>admin</code> account with a random password and prints it once in the log, for example <code>docker logs &lt;container&gt;</code> or <code>kubectl logs deploy/&lt;name&gt;</code>. Only a salted hash is kept, in <code>bootstrap-admin</code> in the data directory, so the password is not shown again. Open <code>/admin</code>, sign in as <code>admin</code>, and set up your own sign-in (<code>OMNIGATE_AUTH_USERS</code>, API tokens or single sign-on); the generated account stops being used as soon as you do. The one-click cloud stacks ask for the admin password while you deploy, so they never use it. For a local trial only, <code>OMNIGATE_INSECURE=true</code> runs without a login, and the console shows a banner for as long as it does.</p>
 
- <h3>Admin console areas</h3>
+<h3 id="console-areas">Admin console areas</h3>
  <div class="callout" style="margin:0 0 16px;max-width:760px"><b>New console layout.</b> From 0.10.23 the console is arranged as Context, Develop, Monitor and Ship, with org-wide settings on their own page and a version bar on every page. The <a href="admin-cheatsheet.html">Admin cheat sheet</a> covers every page in that layout. The table below is the 0.10.22 layout.</div>
  <figure class="g-fig"><img src="img/admin-overview.jpg" alt="Admin overview with a getting-started checklist and deployment checks"><figcaption>Overview — a five-step checklist to your first trusted answer, plus any deployment checks that need attention.</figcaption></figure>
  <table class="g-table"><thead><tr><th>Area</th><th>What it is for</th></tr></thead><tbody>
@@ -390,66 +593,7 @@
   <tr><td>Settings</td><td>Models, groups, users &amp; access, security (column tags and the access-policy history), and the API &amp; MCP surfaces.</td></tr>
  </tbody></table>
 
- <h3>MCP servers: approve what a question may call</h3>
- <p>External MCP tools are discovered from the servers you configure. Only tools you approve (or that declare themselves read-only) are invoked automatically, and you can deny any tool at any time without a restart.</p>
- <figure class="g-fig"><img src="img/admin-mcp.jpg" alt="MCP servers page with the empty state explaining how to configure servers"><figcaption>Data Sources → MCP servers. Configure with <code>OMNIGATE_MCP_SERVERS</code>.</figcaption></figure>
-
- <h3>Answer quality loop</h3>
- <p>Every question the gateway knows about, grouped by where it stands: asked, flagged by a thumbs-down, under review, approved and trusted, or monitored for drift. It is computed live; approvals still happen on the Question Bank and Insights pages.</p>
- <figure class="g-fig"><img src="img/admin-quality-loop.jpg" alt="Answer quality loop board with columns Asked, Flagged, Under review, Fixed and trusted"><figcaption>Answer Quality → Quality loop.</figcaption></figure>
-
- <h3>Models and the semantic router</h3>
- <p>Each question is classified Fast, Agentic or Predictive, and low-confidence SQL escalates to a stronger tier. Escalation thresholds apply immediately; model paths and ports apply on restart. A calibration suite (YAML, against your own backends) checks each tier.</p>
- <figure class="g-fig"><img src="img/admin-models.jpg" alt="LLM settings page with the semantic router card"><figcaption>Settings → Models.</figcaption></figure>
-
- <h3 id="infrastructure">Infrastructure: is this deployment healthy?</h3>
- <p><strong>Operations → Infrastructure</strong> (app v0.10.10 and later) answers one question on one page: is this deployment healthy, and if not, why? It refreshes every five seconds, is read-only and is for admins only. At the top, a status line reads <em>Healthy</em>, <em>Needs attention</em> or <em>Problem</em> and lists the reasons in plain words, for example &ldquo;1 of 2 replicas have joined the cluster&rdquo;, &ldquo;Pod omnigate-1 is not ready: ErrImagePull (image tag v9.9.9)&rdquo;, &ldquo;AI model: key rejected (HTTP 401)&rdquo;, a licence in its grace period, a certificate close to expiry or a data source that does not answer.</p>
- <figure class="g-fig"><img src="img/admin-infrastructure.jpg" alt="Infrastructure page showing a healthy status, the deployment's version, licence and certificate, and the replica"><figcaption>Operations → Infrastructure on a healthy deployment: status, version and uptime, licence, certificate, the replica with its last five minutes.</figcaption></figure>
- <table class="g-table"><thead><tr><th>Section</th><th>What it shows</th></tr></thead><tbody>
-  <tr><td>Deployment</td><td>App version and uptime, edition and licence (with days left), the HTTPS certificate (self-signed or your own, and when it expires), where settings are stored, and replicas joined out of replicas expected.</td></tr>
-  <tr><td>Replicas</td><td>One row per replica: version, uptime, memory, CPU, questions in flight, statements per second, free space on its data volume and the last five minutes as a small line. A replica that has joined the cluster but cannot answer is listed with the reason.</td></tr>
-  <tr><td>Data sources</td><td>Whether each source is reachable, how fast it answers and how full its connection pool is, from every replica.</td></tr>
-  <tr><td>Query engine</td><td>Statements and errors per second, average latency and requests turned away for capacity.</td></tr>
-  <tr><td>AI model</td><td>When the model last answered and when and why it last failed, so a rejected API key shows up as exactly that instead of an Ask app that just fails.</td></tr>
-  <tr><td>Recent events</td><td>What changed, newest first and merged across replicas: a replica started, joined or left; the licence changed state; the AI model's key was rejected or recovered; the certificate is close to expiry; a data source became unreachable or came back.</td></tr>
-  <tr><td>Kubernetes</td><td>What the cluster says about this deployment's own pods: the rollout, each pod with the cluster's own reason when it is not running (an image that cannot be pulled and the tag it tried, an init step, no node with room, a memory kill), which nodes and zones the replicas run on, what a node drain may do (the disruption budget), the data volume, the load balancer address and the warnings of the last hour.</td></tr>
- </tbody></table>
- <figure class="g-fig"><img src="img/admin-infrastructure-attention.jpg" alt="Infrastructure page with a Needs attention status listing two warnings"><figcaption>The same page when something is off: the status turns to <em>Needs attention</em> and lists each reason in plain words (here a pod that restarted and two replicas on one node).</figcaption></figure>
- <figure class="g-fig"><img src="img/admin-infrastructure-kubernetes.jpg" alt="Kubernetes section with the workload, load balancer, volume and a table of pods"><figcaption>The Kubernetes section: the workload and its rollout, the load balancer address, the data volume, and each pod with its node, zone, image tag and restarts.</figcaption></figure>
- <ul>
-  <li><strong>During an upgrade.</strong> It is served by a replica that is up, so it can say what is wrong with the others: the second replica starting, a bad image tag on one replica while the other keeps serving, a node being drained. The measured walk-through is in the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md#watching-it-happen-the-infrastructure-page-app-v01010-and-later" target="_blank" rel="noopener">upgrading guide</a>. If every replica is down there is no page to open: use your cloud console or <code>kubectl get pods</code>.</li>
-  <li><strong>Kubernetes access.</strong> The cloud stacks give the app a read-only role for its own namespace (pods, events, volume claims, services, workloads and disruption budgets) and a read of node state. No secrets, logs, exec or write access of any kind. Turn the whole view off with <code>observability.kubernetes.enabled=false</code>, or only the node read with <code>observability.kubernetes.nodes=false</code>, in the Helm values. Stack releases before <code>oke-stack-v1.1.16</code>, <code>eks-stack-v1.0.19</code>, <code>aks-stack-v1.0.14</code> and <code>gke-stack-v1.0.2</code> do not set this up; the page then works without the Kubernetes section.</li>
-  <li><strong>What it is not.</strong> It shows the current state and the last few minutes, kept in memory; they start again when a replica restarts. It is not saved history, an alerting system or a replacement for your cloud's own monitoring. Prometheus metrics at <code>/metrics</code> remain the way to feed those.</li>
- </ul>
-
- <h3 id="semantic-model">The semantic model and governed Ask (from 0.10.37)</h3>
- <p>Metrics belong to a business model declared in the metrics YAML: <code>entities</code> (a table, typed dimensions with synonyms, segments such as "enterprise customers", joins with their cardinality, drill hierarchies), <code>views</code> (the members a question may use, with one join path) and a <code>calendar</code> (week start, fiscal year, custom periods). Existing metric files keep working: each metric's entity is implied.</p>
- <ul>
-  <li><strong>Governed Ask, by default.</strong> For a question a view covers, the model writes a small semantic query using only the view's names, and the layer checks every name and writes the SQL. Measures are aggregated per entity before joining, so a total never doubles. The answer shows "📐 Metric: revenue · Certified", and a segment it applied as "🎯 Segment: enterprise". Other questions are answered as before and say "Not from a certified metric". <code>governedAsk: off</code> in the metrics YAML turns it off.</li>
-  <li><strong>Business words.</strong> A segment's name or synonym ("big accounts") applies its declared condition, and a dimension's synonym ("territory") is that dimension, also when Ask writes the SQL itself: the statement is checked to keep the condition.</li>
-  <li><strong>Time.</strong> Fiscal years and quarters (including 4-4-5), every period shown even when empty, and balances that take the last value over time.</li>
-  <li><strong>Drill down.</strong> "Break that down" or "drill into East" goes one level down a declared hierarchy.</li>
-  <li><strong>Admin › Metrics.</strong> The catalog shows each metric's steward status (certify, deprecate), and the playground tries a metric with grains, transforms, a chart, its SQL and a curl call.</li>
- </ul>
-
- <h3 id="attached-files">Files attached in Ask (from 0.10.37)</h3>
- <p>A person allowed to upload can attach a CSV, TSV, Excel (every sheet), Parquet or JSON file to a question. It becomes tables the answer queries with SQL, every row with real types, and can join to the Workspace's data ("budget vs actual revenue by region last quarter"). The Sources line names the file and sheet.</p>
- <ul>
-  <li><strong>Only theirs.</strong> Only the person who attached it can use it, in that conversation; nobody else, no other route and no admin can query its contents. Row filters and column rules still apply to the warehouse side of a join.</li>
-  <li><strong>Kept safely.</strong> Encrypted at rest in the control database, a directory, S3 or Azure Blob Storage (<code>OMNIGATE_ATTACHMENTS_STORE</code>), usable after a restart and on every replica, and deleted when the Workspace's retention (7 days unless set) runs out. Every upload, use and deletion is in the audit log.</li>
-  <li><strong>Checked.</strong> The type is read from the file's bytes; macro-enabled Office files and zip bombs are refused. Admins set the size limit and retention and can delete files on Users &amp; access › Attached files.</li>
- </ul>
-
- <h3 id="read-only-tokens">Read-only API tokens for add-ons (from 0.10.36)</h3>
- <p><code>POST /api/query</code> runs SQL for scripts and add-ons. With an admin token it can also change data. Give anything that only reads a <code>sql_reader</code> token instead: <code>OMNIGATE_AUTH_API_TOKENS="&lt;admin-token&gt;:admin,&lt;reader-token&gt;:sql_reader"</code>.</p>
- <ul>
-  <li><strong>What it can do.</strong> Call <code>/api/query</code>, and nothing else: every other admin route answers 403. Every statement it sends runs with the same read-only checks as Ask, so an <code>UPDATE</code> or <code>DELETE</code> is refused with SQLSTATE <code>42501</code> and never reaches the database.</li>
-  <li><strong>For one call.</strong> An administrator can add <code>"readOnly": true</code> to the request body to get the same protection.</li>
-  <li><strong>Audit.</strong> When an administrator's <code>/api/query</code> statement can change data, the audit log records it as <code>ADMIN_SQL_WRITE</code>, with who ran it and the outcome.</li>
-  <li><strong>Cloud stacks.</strong> The charts make a <code>sql_reader</code> token from your admin token (or use <code>omnigate.sqlReaderApiToken</code>) and give it to the ABBA and payment workflow pods, which no longer get the admin token.</li>
- </ul>
- <p>Keep connecting each data source with a <code>SELECT</code>-only database account: the database's own permissions are the one control nothing can talk its way past.</p>
- <h3 id="sso">Sign in with your identity provider (OIDC)</h3>
+<h3 id="sso">Sign in with your identity provider (OIDC)</h3>
  <p>Admins and business users can both use single sign-on — Microsoft Entra ID, Okta, Auth0, Google Workspace, Keycloak or any standard OIDC provider — alongside local accounts.</p>
  <figure class="g-fig"><img src="img/admin-login.jpg" alt="Admin sign-in page with a single sign-on button above the local form"><figcaption>/admin/login — provider button and the local form side by side. Keep one local admin as a break-glass account.</figcaption></figure>
  <ul>
@@ -459,143 +603,6 @@
  </ul>
  <figure class="g-fig"><img src="img/admin-users.jpg" alt="Users and access page with a business user set to single sign-on"><figcaption>Settings → Users &amp; access → Business users.</figcaption></figure>
 
- <h3 id="licence">Licence for the free image</h3>
-<p>The free image can run as the commercial edition with a signed licence: set <code>OMNIGATE_LICENSE</code> to the token, or mount it at <code>/opt/omnigate/license</code>. It is verified offline and re-checked every minute. An expired or invalid licence never stops the server: it stays on the free edition, and the Overview page and <code>GET /api/config</code> show the customer, the expiry and the reason. Added in 0.10.5.</p>
-<h3 id="agent-mcp">Securing /mcp/agent</h3>
-<p>When admin sign-in is on and no end-user identity provider is configured, <code>/mcp/agent</code> requires an admin API token (<code>Authorization: Bearer ...</code>). Set <code>OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true</code> to restore anonymous access, or <code>OMNIGATE_AGENT_MCP_ENABLED=false</code> to switch the endpoint off. Changed in 0.10.5.</p>
-<h3 id="large-joins">Large joins and memory</h3>
-<p>Aggregates over a join are folded in as rows stream past, in memory and in disk-spill mode, so a join of millions of rows no longer holds the joined rows. A plain join stops reading once it has the rows that can be returned. The disk-spill threshold scales with the heap, and the heap guard now also stops a runaway <code>/api/query</code> statement. Set <code>OMNIGATE_PARALLEL_JOIN_STREAM_AGGREGATE=false</code> to restore the previous behaviour. Changed in 0.10.5.</p>
-<h3 id="cross-source">Joins across sources</h3>
-<p>The planner sizes joins from stored statistics, which are now collected by default: every 6 hours it reads each source's own catalog counts, without scanning tables (<code>OMNIGATE_STATS_REFRESH_INTERVAL_MINUTES</code> changes the interval). Filters and column lists reach S3, REST and Iceberg tables. Tables of one source that join each other are joined inside that source when one join column is known to be unique (from 0.10.29; before, a join on a shared non-unique column such as a nation key could send tens of millions of rows). The first time a query needs it, the planner measures each source's link, reading up to 200,000 rows of two columns. It then groups a side of a cross-source aggregate inside its source only when sending the rows would be slower. Signed-in users get the parallel engines with their database session policy applied, so each of their reads opens a fresh database session: plan connection limits for that. Changed in 0.10.24.</p>
-<h3 id="duckdb-engine">The DuckDB engine (from 0.10.29)</h3>
-<p>A question that joins tables from two or more sources has its join and aggregate step run in an embedded DuckDB, after each source returns only the rows that can join. This covers REST, S3/Parquet and MCP-artifact tables as well as databases, and clusters as well as single servers: each statement runs on the replica that received it. Anything DuckDB does not take (a sub-query, integer division, a failure) runs on the previous engines, so a question that worked keeps working. Set <code>OMNIGATE_FEDERATION_ENGINE=standard</code> on every replica to use the previous engines only.</p>
-<ul>
- <li><strong>Memory.</strong> DuckDB's memory is outside the Java heap. Each statement gets half of the memory the heap leaves free, divided by <code>OMNIGATE_MAX_CONCURRENT_HEAVY_QUERIES</code> (default 10), between 256MB and 4GB; <code>OMNIGATE_DUCKDB_MEMORY_LIMIT</code> sets it.</li>
- <li><strong>Spill.</strong> Past that limit DuckDB writes to <code>OMNIGATE_DUCKDB_TEMP_DIRECTORY</code> (<code>/tmp/omnigate-duckdb</code> in the images), up to <code>OMNIGATE_DUCKDB_MAX_TEMP_SIZE</code> per statement (default: half of that disk's free space, divided by the heavy-query slots, at least 1GB). A statement that needs more runs on the previous engines. On Kubernetes, mount an <code>emptyDir</code> with a <code>sizeLimit</code> at the spill directory and set the pod's <code>ephemeral-storage</code> limit.</li>
- <li><strong>Split reads.</strong> <code>OMNIGATE_DUCKDB_SCAN_SPLITS</code> reads each large database table in that many slices. It is off by default because on one machine it was slower; measure it where each connection to a remote source is the limit. Slices of PostgreSQL and Oracle tables share one point in time (Oracle needs <code>GRANT EXECUTE ON DBMS_FLASHBACK</code>); MySQL and MariaDB split only with <code>OMNIGATE_DISTRIBUTED_SCAN_MYSQL_SPLITS=true</code>.</li>
-</ul>
-<p>The server log says which engine ran each statement ("executed via the DuckDB engine", or the previous engine's name). Averages of decimal columns now keep at least six decimals on every path. Changed in 0.10.29.</p>
-<h3 id="resume">Resuming a federated question</h3>
-<p>A question that joins MCP tools and databases can pick up after a source fails. Set <code>OMNIGATE_FEDERATION_CHECKPOINT_DIR</code> to a private, persistent directory and <code>OMNIGATE_FEDERATION_CHECKPOINT_POLICY_VERSION</code> to your current permissions revision (change it whenever upstream permissions change). Sending the <code>federationRunId</code> from the trace with the same question reuses the inputs that completed. A run that has expired (after one hour by default), belongs to someone else or chose different sources starts afresh. Ask says which input was incomplete rather than answering from part of the data. Changed in 0.10.24.</p>
-<h3 id="sql-validation">Generated SQL is checked before it runs</h3>
-<p>Before a generated query runs, the engine that will run it checks it: a single-source query is prepared by its own database, and a cross-source query is validated by the federation planner. A rejected query is repaired using facts from the schema: which table actually has a missing column, similar names, and the columns of the tables it uses. Deterministic fixes come first (a column on the wrong table is moved and the join added), then the model, with the last of <code>OMNIGATE_NL2SQL_REPAIR_ATTEMPTS</code> (default 2) going to the cloud model when one is configured behind a local one. Nothing is refused at this step. The trace shows the repaired SQL and a "SQL validation" check. <code>OMNIGATE_NL2SQL_VALIDATE_GATE=false</code> turns it off. Changed in 0.10.25.</p>
-<h3 id="local-model-ask">Ask on a local model (from 0.10.30)</h3>
-<p>With a small local model answering (<code>OMNIGATE_LLM_MODE</code> local only or local first), Ask does more of the work itself:</p>
-<ul>
- <li><strong>Questions in stages.</strong> For shares of a total, counts per number of items (including zero), tied winners, averages per group, annual amounts over a span of years and amounts net of repeated adjustments, the model supplies the parts (the candidate rows, the measure, the population) and Ask assembles the SQL. Other questions are answered as before.</li>
- <li><strong>A question before a guess.</strong> If a question leaves out a value ("the month I have in mind") or offers alternative definitions without choosing ("measured in visits or units", "credited either to the branch that lent it or the one it came back to"), Ask asks one short question, in the user's own words, before any SQL runs. Choices between values ("depot 1 or 2", "January or February") are filters and are not asked about. The reply continues the original question, keeping its columns, filters, ties and order. <code>OMNIGATE_ASK_CLARIFY=false</code> turns clarifying questions off.</li>
- <li><strong>An optional reviewer.</strong> <code>OMNIGATE_NL2SQL_LOCAL_REVIEW_PORT</code> names a second local model server on the same machine, for example a 14B model, that reviews the small model's draft and may correct it or ask for a missing detail. <code>OMNIGATE_NL2SQL_LOCAL_REVIEW_VERSION</code> labels its answers in the audit trail.</li>
- <li><strong>Ties.</strong> "Including ties", "ties included" and "include every tie" all return every tied winner, and a winners question shows only the fields it asked for.</li>
-</ul>
-<p>With DuckDB as the engine, a question over many tables from several sources now runs as one statement in DuckDB instead of being split into per-source steps first. A cross-source ranking over a computed total (<code>RANK() OVER (ORDER BY total DESC)</code>) now ranks by the total; in 0.10.29 it could rank every row first. Changed in 0.10.30.</p>
-<h3 id="timestamps">Timestamps in results</h3>
-<p>In the JSON of <code>/api/query</code>, Ask answers, conversations and embeds, a time-zone-aware value (PostgreSQL <code>timestamptz</code>) read from a single source is written in UTC with its offset, for example <code>2026-11-20T08:15:00Z</code>. A zone-less <code>timestamp</code> is written as stored, so read it in the zone the data was recorded in. Results across several sources do not carry the offset yet, and the PostgreSQL, MySQL and JDBC wire protocols are unchanged. Changed in 0.10.25.</p>
-<h3 id="abba-agents">ABBA agents: setting them up</h3>
-<p>From 0.10.26, agents wake on business events, read your systems as their owner, and notify people or propose actions that a person approves. How they work is on the <a href="agents.html#abba">agents page</a>. To set them up:</p>
-<ol>
- <li><strong>Grant it.</strong> In Settings → Users &amp; access, tick <em>may create agents</em> for each person who should have agents, and change their agent limit if 5 is not right. Nobody has the grant until you give it.</li>
- <li><strong>Connect the sources the agents will read.</strong> On Ship › Agents, connect your company's Slack app (the page shows the request URL, <code>https://&lt;host&gt;/agents/slack/events</code>, and the bot events and scopes to set) and add business mailboxes (IMAP). A mailbox is added with the name of the person who agreed that agents may read it, and the page records your confirmation. Secrets are kept only when settings are encrypted at rest (<code>OMNIGATE_CONFIG_ENCRYPTION_KEY</code>) or as <code>vault://</code> references, and are never shown back. Webhooks from SaaS tools go to <code>https://&lt;host&gt;/agents/webhook</code>.</li>
- <li><strong>Set the limits.</strong> On the same page, set the ceiling for each kind of action, the approval rules, and the write targets an agent may propose writes to. In this release every write-back is a dry run.</li>
- <li><strong>Let people make agents.</strong> In the Ask app, the Agents page drafts an agent from a description. It runs in shadow first, and its owner makes it live. Proposals wait in the Ask app's inbox; each case shows the timeline of what the agents found and did.</li>
-</ol>
-<p>The pause switch on Ship › Agents stops every agent at once, on every replica, and <code>OMNIGATE_AGENTS=off</code> switches the feature off. Event payloads and finished runs' text are kept for <code>OMNIGATE_AGENTS_RETENTION_DAYS</code> (default 30), with secrets and personal data redacted. The free edition holds one agent per installation running on its own, plus swarms (from 0.10.28), all in shadow only.</p>
-<h4 id="abba-swarms">Swarms (from 0.10.27)</h4>
-<p>On the Agents page, a person groups their agents into a swarm and gives each a role; Ship › Agents lets an administrator make a swarm of several people's agents. A template (IT risk, cash risk, supply chain) makes four draft agents and their swarm in one step and lists what is left to give them: a trigger, a write target or destination. Each swarm's limits (hand-offs per run and per case, a cooldown, runs and tokens per day) and today's use are on its panel, and pausing it stops its hand-offs and the runs they started.</p>
-<h4 id="abba-controls">Rules checks, auditors and the scorecard (from 0.10.28)</h4>
-<ul>
- <li><strong>A rules check.</strong> On Ship › Agents, register your rules service: an https URL on the allowed-hosts list, the kinds of action it judges, optionally the swarms, a timeout and a bearer token (kept, never shown again). It receives each proposal with its case and what the agents read, in the <code>thinkingsense.rules-check.v1</code> format, and answers <code>pass</code> or <code>block</code> with reasons, a rating and, if it wants more, a number of approvals. It is asked when the proposal is made, after an edit and at the last approval; a block is final, and a service that cannot be reached blocks.</li>
- <li><strong>Auditors.</strong> In Settings → Users &amp; access, tick <em>Audit agents (read only)</em>. An auditor reads every case and downloads its decision record signed; the public key is at <code>/app/agents/audit/key</code>. The record is signed with an installation key kept in the config store, or with the key in <code>OMNIGATE_EXPORT_SIGNING_KEY_FILE</code>, which anyone who must not be able to sign should not be able to read.</li>
- <li><strong>The scorecard and tests.</strong> On an agent's page, review its runs (right, right but changed, should not have acted, missed something); approval decisions count too. Keep a run as a test to replay it, in shadow with nothing sent; tests also run with the answer tests on the Tests page and its schedule.</li>
- <li><strong>Cost and limits.</strong> The Agents page shows runs, tokens and cost by agent and swarm, in dollars where <code>OMNIGATE_LLM_PRICING</code> prices the model. Owners are told at 80% and 100% of a daily budget. An agent whose last <code>OMNIGATE_AGENT_BREAKER_RUNS</code> runs (default 5) all failed, or were all stopped by policy, is paused and its owner told. <code>OMNIGATE_AGENT_LEASE_SECONDS</code> (250 to 600, default 300) sets how soon another replica takes over a crashed replica's events.</li>
-</ul>
-<h4 id="agent-models">Which model runs an agent (from 0.10.33)</h4>
-<p>An agent's turns need replies held to a JSON schema. These connections give them:</p>
-<ul>
- <li><strong>A local model</strong> through llama.cpp, vLLM or another OpenAI-compatible server on your own machines (the schema becomes a grammar or guided decoding).</li>
- <li><strong>Anthropic's API</strong> (<code>OMNIGATE_LLM_API_KEY</code> with <code>OMNIGATE_LLM_MODE=cloud-first</code>, or <code>local-first</code> with escalation). The schema is sent as a structured output. The default model is <code>claude-opus-5-5</code>; set <code>OMNIGATE_LLM_MODEL</code> to choose another, for example <code>claude-sonnet-5-5</code> to halve the cost. A model name the API does not know fails with a message naming it.</li>
- <li><strong>An OpenAI-compatible hosted endpoint.</strong> A reply wrapped in a code fence or a sentence is still read, and a reply that cannot be read is quoted on the failed run.</li>
-</ul>
-<p>From 0.10.32, a run whose model fails can be handed once to a stronger one (<a href="#code-risk-agents">hand-over</a>).</p>
-<h3 id="code-risk">Code risk: from published vulnerabilities to approved changes (from 0.10.31)</h3>
-<p><strong>Code risk</strong> in the Ask sidebar is for IT risk analysts, code owners and second-line risk. It lists the published vulnerabilities that affect the software you run and how your code uses each affected package. It then plans the week's changes into each team's change windows and takes each change through a build check and approvals into the decision record.</p>
-<ul>
- <li><strong>Who sees it.</strong> It uses the grants on <em>Users &amp; access</em> and adds none. <em>Audit agents</em> reads it. <em>Create agents</em> also adds software and raises changes. <em>Approve workflows</em> also approves changes and accepts risk. Without one of the three, there is no menu item and the API is refused.</li>
- <li><strong>What you run.</strong> Software can come from Git repositories on any host (GitHub, GitLab, Bitbucket, Azure DevOps, self-hosted), server folders, CycloneDX or SPDX SBOMs, a CMDB table, access and API logs (server headers and outside traffic), and documents such as Confluence pages. Versions found in documents count only once a person confirms them.</li>
- <li><strong>Private repositories.</strong> An administrator gives the server a read-only token for each host, or for each organisation on a host: from 0.10.35 on the admin console (Ship &rarr; Code risk, Git sign-ins), or in <code>OMNIGATE_CODERISK_GIT_CREDENTIALS</code> (or <code>..._FILE</code>), for example <code>github.com/acme-bank=TOKEN</code>. The form shows which hosts the server can sign in to, never the tokens. An address with a token typed into it is refused. Use https addresses: ssh is not supported yet.</li>
- <li><strong>Where the facts come from.</strong> OSV, NVD, CISA's known-exploited list and FIRST EPSS. Whether a version is affected is decided by comparing version ranges, never by a model. Nothing is called until software has been added. <code>OMNIGATE_NVD_API_KEY</code> speeds up the first check.</li>
- <li><strong>Fewer, ranked changes.</strong> Each package version gets one change, however many advisories it fixes. An exploited vulnerability that your code uses in tier-1 software is an emergency and skips the change windows. A team whose recent changes failed gets one slot fewer per window. Everything deferred says why.</li>
- <li><strong>Approvals.</strong> The person who raises a change cannot approve it. Tier-1 software and emergencies need a code owner and second-line risk. An approval is bound to the exact change. The pull request and the ServiceNow change request are drafted in full but not sent. Build checks run only commands an administrator lists in <code>OMNIGATE_CODERISK_BUILD_COMMANDS</code>.</li>
- <li><strong>Agents.</strong> <code>check_exposure</code> and <code>suggest_code_change</code> act as the agent's owner, and the <code>code-risk</code> team template reads security news, checks exposure and drafts the change for a person to send.</li>
-</ul>
-<p>The full guide is <code>docs/CODE_RISK_GUIDE.md</code> in the server repository. Not yet built: code fixes written by a model, sending the pull request and ticket, and Gradle, Go, Cargo and NuGet manifests (upload an SBOM for these meanwhile). New in 0.10.31.</p>
-<h4 id="code-risk-start">Start here: an administrator sets it up, analysts ask (from 0.10.35)</h4>
-<p>Step by step with screenshots: <a href="code-risk.html">Code risk: start here</a>
-          <a href="vendor-risk.html">Vendor risk: start here</a>, or the <a href="code-risk-demo.html">click-through demo</a>.</p>
-<p>Two people are enough to use all of it: an analyst and an approver. One analyst alone can see the threats, ask about them, make agents and raise changes; a second person is needed only to approve a change, because nobody approves a change they raised.</p>
-<ul>
- <li><strong>Administrator: Ship &rarr; Code risk on the admin console.</strong> Add the repositories you run (https addresses, or a GitHub organisation for all its public ones), a read-only token for each private Git host or organisation (kept encrypted or as a vault reference, used at once, never shown again), and a role for each person: analyst, approver, or auditor. The administrator never approves a change.</li>
- <li><strong>Analyst: ask in Ask.</strong> "Are we exposed to CVE-2021-44228?", "what should we patch this week?", "which repositories does code risk watch?", "which code risk changes are waiting for approval?" The answer comes from Code risk's own facts, with no model, and opens the Code risk page in one click.</li>
- <li><strong>Analyst: make the agent.</strong> One click on the Code risk page makes a vulnerability watch agent that wakes when new threats appear, checks them and drafts the fixes. It starts in shadow.</li>
- <li><strong>Approvals.</strong> Each change lists who can approve it, and says when nobody can yet.</li>
-</ul>
-<h4 id="code-risk-agents">An agent that runs Code risk on its own (from 0.10.32)</h4>
-<p>An agent can keep the repositories you depend on under watch, wake when a new threat lands in them, and draft the fix, with no person starting it. A drafted change still waits for a person to send it for approval.</p>
-<ul>
- <li><strong><code>watch_repositories</code>.</strong> Makes Code risk watch https repositories, or every public repository of a GitHub user or organisation (at most 20, no forks or archived ones). Repositories already watched are scanned again. It needs an owner with <em>Create agents</em> or <em>Approve workflows</em>.</li>
- <li><strong>When Code risk finds new threats.</strong> A new trigger: each scan or advisory check that finds new threats wakes listening agents once per piece of software, with the threats as facts and no advisory text. Choose the least severity to wake for, exploited only, or software named. An exploited threat always wakes the agent.</li>
- <li><strong>Hand-over to a stronger model.</strong> When a run's model gives unusable replies, gets nowhere, finishes without support or does not answer, the run is handed once to a stronger model, such as a 14B beside a 4B on the same machine (<code>OMNIGATE_AGENT_ESCALATION_PORT</code> or <code>_ENDPOINT</code>). The activity names both models and why.</li>
- <li><strong>Run now.</strong> An agent's owner can run it at once from its page.</li>
-</ul>
-<p>Section 6 of <code>docs/CODE_RISK_GUIDE.md</code> has a worked example. New in 0.10.32.</p>
-<h3 id="vendor-risk">Vendor risk: vendors, their evidence and what is still open (from 0.10.45)</h3>
-<p>Vendor risk gives a third-party risk team one place for the companies they rely on. It reads what vendors send, what your own data says about them, and which of your services depend on them. <a href="vendor-risk.html">Start here</a> has the setup and screenshots.</p>
-<ul>
- <li><strong>Admin console, Ship &rarr; Vendor risk.</strong> Holds:
-  <ul>
-   <li>a checklist and status;</li>
-   <li>people&rsquo;s roles: analyst, approver, auditor;</li>
-   <li>API keys for a security ratings service, kept encrypted and never shown;</li>
-   <li>the rules: concentration thresholds, review interval per tier, link lifetime;</li>
-   <li>questionnaire templates, such as a licensed SIG;</li>
-   <li>the vendor lists read from data;</li>
-   <li>running the daily check.</li>
-  </ul></li>
- <li><strong>Ask app, Vendor risk.</strong> Has tabs for the Overview (findings by severity, vendors by risk band, the score trend, what waits on you), Vendors, each vendor&rsquo;s page, Findings, Remediation, Questionnaires and Suppliers.</li>
- <li><strong>Evidence.</strong> SOC 2 reports are read by rules for the opinion, period, exceptions, your own controls and carved-out suppliers. A model may add only what it quotes word for word.</li>
- <li><strong>Questionnaires and remediation.</strong> Vendors answer through a link with no account. Waivers are decided by a second person and reopen on their end date.</li>
- <li><strong>Agents.</strong> The read-only <code>check_vendor</code> tool answers &ldquo;which of our vendors and services depend on this supplier?&rdquo;.</li>
-</ul>
-<p>The full guide is <code>docs/VENDOR_RISK_GUIDE.md</code>. New in 0.10.45.</p>
-<h3 id="semantic-interop">Definitions from your other tools, Teams and cost limits (from 0.10.34)</h3>
-<p>Most estates already define their metrics somewhere: in dbt, in Power BI, in MicroStrategy, in a catalog. From 0.10.34 ThinkingSense reads those definitions instead of asking you to write them again, and keeps one meaning for each name across every tool that asks.</p>
-<ul>
- <li><strong>Sources of meaning</strong> (Context &rarr; More). Each import is a proposal. New items are proposed as added, an item changed at its source as drift, and an item gone from its source is deprecated, not deleted. Anything that could not be read is listed with the reason.</li>
- <li><strong>Checked by running.</strong> Every imported metric runs through the gateway before approval, and is compared with the source tool's own answer where it can give one (Power BI <code>executeQueries</code>, Snowflake <code>SEMANTIC_VIEW(...)</code>, a MicroStrategy report). A failed or mismatched check needs a stated reason to approve. The same name defined two ways becomes a conflict for a steward to settle.</li>
- <li><strong>Readers.</strong> dbt Cloud (a job's latest manifest, on a schedule, including ratio, derived and cumulative metrics); Snowflake semantic views, Cortex Analyst YAML and Horizon tags; Power BI semantic models through the scanner API or TMDL in Git, with common DAX translated to SQL; Alation glossary, stewards and trust flags; MicroStrategy facts, attributes and metrics.</li>
- <li><strong>Power BI measures that do not translate</strong> can be answered through Power BI itself, with the person's own token so its row-level security applies, and are labelled "computed by Power BI".</li>
- <li><strong>Microsoft Teams.</strong> Ship &rarr; Teams sets up your Azure Bot and downloads the app package. People are matched to their SCIM-provisioned user by Entra id; answers come back as cards with the chart and SQL, and follow-ups stay in the thread.</li>
- <li><strong>OneLake and ADLS Gen2.</strong> A <code>onelake</code> data source reads Delta and Iceberg tables directly through DuckDB with an Entra service principal, and joins them with your other sources. The images include the DuckDB extensions it needs, so it works without internet access; elsewhere, set <code>OMNIGATE_DUCKDB_EXTENSIONS_INSTALL=true</code> or install them once.</li>
- <li><strong>Power BI on the SQL endpoint.</strong> The PostgreSQL wire endpoint answers the catalog queries Power BI's connector (Npgsql) sends, filtered by each person's access. Clients now sign in with SCRAM-SHA-256; <code>OMNIGATE_PGWIRE_PASSWORD_AUTH=password</code> restores cleartext for an old client.</li>
- <li><strong>Cost limits per group</strong> (Groups &rarr; Cost limits): a Snowflake warehouse, statement timeout, row cap, BigQuery bytes cap and a daily or monthly credit budget. People are warned at 80%; at 100% new questions are refused until the budget resets or an administrator overrides it, while cached and rollup answers still come back.</li>
- <li><strong>Definitions as code.</strong> Export metrics, terms, policy and workspace instructions as YAML, plan a change on a pull request and apply it through the usual review. A sample Azure DevOps pipeline and the CLI are in <code>docs/guides/semantics-as-code.md</code> in the server repository. Certified metrics can be written back to Power BI and Alation.</li>
-</ul>
-<p>The readers and Teams have been tested against each vendor's documented examples and stand-in services; each has a live check (<code>scripts/*_check/check.py</code>) that runs against a real account when you give it one. New in 0.10.34.</p>
-<h3 id="workspace-context">Workspaces: schemas and their own context</h3>
-<p>From 0.10.27 a Workspace is a namespace for the whole semantic layer. In Settings → Groups, a Workspace can name schemas and tables of a data source, as well as whole data sources:</p>
-<pre><code>namespaces:
-  - id: treasury
-    name: Treasury
-    schemas: ["pg.treasury"]
-  - id: bom
-    name: BOM
-    schemas: ["pg.bom"]
-    tables: ["pg.treasury.accounts"]</code></pre>
-<p>A statement that reads a table outside the Workspace is refused, and a table name that two schemas hold must be written with its schema. The model sees only the Workspace's tables. The Default workspace still reads every schema of a source no Workspace names whole. This is enforced by ThinkingSense, not by the database: for strict isolation, give each Workspace its own database role.</p>
-<p>Choose a Workspace in the admin console's top bar, and the Context pages edit its own context: business terms, metrics, table settings, instructions, approved questions, and now its part of the ontology (entity descriptions, terms, relationships), join keys, value labels and data assets. Edits go into the Workspace's draft; publish them on the Versions page, where <em>Export context</em> and <em>Import into draft</em> move a Workspace's whole context as one file. Change sets on the ontology's Changes tab still change the shared ontology, from the Default workspace. In the Ask app, starter questions and suggestions follow the Workspace a person picks, and a question they save goes to that Workspace's draft.</p>
-<h3 id="sso-replicas">Running several replicas</h3>
-<p>An in-flight sign-in is carried in a signed browser cookie, so the provider's redirect can return to any replica and no sticky load balancing is needed. Set the <strong>same</strong> <code>OMNIGATE_OIDC_STATE_SECRET</code> (any long random string) on every replica; without it each replica signs with its own key and a login that returns to a different replica fails. A single node needs no setting. Fixed in 0.10.4.</p>
-<h3 id="sso-workspaces">Workspaces from provider groups</h3>
-<p>The groups your provider sends in the ID token (the <code>groups</code> claim, or the claim named by <code>OMNIGATE_APP_OIDC_GROUPS_CLAIM</code>, for example <code>cognito:groups</code>) become the user's roles at sign-in. In Settings → Groups, a workspace can then admit everyone in a provider group with a role rule such as <code>access: { roles: ["Sales-Analysts"] }</code>. Member lists still work, and either is enough. The user must still be created as a single sign-on business user, and role changes in the provider apply the next time they sign in. A session without a Workspace starts in the first one listed in the configuration (from 0.10.25; before, the order could change between restarts).</p>
 <h3 id="sso-providers">Provider recipes</h3><p>Register both redirect URIs with the provider: <code>https://&lt;host&gt;/auth/oidc/callback</code> and <code>https://&lt;host&gt;/app/oidc/callback</code>. These were checked against ThinkingSense with a test provider, not live vendor tenants — confirm menu names in the vendor docs.</p>
 <h4>Okta</h4>
 <ol><li>Applications → Create App Integration → <strong>OIDC – Web Application</strong>. Add the two redirect URIs.</li><li>Assign the people or groups who may sign in.</li><li>To use groups: Security → API → your authorization server → Claims → add a <code>groups</code> claim (ID token, &quot;Matches regex&quot; <code>.*</code> or a filter for your admin groups).</li></ol>
@@ -634,50 +641,375 @@ OMNIGATE_AUTH_OIDC_CLIENT_SECRET=&lt;client secret&gt;
 OMNIGATE_AUTH_OIDC_ADMIN_USERS=alice@example.com</code></pre>
 <h4>Checking it worked</h4><p>Open <code>/admin/login</code>: there should be a &quot;Continue with &lt;provider&gt;&quot; button above the local form. If sign-in returns to the login page with an error, check that the issuer matches the provider&#x27;s <code>issuer</code> value exactly, both redirect URIs are registered, and the client secret is current.</p>
 
+<h3 id="sso-replicas">Running several replicas</h3>
+<p>An in-flight sign-in is carried in a signed browser cookie, so the provider's redirect can return to any replica and no sticky load balancing is needed. Set the <strong>same</strong> <code>OMNIGATE_OIDC_STATE_SECRET</code> (any long random string) on every replica; without it each replica signs with its own key and a login that returns to a different replica fails. A single node needs no setting. Fixed in 0.10.4.</p>
+
+<h3 id="sso-workspaces">Workspaces from provider groups</h3>
+<p>The groups your provider sends in the ID token (the <code>groups</code> claim, or the claim named by <code>OMNIGATE_APP_OIDC_GROUPS_CLAIM</code>, for example <code>cognito:groups</code>) become the user's roles at sign-in. In Settings → Groups, a workspace can then admit everyone in a provider group with a role rule such as <code>access: { roles: ["Sales-Analysts"] }</code>. Member lists still work, and either is enough. The user must still be created as a single sign-on business user, and role changes in the provider apply the next time they sign in. A session without a Workspace starts in the first one listed in the configuration (from 0.10.25; before, the order could change between restarts).</p>
+
+<h3 id="licence">Licence for the free image</h3>
+<p>The free image can run as the commercial edition with a signed licence: set <code>OMNIGATE_LICENSE</code> to the token, or mount it at <code>/opt/omnigate/license</code>. It is verified offline and re-checked every minute. An expired or invalid licence never stops the server: it stays on the free edition, and the Overview page and <code>GET /api/config</code> show the customer, the expiry and the reason. Added in 0.10.5.</p>
+</div></section>
+
+<section class="rule-top g-sec" id="connect"><div class="wrap">
+ <div class="kicker">Data</div>
+ <h2>Connect a source</h2>
+ <p class="section-sub">Sources are added on <b>Org settings → Data sources</b> (<code>/admin/sources</code>): databases, REST and SaaS APIs,
+  object storage and files. <b>Uploads</b> takes a CSV to query like any other source, and <b>SaaS apps</b> connects a SaaS source in
+  one click when OAuth connectors are enabled. <b>Test connection</b> checks a source's set-up, and connecting a source drafts
+  its data model for a steward to review. The free edition reads up to three data sources. Every supported source is in the
+  <a href="connectors.html">connector catalog</a>.</p>
+ <div class="callout" style="margin:0 0 8px;max-width:760px"><b>From configuration instead.</b> Sources can also be set at start-up with
+  <code>OMNIGATE_BACKENDS</code>: named connections, <code>name=jdbcUrl|user|pass</code>, separated by semicolons. The
+  <a href="deploy-docker.html#own-database">Docker quick start</a> shows where to put it. Give each connection a <code>SELECT</code>-only
+  database account.</div>
+
+ <h3 id="mcp-servers">MCP servers: approve what a question may call</h3>
+ <p>External MCP tools are discovered from the servers you configure. Only tools you approve (or that declare themselves read-only) are invoked automatically, and you can deny any tool at any time without a restart.</p>
+ <figure class="g-fig"><img src="img/admin-mcp.jpg" alt="MCP servers page with the empty state explaining how to configure servers"><figcaption>Data Sources → MCP servers. Configure with <code>OMNIGATE_MCP_SERVERS</code>.</figcaption></figure>
+
+<h3 id="attached-files">Files attached in Ask (from 0.10.37)</h3>
+ <p>A person allowed to upload can attach a CSV, TSV, Excel (every sheet), Parquet or JSON file to a question. It becomes tables the answer queries with SQL, every row with real types, and can join to the Workspace's data ("budget vs actual revenue by region last quarter"). The Sources line names the file and sheet.</p>
+ <ul>
+  <li><strong>Only theirs.</strong> Only the person who attached it can use it, in that conversation; nobody else, no other route and no admin can query its contents. Row filters and column rules still apply to the warehouse side of a join.</li>
+  <li><strong>Kept safely.</strong> Encrypted at rest in the control database, a directory, S3 or Azure Blob Storage (<code>OMNIGATE_ATTACHMENTS_STORE</code>), usable after a restart and on every replica, and deleted when the Workspace's retention (7 days unless set) runs out. Every upload, use and deletion is in the audit log.</li>
+  <li><strong>Checked.</strong> The type is read from the file's bytes; macro-enabled Office files and zip bombs are refused. Admins set the size limit and retention and can delete files on Users &amp; access › Attached files.</li>
+ </ul>
+</div></section>
+
+<section class="rule-top g-sec" id="meaning"><div class="wrap">
+ <div class="kicker">Meaning</div>
+ <h2>Define what the data means</h2>
+ <p class="section-sub">Metrics, business terms and the semantic model that Ask answers from, definitions read from your other tools, and Workspaces that keep each team's context apart.</p>
+
+ <h3 id="semantic-model">The semantic model and governed Ask (from 0.10.37)</h3>
+ <p>Metrics belong to a business model declared in the metrics YAML: <code>entities</code> (a table, typed dimensions with synonyms, segments such as "enterprise customers", joins with their cardinality, drill hierarchies), <code>views</code> (the members a question may use, with one join path) and a <code>calendar</code> (week start, fiscal year, custom periods). Existing metric files keep working: each metric's entity is implied.</p>
+ <ul>
+  <li><strong>Governed Ask, by default.</strong> For a question a view covers, the model writes a small semantic query using only the view's names, and the layer checks every name and writes the SQL. Measures are aggregated per entity before joining, so a total never doubles. The answer shows "📐 Metric: revenue · Certified", and a segment it applied as "🎯 Segment: enterprise". Other questions are answered as before and say "Not from a certified metric". <code>governedAsk: off</code> in the metrics YAML turns it off.</li>
+  <li><strong>Business words.</strong> A segment's name or synonym ("big accounts") applies its declared condition, and a dimension's synonym ("territory") is that dimension, also when Ask writes the SQL itself: the statement is checked to keep the condition.</li>
+  <li><strong>Time.</strong> Fiscal years and quarters (including 4-4-5), every period shown even when empty, and balances that take the last value over time.</li>
+  <li><strong>Drill down.</strong> "Break that down" or "drill into East" goes one level down a declared hierarchy.</li>
+  <li><strong>Admin › Metrics.</strong> The catalog shows each metric's steward status (certify, deprecate), and the playground tries a metric with grains, transforms, a chart, its SQL and a curl call.</li>
+ </ul>
+
+<h3 id="semantic-interop">Definitions from your other tools, Teams and cost limits (from 0.10.34)</h3>
+<p>Most estates already define their metrics somewhere: in dbt, in Power BI, in MicroStrategy, in a catalog. From 0.10.34 ThinkingSense reads those definitions instead of asking you to write them again, and keeps one meaning for each name across every tool that asks.</p>
+<ul>
+ <li><strong>Sources of meaning</strong> (Context &rarr; More). Each import is a proposal. New items are proposed as added, an item changed at its source as drift, and an item gone from its source is deprecated, not deleted. Anything that could not be read is listed with the reason.</li>
+ <li><strong>Checked by running.</strong> Every imported metric runs through the gateway before approval, and is compared with the source tool's own answer where it can give one (Power BI <code>executeQueries</code>, Snowflake <code>SEMANTIC_VIEW(...)</code>, a MicroStrategy report). A failed or mismatched check needs a stated reason to approve. The same name defined two ways becomes a conflict for a steward to settle.</li>
+ <li><strong>Readers.</strong> dbt Cloud (a job's latest manifest, on a schedule, including ratio, derived and cumulative metrics); Snowflake semantic views, Cortex Analyst YAML and Horizon tags; Power BI semantic models through the scanner API or TMDL in Git, with common DAX translated to SQL; Alation glossary, stewards and trust flags; MicroStrategy facts, attributes and metrics.</li>
+ <li><strong>Power BI measures that do not translate</strong> can be answered through Power BI itself, with the person's own token so its row-level security applies, and are labelled "computed by Power BI".</li>
+ <li><strong>Microsoft Teams.</strong> Ship &rarr; Teams sets up your Azure Bot and downloads the app package. People are matched to their SCIM-provisioned user by Entra id; answers come back as cards with the chart and SQL, and follow-ups stay in the thread.</li>
+ <li><strong>OneLake and ADLS Gen2.</strong> A <code>onelake</code> data source reads Delta and Iceberg tables directly through DuckDB with an Entra service principal, and joins them with your other sources. The images include the DuckDB extensions it needs, so it works without internet access; elsewhere, set <code>OMNIGATE_DUCKDB_EXTENSIONS_INSTALL=true</code> or install them once.</li>
+ <li><strong>Power BI on the SQL endpoint.</strong> The PostgreSQL wire endpoint answers the catalog queries Power BI's connector (Npgsql) sends, filtered by each person's access. Clients now sign in with SCRAM-SHA-256; <code>OMNIGATE_PGWIRE_PASSWORD_AUTH=password</code> restores cleartext for an old client.</li>
+ <li><strong>Cost limits per group</strong> (Groups &rarr; Cost limits): a Snowflake warehouse, statement timeout, row cap, BigQuery bytes cap and a daily or monthly credit budget. People are warned at 80%; at 100% new questions are refused until the budget resets or an administrator overrides it, while cached and rollup answers still come back.</li>
+ <li><strong>Definitions as code.</strong> Export metrics, terms, policy and workspace instructions as YAML, plan a change on a pull request and apply it through the usual review. A sample Azure DevOps pipeline and the CLI are in <code>docs/guides/semantics-as-code.md</code> in the server repository. Certified metrics can be written back to Power BI and Alation.</li>
+</ul>
+<p>The readers and Teams have been tested against each vendor's documented examples and stand-in services; each has a live check (<code>scripts/*_check/check.py</code>) that runs against a real account when you give it one. New in 0.10.34.</p>
+
+<h3 id="workspace-context">Workspaces: schemas and their own context</h3>
+<p>From 0.10.27 a Workspace is a namespace for the whole semantic layer. In Settings → Groups, a Workspace can name schemas and tables of a data source, as well as whole data sources:</p>
+<pre><code>namespaces:
+  - id: treasury
+    name: Treasury
+    schemas: ["pg.treasury"]
+  - id: bom
+    name: BOM
+    schemas: ["pg.bom"]
+    tables: ["pg.treasury.accounts"]</code></pre>
+<p>A statement that reads a table outside the Workspace is refused, and a table name that two schemas hold must be written with its schema. The model sees only the Workspace's tables. The Default workspace still reads every schema of a source no Workspace names whole. This is enforced by ThinkingSense, not by the database: for strict isolation, give each Workspace its own database role.</p>
+<p>Choose a Workspace in the admin console's top bar, and the Context pages edit its own context: business terms, metrics, table settings, instructions, approved questions, and now its part of the ontology (entity descriptions, terms, relationships), join keys, value labels and data assets. Edits go into the Workspace's draft; publish them on the Versions page, where <em>Export context</em> and <em>Import into draft</em> move a Workspace's whole context as one file. Change sets on the ontology's Changes tab still change the shared ontology, from the Default workspace. In the Ask app, starter questions and suggestions follow the Workspace a person picks, and a question they save goes to that Workspace's draft.</p>
+</div></section>
+
+<section class="rule-top g-sec" id="access"><div class="wrap">
+ <div class="kicker">Access</div>
+ <h2>Control who sees what</h2>
+ <p class="section-sub">Accounts and their grants (see SQL, see source names, upload files) are on <b>Org settings → Users &amp; access</b>,
+  which data each group can query is on <b>Groups</b>, and column tags and the history of the access policy are on <b>Security</b>.
+  The <a href="security.html">Security page</a> describes every control: sign-in, row and column rules, what a model is shown, the
+  database's own rules and the audit log.</p>
+
  <h3 id="security-page">Security: column tags and policy history</h3>
  <p>Settings &rarr; <strong>Security</strong> has two parts. <strong>Column tags</strong> classify columns (<code>pii.email</code>, <code>financial</code>, <code>secret</code>): choose <em>Suggest tags</em> and ThinkingSense proposes tags from column names and sample values; nothing is enforced until you <em>Approve</em> a tag, and you can add one by hand. A policy rule written against a tag (<code>tag: pii</code>) then covers every approved column with that tag, so a newly tagged column is protected without editing the policy. <strong>Policy history</strong> lists every version of the access policy with its author and reviewer; <em>Review</em> shows what a change alters and whether the tests kept in the policy file pass, and <em>Approve</em>, <em>Reject</em> and <em>Roll back to this</em> do what they say. With <code>OMNIGATE_POLICY_REVIEW=required</code> a second administrator must approve a change. The same page opens with <strong>What is actually on</strong>: each control as On, Partly or Off with how to turn it on, and for every data source its classification, whether the database receives the end user, and what a model may be sent. An installation is not shown as production ready while a critical control is missing. The <a href="security.html">Security page</a> describes every control and setting.</p>
 
- <h3>The Ask app</h3>
- <p>Business users ask in plain English and watch each step: sources used, checks run, how sure the answer is. Answers cite the tables and documents they came from, and users only see what their group and attributes allow: a column they may not read is left out, and a masked one shows as <code>***</code>, a partial value or a band such as $90,000 instead of the exact number.</p>
- <figure class="g-fig"><img src="img/ask-login.jpg" alt="Ask sign-in page with a single sign-on button"><figcaption>/login — the same provider button for business users.</figcaption></figure>
- <figure class="g-fig"><img src="img/ask-app.jpg" alt="Ask workspace after signing in"><figcaption>The Ask workspace. Quick answer for a direct query; Deep analysis for a planned, multi-step investigation.</figcaption></figure>
+<h3 id="read-only-tokens">Read-only API tokens for add-ons (from 0.10.36)</h3>
+ <p><code>POST /api/query</code> runs SQL for scripts and add-ons. With an admin token it can also change data. Give anything that only reads a <code>sql_reader</code> token instead: <code>OMNIGATE_AUTH_API_TOKENS="&lt;admin-token&gt;:admin,&lt;reader-token&gt;:sql_reader"</code>.</p>
+ <ul>
+  <li><strong>What it can do.</strong> Call <code>/api/query</code>, and nothing else: every other admin route answers 403. Every statement it sends runs with the same read-only checks as Ask, so an <code>UPDATE</code> or <code>DELETE</code> is refused with SQLSTATE <code>42501</code> and never reaches the database.</li>
+  <li><strong>For one call.</strong> An administrator can add <code>"readOnly": true</code> to the request body to get the same protection.</li>
+  <li><strong>Audit.</strong> When an administrator's <code>/api/query</code> statement can change data, the audit log records it as <code>ADMIN_SQL_WRITE</code>, with who ran it and the outcome.</li>
+  <li><strong>Cloud stacks.</strong> The charts make a <code>sql_reader</code> token from your admin token (or use <code>omnigate.sqlReaderApiToken</code>) and give it to the ABBA and payment workflow pods, which no longer get the admin token.</li>
+ </ul>
+ <p>Keep connecting each data source with a <code>SELECT</code>-only database account: the database's own permissions are the one control nothing can talk its way past.</p>
+
+<h3 id="agent-mcp">Securing /mcp/agent</h3>
+<p>When admin sign-in is on and no end-user identity provider is configured, <code>/mcp/agent</code> requires a configured API token (<code>Authorization: Bearer ...</code>) or a console session. Set <code>OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true</code> to restore anonymous access, or <code>OMNIGATE_AGENT_MCP_ENABLED=false</code> to switch the endpoint off. Changed in 0.10.5.</p>
 </div></section>
+
+<section class="rule-top g-sec" id="quality"><div class="wrap">
+ <div class="kicker">Quality</div>
+ <h2>Check answer quality</h2>
+ <p class="section-sub">Find answers people said were wrong on <b>Monitor → Review queue</b>, fix them on <b>Develop → Improvements</b>
+  (accept the suggested fix and add a test), and check that answers are still right after a change on <b>Develop → Tests</b>.
+  <b>Develop → Playground</b> shows what a particular person would get. Edits go to a draft and reach business users when you
+  publish them from the version bar. The sections below explain the parts underneath.</p>
+
+ <h3 id="quality-loop">Answer quality loop</h3>
+ <p>Every question the gateway knows about, grouped by where it stands: asked, flagged by a thumbs-down, under review, approved and trusted, or monitored for drift. It is computed live; approvals still happen on the Question Bank and Insights pages.</p>
+ <figure class="g-fig"><img src="img/admin-quality-loop.jpg" alt="Answer quality loop board with columns Asked, Flagged, Under review, Fixed and trusted"><figcaption>Answer Quality → Quality loop.</figcaption></figure>
+
+<h3 id="models-router">Models and the semantic router</h3>
+ <p>Each question is classified Fast, Agentic or Predictive, and low-confidence SQL escalates to a stronger tier. Escalation thresholds apply immediately; model paths and ports apply on restart. A calibration suite (YAML, against your own backends) checks each tier.</p>
+ <figure class="g-fig"><img src="img/admin-models.jpg" alt="LLM settings page with the semantic router card"><figcaption>Settings → Models.</figcaption></figure>
+
+<h3 id="sql-validation">Generated SQL is checked before it runs</h3>
+<p>Before a generated query runs, the engine that will run it checks it: a single-source query is prepared by its own database, and a cross-source query is validated by the federation planner. A rejected query is repaired using facts from the schema: which table actually has a missing column, similar names, and the columns of the tables it uses. Deterministic fixes come first (a column on the wrong table is moved and the join added), then the model, with the last of <code>OMNIGATE_NL2SQL_REPAIR_ATTEMPTS</code> (default 2) going to the cloud model when one is configured behind a local one. Nothing is refused at this step. The trace shows the repaired SQL and a "SQL validation" check. <code>OMNIGATE_NL2SQL_VALIDATE_GATE=false</code> turns it off. Changed in 0.10.25.</p>
+
+<h3 id="local-model-ask">Ask on a local model (from 0.10.30)</h3>
+<p>With a small local model answering (<code>OMNIGATE_LLM_MODE</code> local only or local first), Ask does more of the work itself:</p>
+<ul>
+ <li><strong>Questions in stages.</strong> For shares of a total, counts per number of items (including zero), tied winners, averages per group, annual amounts over a span of years and amounts net of repeated adjustments, the model supplies the parts (the candidate rows, the measure, the population) and Ask assembles the SQL. Other questions are answered as before.</li>
+ <li><strong>A question before a guess.</strong> If a question leaves out a value ("the month I have in mind") or offers alternative definitions without choosing ("measured in visits or units", "credited either to the branch that lent it or the one it came back to"), Ask asks one short question, in the user's own words, before any SQL runs. Choices between values ("depot 1 or 2", "January or February") are filters and are not asked about. The reply continues the original question, keeping its columns, filters, ties and order. <code>OMNIGATE_ASK_CLARIFY=false</code> turns clarifying questions off.</li>
+ <li><strong>An optional reviewer.</strong> <code>OMNIGATE_NL2SQL_LOCAL_REVIEW_PORT</code> names a second local model server on the same machine, for example a 14B model, that reviews the small model's draft and may correct it or ask for a missing detail. <code>OMNIGATE_NL2SQL_LOCAL_REVIEW_VERSION</code> labels its answers in the audit trail.</li>
+ <li><strong>Ties.</strong> "Including ties", "ties included" and "include every tie" all return every tied winner, and a winners question shows only the fields it asked for.</li>
+</ul>
+<p>With DuckDB as the engine, a question over many tables from several sources now runs as one statement in DuckDB instead of being split into per-source steps first. A cross-source ranking over a computed total (<code>RANK() OVER (ORDER BY total DESC)</code>) now ranks by the total; in 0.10.29 it could rank every row first. Changed in 0.10.30.</p>
+</div></section>
+
+<section class="rule-top g-sec" id="agents"><div class="wrap">
+ <div class="kicker">Agents</div>
+ <h2>Agents and risk workflows</h2>
+ <p class="section-sub">Agents that wake on business events, and the Code risk and Vendor risk workflows that analysts use in the Ask app.</p>
+
+ <h3 id="abba-agents">ABBA agents: setting them up</h3>
+<p>From 0.10.26, agents wake on business events, read your systems as their owner, and notify people or propose actions that a person approves. How they work is on the <a href="agents.html#abba">agents page</a>. To set them up:</p>
+<ol>
+ <li><strong>Grant it.</strong> In Settings → Users &amp; access, tick <em>may create agents</em> for each person who should have agents, and change their agent limit if 5 is not right. Nobody has the grant until you give it.</li>
+ <li><strong>Connect the sources the agents will read.</strong> On Ship › Agents, connect your company's Slack app (the page shows the request URL, <code>https://&lt;host&gt;/agents/slack/events</code>, and the bot events and scopes to set) and add business mailboxes (IMAP). A mailbox is added with the name of the person who agreed that agents may read it, and the page records your confirmation. Secrets are kept only when settings are encrypted at rest (<code>OMNIGATE_CONFIG_ENCRYPTION_KEY</code>) or as <code>vault://</code> references, and are never shown back. Webhooks from SaaS tools go to <code>https://&lt;host&gt;/agents/webhook</code>.</li>
+ <li><strong>Set the limits.</strong> On the same page, set the ceiling for each kind of action, the approval rules, and the write targets an agent may propose writes to. In this release every write-back is a dry run.</li>
+ <li><strong>Let people make agents.</strong> In the Ask app, the Agents page drafts an agent from a description. It runs in shadow first, and its owner makes it live. Proposals wait in the Ask app's inbox; each case shows the timeline of what the agents found and did.</li>
+</ol>
+<p>The pause switch on Ship › Agents stops every agent at once, on every replica, and <code>OMNIGATE_AGENTS=off</code> switches the feature off. Event payloads and finished runs' text are kept for <code>OMNIGATE_AGENTS_RETENTION_DAYS</code> (default 30), with secrets and personal data redacted. The free edition holds one agent per installation running on its own, plus swarms (from 0.10.28), all in shadow only.</p>
+<h4 id="abba-swarms">Swarms (from 0.10.27)</h4>
+<p>On the Agents page, a person groups their agents into a swarm and gives each a role; Ship › Agents lets an administrator make a swarm of several people's agents. A template (IT risk, cash risk, supply chain) makes four draft agents and their swarm in one step and lists what is left to give them: a trigger, a write target or destination. Each swarm's limits (hand-offs per run and per case, a cooldown, runs and tokens per day) and today's use are on its panel, and pausing it stops its hand-offs and the runs they started.</p>
+<h4 id="abba-controls">Rules checks, auditors and the scorecard (from 0.10.28)</h4>
+<ul>
+ <li><strong>A rules check.</strong> On Ship › Agents, register your rules service: an https URL on the allowed-hosts list, the kinds of action it judges, optionally the swarms, a timeout and a bearer token (kept, never shown again). It receives each proposal with its case and what the agents read, in the <code>thinkingsense.rules-check.v1</code> format, and answers <code>pass</code> or <code>block</code> with reasons, a rating and, if it wants more, a number of approvals. It is asked when the proposal is made, after an edit and at the last approval; a block is final, and a service that cannot be reached blocks.</li>
+ <li><strong>Auditors.</strong> In Settings → Users &amp; access, tick <em>Audit agents (read only)</em>. An auditor reads every case and downloads its decision record signed; the public key is at <code>/app/agents/audit/key</code>. The record is signed with an installation key kept in the config store, or with the key in <code>OMNIGATE_EXPORT_SIGNING_KEY_FILE</code>, which anyone who must not be able to sign should not be able to read.</li>
+ <li><strong>The scorecard and tests.</strong> On an agent's page, review its runs (right, right but changed, should not have acted, missed something); approval decisions count too. Keep a run as a test to replay it, in shadow with nothing sent; tests also run with the answer tests on the Tests page and its schedule.</li>
+ <li><strong>Cost and limits.</strong> The Agents page shows runs, tokens and cost by agent and swarm, in dollars where <code>OMNIGATE_LLM_PRICING</code> prices the model. Owners are told at 80% and 100% of a daily budget. An agent whose last <code>OMNIGATE_AGENT_BREAKER_RUNS</code> runs (default 5) all failed, or were all stopped by policy, is paused and its owner told. <code>OMNIGATE_AGENT_LEASE_SECONDS</code> (250 to 600, default 300) sets how soon another replica takes over a crashed replica's events.</li>
+</ul>
+<h4 id="agent-models">Which model runs an agent (from 0.10.33)</h4>
+<p>An agent's turns need replies held to a JSON schema. These connections give them:</p>
+<ul>
+ <li><strong>A local model</strong> through llama.cpp, vLLM or another OpenAI-compatible server on your own machines (the schema becomes a grammar or guided decoding).</li>
+ <li><strong>Anthropic's API</strong> (<code>OMNIGATE_LLM_API_KEY</code> with <code>OMNIGATE_LLM_MODE=cloud-first</code>, or <code>local-first</code> with escalation). The schema is sent as a structured output. The default model is <code>claude-opus-5-5</code>; set <code>OMNIGATE_LLM_MODEL</code> to choose another, for example <code>claude-sonnet-5-5</code> to halve the cost. A model name the API does not know fails with a message naming it.</li>
+ <li><strong>An OpenAI-compatible hosted endpoint.</strong> A reply wrapped in a code fence or a sentence is still read, and a reply that cannot be read is quoted on the failed run.</li>
+</ul>
+<p>From 0.10.32, a run whose model fails can be handed once to a stronger one (<a href="#code-risk-agents">hand-over</a>).</p>
+
+<h3 id="code-risk">Code risk: from published vulnerabilities to approved changes (from 0.10.31)</h3>
+<p><strong>Code risk</strong> in the Ask sidebar is for IT risk analysts, code owners and second-line risk. It lists the published vulnerabilities that affect the software you run and how your code uses each affected package. It then plans the week's changes into each team's change windows and takes each change through a build check and approvals into the decision record.</p>
+<ul>
+ <li><strong>Who sees it.</strong> It uses the grants on <em>Users &amp; access</em> and adds none. <em>Audit agents</em> reads it. <em>Create agents</em> also adds software and raises changes. <em>Approve workflows</em> also approves changes and accepts risk. Without one of the three, there is no menu item and the API is refused.</li>
+ <li><strong>What you run.</strong> Software can come from Git repositories on any host (GitHub, GitLab, Bitbucket, Azure DevOps, self-hosted), server folders, CycloneDX or SPDX SBOMs, a CMDB table, access and API logs (server headers and outside traffic), and documents such as Confluence pages. Versions found in documents count only once a person confirms them.</li>
+ <li><strong>Private repositories.</strong> An administrator gives the server a read-only token for each host, or for each organisation on a host: from 0.10.35 on the admin console (Ship &rarr; Code risk, Git sign-ins), or in <code>OMNIGATE_CODERISK_GIT_CREDENTIALS</code> (or <code>..._FILE</code>), for example <code>github.com/acme-bank=TOKEN</code>. The form shows which hosts the server can sign in to, never the tokens. An address with a token typed into it is refused. Use https addresses: ssh is not supported yet.</li>
+ <li><strong>Where the facts come from.</strong> OSV, NVD, CISA's known-exploited list and FIRST EPSS. Whether a version is affected is decided by comparing version ranges, never by a model. Nothing is called until software has been added. <code>OMNIGATE_NVD_API_KEY</code> speeds up the first check.</li>
+ <li><strong>Fewer, ranked changes.</strong> Each package version gets one change, however many advisories it fixes. An exploited vulnerability that your code uses in tier-1 software is an emergency and skips the change windows. A team whose recent changes failed gets one slot fewer per window. Everything deferred says why.</li>
+ <li><strong>Approvals.</strong> The person who raises a change cannot approve it. Tier-1 software and emergencies need a code owner and second-line risk. An approval is bound to the exact change. The pull request and the ServiceNow change request are drafted in full but not sent. Build checks run only commands an administrator lists in <code>OMNIGATE_CODERISK_BUILD_COMMANDS</code>.</li>
+ <li><strong>Agents.</strong> <code>check_exposure</code> and <code>suggest_code_change</code> act as the agent's owner, and the <code>code-risk</code> team template reads security news, checks exposure and drafts the change for a person to send.</li>
+</ul>
+<p>The full guide is <code>docs/CODE_RISK_GUIDE.md</code> in the server repository. Not yet built: code fixes written by a model, sending the pull request and ticket, and Gradle, Go, Cargo and NuGet manifests (upload an SBOM for these meanwhile). New in 0.10.31.</p>
+<h4 id="code-risk-start">Start here: an administrator sets it up, analysts ask (from 0.10.35)</h4>
+<p>Step by step with screenshots: <a href="code-risk.html">Code risk: start here</a>, or the <a href="code-risk-demo.html">click-through demo</a>.</p>
+<p>Two people are enough to use all of it: an analyst and an approver. One analyst alone can see the threats, ask about them, make agents and raise changes; a second person is needed only to approve a change, because nobody approves a change they raised.</p>
+<ul>
+ <li><strong>Administrator: Ship &rarr; Code risk on the admin console.</strong> Add the repositories you run (https addresses, or a GitHub organisation for all its public ones), a read-only token for each private Git host or organisation (kept encrypted or as a vault reference, used at once, never shown again), and a role for each person: analyst, approver, or auditor. The administrator never approves a change.</li>
+ <li><strong>Analyst: ask in Ask.</strong> "Are we exposed to CVE-2021-44228?", "what should we patch this week?", "which repositories does code risk watch?", "which code risk changes are waiting for approval?" The answer comes from Code risk's own facts, with no model, and opens the Code risk page in one click.</li>
+ <li><strong>Analyst: make the agent.</strong> One click on the Code risk page makes a vulnerability watch agent that wakes when new threats appear, checks them and drafts the fixes. It starts in shadow.</li>
+ <li><strong>Approvals.</strong> Each change lists who can approve it, and says when nobody can yet.</li>
+</ul>
+<h4 id="code-risk-agents">An agent that runs Code risk on its own (from 0.10.32)</h4>
+<p>An agent can keep the repositories you depend on under watch, wake when a new threat lands in them, and draft the fix, with no person starting it. A drafted change still waits for a person to send it for approval.</p>
+<ul>
+ <li><strong><code>watch_repositories</code>.</strong> Makes Code risk watch https repositories, or every public repository of a GitHub user or organisation (at most 20, no forks or archived ones). Repositories already watched are scanned again. It needs an owner with <em>Create agents</em> or <em>Approve workflows</em>.</li>
+ <li><strong>When Code risk finds new threats.</strong> A new trigger: each scan or advisory check that finds new threats wakes listening agents once per piece of software, with the threats as facts and no advisory text. Choose the least severity to wake for, exploited only, or software named. An exploited threat always wakes the agent.</li>
+ <li><strong>Hand-over to a stronger model.</strong> When a run's model gives unusable replies, gets nowhere, finishes without support or does not answer, the run is handed once to a stronger model, such as a 14B beside a 4B on the same machine (<code>OMNIGATE_AGENT_ESCALATION_PORT</code> or <code>_ENDPOINT</code>). The activity names both models and why.</li>
+ <li><strong>Run now.</strong> An agent's owner can run it at once from its page.</li>
+</ul>
+<p>Section 6 of <code>docs/CODE_RISK_GUIDE.md</code> has a worked example. New in 0.10.32.</p>
+
+<h3 id="vendor-risk">Vendor risk: vendors, their evidence and what is still open (from 0.10.45)</h3>
+<p>Vendor risk gives a third-party risk team one place for the companies they rely on. It reads what vendors send, what your own data says about them, and which of your services depend on them. <a href="vendor-risk.html">Start here</a> has the setup and screenshots.</p>
+<ul>
+ <li><strong>Admin console, Ship &rarr; Vendor risk.</strong> Holds:
+  <ul>
+   <li>a checklist and status;</li>
+   <li>people&rsquo;s roles: analyst, approver, auditor;</li>
+   <li>API keys for a security ratings service, kept encrypted and never shown;</li>
+   <li>the rules: concentration thresholds, review interval per tier, link lifetime;</li>
+   <li>questionnaire templates, such as a licensed SIG;</li>
+   <li>the vendor lists read from data;</li>
+   <li>running the daily check.</li>
+  </ul></li>
+ <li><strong>Ask app, Vendor risk.</strong> Has tabs for the Overview (findings by severity, vendors by risk band, the score trend, what waits on you), Vendors, each vendor&rsquo;s page, Findings, Remediation, Questionnaires and Suppliers.</li>
+ <li><strong>Evidence.</strong> SOC 2 reports are read by rules for the opinion, period, exceptions, your own controls and carved-out suppliers. A model may add only what it quotes word for word.</li>
+ <li><strong>Questionnaires and remediation.</strong> Vendors answer through a link with no account. Waivers are decided by a second person and reopen on their end date.</li>
+ <li><strong>Agents.</strong> The read-only <code>check_vendor</code> tool answers &ldquo;which of our vendors and services depend on this supplier?&rdquo;.</li>
+</ul>
+<p>The full guide is <code>docs/VENDOR_RISK_GUIDE.md</code>. New in 0.10.45.</p>
+</div></section>
+
+<section class="rule-top g-sec" id="operate"><div class="wrap">
+ <div class="kicker">Operations</div>
+ <h2>Deployment operations</h2>
+ <p class="section-sub">The <b>Infrastructure</b> page is the first stop when something is slow or down. For the rest:</p>
+ <ul class="ops-links">
+  <li><a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md">Upgrading guide</a>: moving a running deployment to a new version, and what to watch while it happens.</li>
+  <li><a href="https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md">Backup and restore</a>: what to keep, and how to bring it back.</li>
+  <li>Each cloud guide's last sections cover checking on a stack, upgrading it and taking it down: <a href="deploy-aws.html#examine">AWS</a>, <a href="deploy-azure.html#manage">Azure</a>, <a href="deploy-gcp.html#manage">Google Cloud</a>, <a href="deploy-oci.html#manage">Oracle Cloud</a>.</li>
+  <li><a href="releases.html">Release notes</a>: what changed in each version.</li>
+ </ul>
+ <p class="section-sub">The sections below cover the deployment's health page and how questions that join several sources use memory and disk.</p>
+
+ <h3 id="infrastructure">Infrastructure: is this deployment healthy?</h3>
+ <p><strong>Operations → Infrastructure</strong> (app v0.10.10 and later) answers one question on one page: is this deployment healthy, and if not, why? It refreshes every five seconds, is read-only and is for admins only. At the top, a status line reads <em>Healthy</em>, <em>Needs attention</em> or <em>Problem</em> and lists the reasons in plain words, for example &ldquo;1 of 2 replicas have joined the cluster&rdquo;, &ldquo;Pod omnigate-1 is not ready: ErrImagePull (image tag v9.9.9)&rdquo;, &ldquo;AI model: key rejected (HTTP 401)&rdquo;, a licence in its grace period, a certificate close to expiry or a data source that does not answer.</p>
+ <figure class="g-fig"><img src="img/admin-infrastructure.jpg" alt="Infrastructure page showing a healthy status, the deployment's version, licence and certificate, and the replica"><figcaption>Operations → Infrastructure on a healthy deployment: status, version and uptime, licence, certificate, the replica with its last five minutes.</figcaption></figure>
+ <table class="g-table"><thead><tr><th>Section</th><th>What it shows</th></tr></thead><tbody>
+  <tr><td>Deployment</td><td>App version and uptime, edition and licence (with days left), the HTTPS certificate (self-signed or your own, and when it expires), where settings are stored, and replicas joined out of replicas expected.</td></tr>
+  <tr><td>Replicas</td><td>One row per replica: version, uptime, memory, CPU, questions in flight, statements per second, free space on its data volume and the last five minutes as a small line. A replica that has joined the cluster but cannot answer is listed with the reason.</td></tr>
+  <tr><td>Data sources</td><td>Whether each source is reachable, how fast it answers and how full its connection pool is, from every replica.</td></tr>
+  <tr><td>Query engine</td><td>Statements and errors per second, average latency and requests turned away for capacity.</td></tr>
+  <tr><td>AI model</td><td>When the model last answered and when and why it last failed, so a rejected API key shows up as exactly that instead of an Ask app that just fails.</td></tr>
+  <tr><td>Recent events</td><td>What changed, newest first and merged across replicas: a replica started, joined or left; the licence changed state; the AI model's key was rejected or recovered; the certificate is close to expiry; a data source became unreachable or came back.</td></tr>
+  <tr><td>Kubernetes</td><td>What the cluster says about this deployment's own pods: the rollout, each pod with the cluster's own reason when it is not running (an image that cannot be pulled and the tag it tried, an init step, no node with room, a memory kill), which nodes and zones the replicas run on, what a node drain may do (the disruption budget), the data volume, the load balancer address and the warnings of the last hour.</td></tr>
+ </tbody></table>
+ <figure class="g-fig"><img src="img/admin-infrastructure-attention.jpg" alt="Infrastructure page with a Needs attention status listing two warnings"><figcaption>The same page when something is off: the status turns to <em>Needs attention</em> and lists each reason in plain words (here a pod that restarted and two replicas on one node).</figcaption></figure>
+ <figure class="g-fig"><img src="img/admin-infrastructure-kubernetes.jpg" alt="Kubernetes section with the workload, load balancer, volume and a table of pods"><figcaption>The Kubernetes section: the workload and its rollout, the load balancer address, the data volume, and each pod with its node, zone, image tag and restarts.</figcaption></figure>
+ <ul>
+  <li><strong>During an upgrade.</strong> It is served by a replica that is up, so it can say what is wrong with the others: the second replica starting, a bad image tag on one replica while the other keeps serving, a node being drained. The measured walk-through is in the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md#watching-it-happen-the-infrastructure-page-app-v01010-and-later" target="_blank" rel="noopener">upgrading guide</a>. If every replica is down there is no page to open: use your cloud console or <code>kubectl get pods</code>.</li>
+  <li><strong>Kubernetes access.</strong> The cloud stacks give the app a read-only role for its own namespace (pods, events, volume claims, services, workloads and disruption budgets) and a read of node state. No secrets, logs, exec or write access of any kind. Turn the whole view off with <code>observability.kubernetes.enabled=false</code>, or only the node read with <code>observability.kubernetes.nodes=false</code>, in the Helm values. Stack releases before <code>oke-stack-v1.1.16</code>, <code>eks-stack-v1.0.19</code>, <code>aks-stack-v1.0.14</code> and <code>gke-stack-v1.0.2</code> do not set this up; the page then works without the Kubernetes section.</li>
+  <li><strong>What it is not.</strong> It shows the current state and the last few minutes, kept in memory; they start again when a replica restarts. It is not saved history, an alerting system or a replacement for your cloud's own monitoring. Prometheus metrics at <code>/metrics</code> remain the way to feed those.</li>
+ </ul>
+
+<h3 id="cross-source">Joins across sources</h3>
+<p>The planner sizes joins from stored statistics, which are now collected by default: every 6 hours it reads each source's own catalog counts, without scanning tables (<code>OMNIGATE_STATS_REFRESH_INTERVAL_MINUTES</code> changes the interval). Filters and column lists reach S3, REST and Iceberg tables. Tables of one source that join each other are joined inside that source when one join column is known to be unique (from 0.10.29; before, a join on a shared non-unique column such as a nation key could send tens of millions of rows). The first time a query needs it, the planner measures each source's link, reading up to 200,000 rows of two columns. It then groups a side of a cross-source aggregate inside its source only when sending the rows would be slower. Signed-in users get the parallel engines with their database session policy applied, so each of their reads opens a fresh database session: plan connection limits for that. Changed in 0.10.24.</p>
+
+<h3 id="duckdb-engine">The DuckDB engine (from 0.10.29)</h3>
+<p>A question that joins tables from two or more sources has its join and aggregate step run in an embedded DuckDB, after each source returns only the rows that can join. This covers REST, S3/Parquet and MCP-artifact tables as well as databases, and clusters as well as single servers: each statement runs on the replica that received it. Anything DuckDB does not take (a sub-query, integer division, a failure) runs on the previous engines, so a question that worked keeps working. Set <code>OMNIGATE_FEDERATION_ENGINE=standard</code> on every replica to use the previous engines only.</p>
+<ul>
+ <li><strong>Memory.</strong> DuckDB's memory is outside the Java heap. Each statement gets half of the memory the heap leaves free, divided by <code>OMNIGATE_MAX_CONCURRENT_HEAVY_QUERIES</code> (default 10), between 256MB and 4GB; <code>OMNIGATE_DUCKDB_MEMORY_LIMIT</code> sets it.</li>
+ <li><strong>Spill.</strong> Past that limit DuckDB writes to <code>OMNIGATE_DUCKDB_TEMP_DIRECTORY</code> (<code>/tmp/omnigate-duckdb</code> in the images), up to <code>OMNIGATE_DUCKDB_MAX_TEMP_SIZE</code> per statement (default: half of that disk's free space, divided by the heavy-query slots, at least 1GB). A statement that needs more runs on the previous engines. On Kubernetes, mount an <code>emptyDir</code> with a <code>sizeLimit</code> at the spill directory and set the pod's <code>ephemeral-storage</code> limit.</li>
+ <li><strong>Split reads.</strong> <code>OMNIGATE_DUCKDB_SCAN_SPLITS</code> reads each large database table in that many slices. It is off by default because on one machine it was slower; measure it where each connection to a remote source is the limit. Slices of PostgreSQL and Oracle tables share one point in time (Oracle needs <code>GRANT EXECUTE ON DBMS_FLASHBACK</code>); MySQL and MariaDB split only with <code>OMNIGATE_DISTRIBUTED_SCAN_MYSQL_SPLITS=true</code>.</li>
+</ul>
+<p>The server log says which engine ran each statement ("executed via the DuckDB engine", or the previous engine's name). Averages of decimal columns now keep at least six decimals on every path. Changed in 0.10.29.</p>
+
+<h3 id="large-joins">Large joins and memory</h3>
+<p>Aggregates over a join are folded in as rows stream past, in memory and in disk-spill mode, so a join of millions of rows no longer holds the joined rows. A plain join stops reading once it has the rows that can be returned. The disk-spill threshold scales with the heap, and the heap guard now also stops a runaway <code>/api/query</code> statement. Set <code>OMNIGATE_PARALLEL_JOIN_STREAM_AGGREGATE=false</code> to restore the previous behaviour. Changed in 0.10.5.</p>
+
+<h3 id="resume">Resuming a federated question</h3>
+<p>A question that joins MCP tools and databases can pick up after a source fails. Set <code>OMNIGATE_FEDERATION_CHECKPOINT_DIR</code> to a private, persistent directory and <code>OMNIGATE_FEDERATION_CHECKPOINT_POLICY_VERSION</code> to your current permissions revision (change it whenever upstream permissions change). Sending the <code>federationRunId</code> from the trace with the same question reuses the inputs that completed. A run that has expired (after one hour by default), belongs to someone else or chose different sources starts afresh. Ask says which input was incomplete rather than answering from part of the data. Changed in 0.10.24.</p>
+
+<h3 id="timestamps">Timestamps in results</h3>
+<p>In the JSON of <code>/api/query</code>, Ask answers, conversations and embeds, a time-zone-aware value (PostgreSQL <code>timestamptz</code>) read from a single source is written in UTC with its offset, for example <code>2026-11-20T08:15:00Z</code>. A zone-less <code>timestamp</code> is written as stored, so read it in the zone the data was recorded in. Results across several sources do not carry the offset yet, and the PostgreSQL, MySQL and JDBC wire protocols are unchanged. Changed in 0.10.25.</p>
+</div></section>
+
+<section class="rule-top g-sec" id="troubleshooting"><div class="wrap">
+ <div class="kicker">Troubleshooting</div>
+ <h2>Common problems, and what to do</h2>
+ <div class="table-scroll"><table class="g-table ts">
+  <thead><tr><th>What you see</th><th>Why, and what to do</th></tr></thead>
+  <tbody>
+   <tr><td>No password for <code>/admin</code> on a new install</td><td>With no sign-in configured, the first start creates an <code>admin</code> account and prints its random password once in the log (<code>docker logs</code> or <code>kubectl logs</code>). Only a hash is kept, so it is not shown again. <a href="#first-signin">Signing in for the first time</a>.</td></tr>
+   <tr><td>Single sign-on returns to the login page with an error</td><td>Check that the issuer matches the provider's <code>issuer</code> value exactly, that both redirect URIs are registered and that the client secret is current. <a href="#sso-providers">Provider recipes</a>.</td></tr>
+   <tr><td>Single sign-on works on one replica but fails on a cluster</td><td>Set the same <code>OMNIGATE_OIDC_STATE_SECRET</code> on every replica. <a href="#sso-replicas">Running several replicas</a>.</td></tr>
+   <tr><td>A business user signs in through single sign-on and is turned away</td><td>Add them on Users &amp; access as a <em>Single sign-on</em> user whose username is the email the provider sends. <a href="#sso">Sign in with your identity provider</a>.</td></tr>
+   <tr><td>Ask or the Tests page says the model could not be reached</td><td>The model server is down, or its key was rejected. The Infrastructure page's AI model row shows when it last answered, and when and why it last failed. <a href="#infrastructure">Infrastructure</a>.</td></tr>
+   <tr><td>The Infrastructure page says <em>Needs attention</em> or <em>Problem</em></td><td>It lists each reason in plain words, such as a replica that has not joined, an image tag that cannot be pulled or a data source that does not answer. <a href="#infrastructure">Infrastructure</a>.</td></tr>
+   <tr><td><b>Test connection</b> fails on a database source that is already saved</td><td>A known limit in 0.10.55: the page has no saved password to send. Saving and querying the source work. To test it, type the credentials again first.</td></tr>
+   <tr><td>A question that joins sources is slow or runs short of memory</td><td>The server log says which engine ran each statement. Memory and spill limits for the DuckDB engine are set per statement. <a href="#duckdb-engine">The DuckDB engine</a> and <a href="#large-joins">Large joins and memory</a>.</td></tr>
+   <tr><td>A question over MCP tools stops partway</td><td>Ask names the input that was incomplete. With a checkpoint directory set, the same question can resume from the inputs that completed. <a href="#resume">Resuming a federated question</a>.</td></tr>
+   <tr><td>Power BI or an older client cannot sign in to the PostgreSQL endpoint</td><td>Clients sign in with SCRAM-SHA-256. <code>OMNIGATE_PGWIRE_PASSWORD_AUTH=password</code> restores cleartext for an old client. <a href="#semantic-interop">Definitions from your other tools</a>.</td></tr>
+   <tr><td>A scanned PDF or an image is not read</td><td>Scans and images are read by OCR only when <code>OMNIGATE_OCR_TESSERACT_PATH</code> points at <code>tesseract</code>.</td></tr>
+   <tr><td>A person does not see Code risk or Vendor risk in Ask</td><td>They have no role yet. Give them one on <b>Ship → More → Code risk</b> or <b>Vendor risk</b>, under People. <a href="code-risk.html">Code risk</a> · <a href="vendor-risk.html">Vendor risk</a>.</td></tr>
+   <tr><td>Code risk: a private repository fails with "could not sign in"</td><td>Add a Git sign-in for its host or organisation on <b>Ship → More → Code risk</b>. <a href="#code-risk">Code risk</a>.</td></tr>
+   <tr><td>Code risk: "Nobody can approve this change yet"</td><td>Only the person who raised it holds the approver role. Make someone else an approver.</td></tr>
+   <tr><td>Local Docker: a port is already in use</td><td>Stop what is using it, or change the left-hand number of that port in <code>docker-compose.yml</code>. <a href="deploy-docker.html#prereqs">What you need</a>.</td></tr>
+  </tbody>
+ </table></div>
+ <p class="section-sub" style="margin:22px 0 0">Still stuck? Write to <a href="mailto:info@thinkingsense.ai">info@thinkingsense.ai</a>. To report a security problem, see <a href="security.html#report">Security</a>.</p>
+</div></section>
+
+<section class="rule-top g-sec" id="ask-app"><div class="wrap">
+ <div class="kicker">For business users</div>
+ <h2>The Ask app</h2>
+ <p class="section-sub">How business users ask, check an answer, save it and attach files has its own guide: <a href="ask-guide.html">Use the Ask app</a>.</p>
+</div></section>
+</main>
 
 <footer>
   <div class="wrap">
-    <div class="footer-grid">
+    <div class="footer-grid site-footer">
       <div>
         <div class="brand" style="margin-bottom:12px">
           <svg class="logo" viewBox="150 124 724 740" aria-hidden="true" focusable="false"><polygon class="lg-hex" points="512,190 805,350 805,672 512,830 218,672 218,350" fill="none" stroke-width="36" stroke-linejoin="round"/><g class="lg-spoke" stroke-width="34"><line x1="512" y1="190" x2="512" y2="512"/><line x1="218" y1="672" x2="512" y2="512"/><line x1="805" y1="672" x2="512" y2="512"/></g><circle class="lg-node" cx="512" cy="192" r="53"/><circle class="lg-node" cx="218" cy="672" r="53"/><circle class="lg-node" cx="805" cy="672" r="53"/><circle class="lg-hub" cx="512" cy="512" r="93"/></svg><span>thinking sense</span>
         </div>
-        <p style="font-size:13.5px; color:var(--ink-dim); max-width:320px;">The technical guide, one level below <a href="https://thinkingsense.ai">thinkingsense.ai</a>. How each part works, what you configure, and how to run it.</p>
+        <p class="footer-blurb">Technical documentation for ThinkingSense: architecture, APIs, configuration, deployment and operations. Product information is on <a href="https://www.thinkingsense.ai/">thinkingsense.ai</a>.</p>
       </div>
       <div>
-        <h4>The three parts</h4>
+        <h4>Get started</h4>
         <ul>
-          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
-          <li><a href="agents.html">Governed agents</a></li>
-          <li><a href="models.html">Small-model tuning</a></li>
-          <li><a href="solutions.html">Solutions</a></li>
+          <li><a href="deploy-docker.html">Quick start with Docker</a></li>
+          <li><a href="deploy.html">Choose a deployment</a></li>
+          <li><a href="demo-data.html">Sample data</a></li>
+          <li><a href="demo.html">Product tour</a></li>
         </ul>
       </div>
       <div>
-        <h4>Trust</h4>
+        <h4>Architecture</h4>
+        <ul>
+          <li><a href="platform.html">Architecture overview</a></li>
+          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
+          <li><a href="agents.html">Governed agents</a></li>
+          <li><a href="models.html">Model tuning</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="api.html">APIs and protocols</a></li>
+          <li><a href="configuration.html">Configuration</a></li>
+          <li><a href="connectors.html">Connectors</a></li>
+          <li><a href="releases.html">Release notes</a></li>
+          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
+          <li><a href="llms.txt">llms.txt for AI tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="guide.html" aria-current="page">Administer ThinkingSense</a></li>
+          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
+          <li><a href="ask-guide.html">Use the Ask app</a></li>
+          <li><a href="guide.html#operate">Deployment operations</a></li>
+          <li><a href="guide.html#troubleshooting">Troubleshooting</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Use cases</h4>
+        <ul>
+          <li><a href="solutions.html">All use cases</a></li>
+          <li><a href="it-risk.html">IT and operational risk</a></li>
+          <li><a href="code-risk.html">Code risk</a></li>
+          <li><a href="vendor-risk.html">Vendor risk</a></li>
+          <li><a href="https://thinkingsense-ai.github.io/Docker/video-demo/">Recorded demos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Security</h4>
         <ul>
           <li><a href="security.html">Security</a></li>
           <li><a href="evidence.html">Evidence</a></li>
-          <li><a href="platform.html#architecture">Architecture</a></li>
-          <li><a href="platform.html#connectors">Connectors</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Get it</h4>
-        <ul>
-          <li><a href="deploy-docker.html">Free-edition Docker image</a></li>
-          <li><a href="deploy-oci.html">Deploy to Oracle Cloud</a></li>
-          <li><a href="deploy-aws.html">Deploy to AWS</a></li>
-          <li><a href="deploy-azure.html">Deploy to Azure</a></li>
-          <li><a href="mailto:info@thinkingsense.ai">Commercial license</a></li>
         </ul>
       </div>
     </div>
@@ -685,5 +1017,27 @@ OMNIGATE_AUTH_OIDC_ADMIN_USERS=alice@example.com</code></pre>
   </div>
 </footer>
 
+<!-- SITE-NAV:js:start (written by tools/site_nav.py) -->
+<script>
+(function(){
+  var drops = document.querySelectorAll('nav.top .navdrop');
+  function closeAll(except){
+    drops.forEach(function(d){ if(d!==except){ d.classList.remove('open'); var b=d.querySelector('.navdrop-trigger'); if(b) b.setAttribute('aria-expanded','false'); } });
+  }
+  drops.forEach(function(d){
+    var b = d.querySelector('.navdrop-trigger');
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = !d.classList.contains('open');
+      closeAll(d);
+      d.classList.toggle('open', open);
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  document.addEventListener('click', function(e){ if(!e.target.closest('nav.top .navdrop')) closeAll(null); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeAll(null); });
+})();
+</script>
+<!-- SITE-NAV:js:end -->
 </body>
 </html>

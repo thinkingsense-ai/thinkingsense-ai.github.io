@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APIs and protocols — ThinkingSense</title>
+<!-- SITE-META:start (written by tools/site_nav.py) -->
+<link rel="canonical" href="https://thinkingsense-ai.github.io/api.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ThinkingSense documentation">
+<meta property="og:title" content="APIs and protocols — ThinkingSense">
+<meta property="og:description" content="ThinkingSense API reference: the SQL query API, Ask API, semantic layer REST and GraphQL, published answers, embed API and JavaScript SDK, workflows API, webhooks, MCP server and client, PostgreSQL, MySQL and Oracle wire protocols, the JDBC driver, SCIM and observability.">
+<meta property="og:url" content="https://thinkingsense-ai.github.io/api.html">
+<meta name="twitter:card" content="summary">
+<link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://thinkingsense-ai.github.io/api.html#article",
+   "headline": "APIs and protocols",
+   "name": "APIs and protocols — ThinkingSense",
+   "description": "ThinkingSense API reference: the SQL query API, Ask API, semantic layer REST and GraphQL, published answers, embed API and JavaScript SDK, workflows API, webhooks, MCP server and client, PostgreSQL, MySQL and Oracle wire protocols, the JDBC driver, SCIM and observability.",
+   "url": "https://thinkingsense-ai.github.io/api.html",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://thinkingsense-ai.github.io/#website"
+   },
+   "publisher": {
+    "@id": "https://www.thinkingsense.ai/#organization"
+   },
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "ThinkingSense",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://www.thinkingsense.ai/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Docs",
+     "item": "https://thinkingsense-ai.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "APIs and protocols",
+     "item": "https://thinkingsense-ai.github.io/api.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<!-- SITE-META:end -->
+<meta name="description" content="ThinkingSense API reference: the SQL query API, Ask API, semantic layer REST and GraphQL, published answers, embed API and JavaScript SDK, workflows API, webhooks, MCP server and client, PostgreSQL, MySQL and Oracle wire protocols, the JDBC driver, SCIM and observability.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f3f7f0; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#5f746b;
+    --rule:#d6e1d8; --rule-strong:#a8bcb0;
+    --forest:#102f29; --forest-2:#194138; --mint:#c5efdc; --on-accent:#ffffff; --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f;
+    --navy:#102f29; --navy-soft:#edf5ef; --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34;
+    --teal:#2f7a62; --teal-soft:#dff0e6; --amber:#8a5a14; --amber-soft:#fcf1d9; --purple:#3f5f86; --purple-soft:#e4ecf5;
+    --code-bg:#102f29; --code-ink:#d9ebe1; --code-accent:#9edcba; --code-string:#e6d38f; --code-comment:#7f9d90;
+    --shadow:0 1px 2px rgba(16,47,41,.05), 0 12px 28px -14px rgba(16,47,41,.2);
+    --diagram-ink:#102f29; --diagram-line:#74877f;
+  }
+
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,sans-serif; font-size:16px; line-height:1.6; overflow-x:hidden; }
+  code,.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;}
+  kbd{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; font-size:.85em; background:var(--panel-2); border:1px solid var(--rule-strong); border-radius:4px; padding:1px 6px;}
+  h1,h2,h3{font-family:var(--display); font-weight:600; margin:0; text-wrap:balance;}
+  p{margin:0 0 1em;}
+  a{color:var(--accent);}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+  section{padding:64px 0;}
+  .rule-top{border-top:1px solid var(--rule);}
+
+  /* ---------------- nav ---------------- */
+  nav.top{ position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--rule); }
+  nav.top .inner{ max-width:1080px; margin:0 auto; padding:14px 28px; display:flex; align-items:center; justify-content:space-between; }
+  .brand{ display:flex; align-items:center; gap:9px; font-weight:750; font-size:15px; }
+  .navlinks{ display:flex; gap:22px; font-size:13.5px; font-weight:600; color:var(--ink-dim); }
+  .navlinks a{ color:var(--ink-dim); text-decoration:none; white-space:nowrap; }
+  .navlinks a:hover{ color:var(--accent); }
+  .navdrop{ position:relative; flex:none; }
+  .navdrop-trigger{ display:flex; align-items:center; gap:5px; font:inherit; color:inherit; background:none; border:none; padding:0; cursor:pointer; white-space:nowrap; }
+  .navdrop-trigger:hover{ color:var(--accent); }
+  .navdrop-trigger .caret{ font-size:9px; transition:transform .15s; }
+  .navdrop:hover .navdrop-trigger .caret, .navdrop:focus-within .navdrop-trigger .caret{ transform:rotate(180deg); }
+  .navdrop-menu{ display:none; position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:14px; padding:6px; background:var(--panel); border:1px solid var(--rule); border-radius:10px; box-shadow:var(--shadow); min-width:168px; z-index:30; }
+  .navdrop-menu::before{ content:""; position:absolute; top:-14px; left:0; right:0; height:14px; }
+  .navdrop:hover .navdrop-menu, .navdrop:focus-within .navdrop-menu{ display:block; }
+  .navdrop-menu a{ display:block; padding:8px 10px; border-radius:6px; font-weight:600; white-space:nowrap; }
+  .navdrop-menu a:hover{ background:var(--panel-2); }
+  .brandwrap{ display:flex; align-items:center; gap:10px; flex:none; }
+  .brand-docs{ font-size:12px; font-weight:650; color:var(--ink-dim); text-decoration:none; border:1px solid var(--rule-strong); border-radius:6px; padding:2px 8px; }
+  .brand-docs:hover{ color:var(--accent); border-color:var(--accent); }
+  .navcta{ display:flex; gap:10px; flex:none; }
+  @media (max-width:860px){
+    .navlinks{ display:none; }
+    nav.top .inner{ gap:12px; }
+  }
+  @media (max-width:520px){
+    .navcta .btn:not(.primary){ display:none; }
+  }
+
+  .btn{ display:inline-flex; align-items:center; gap:7px; font-size:13.5px; font-weight:650; padding:9px 16px; border-radius:9px; border:1px solid var(--rule-strong); background:var(--panel); color:var(--ink); text-decoration:none; }
+  .btn:hover{ border-color:var(--accent); color:var(--accent); }
+  .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+  .btn.primary:hover{ opacity:.92; color:#fff; }
+  .btn.small{ padding:6px 12px; font-size:12px; }
+
+  /* ---------------- hero ---------------- */
+  .hero{ padding:88px 0 56px; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--accent); background:var(--accent-soft); padding:5px 12px; border-radius:999px; margin-bottom:22px; }
+  .hero h1{ font-size:52px; line-height:1.08; max-width:760px; margin-bottom:20px; }
+  .hero h1 em{ font-style:normal; color:var(--accent); }
+  .hero p.lede{ color:var(--ink-dim); font-size:18.5px; max-width:640px; margin-bottom:32px; }
+  .hero-ctas{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:44px; }
+  .hero-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:14px; overflow:hidden; }
+  @media (max-width:760px){ .hero-stats{ grid-template-columns:repeat(2,1fr);} .hero h1{font-size:38px;} }
+  .hero-stat{ background:var(--panel); padding:18px 20px; }
+  .hero-stat .v{ font-size:22px; font-weight:750; font-variant-numeric:tabular-nums; }
+  .hero-stat .l{ font-size:11.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.04em; margin-top:2px; }
+
+  /* ---------------- section chrome ---------------- */
+  .section-head{ margin-bottom:8px; }
+  .kicker{ font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--accent); margin-bottom:10px; }
+  .section-head h2{ font-size:32px; margin-bottom:14px; }
+  .section-sub{ color:var(--ink-dim); font-size:16px; max-width:680px; margin-bottom:36px; }
+  .capjump{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:34px; }
+  .capjump a{ font-size:12.4px; font-weight:650; padding:6px 13px; border-radius:999px; border:1px solid var(--rule-strong); color:var(--ink-dim); text-decoration:none; }
+  .capjump a:hover{ border-color:var(--accent); color:var(--accent); }
+  .capgroup{ margin-top:40px; scroll-margin-top:90px; }
+  .capgroup:first-of-type{ margin-top:0; }
+  .capgroup-head{ display:flex; align-items:baseline; gap:8px; width:100%; font:inherit; font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-dim); margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid var(--rule); background:none; border-left:none; border-right:none; border-top:none; cursor:pointer; text-align:left; }
+  .capgroup-head:hover{ color:var(--accent); }
+  .capgroup-head .n{ font-variant-numeric:tabular-nums; color:var(--ink-faint); font-weight:600; text-transform:none; letter-spacing:normal; }
+  .capgroup-head .chev{ margin-left:auto; font-size:13px; transition:transform .15s ease; color:var(--ink-faint); }
+  .capgroup.open .capgroup-head .chev{ transform:rotate(90deg); }
+  .capgroup .grid4{ display:none; }
+  .capgroup.open .grid4{ display:grid; }
+
+  .model-strip{ display:flex; align-items:stretch; gap:0; margin-bottom:16px; }
+  .model-step{ flex:1; background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:18px 16px; box-shadow:var(--shadow); }
+  .model-step .model-num{ font-family:var(--display); font-size:12px; font-weight:650; color:var(--accent); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
+  .model-step h4{ font-size:16.5px; font-weight:750; margin-bottom:6px; }
+  .model-step p{ font-size:12.6px; color:var(--ink-dim); margin:0; }
+  .model-arrow{ display:flex; align-items:center; justify-content:center; width:34px; flex:none; color:var(--ink-faint); font-size:20px; }
+  @media (max-width:820px){ .model-strip{ flex-direction:column; gap:10px; } .model-arrow{ width:auto; height:20px; transform:rotate(90deg); } }
+  .model-governed{ border:1.5px dashed var(--rule-strong); border-radius:12px; padding:12px 18px; text-align:center; font-size:12.8px; font-weight:650; color:var(--ink-dim); margin-bottom:32px; }
+  .model-governed b{ color:var(--ink); }
+
+  /* ---------------- feature grid ---------------- */
+  .grid4{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .grid4 > *, .grid2 > *, .footer-grid > *{ min-width:0; }
+  .conn-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(108px,1fr)); gap:10px; }
+  .conn-tile{ display:flex; flex-direction:column; align-items:center; gap:7px; padding:12px 6px; border-radius:12px; background:var(--panel); border:1px solid var(--rule); text-align:center; }
+  .conn-badge{ width:34px; height:34px; border-radius:9px; display:grid; place-items:center; color:#fff; font-size:11.5px; font-weight:800; letter-spacing:-0.02em; flex:none; }
+  .conn-tile .conn-label{ font-size:11px; font-weight:600; color:var(--ink-dim); line-height:1.25; }
+  .conn-tile.ghost{ background:var(--panel-2); border-style:dashed; }
+  .conn-tile.ghost .conn-label{ color:var(--ink-faint); }
+  @media (max-width:900px){ .grid4{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .grid4{grid-template-columns:1fr;} }
+  .feature{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:22px 20px; box-shadow:var(--shadow); }
+  .feature .num{ font-family:var(--display); font-size:13px; font-weight:650; color:var(--ink-faint); margin-bottom:10px; }
+  .feature h3{ font-family:'Inter'; font-size:15.5px; font-weight:700; margin-bottom:8px; }
+  .feature p{ font-size:13.6px; color:var(--ink-dim); margin:0; }
+
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .grid3 > *{ min-width:0; }
+  .usecase{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:22px 20px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:14px; }
+  .usecase-label{ font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); }
+  .usecase-q{ font-family:var(--display); font-size:17px; font-weight:650; line-height:1.35; color:var(--ink); }
+  .usecase-sys{ display:flex; flex-wrap:wrap; gap:6px; }
+  .sys-pill{ font-size:11.5px; font-weight:650; padding:4px 10px; border-radius:999px; border:1px solid var(--rule-strong); color:var(--ink-dim); }
+  .usecase-out{ font-size:13.6px; color:var(--ink-dim); margin-top:auto; padding-top:10px; border-top:1px solid var(--rule); }
+
+  /* IT-risk workflow example */
+  .wf{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; box-shadow:var(--shadow); padding:26px 24px; margin-top:26px; }
+  .wf-q{ font-family:var(--display); font-size:21px; font-weight:650; line-height:1.35; margin:0 0 6px; }
+  .wf-who{ font-size:13px; color:var(--ink-faint); margin-bottom:20px; }
+  .wf-steps{ list-style:none; margin:0; padding:0; display:grid; gap:0; }
+  .wf-steps li{ display:grid; grid-template-columns:44px 1fr; gap:14px; padding:16px 0; border-top:1px solid var(--rule); }
+  .wf-n{ width:30px; height:30px; border-radius:50%; background:var(--accent-soft); color:var(--accent-strong); font-weight:750; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  .wf-steps h4{ margin:0 0 4px; font-size:15px; }
+  .wf-steps p{ margin:0 0 8px; font-size:14.2px; color:var(--ink-dim); }
+  .wf-facts{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .wf-fact{ font-size:12.5px; padding:4px 10px; border-radius:8px; background:var(--panel-2); border:1px solid var(--rule); color:var(--ink); }
+  .wf-fact b{ color:var(--accent-strong); font-weight:700; }
+  .wf-note{ margin-top:18px; padding-top:14px; border-top:1px solid var(--rule); font-size:13px; color:var(--ink-dim); }
+  @media (max-width:560px){ .wf{ padding:20px 16px; } .wf-steps li{ grid-template-columns:36px 1fr; gap:10px; } .wf-q{ font-size:18px; } }
+  .problem-callout{ background:var(--panel-2); border:1px solid var(--rule-strong); border-radius:14px; padding:22px 24px; margin-top:24px; }
+  .problem-callout .pc-label{ font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; color:var(--amber); margin-bottom:10px; }
+  .problem-callout p{ font-size:13.8px; color:var(--ink-dim); margin:0; line-height:1.6; max-width:820px; }
+  .problem-callout p + p{ margin-top:12px; }
+
+  /* ---------------- diagrams ---------------- */
+  figure.diagram{ margin:0 0 40px; background:var(--panel); border:1px solid var(--rule); border-radius:16px; padding:26px 22px 20px; box-shadow:var(--shadow); }
+  figure.diagram.flywheel-diagram{ border:1.5px solid var(--teal); box-shadow:0 0 0 1px var(--teal-soft), var(--shadow); }
+  .flywheel-badges{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px; }
+  .flywheel-badge{ background:var(--teal-soft); border:1px solid var(--teal); border-radius:999px; padding:7px 14px; font-size:12.5px; font-weight:650; color:var(--teal); }
+  figure.diagram svg{ width:100%; height:auto; display:block; }
+  figure.diagram figcaption{ font-size:13px; color:var(--ink-faint); margin-top:14px; text-align:center; }
+  .diagram text{ font-family:'Inter',sans-serif; }
+
+  /* ---------------- docs / code ---------------- */
+  .docs-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
+  .docs-grid > div{ min-width:0; }
+  @media (max-width:820px){ .docs-grid{grid-template-columns:1fr;} }
+  .table-scroll{ overflow-x:auto; border-radius:12px; }
+  .step{ display:flex; gap:12px; margin-bottom:22px; }
+  .step .num{ flex:none; width:26px; height:26px; border-radius:8px; background:var(--accent-soft); color:var(--accent); font-size:12px; font-weight:750; display:grid; place-items:center; margin-top:2px; }
+  .step .t{ font-size:14.5px; font-weight:650; margin-bottom:4px; }
+  .step .d{ font-size:13.5px; color:var(--ink-dim); }
+  pre.code{ background:var(--code-bg); color:var(--code-ink); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:13px; line-height:1.65; margin:8px 0 0; box-shadow:var(--shadow); }
+  pre.code .c{color:var(--code-comment);} pre.code .k{color:var(--code-accent);} pre.code .s{color:var(--code-string);}
+  .cfg-table{ width:100%; border-collapse:collapse; font-size:13px; background:var(--panel); border:1px solid var(--rule); border-radius:12px; overflow:hidden; box-shadow:var(--shadow); }
+  .cfg-table th{ text-align:left; background:var(--panel-2); font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-faint); padding:10px 14px; font-weight:700; }
+  .cfg-table td{ padding:10px 14px; border-top:1px solid var(--rule); vertical-align:top; }
+  .cfg-table td:first-child{ font-family:'JetBrains Mono',monospace; font-size:12px; white-space:nowrap; color:var(--accent-strong); }
+  .callout{ border:1px solid var(--rule); border-left:3px solid var(--accent); border-radius:10px; background:var(--panel); padding:16px 18px; font-size:13.8px; color:var(--ink-dim); box-shadow:var(--shadow); }
+  .callout b{ color:var(--ink); }
+
+  /* ---------------- editions ---------------- */
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:700px){ .grid2{grid-template-columns:1fr;} }
+  .edition{ background:var(--panel); border:1px solid var(--rule); border-radius:16px; padding:26px 24px; box-shadow:var(--shadow); }
+  .edition.commercial{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent), var(--shadow); }
+  .edition h3{ font-family:'Inter'; font-size:18px; font-weight:750; margin-bottom:4px; }
+  .edition .price{ font-size:13px; color:var(--ink-faint); margin-bottom:16px; }
+  .edition ul{ margin:0; padding:0 0 0 18px; font-size:13.8px; color:var(--ink-dim); }
+  .edition li{ margin-bottom:7px; }
+
+  /* ---------------- demo ---------------- */
+  .demo-frame-wrap{ border:1px solid var(--rule); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); background:var(--panel-2); }
+  .demo-frame-bar{ display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--rule); font-size:12px; color:var(--ink-faint); }
+  .demo-frame-bar .dots{ display:flex; gap:6px; }
+  .demo-frame-bar .dots span{ width:9px; height:9px; border-radius:50%; background:var(--rule-strong); }
+  iframe.demo{ width:100%; height:640px; border:none; display:block; background:var(--panel); }
+
+  /* ---------------- footer ---------------- */
+  footer{ padding:50px 0 70px; border-top:1px solid var(--rule); }
+  .footer-grid{ display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:24px; margin-bottom:36px; }
+  @media (max-width:760px){ .footer-grid{grid-template-columns:1fr 1fr;} }
+  .footer-grid h4{ font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-faint); font-weight:700; margin-bottom:12px; }
+  .footer-grid ul{ list-style:none; margin:0; padding:0; }
+  .footer-grid li{ margin-bottom:8px; }
+  .footer-grid a{ color:var(--ink-dim); text-decoration:none; font-size:13.5px; }
+  .footer-grid a:hover{ color:var(--accent); }
+  .footer-bottom{ font-size:12.5px; color:var(--ink-faint); border-top:1px solid var(--rule); padding-top:20px; }
+
+  /* ---------------- home: outcomes, proof, roles, packs, start ---------------- */
+  .outcome{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:22px 20px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px; }
+  .outcome-label,.role-label{ font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); }
+  .outcome h3,.role h3,.start-card h3{ font-family:var(--display); font-size:19px; font-weight:650; line-height:1.3; margin:0; }
+  .outcome p{ font-size:14.2px; color:var(--ink-dim); margin:0; }
+  .outcome-how{ margin-top:auto; padding-top:12px; border-top:1px solid var(--rule); font-size:13px; color:var(--ink-dim); }
+  .outcome-how b{ color:var(--ink); }
+  .proof-grid{ display:grid; grid-template-columns:1fr 1.5fr; gap:18px; }
+  .proof-grid > *{ min-width:0; }
+  @media (max-width:820px){ .proof-grid{ grid-template-columns:1fr; } }
+  .proof-col{ border:1px solid var(--rule); border-radius:12px; padding:18px 18px 8px; background:var(--panel-2); }
+  .proof-col.after{ border-color:var(--accent); background:var(--panel); box-shadow:0 0 0 1px var(--accent-soft); }
+  .proof-tag{ font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-faint); margin-bottom:10px; }
+  .proof-col.after .proof-tag{ color:var(--accent); }
+  .proof-col ul{ margin:0; padding:0 0 0 18px; display:grid; gap:10px; font-size:14.2px; color:var(--ink-dim); }
+  .proof-col li{ padding-bottom:2px; }
+  .proof-col.after li b{ color:var(--ink); }
+  .role{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:22px 20px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px; }
+  .role ul{ margin:0; padding:0 0 0 18px; display:grid; gap:9px; font-size:14px; color:var(--ink-dim); }
+  .pack-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+  .pack{ display:flex; flex-direction:column; gap:4px; padding:14px 16px; border:1px solid var(--rule); border-radius:12px; background:var(--panel); text-decoration:none; color:var(--ink); }
+  .pack:hover{ border-color:var(--accent); }
+  .pack b{ font-size:14.5px; }
+  .pack span{ font-size:12.5px; color:var(--ink-dim); }
+  .start-card{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:22px 20px; box-shadow:var(--shadow); min-width:0; }
+  .start-card.commercial{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent), var(--shadow); }
+  .start-card p{ font-size:14px; color:var(--ink-dim); }
+  .start-card p.small{ font-size:12.8px; color:var(--ink-faint); margin:14px 0 0; }
+  .start-links{ list-style:none; margin:0; padding:0; display:grid; gap:8px; font-size:14px; }
+  @media (max-width:900px){ .grid3{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:600px){ .grid3{ grid-template-columns:1fr; } .hero-stats{ grid-template-columns:1fr 1fr; } }
+
+
+
+
+
+  /* ---------------- home: governed-layer diagram ---------------- */
+  .layer-wrap{ background:var(--panel); border:1px solid var(--rule); border-radius:16px; box-shadow:var(--shadow); padding:22px 18px 14px; }
+  .layer-svg{ display:block; width:100%; height:auto; }
+  .layer-stack{ display:none; }
+  .layer-note{ font-size:12.8px; color:var(--ink-faint); margin:12px 4px 0; }
+  .ly-text{ font-family:'Inter',sans-serif; fill:var(--ink); }
+  .ly-dim{ fill:var(--ink-dim); }
+  .ly-faint{ fill:var(--ink-faint); }
+  .ly-cap{ font-size:12.5px; font-weight:700; letter-spacing:.09em; }
+  .ly-sub{ font-size:11.5px; }
+  .ly-chip-t{ font-size:11.5px; font-weight:600; }
+  .ly-panel{ fill:var(--panel-2); stroke:var(--rule-strong); stroke-width:1.2; }
+  .ly-shadow{ fill:var(--rule); }
+  .ly-slab{ fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.4; }
+  .ly-slab-edge{ fill:var(--accent); opacity:.35; }
+  .ly-grid{ stroke:var(--accent); opacity:.14; stroke-width:1; }
+  .ly-link{ stroke:var(--accent); stroke-width:1.5; opacity:.6; fill:none; }
+  .ly-flow{ stroke:var(--accent); stroke-width:1.3; opacity:.5; fill:none; }
+  .ly-flow-g{ stroke:var(--teal); stroke-width:1.3; opacity:.65; fill:none; }
+  .ly-flow-p{ stroke:var(--purple); stroke-width:1.3; opacity:.6; fill:none; }
+  .ly-node{ fill:var(--panel); stroke:var(--accent); stroke-width:1.6; }
+  .ly-act{ fill:var(--teal-soft); stroke:var(--teal); stroke-width:1.4; }
+  .ly-chip-d{ fill:var(--accent-soft); stroke:var(--accent); stroke-width:1; }
+  .ly-chip-l{ fill:var(--purple-soft); stroke:var(--purple); stroke-width:1; }
+  .ly-chip-a{ fill:var(--teal-soft); stroke:var(--teal); stroke-width:1; }
+  .ly-who{ fill:var(--panel); stroke:var(--rule-strong); stroke-width:1; }
+  .ly-ui{ fill:var(--accent-soft); stroke:none; }
+  .ly-ui-line{ stroke:var(--ink-faint); stroke-width:1.6; stroke-linecap:round; opacity:.7; }
+  .ls-tier{ border:1px solid var(--rule); border-radius:12px; padding:14px 14px 12px; background:var(--panel-2); }
+  .ls-tier h4{ margin:0 0 8px; font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-dim); }
+  .ls-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+  .ls-chips span{ font-size:12px; font-weight:600; padding:4px 10px; border-radius:8px; border:1px solid var(--rule-strong); color:var(--ink); background:var(--panel); }
+  .ls-d span{ background:var(--accent-soft); border-color:var(--accent); }
+  .ls-l span{ background:var(--purple-soft); border-color:var(--purple); }
+  .ls-a span{ background:var(--teal-soft); border-color:var(--teal); }
+  .ls-core{ border:1.5px solid var(--accent); border-radius:12px; padding:14px; background:var(--accent-soft); text-align:center; }
+  .ls-core b{ display:block; font-size:14.5px; margin-bottom:4px; }
+  .ls-core span{ font-size:12.8px; color:var(--ink-dim); }
+  .ls-arrow{ text-align:center; color:var(--ink-faint); font-size:18px; line-height:1; padding:6px 0; }
+  @media (max-width:760px){ .layer-svg{ display:none; } .layer-stack{ display:grid; gap:0; } .layer-wrap{ padding:16px 14px 12px; } }
+
+  /* ---------------- technical-guide pages ---------------- */
+  .up-link{ font-size:13.5px; color:var(--ink-faint); margin:-18px 0 0; }
+  .mini{ margin:0; padding:0 0 0 18px; display:grid; gap:5px; font-size:13.2px; color:var(--ink-dim); }
+  .linklist{ margin:14px 0 0; padding:0 0 0 18px; display:grid; gap:8px; font-size:15px; }
+  .hero + section.rule-top{ border-top:1px solid var(--rule); }
+
+  /* nav fit */
+  nav.top .inner{ max-width:1240px; gap:14px; }
+  .navlinks{ gap:16px; font-size:13px; }
+  .mobilenav{ display:none; position:relative; margin-left:auto; }
+  .mobilenav summary{ list-style:none; cursor:pointer; font-size:13px; font-weight:650; padding:7px 12px; border:1px solid var(--rule-strong); border-radius:9px; background:var(--panel); color:var(--ink); }
+  .mobilenav summary::-webkit-details-marker{ display:none; }
+  .mobilenav-panel{ position:absolute; right:0; top:calc(100% + 8px); z-index:40; min-width:220px; display:grid; padding:6px; background:var(--panel); border:1px solid var(--rule); border-radius:10px; box-shadow:var(--shadow); }
+  .mobilenav-panel a{ padding:9px 10px; border-radius:6px; font-size:14px; font-weight:600; color:var(--ink); text-decoration:none; }
+  .mobilenav-panel a:hover{ background:var(--panel-2); }
+  @media (max-width:1180px){ .brand-docs{ display:none; } }
+  @media (max-width:980px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
+
+  /* ===== thinkingsense.ai skin ===== */
+  :root{ --radius:18px; }
+  html{ scroll-behavior:auto; }
+  body{ font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  code,.mono,kbd{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; }
+  h1,h2,h3,.model-step .model-num{ font-family:var(--display); }
+  h1,h2{ font-weight:500; letter-spacing:-.04em; line-height:1.06; }
+  h3{ font-weight:600; letter-spacing:-.01em; }
+  .wrap, nav.top .inner{ max-width:1160px; }
+  nav.top{ background:var(--bg); backdrop-filter:none; }
+  .brand{ font-size:1.18rem; font-weight:760; letter-spacing:-.06em; color:var(--ink); }
+  .brand-docs{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.06em; text-transform:uppercase; font-size:10.5px; border-radius:5px; color:var(--accent); border-color:var(--accent); }
+  .navlinks a, .navlinks .navdrop-trigger{ font-weight:660; }
+  .btn{ border-radius:8px; border-color:var(--rule-strong); background:transparent; min-height:41px; }
+  .btn:hover{ background:var(--mist); color:var(--ink); border-color:var(--rule-strong); }
+  .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+  .btn.primary:hover{ background:var(--accent-strong); border-color:var(--accent-strong); color:var(--on-accent); opacity:1; }
+  :focus-visible{ outline:3px solid #987219; outline-offset:4px; }
+  .eyebrow, .kicker{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.085em; font-weight:680; }
+  .eyebrow{ background:var(--accent-soft); border:1px solid var(--rule); border-radius:6px; font-size:11px; }
+  .kicker{ font-size:12px; }
+  .hero{ padding:clamp(56px,8vw,104px) 0 clamp(36px,5vw,56px); }
+  .hero h1{ font-size:clamp(2rem,3.9vw,3.2rem); max-width:22ch; letter-spacing:-.045em; line-height:1.03; }
+  .hero h1 em{ color:var(--accent); }
+  .hero-ctas{ margin-bottom:40px; }
+  .hero-stats{ border-radius:var(--radius); }
+  .hero-stat .v{ font-family:var(--display); font-weight:500; font-size:1.55rem; letter-spacing:-.02em; }
+  .hero-stat .l{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.05em; font-size:10.5px; }
+  .section-head h2{ font-size:clamp(1.5rem,2.5vw,2.15rem); }
+  section{ padding:clamp(48px,7vw,88px) 0; }
+  section.rule-top:nth-of-type(even){ background:var(--mist); }
+  .rule-top{ border-top:1px solid var(--rule); }
+  .outcome, .role, .start-card, .stack-card, .hero-stat, .card, .panel, figure.diagram, .layer-wrap, .wf, .pack, .model-step, .conn-tile{ border-radius:var(--radius); }
+  :root{ --hero-glow:#e5f1e7; }
+
+
+  nav.top + .wrap{ background:radial-gradient(ellipse at 78% 20%, var(--hero-glow) 0, transparent 60%); max-width:none; padding:0; }
+  nav.top + .wrap > .hero{ max-width:1160px; margin:0 auto; padding-left:28px; padding-right:28px; }
+  pre.code{ background:var(--code-bg); border-radius:12px; }
+  footer{ background:var(--bg); }
+  /* diagram: data = slate, logic = amber, action = green */
+  .ly-chip-d{ fill:var(--purple-soft); stroke:var(--purple); }
+  .ls-d span{ background:var(--purple-soft); border-color:var(--purple); }
+  .ly-chip-l{ fill:var(--amber-soft); stroke:var(--amber); }
+  .ls-l span{ background:var(--amber-soft); border-color:var(--amber); }
+  .ly-flow-p{ stroke:var(--amber); }
+
+    /* logo */
+  .brand .logo{ width:34px; height:auto; flex:none; }
+  .logo .lg-hex{ stroke:var(--logo-hex); }
+  .logo .lg-spoke{ stroke:var(--logo-node); }
+  .logo .lg-node{ fill:var(--logo-node); }
+  .logo .lg-hub{ fill:var(--logo-hub); }
+  /* ===== mobile fit ===== */
+  .stepcard > *, .grid2 > *, .grid3 > *, .split > *, .proof-grid > *, .footer-grid > *, .hero-stats > *{ min-width:0; }
+  pre, pre.code{ max-width:100%; overflow-x:auto; }
+  @media (max-width:760px){
+    p, li, h1, h2, h3, h4, td, th, dd, code{ overflow-wrap:anywhere; }
+    table{ display:block; max-width:100%; overflow-x:auto; }
+    .navcta .btn.small{ padding:6px 10px; }
+    nav.top .inner{ padding-left:16px; padding-right:16px; gap:8px; }
+    .brand{ font-size:1.05rem; }
+    .wrap{ padding-left:20px; padding-right:20px; }
+  }
+  .ly-node-s{ fill:var(--accent-soft); stroke:var(--accent); stroke-width:2.4; }
+  .ly-dom{ font-size:10px; font-weight:700; letter-spacing:.12em; }
+
+  /* PAGE:start */
+  .hero-note{ max-width:860px; font-size:14px; color:var(--ink-dim); margin:4px 0 0; }
+  .section-head h2 code{ font-size:.82em; }
+  #main section pre.code{ margin-top:16px; }
+  /* PAGE:end */
+
+  /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
+  /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
+  :root{ color-scheme:light;
+    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f3f7f0; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#5f746b;
+    --rule:#d6e1d8; --rule-strong:#a8bcb0; --forest:#102f29; --forest-2:#194138; --mint:#c5efdc; --on-accent:#ffffff;
+    --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f; --navy:#102f29; --navy-soft:#edf5ef;
+    --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34; --teal:#2f7a62; --teal-soft:#dff0e6;
+    --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#0b6e70; --purple-soft:#e0f1ef;
+    --hero-dark:#102e34; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a5f3d5; --foot-text:#c9ddd5;
+    --hero-glow:transparent; --radius:14px;
+    --sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
+  body{ font-family:var(--sans); }
+  h1, h2, h3{ font-family:var(--display); font-weight:700; }
+  h1{ letter-spacing:-.03em; }
+  h2{ letter-spacing:-.02em; }
+  .eyebrow, .kicker{ font-family:var(--sans); font-weight:600; letter-spacing:.1em; color:var(--accent); }
+  .eyebrow{ background:none; border:0; border-radius:0; padding:0; font-size:12.5px; }
+  .btn{ font-weight:600; }
+  #main .btn, #main .btn.large{ border-radius:999px; }
+  nav.top .btn{ border-radius:8px; }
+  nav.top{ background:rgba(251,252,248,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  #main > section:nth-of-type(even){ background:var(--mist); }
+  #main > section.rule-top{ border-top:0; }
+  footer{ background:var(--forest); color:var(--foot-text); border-top:0; }
+  footer .brand span{ color:#fff; }
+  .footer-grid.site-footer h4{ color:#fff; letter-spacing:.1em; }
+  .footer-grid.site-footer a{ color:var(--foot-text); }
+  .footer-grid.site-footer a:hover{ color:#fff; }
+  .footer-blurb{ font-size:13.5px; color:var(--foot-text); max-width:300px; }
+  .footer-blurb a{ color:var(--hero-mint); }
+  footer .footer-bottom{ color:var(--foot-text); border-top-color:rgba(255,255,255,.14); }
+  .navlinks{ display:flex; align-items:center; gap:2px; font-size:13.5px; }
+  .navdrop-trigger{ padding:8px 9px; border-radius:8px; font-weight:560; color:var(--ink); }
+  .navdrop-trigger:hover, .navdrop.open > .navdrop-trigger{ color:var(--accent); background:var(--mist); }
+  .navdrop.current > .navdrop-trigger{ color:var(--accent); }
+  .navdrop-menu{ margin-top:8px; min-width:292px; padding:6px; text-align:left; }
+  .navdrop-menu::before{ top:-10px; height:10px; }
+  .navdrop:last-child .navdrop-menu{ left:auto; right:0; transform:none; }
+  .navdrop-menu a{ display:block; padding:8px 10px; border-radius:7px; white-space:normal; text-decoration:none; color:var(--ink); }
+  .navdrop-menu a b{ display:block; font-size:13.5px; font-weight:680; }
+  .navdrop-menu a span{ display:block; font-size:12px; font-weight:500; color:var(--ink-faint); line-height:1.35; margin-top:1px; }
+  .navdrop-menu a:hover{ background:var(--panel-2); }
+  .navdrop-menu a:hover b{ color:var(--accent); }
+  .navdrop-menu a[aria-current="page"] b{ color:var(--accent); }
+  .navdrop.open .navdrop-menu{ display:block; }
+  .mobilenav-panel{ min-width:250px; max-height:calc(100vh - 90px); overflow-y:auto; padding:8px; }
+  .mobilenav-panel .mn-head{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); padding:10px 10px 4px; }
+  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); margin-top:4px; }
+  .mobilenav-panel a{ display:block; padding:7px 10px; }
+  .mobilenav-panel a[aria-current="page"]{ color:var(--accent); }
+  .mobilenav{ display:none; position:relative; margin-left:auto; }
+  @media (max-width:1060px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
+  .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
+  .skip-link:focus{ left:12px; }
+  .section-head h1{ font-size:clamp(1.5rem,2.5vw,2.15rem); margin-bottom:14px; }
+  .toc{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin-top:26px; padding:14px 16px; border:1px solid var(--rule); border-radius:12px; background:var(--panel); font-size:13.5px; }
+  .toc .toc-h{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-right:4px; }
+  .toc a{ text-decoration:none; }
+  .toc a:hover{ text-decoration:underline; }
+  .tablewrap{ max-width:100%; overflow-x:auto; }
+  .cfg-table code{ font-size:12px; }
+  .cfg-table.plain td:first-child{ font-family:inherit; font-size:13px; white-space:normal; color:var(--ink); font-weight:650; }
+  .sub-h{ font-family:var(--display); font-size:17px; font-weight:700; letter-spacing:-.01em; margin:30px 0 12px; }
+  .tech-steps{ margin:6px 0 20px; padding-left:22px; display:grid; gap:10px; font-size:14.5px; color:var(--ink-dim); max-width:960px; }
+  .tech-steps b{ color:var(--ink); }
+  .tech-steps pre.code{ margin-top:10px; font-size:12.5px; }
+  .tech-list{ margin:6px 0 18px; padding-left:20px; display:grid; gap:9px; font-size:14.5px; color:var(--ink-dim); max-width:960px; }
+  .tech-list b{ color:var(--ink); }
+  .tech-steps, .tech-list{ grid-template-columns:minmax(0,1fr); }
+  .tech-steps li, .tech-list li{ min-width:0; overflow-wrap:anywhere; }
+  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(6,1fr); gap:20px; }
+  .footer-grid.site-footer h4{ margin-bottom:10px; }
+  .footer-grid.site-footer li{ margin-bottom:6px; line-height:1.35; }
+  .footer-grid.site-footer a{ font-size:13px; }
+  @media (max-width:1060px){ .footer-grid.site-footer{ grid-template-columns:repeat(3,1fr); } .footer-grid.site-footer > div:first-child{ grid-column:1 / -1; } }
+  @media (max-width:560px){ .footer-grid.site-footer{ grid-template-columns:1fr 1fr; } }
+  /* SITE-NAV:end */
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Documentation">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="inner">
+    <div class="brandwrap">
+      <a class="brand" href="https://www.thinkingsense.ai/" title="ThinkingSense product site" style="text-decoration:none; color:var(--ink);">
+        <svg class="logo" viewBox="150 124 724 740" aria-hidden="true" focusable="false"><polygon class="lg-hex" points="512,190 805,350 805,672 512,830 218,672 218,350" fill="none" stroke-width="36" stroke-linejoin="round"/><g class="lg-spoke" stroke-width="34"><line x1="512" y1="190" x2="512" y2="512"/><line x1="218" y1="672" x2="512" y2="512"/><line x1="805" y1="672" x2="512" y2="512"/></g><circle class="lg-node" cx="512" cy="192" r="53"/><circle class="lg-node" cx="218" cy="672" r="53"/><circle class="lg-node" cx="805" cy="672" r="53"/><circle class="lg-hub" cx="512" cy="512" r="93"/></svg><span>thinking sense</span>
+      </a>
+      <a class="brand-docs" href="index.html">Docs</a>
+    </div>
+    <div class="navlinks">
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-start">Get started <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-start">
+          <a href="deploy-docker.html"><b>Quick start with Docker</b><span>The free edition on your machine, then a first question</span></a>
+          <a href="deploy.html"><b>Choose a deployment</b><span>Local Docker, AWS, Azure, Google Cloud or Oracle Cloud</span></a>
+          <a href="demo-data.html"><b>Sample data</b><span>Data sets with approved questions, and what to ask them</span></a>
+          <a href="demo.html"><b>Product tour</b><span>45 screens from a running server, no setup</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Architecture <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-how">
+          <a href="platform.html"><b>Architecture overview</b><span>Components, the query path, and where permissions apply</span></a>
+          <a href="ontology.html"><b>Ontology &amp; knowledge graph</b><span>Entities, metrics and terms, and how they are reviewed</span></a>
+          <a href="agents.html"><b>Governed agents</b><span>Triggers, tools, rules and approvals</span></a>
+          <a href="models.html"><b>Model tuning</b><span>Train a small model for a task you repeat</span></a>
+        </div>
+      </div>
+      <div class="navdrop current">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-reference">Reference <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-reference">
+          <a href="api.html" aria-current="page"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
+          <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
+          <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
+          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-guides">
+          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
+          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
+          <a href="guide.html#operate"><b>Deployment operations</b><span>Health, replicas, upgrades and backups</span></a>
+          <a href="guide.html#troubleshooting"><b>Troubleshooting</b><span>Common problems and what to do</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-usecases">
+          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
+          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
+          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
+          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-trust">Security <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-trust">
+          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
+          <a href="evidence.html"><b>Evidence</b><span>Benchmark results and how they were measured</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="mobilenav">
+      <details>
+        <summary>Menu</summary>
+        <div class="mobilenav-panel">
+          <div class="mn-group"><div class="mn-head">Get started</div>
+            <a href="deploy-docker.html">Quick start with Docker</a>
+            <a href="deploy.html">Choose a deployment</a>
+            <a href="demo-data.html">Sample data</a>
+            <a href="demo.html">Product tour</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">Architecture</div>
+            <a href="platform.html">Architecture overview</a>
+            <a href="ontology.html">Ontology &amp; knowledge graph</a>
+            <a href="agents.html">Governed agents</a>
+            <a href="models.html">Model tuning</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">Reference</div>
+            <a href="api.html" aria-current="page">APIs and protocols</a>
+            <a href="configuration.html">Configuration</a>
+            <a href="connectors.html">Connectors</a>
+            <a href="releases.html">Release notes</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">Guides</div>
+            <a href="guide.html">Administer ThinkingSense</a>
+            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+            <a href="ask-guide.html">Use the Ask app</a>
+            <a href="guide.html#operate">Deployment operations</a>
+            <a href="guide.html#troubleshooting">Troubleshooting</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">Use cases</div>
+            <a href="solutions.html">All use cases</a>
+            <a href="it-risk.html">IT and operational risk</a>
+            <a href="code-risk.html">Code risk</a>
+            <a href="vendor-risk.html">Vendor risk</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">Security</div>
+            <a href="security.html">Security</a>
+            <a href="evidence.html">Evidence</a>
+          </div>
+        </div>
+      </details>
+    </div>
+    <div class="navcta">
+      <a class="btn small primary" href="deploy-docker.html">Quick start</a>
+    </div>
+  </div>
+</nav>
+<main id="main">
+<div class="wrap">
+  <div class="hero">
+    <span class="eyebrow">● Reference</span>
+    <h1>APIs and protocols</h1>
+    <p class="lede">Every way a program reaches ThinkingSense: the HTTP APIs, MCP, the PostgreSQL, MySQL and Oracle wire protocols, the gRPC JDBC driver, webhooks and SCIM.
+      Statements from all of them run through the same <a href="platform.html#architecture">statement pipeline</a> and the same access rules.</p>
+    <p class="hero-note">The server publishes no OpenAPI document; this page is the reference. There is no dedicated health endpoint: the Kubernetes chart's readiness probe is <code>GET /</code> on port 8080.</p>
+    <nav class="toc" aria-label="On this page">
+      <span class="toc-h">On this page</span>
+      <a href="#overview">Overview</a><a href="#auth">Authentication</a><a href="#query">SQL query API</a><a href="#ask">Ask API</a>
+      <a href="#semantic">Semantic layer API</a><a href="#published-answers">Published answers</a><a href="#embed">Embedding</a>
+      <a href="#workflows">Workflows API</a><a href="#webhooks">Webhooks and chat events</a><a href="#mcp">MCP</a>
+      <a href="#wire">SQL wire protocols</a><a href="#jdbc">gRPC and JDBC</a><a href="#scim">SCIM</a><a href="#observability">Observability</a><a href="#editions">Edition limits</a>
+    </nav>
+  </div>
+</div>
+
+<section id="overview" class="rule-top">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Overview</div><h2>Interfaces at a glance</h2></div>
+    <div class="tablewrap"><table class="cfg-table plain">
+      <thead><tr><th>Interface</th><th>Where</th><th>Authenticates with</th><th>Edition</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#query">SQL query API</a></td><td><code>POST /api/query</code></td><td>API token (<code>admin</code> or <code>sql_reader</code>) or an admin session</td><td>Free and commercial</td></tr>
+        <tr><td><a href="#ask">Ask API</a></td><td><code>POST /api/ask</code> (Server-Sent Events)</td><td>Ask app session cookie</td><td>Free (one question at a time) and commercial</td></tr>
+        <tr><td><a href="#semantic">Semantic layer API</a></td><td><code>/api/semantic/query</code>, <code>/views</code>, <code>/graphql</code></td><td>API token, end-user JWT, or a session</td><td>Free and commercial</td></tr>
+        <tr><td><a href="#semantic-spec">Semantics as code</a></td><td><code>/api/semantic/spec/*</code> and a CLI</td><td>API token or admin session</td><td>Free and commercial</td></tr>
+        <tr><td><a href="#published-answers">Published answers</a></td><td><code>GET /api/v1/answers</code></td><td>A key per published answer</td><td>Free and commercial</td></tr>
+        <tr><td><a href="#embed">Embed API and JavaScript SDK</a></td><td><code>/api/embed/*</code>, <code>/omnigate-embed-sdk.js</code></td><td>Signed embed token (HS256)</td><td>Free and commercial</td></tr>
+        <tr><td><a href="#workflows">Workflows API</a></td><td><code>/app/workflows/*</code></td><td>Ask app session cookie and workflow grants</td><td>Commercial only</td></tr>
+        <tr><td><a href="#webhooks">Agent webhooks and chat events</a></td><td><code>POST /agents/webhook</code>, <code>/agents/slack/events</code>, <code>/teams/messages</code></td><td>The sender's signature</td><td>Free (one agent, shadow only) and commercial</td></tr>
+        <tr><td><a href="#mcp">MCP server</a></td><td><code>/mcp</code>, <code>/mcp/agent</code>, <code>/mcp/groups</code>, or stdio</td><td>Depends on the endpoint</td><td>Free and commercial</td></tr>
+        <tr><td><a href="#mcp-client">MCP client</a></td><td>Outbound to servers you register</td><td>Bearer token or OAuth connection per server</td><td>Free and commercial</td></tr>
+        <tr><td><a href="#wire">PostgreSQL wire</a></td><td>TCP 5433</td><td>SCRAM-SHA-256</td><td>Free and commercial</td></tr>
+        <tr><td><a href="#wire">MySQL wire</a></td><td>TCP 3306</td><td><code>mysql_native_password</code></td><td>Free and commercial</td></tr>
+        <tr><td><a href="#wire">Oracle wire</a></td><td>TCP 1521; TCPS 2484</td><td>O5LOGON</td><td>Free and commercial</td></tr>
+        <tr><td><a href="#jdbc">gRPC and JDBC driver</a></td><td>gRPC 7070, <code>jdbc:omnigate://</code></td><td>User name and password on each call</td><td>Free and commercial</td></tr>
+        <tr><td><a href="#scim">SCIM 2.0</a></td><td><code>/scim/v2/Users</code></td><td>A SCIM bearer token</td><td>Free and commercial</td></tr>
+        <tr><td><a href="#observability">Observability</a></td><td><code>/metrics</code>, <code>/api/metrics.json</code>, audit and OTLP export</td><td>Reader role, or push from the server</td><td>Free and commercial</td></tr>
+      </tbody>
+    </table></div>
+    <p class="section-sub" style="margin-top:18px">All HTTP interfaces are on port 8080 by default (<code>OMNIGATE_HTTP_PORT</code>), and on 8443 (<code>OMNIGATE_HTTPS_PORT</code>) when
+      <code>OMNIGATE_TLS_KEYSTORE</code> is set. With <code>OMNIGATE_ASK_PORT</code> set, the admin pages (<code>/admin</code>) stay on the main port and the Ask app's pages
+      (<code>/</code>, <code>/login</code>, <code>/c/*</code>) move to the Ask port; <code>/api</code>, <code>/app</code>, <code>/mcp</code>, <code>/auth</code> and <code>/scim</code> answer on both,
+      and the HTTPS port is not split. Every port: <a href="platform.html#ports">Architecture → Ports</a>.</p>
+  </div>
+</section>
+
+<section id="auth" class="rule-top">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Authentication</div><h2>How callers sign in</h2></div>
+    <h3 class="sub-h" id="auth-admin">Admin console and admin API</h3>
+    <div class="tablewrap"><table class="cfg-table plain">
+      <thead><tr><th>Mechanism</th><th>How</th><th>Settings</th></tr></thead>
+      <tbody>
+        <tr><td>API token</td><td><code>Authorization: Bearer &lt;token&gt;</code>. Checked before the session cookie.</td><td><code>OMNIGATE_AUTH_API_TOKENS=token[:role],…</code>; role <code>admin</code> (default), <code>reader</code> or <code>sql_reader</code></td></tr>
+        <tr><td>Session cookie</td><td><code>omnigate_session</code>, set by <code>POST /admin/login</code></td><td><code>OMNIGATE_AUTH_USERS=user:saltB64:hashB64[:role[:tenant]]</code>; role <code>admin</code> or <code>reader</code></td></tr>
+        <tr><td>OIDC single sign-on</td><td><code>GET /auth/oidc/login</code>, callback <code>/auth/oidc/callback</code> (authorization-code flow)</td><td><code>OMNIGATE_AUTH_OIDC_ISSUER</code>, <code>_CLIENT_ID</code>, <code>_CLIENT_SECRET</code>, <code>_SCOPES</code>, <code>_GROUPS_CLAIM</code>, <code>_ADMIN_GROUPS</code>, <code>_ALLOWED_GROUPS</code>, <code>_ADMIN_USERS</code>; <code>OMNIGATE_OIDC_STATE_SECRET</code> when running replicas</td></tr>
+        <tr><td>AWS IAM</td><td><code>/auth/aws-iam/login</code></td><td><code>OMNIGATE_AUTH_AWS_IAM_ADMIN_ARNS</code>, <code>OMNIGATE_AUTH_AWS_IAM_READER_ARNS</code></td></tr>
+        <tr><td>First-boot admin</td><td>With no admin sign-in configured, the server creates user <code>admin</code> with a random password, logged once</td><td>The hash is kept at <code>&lt;OMNIGATE_DATA_DIR&gt;/bootstrap-admin</code></td></tr>
+        <tr><td>Open mode</td><td>Admin routes need no sign-in; the server warns at start-up</td><td><code>OMNIGATE_INSECURE=true</code></td></tr>
+      </tbody>
+    </table></div>
+    <p class="section-sub" style="margin-top:14px"><b>Roles.</b> <code>admin</code> passes every check. <code>reader</code> can read the console's reader pages and <code>/metrics</code>, but cannot call <code>/api/query</code>.
+      <code>sql_reader</code> can call only <code>POST /api/query</code>, and always read-only. An unauthenticated <code>/api</code> request gets <code>401 {"success":false,"error":"authentication required"}</code>;
+      the wrong role gets <code>403</code>. Secrets in any setting may be given as a <code>*_FILE</code> path, an <code>enc:v1:</code> value, or a <code>vault://</code> or <code>cyberark://</code> reference.
+      Single sign-on is OIDC; SAML providers connect through an OIDC bridge.</p>
+
+    <h3 class="sub-h" id="auth-app">Ask app</h3>
+    <div class="tablewrap"><table class="cfg-table plain">
+      <thead><tr><th>Mechanism</th><th>How</th><th>Settings</th></tr></thead>
+      <tbody>
+        <tr><td>Local sign-in</td><td><code>POST /app/login {"username","password"}</code> returns <code>{success, userId}</code> and sets <code>omnigate_app_session</code> (12 hours). Also <code>POST /app/logout</code> and <code>GET /app/whoami</code>.</td><td><code>OMNIGATE_APP_USERS=user:saltB64:hashB64:roles:attrs</code></td></tr>
+        <tr><td>OIDC</td><td><code>/app/oidc/login</code>, callback <code>/app/oidc/callback</code></td><td><code>OMNIGATE_APP_OIDC_ISSUER</code>, <code>_CLIENT_ID</code>, <code>_CLIENT_SECRET</code>, <code>_SCOPES</code>, <code>_GROUPS_CLAIM</code></td></tr>
+      </tbody>
+    </table></div>
+    <p class="section-sub" style="margin-top:14px">The Ask app always needs a signed-in person; it has no open mode.</p>
+
+    <h3 class="sub-h" id="auth-jwt">End-user identity (JWT)</h3>
+    <p class="section-sub">An application can pass the end user with <code>Authorization: Bearer &lt;jwt&gt;</code> (RS256, checked against a JWKS). That identity drives row filters and column masks
+      on the semantic API, <code>/mcp/agent</code> and <code>/mcp/groups</code> (where it is required). A missing, expired or revoked token is treated as an anonymous caller,
+      never rejected on its own. Settings: <code>OMNIGATE_ACCESS_JWT_JWKS_URL</code> or <code>OMNIGATE_ACCESS_JWT_ISSUER</code> (one is required), <code>_AUDIENCE</code>,
+      <code>_USER_CLAIM</code> (default <code>sub</code>), <code>_ROLES_CLAIM</code> (default <code>roles</code>), <code>_ATTRIBUTE_CLAIMS</code> (comma-separated). Admins revoke tokens with
+      <code>POST /api/access-context/revoke</code>.</p>
+
+    <h3 class="sub-h" id="auth-csrf">Cookies and CSRF</h3>
+    <p class="section-sub">A <code>POST</code>, <code>PUT</code>, <code>PATCH</code> or <code>DELETE</code> to <code>/api/</code> or <code>/app/</code> that carries a cookie and no <code>Authorization</code> header
+      must send an <code>X-Requested-With</code> header (<code>OMNIGATE_CSRF_CHECK=false</code> turns the check off). Responses on <code>/api/</code>, <code>/app/</code>, <code>/mcp</code> and <code>/scim/</code> carry
+      <code>Cache-Control: no-store</code>.</p>
+  </div>
+</section>
+
+<section id="query" class="rule-top">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">SQL query API</div><h2><code>POST /api/query</code></h2></div>
+    <p class="section-sub">Runs one SQL statement through the federated pipeline, with the same access rules as Ask.</p>
+    <div class="tablewrap"><table class="cfg-table plain">
+      <tbody>
+        <tr><td>Auth</td><td>An API token with role <code>admin</code> or <code>sql_reader</code>, or an admin console session. A <code>reader</code> token is refused.</td></tr>
+        <tr><td>Request</td><td><code>{"sql": "…", "workspaceId": "default", "readOnly": true}</code>. <code>workspaceId</code> defaults to <code>default</code> (<code>tenantId</code> is the older name).</td></tr>
+        <tr><td>Writes</td><td>Allowed only for an <code>admin</code> caller when <code>readOnly</code> is not true. Otherwise a data change is refused with SQLSTATE <code>42501</code> and never reaches the source. Admin writes are audited as <code>ADMIN_SQL_WRITE</code>.</td></tr>
+        <tr><td>Response</td><td><code>success</code>, <code>isQuery</code>, <code>columns</code>, <code>rows</code> (cells as text), <code>truncated</code> (with <code>rowLimit</code> and <code>warning</code> when true), <code>updateCount</code>; on error, <code>sqlState</code> and <code>error</code></td></tr>
+        <tr><td>Row cap</td><td><code>OMNIGATE_MAX_QUERY_RESULT_ROWS</code>, 5,000 by default</td></tr>
+        <tr><td>Streaming</td><td>With <code>Accept: application/x-ndjson</code>: <code>{"type":"start","queryId"}</code>, then <code>{"type":"batch","columns","rows"}</code> frames, then <code>{"type":"end","columns","truncated"}</code>, or <code>{"type":"error","sqlState","error"}</code></td></tr>
+        <tr><td>Plain English</td><td><code>SELECT NL &lt;question&gt;</code> is translated by the model; <code>SELECT NL CONFIRM &lt;sql&gt;</code> runs a held translation</td></tr>
+        <tr><td>Server stopping</td><td><code>503</code> with SQLSTATE <code>57014</code></td></tr>
+      </tbody>
+    </table></div>
+    <pre class="code"><span class="k">curl</span> -s http://localhost:8080/api/query \
+  -H <span class="s">"Authorization: Bearer $OMNIGATE_TOKEN"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"sql": "SELECT * FROM my_source.my_table LIMIT 10", "readOnly": true}'</span>
+<span class="c"># my_source.my_table stands for one of your registered sources and tables</span></pre>
+  </div>
+</section>
+
+<section id="ask" class="rule-top">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Ask API</div><h2><code>POST /api/ask</code></h2></div>
+    <p class="section-sub">Answers a question in plain English, as the signed-in person, and streams each step as Server-Sent Events (<code>text/event-stream</code>, one <code>data: &lt;json&gt;</code> frame per step).
+      It takes the Ask app's session cookie, not a token; for programs, the MCP tools <code>ask_omnigate</code> and <code>ask_question</code> give the same answers (<a href="#mcp">MCP</a>).</p>
+    <div class="tablewrap"><table class="cfg-table plain">
+      <tbody>
+        <tr><td>Request</td><td><code>question</code>, <code>workspaceId</code> (the session's workspace wins), <code>conversationId</code>, <code>uploadId</code>, <code>carryUpload</code></td></tr>
+        <tr><td>Events</td><td>Each frame has a <code>step</code> and a <code>queryId</code>. The last is <code>done</code>, with <code>answer</code>, <code>columns</code>, <code>rows</code>, <code>sql</code>, <code>conversationId</code> and <code>queryId</code>; failures send <code>error</code> with <code>error</code> and <code>errorCode</code>. Steps in between (such as <code>understanding</code>, <code>sql</code>, <code>check</code>, <code>executing</code>, <code>results</code>, <code>answering</code>) describe progress; they are what the Ask app shows, not a stable contract.</td></tr>
+        <tr><td>Cancel</td><td><code>POST /api/ask/cancel {"queryId"}</code>. Closing the connection also cancels.</td></tr>
+        <tr><td>Approve a paused question</td><td><code>POST /api/ask/approve {"queryId", "decision": "run" | "run_remember" | "deny", "note"}</code>. Questions pause only when <code>OMNIGATE_ASK_APPROVAL_ROW_THRESHOLD</code> is above 0.</td></tr>
+        <tr><td>Read-only</td><td>Requests to change data are refused.</td></tr>
+      </tbody>
+    </table></div>
+    <pre class="code"><span class="k">curl</span> -s -c jar -X POST http://localhost:8080/app/login \
+  -H <span class="s">"Content-Type: application/json"</span> -H <span class="s">"X-Requested-With: curl"</span> \
+  -d <span class="s">'{"username": "demo", "password": "demo"}'</span>
+<span class="k">curl</span> -N -b jar -X POST http://localhost:8080/api/ask \
+  -H <span class="s">"Content-Type: application/json"</span> -H <span class="s">"X-Requested-With: curl"</span> \
+  -d <span class="s">'{"question": "Which suppliers do we hold the most stock from?"}'</span></pre>
+  </div>
+</section>
+
+<section id="semantic" class="rule-top">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Semantic layer API</div><h2>Governed metric queries</h2></div>
+    <div class="tablewrap"><table class="cfg-table plain">
+      <thead><tr><th>Method and path</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>POST /api/semantic/query</code></td><td>Measures by dimensions with filters and a period. Body: <code>workspace</code>, <code>view</code>, <code>measures[]</code>, <code>dimensions[]</code>, <code>segments[]</code>, <code>filters[{member, op, value}]</code>, <code>period</code> or <code>time{from, to, grain}</code>, <code>formula</code>, <code>order[{by, direction}]</code>, <code>limit</code>. Response: <code>columns</code>, <code>rows</code> (up to 500), <code>truncated</code>, <code>sql</code>, metric status, <code>notes</code>.</td></tr>
+        <tr><td><code>GET /api/semantic/views?workspace=&amp;view=</code></td><td>Lists views, or describes one</td></tr>
+        <tr><td><code>POST /api/semantic/graphql</code></td><td><code>semanticViews</code>, <code>semanticView</code>, <code>semanticQuery</code>; error codes <code>REFUSED</code>, <code>FORBIDDEN</code>, <code>SOURCE_FAILED</code></td></tr>
+        <tr><td><code>POST /api/embed/semantic/query</code></td><td>The same query with an embed token; the workspace comes from the token</td></tr>
+      </tbody>
+    </table></div>
+    <p class="section-sub" style="margin-top:14px">Status codes: <code>200</code>; <code>400</code> refused, with the reason; <code>401</code>; <code>403</code> workspace not allowed; <code>502</code> a source failed.
+      Callers are tried in this order: an API token of any role (any workspace, no end-user identity); an end-user JWT (that person's workspaces, row filters and column masks);
+      an Ask session; an admin session. Over the PostgreSQL wire protocol the same views are tables in schema <code>semantic</code>, queried with <code>MEASURE()</code>
+      (<a href="#wire">below</a>).</p>
+
+    <h3 class="sub-h" id="semantic-spec">Semantics as code</h3>
+    <div class="tablewrap"><table class="cfg-table plain">
+      <thead><tr><th>Method and path</th><th>Body</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /api/semantic/spec/export</code></td><td><code>?sections</code>, or <code>?format=ossie&amp;version&amp;name&amp;raw</code></td><td>reader</td></tr>
+        <tr><td><code>POST /api/semantic/spec/plan</code></td><td><code>{files}</code></td><td>reader</td></tr>
+        <tr><td><code>POST /api/semantic/spec/apply</code></td><td><code>{files, origin, expectedBase, approve, acceptBlockers}</code></td><td>admin</td></tr>
+        <tr><td><code>GET /api/semantic/spec/proposals</code></td><td><code>?id</code></td><td>admin</td></tr>
+        <tr><td><code>POST /api/semantic/spec/proposals/approve</code></td><td><code>{id, acceptBlockers}</code></td><td>admin</td></tr>
+        <tr><td><code>POST /api/semantic/spec/proposals/reject</code></td><td><code>{id, reason}</code></td><td>admin</td></tr>
+      </tbody>
+    </table></div>
+    <p class="section-sub" style="margin-top:14px">The command-line client runs from the server jar: <code>java -cp omnigate.jar com.omnigate.semantic.spec.cli.SemanticsCli</code>, with
+      <code>OMNIGATE_CLI_BASE_URL</code> and <code>OMNIGATE_CLI_API_TOKEN</code>. The ontology exports as RDF from <code>GET /api/ontology/export?format=turtle|jsonld</code> (reader).
+      How the model is organised: <a href="platform.html#semantic-model">Architecture → Semantic model</a> and <a href="guide.html#semantic-interop">definitions from your other tools</a>.</p>
+  </div>
+</section>
+
+<section id="published-answers" class="rule-top">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Published answers</div><h2>An approved question as an endpoint</h2></div>
+    <p class="section-sub">An admin publishes an approved question (<b>Ship → Embed, API &amp; MCP → Published answers</b>, or <code>POST /api/deploy/answers</code>) with the identity it runs as. Publishing returns
+      an <code>apiKey</code>, the <code>endpoint</code> and a ready <code>curl</code> line.</p>
+    <div class="tablewrap"><table class="cfg-table plain">
+      <tbody>
+        <tr><td>Call</td><td><code>GET /api/v1/answers?id=pub-…</code> with <code>Authorization: Bearer &lt;key&gt;</code></td></tr>
+        <tr><td>Response</td><td><code>id</code>, <code>name</code>, <code>question</code>, <code>computedAs</code>, <code>dataAsOf</code>, <code>columns</code>, <code>rows</code>, <code>rowCount</code></td></tr>
+        <tr><td>Errors</td><td><code>401</code> for a missing or wrong key or an unknown id; <code>409</code> when the question is no longer approved</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="embed" class="rule-top">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Embedding</div><h2>Embed API and JavaScript SDK</h2></div>
+    <p class="section-sub">The embed routes exist only when <code>OMNIGATE_EMBED_SECRET</code> is set. Each call carries an HS256 JWT signed with that secret, with claims <code>sub</code>,
+      <code>roles</code> and <code>attributes</code>; a bad token is refused, never treated as anonymous. Browsers may call from the origins in <code>OMNIGATE_EMBED_ALLOWED_ORIGINS</code> only.</p>
+    <div class="tablewrap"><table class="cfg-table plain">
+      <thead><tr><th>Method and path</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /api/embed/questions</code></td><td>Approved questions: <code>id</code>, <code>question</code>, <code>category</code>. The SQL is never sent.</td></tr>
+        <tr><td><code>POST /api/embed/ask</code></td><td><code>{questionId}</code>: runs that approved question as the token's identity</td></tr>
+        <tr><td><code>POST /api/embed/metrics/query</code></td><td>A named metric query, scoped to the token</td></tr>
+        <tr><td><code>POST /api/embed/semantic/query</code></td><td>The <a href="#semantic">semantic query</a>, scoped to the token's workspace</td></tr>
+        <tr><td><code>POST /api/embed/site-chat</code></td><td><code>{question}</code>; needs an embedding service and a model</td></tr>
+      </tbody>
+    </table></div>
+    <p class="section-sub" style="margin-top:14px">The SDK is one dependency-free script served at <code>/omnigate-embed-sdk.js</code>: <code>OmniGateEmbed.init({baseUrl, token})</code>, then
+      <code>listQuestions</code>, <code>ask</code>, <code>queryMetric</code>, <code>siteChat</code> and <code>mountWidget</code>. A token can be limited to particular question ids.</p>
+  </div>
+</section>
+
+<section id="workflows" class="rule-top">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Workflows API · commercial edition</div><h2>Start, follow and approve a workflow</h2></div>
+    <p class="section-sub">The routes need the commercial edition and <code>OMNIGATE_WORKFLOW_ENGINE</code>; otherwise each returns <code>404</code>. Callers use the Ask app session with
+      <code>X-Requested-With</code>, and need the <code>canStartWorkflows</code> or <code>canApprove</code> grant. <code>GET /app/whoami</code> reports <code>edition</code> and
+      <code>features.workflows</code>.</p>
+    <div class="tablewrap"><table class="cfg-table plain">
+      <thead><tr><th>Method and path</th><th>Body or result</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /app/workflows/definitions</code></td><td>The workflow definitions: <code>id</code>, <code>title</code>, <code>entity</code>, <code>keyField</code>, <code>approverGroup</code>, <code>requiredApprovals</code>, <code>inputs</code></td></tr>
+        <tr><td><code>POST /app/workflows/start</code></td><td><code>{definition, key, queryId}</code>. <code>201</code> when created, <code>200</code> when a run with the same key exists.</td></tr>
+        <tr><td><code>GET /app/workflows/runs/{id}</code></td><td>The run: <code>stage</code>, <code>stageOrder</code>, <code>evidence</code>, <code>rules</code>, <code>recommendation</code> and <code>payloadHash</code>, filled in as stages pass</td></tr>
+        <tr><td><code>GET /app/workflows/runs/{id}/decisions</code></td><td>The decision record and how its hash is built</td></tr>
+        <tr><td><code>POST /app/workflows/runs/{id}/approve</code></td><td><code>{payloadHash, note}</code>: approval is bound to the exact payload</td></tr>
+        <tr><td><code>POST /app/workflows/runs/{id}/reject</code></td><td><code>{reason}</code></td></tr>
+        <tr><td><code>GET /app/workflows/queue</code></td><td>Runs awaiting approval that you could approve now (not ones you started), newest first. Needs <code>canApprove</code>.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="section-sub" style="margin-top:14px">Stages run <code>facts → rules → recommendation → awaiting_approval → approved → written_back</code> or <code>rejected</code>; the write-back is a dry run in this phase. The person who started a run and any
+      non-human identity (<code>OMNIGATE_WORKFLOW_NONHUMAN_USERS</code>) cannot approve it. The engine is <code>local</code>, <code>local:/path</code> (file-backed) or an http(s) URL.
+      A worked example: <a href="it-risk.html#walkthrough">the IT risk walkthrough</a>.</p>
+  </div>
+</section>
+
+<section id="webhooks" class="rule-top">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Webhooks and chat events</div><h2>Events that start agents</h2></div>
+    <div class="tablewrap"><table class="cfg-table plain">
+      <thead><tr><th>Method and path</th><th>Authenticated by</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>POST /agents/webhook?agent=&lt;id&gt;</code></td><td>The sender's signature (below)</td><td>Up to 256 KiB; returns <code>{accepted, code, message}</code></td></tr>
+        <tr><td><code>POST /agents/slack/events</code></td><td>Slack signing secret (<code>x-slack-signature</code>, <code>x-slack-request-timestamp</code>)</td><td>URL verification is answered only when signed</td></tr>
+        <tr><td><code>POST /teams/messages</code></td><td>Azure Bot Framework JWT</td><td>Up to 256 KiB</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tablewrap" style="margin-top:14px"><table class="cfg-table">
+      <thead><tr><th>Signature provider</th><th>Header</th><th>Scheme</th></tr></thead>
+      <tbody>
+        <tr><td>abba</td><td><code>X-Abba-Signature: v1=&lt;hex&gt;</code>, <code>X-Abba-Timestamp</code></td><td>HMAC-SHA256 of <code>&lt;timestamp&gt;.&lt;body&gt;</code></td></tr>
+        <tr><td>github</td><td><code>X-Hub-Signature-256</code></td><td>GitHub's scheme</td></tr>
+        <tr><td>stripe</td><td><code>Stripe-Signature</code></td><td>Stripe's scheme</td></tr>
+        <tr><td>shopify</td><td><code>X-Shopify-Hmac-Sha256</code></td><td>Shopify's scheme</td></tr>
+        <tr><td>hmac</td><td>A header you choose</td><td>SHA-256 or SHA-512, hex or base64</td></tr>
+      </tbody>
+    </table></div>
+    <p class="section-sub" style="margin-top:14px">Signed requests older than 5 minutes are refused. An admin creates an agent's secret with <code>POST /api/agents/webhook-secret</code>; it is shown once.
+      The agents module is on unless <code>OMNIGATE_AGENTS=off</code>. More: <a href="agents.html">Governed agents</a>.</p>
+  </div>
+</section>
+
+<section id="mcp" class="rule-top">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">MCP</div><h2>ThinkingSense as an MCP server, and as a client</h2></div>
+    <p class="section-sub">The server speaks MCP over Streamable HTTP on the HTTP port, and over stdio. <b>Ship → Embed, API &amp; MCP</b> in the admin console prints a client configuration for each endpoint.</p>
+    <div class="tablewrap"><table class="cfg-table plain">
+      <thead><tr><th>Endpoint</th><th>Who may call</th><th>Tools</th></tr></thead>
+      <tbody>
+        <tr><td><code>/mcp</code></td><td>An API token with the <code>admin</code> role, or an admin session</td><td><code>run_query {sql, workspaceId}</code> (no end-user identity), <code>list_backends</code>, <code>schema_catalog</code>, <code>ontology_search</code>, <code>ontology_hybrid_search</code>, <code>ontology_vector_search</code> (needs embeddings), <code>ontology_export</code>, <code>ontology_conflicts</code>, <code>ontology_resolve_conflict</code></td></tr>
+        <tr><td><code>/mcp/agent</code></td><td>Each request's end-user JWT decides the identity. With admin sign-in on and no end-user identity provider, a configured API token or a console session is required (<code>OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true</code> lifts that). <code>OMNIGATE_AGENT_MCP_ENABLED=false</code> turns the endpoint off.</td><td><code>ask_omnigate {question, workspaceId, conversationId}</code></td></tr>
+        <tr><td><code>/mcp/groups</code></td><td>An end-user JWT is required (configure <code>OMNIGATE_ACCESS_JWT_*</code>); tools run as that person</td><td><code>ask_question</code>, <code>run_sql</code>, <code>run_federated_query</code>, <code>list_my_groups</code>, <code>list_agents</code>, <code>get_ontology</code>, <code>get_technical_catalog</code>, <code>column_stats</code>, <code>correlation</code>, <code>search_question_bank</code>, <code>list_skills</code>, <code>run_skill</code>, <code>list_dashboards</code>, <code>run_dashboard</code>, <code>get_recent_findings</code>, <code>list_csv_uploads</code>, <code>browse_semantics</code>, <code>resolve_semantics</code>, <code>list_views</code>, <code>describe_view</code>, <code>query_metrics</code>, <code>render_chart</code></td></tr>
+        <tr><td>stdio</td><td>A local process: <code>java -cp omnigate.jar com.omnigate.mcp.OmniGateMcpServer</code></td><td>The same tools as <code>/mcp</code></td></tr>
+      </tbody>
+    </table></div>
+    <pre class="code">{
+  <span class="s">"mcpServers"</span>: {
+    <span class="s">"thinkingsense"</span>: {
+      <span class="s">"url"</span>: <span class="s">"http://localhost:8080/mcp/agent"</span>,
+      <span class="s">"headers"</span>: { <span class="s">"Authorization"</span>: <span class="s">"Bearer &lt;token&gt;"</span> }
+    }
+  }
+}</pre>
+
+    <h3 class="sub-h" id="mcp-client">As a client of other MCP servers</h3>
+    <div class="tablewrap"><table class="cfg-table">
+      <thead><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>OMNIGATE_MCP_SERVERS</td><td>unset</td><td><code>id=url;id2=url2</code>: the servers to call</td></tr>
+        <tr><td>OMNIGATE_MCP_SERVER_AUTH</td><td>unset</td><td><code>id=bearer:&lt;token&gt;</code> or <code>id=oauth:&lt;connectionId&gt;</code>, separated by <code>;</code></td></tr>
+        <tr><td>OMNIGATE_MCP_ALLOW_INSECURE_HTTP</td><td>false</td><td>Servers other than localhost must use https unless this is true</td></tr>
+        <tr><td>OMNIGATE_MCP_CALL_TIMEOUT_SECONDS</td><td>20</td><td>Time limit per call</td></tr>
+        <tr><td>OMNIGATE_MCP_MAX_PARALLEL</td><td>4</td><td>How many servers a question calls at once</td></tr>
+        <tr><td>OMNIGATE_MCP_REDISCOVERY_MINUTES</td><td>0 (off)</td><td>How often to list each server's tools again</td></tr>
+        <tr><td>OMNIGATE_MCP_TRUST_MODE</td><td>permissive</td><td><code>strict</code> is opt-in</td></tr>
+        <tr><td>OMNIGATE_MCP_IDENTITY_SIGNING_SECRET</td><td>unset</td><td>Signs an assertion that tells each tool who is asking (<code>_&lt;SERVER&gt;</code> for one server); issuer <code>OMNIGATE_MCP_IDENTITY_ISSUER</code></td></tr>
+        <tr><td>OMNIGATE_MCP_CONTEXT_SERVERS</td><td>unset</td><td>MCP servers read as context for the ontology</td></tr>
+      </tbody>
+    </table></div>
+    <p class="section-sub" style="margin-top:14px">A question calls a tool only if the tool declares <code>readOnlyHint=true</code> or an admin approved it (<code>OMNIGATE_MCP_ALLOW_UNANNOTATED_TOOLS</code>,
+      <code>OMNIGATE_MCP_TOOL_ALLOWLIST</code>). Servers are managed at <code>/admin/mcp-servers</code>.</p>
+  </div>
+</section>
+
+<section id="wire" class="rule-top">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">SQL wire protocols</div><h2>PostgreSQL, MySQL and Oracle clients</h2></div>
+    <p class="section-sub">SQL clients and BI tools connect as if ThinkingSense were the database. Wire users come from <code>OMNIGATE_WIRE_USERS="alice:pw1,bob:pw2"</code>. Until that is set,
+      a development login applies (<code>OMNIGATE_AUTH_USER</code> / <code>OMNIGATE_AUTH_PASSWORD</code>, default <code>orapg</code> / <code>orapg</code>); <code>OMNIGATE_SECURITY_PROFILE=strict</code> always turns it off.</p>
+    <div class="tablewrap"><table class="cfg-table plain">
+      <thead><tr><th>Protocol</th><th>Port</th><th>Sign-in</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>PostgreSQL wire v3</td><td>5433 (<code>OMNIGATE_PGWIRE_PORT</code>)</td><td>SCRAM-SHA-256; <code>OMNIGATE_PGWIRE_PASSWORD_AUTH=password</code> allows cleartext for old clients</td><td>Simple and extended query. TLS when a keystore is configured; <code>OMNIGATE_WIRE_REQUIRE_TLS</code> refuses plaintext. <code>OMNIGATE_PGWIRE_CATALOG=auto|relay|emulate</code>; <code>emulate</code> answers BI tools' catalog queries, filtered per user. Semantic views as schema <code>semantic</code>, one column per dimension and measure, run as the signed-in login. A measure is never re-aggregated: <code>MEASURE(m)</code>, <code>m</code>, <code>SUM(m)</code> or <code>AVG(m)</code> all give the layer's value per group. Joins, <code>OR</code>, <code>NOT</code>, <code>HAVING</code> and arithmetic over measures are refused (SQLSTATE <code>0A000</code>; <code>42703</code> unknown column, <code>42P01</code> unknown view).</td></tr>
+        <tr><td>MySQL wire</td><td>3306 (<code>OMNIGATE_MYWIRE_PORT</code>)</td><td><code>mysql_native_password</code></td><td>TLS upgrade supported</td></tr>
+        <tr><td>Oracle wire</td><td>1521; TCPS 2484 (<code>OMNIGATE_TLS_PORT</code>)</td><td>O5LOGON</td><td>TCPS needs <code>OMNIGATE_TLS_KEYSTORE</code> and <code>OMNIGATE_TLS_KEYSTORE_PASSWORD</code></td></tr>
+      </tbody>
+    </table></div>
+    <pre class="code"><span class="k">psql</span> -h localhost -p 5433 -U alice -d mydb
+<span class="c">-- for a semantic view named sales with a dimension region and a measure revenue:</span>
+SELECT region, MEASURE(revenue) FROM semantic.sales GROUP BY region;</pre>
+  </div>
+</section>
+
+<section id="jdbc" class="rule-top">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">gRPC and JDBC</div><h2>The native driver</h2></div>
+    <div class="tablewrap"><table class="cfg-table plain">
+      <tbody>
+        <tr><td>Port</td><td>7070 (<code>OMNIGATE_GRPC_PORT</code>), plaintext</td></tr>
+        <tr><td>JDBC URL</td><td><code>jdbc:omnigate://host:7070/db?user=…&amp;password=…</code>; the driver registers itself through <code>META-INF/services/java.sql.Driver</code></td></tr>
+        <tr><td>Service</td><td><code>QueryService.Execute(ExecuteRequest{username, password, sql, params})</code> returns <code>ExecuteResponse{success, error_message, sql_state, is_query, column_names, rows, update_count}</code></td></tr>
+        <tr><td>Sign-in</td><td>User name and password on every call, checked against the wire users</td></tr>
+      </tbody>
+    </table></div>
+    <p class="section-sub" style="margin-top:14px">The gRPC port has no TLS, so credentials cross the network in clear: keep it on a private network.</p>
+  </div>
+</section>
+
+<section id="scim" class="rule-top">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">SCIM 2.0</div><h2>User provisioning</h2></div>
+    <p class="section-sub"><code>/scim/v2/Users</code>, <code>/scim/v2/Users/{id}</code> and <code>/scim/v2/ServiceProviderConfig</code>, mounted only when <code>OMNIGATE_SCIM_BEARER_TOKEN</code> is set.
+      Callers send <code>Authorization: Bearer &lt;that token&gt;</code>; attempts are rate-limited. <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code> and <code>DELETE</code>, with the filter
+      <code>userName eq "…"</code>.</p>
+  </div>
+</section>
+
+<section id="observability" class="rule-top">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Observability</div><h2>Metrics, audit and telemetry</h2></div>
+    <div class="tablewrap"><table class="cfg-table plain">
+      <thead><tr><th>Interface</th><th>Access</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /metrics</code></td><td>reader (a <code>sql_reader</code> token is refused)</td><td>Prometheus text exposition</td></tr>
+        <tr><td><code>GET /api/metrics.json</code></td><td>reader</td><td>The same counters as JSON</td></tr>
+        <tr><td><code>GET /api/audit-log</code>, <code>/api/audit-log/verify</code></td><td>admin</td><td>Read the audit log and verify its hash chain</td></tr>
+        <tr><td>Audit export</td><td>Pushed by the server</td><td><code>OMNIGATE_AUDIT_LOG_FILE</code>, <code>_DB</code>, <code>_WEBHOOK</code> (with <code>_WEBHOOK_AUTHORIZATION</code>), <code>_SYSLOG</code>, <code>_OTLP_ENDPOINT</code> and <code>_OTLP_HEADERS</code></td></tr>
+        <tr><td>OpenTelemetry metrics</td><td>Pushed by the server</td><td><code>OMNIGATE_OTEL_ENDPOINT</code>, <code>_PROTOCOL</code>, <code>_HEADERS</code>, <code>_API_KEY</code>, <code>_EXPORT_INTERVAL_MS</code>; vendor presets with <code>OMNIGATE_OTEL_VENDOR</code></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="editions" class="rule-top">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Edition limits</div><h2>Free and commercial</h2></div>
+    <div class="tablewrap"><table class="cfg-table plain">
+      <thead><tr><th>Limit</th><th>Free edition</th><th>Commercial edition</th></tr></thead>
+      <tbody>
+        <tr><td>Client connections</td><td>100</td><td>No limit</td></tr>
+        <tr><td>Named sources</td><td>3</td><td>No limit</td></tr>
+        <tr><td>Ask questions in flight</td><td>1</td><td>No limit</td></tr>
+        <tr><td>Join worker threads</td><td>8</td><td>No limit</td></tr>
+        <tr><td>Agents</td><td>1, shadow only</td><td>No limit</td></tr>
+        <tr><td>Workflows API</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Cluster</td><td>Single node</td><td>Several replicas</td></tr>
+      </tbody>
+    </table></div>
+    <p class="section-sub" style="margin-top:18px">Every setting named on this page, with its default: <a href="configuration.html">Configuration</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid site-footer">
+      <div>
+        <div class="brand" style="margin-bottom:12px">
+          <svg class="logo" viewBox="150 124 724 740" aria-hidden="true" focusable="false"><polygon class="lg-hex" points="512,190 805,350 805,672 512,830 218,672 218,350" fill="none" stroke-width="36" stroke-linejoin="round"/><g class="lg-spoke" stroke-width="34"><line x1="512" y1="190" x2="512" y2="512"/><line x1="218" y1="672" x2="512" y2="512"/><line x1="805" y1="672" x2="512" y2="512"/></g><circle class="lg-node" cx="512" cy="192" r="53"/><circle class="lg-node" cx="218" cy="672" r="53"/><circle class="lg-node" cx="805" cy="672" r="53"/><circle class="lg-hub" cx="512" cy="512" r="93"/></svg><span>thinking sense</span>
+        </div>
+        <p class="footer-blurb">Technical documentation for ThinkingSense: architecture, APIs, configuration, deployment and operations. Product information is on <a href="https://www.thinkingsense.ai/">thinkingsense.ai</a>.</p>
+      </div>
+      <div>
+        <h4>Get started</h4>
+        <ul>
+          <li><a href="deploy-docker.html">Quick start with Docker</a></li>
+          <li><a href="deploy.html">Choose a deployment</a></li>
+          <li><a href="demo-data.html">Sample data</a></li>
+          <li><a href="demo.html">Product tour</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Architecture</h4>
+        <ul>
+          <li><a href="platform.html">Architecture overview</a></li>
+          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
+          <li><a href="agents.html">Governed agents</a></li>
+          <li><a href="models.html">Model tuning</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="api.html" aria-current="page">APIs and protocols</a></li>
+          <li><a href="configuration.html">Configuration</a></li>
+          <li><a href="connectors.html">Connectors</a></li>
+          <li><a href="releases.html">Release notes</a></li>
+          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
+          <li><a href="llms.txt">llms.txt for AI tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="guide.html">Administer ThinkingSense</a></li>
+          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
+          <li><a href="ask-guide.html">Use the Ask app</a></li>
+          <li><a href="guide.html#operate">Deployment operations</a></li>
+          <li><a href="guide.html#troubleshooting">Troubleshooting</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Use cases</h4>
+        <ul>
+          <li><a href="solutions.html">All use cases</a></li>
+          <li><a href="it-risk.html">IT and operational risk</a></li>
+          <li><a href="code-risk.html">Code risk</a></li>
+          <li><a href="vendor-risk.html">Vendor risk</a></li>
+          <li><a href="https://thinkingsense-ai.github.io/Docker/video-demo/">Recorded demos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Security</h4>
+        <ul>
+          <li><a href="security.html">Security</a></li>
+          <li><a href="evidence.html">Evidence</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 ThinkingSense. ThinkingSense is proprietary software; the free-edition Docker image is publicly available — see the Docker repo for its terms.</div>
+  </div>
+</footer>
+
+<!-- SITE-NAV:js:start (written by tools/site_nav.py) -->
+<script>
+(function(){
+  var drops = document.querySelectorAll('nav.top .navdrop');
+  function closeAll(except){
+    drops.forEach(function(d){ if(d!==except){ d.classList.remove('open'); var b=d.querySelector('.navdrop-trigger'); if(b) b.setAttribute('aria-expanded','false'); } });
+  }
+  drops.forEach(function(d){
+    var b = d.querySelector('.navdrop-trigger');
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = !d.classList.contains('open');
+      closeAll(d);
+      d.classList.toggle('open', open);
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  document.addEventListener('click', function(e){ if(!e.target.closest('nav.top .navdrop')) closeAll(null); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeAll(null); });
+})();
+</script>
+<!-- SITE-NAV:js:end -->
+</body>
+</html>

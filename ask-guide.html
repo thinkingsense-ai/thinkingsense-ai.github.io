@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use the Ask app — ThinkingSense</title>
+<!-- SITE-META:start (written by tools/site_nav.py) -->
+<link rel="canonical" href="https://thinkingsense-ai.github.io/ask-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ThinkingSense documentation">
+<meta property="og:title" content="Use the Ask app — ThinkingSense">
+<meta property="og:description" content="A short guide for business users: sign in, ask in plain words, check how an answer was built, save it, attach a file, and what to do when something looks wrong.">
+<meta property="og:url" content="https://thinkingsense-ai.github.io/ask-guide.html">
+<meta name="twitter:card" content="summary">
+<link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://thinkingsense-ai.github.io/ask-guide.html#article",
+   "headline": "Use the Ask app",
+   "name": "Use the Ask app — ThinkingSense",
+   "description": "A short guide for business users: sign in, ask in plain words, check how an answer was built, save it, attach a file, and what to do when something looks wrong.",
+   "url": "https://thinkingsense-ai.github.io/ask-guide.html",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://thinkingsense-ai.github.io/#website"
+   },
+   "publisher": {
+    "@id": "https://www.thinkingsense.ai/#organization"
+   },
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "ThinkingSense",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://www.thinkingsense.ai/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Docs",
+     "item": "https://thinkingsense-ai.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://thinkingsense-ai.github.io/guide.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Use the Ask app",
+     "item": "https://thinkingsense-ai.github.io/ask-guide.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<!-- SITE-META:end -->
+<meta name="description" content="A short guide for business users: sign in, ask in plain words, check how an answer was built, save it, attach a file, and what to do when something looks wrong.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f3f7f0; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#5f746b;
+    --rule:#d6e1d8; --rule-strong:#a8bcb0;
+    --forest:#102f29; --forest-2:#194138; --mint:#c5efdc; --on-accent:#ffffff; --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f;
+    --navy:#102f29; --navy-soft:#edf5ef; --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34;
+    --teal:#2f7a62; --teal-soft:#dff0e6; --amber:#8a5a14; --amber-soft:#fcf1d9; --purple:#3f5f86; --purple-soft:#e4ecf5;
+    --code-bg:#102f29; --code-ink:#d9ebe1; --code-accent:#9edcba; --code-string:#e6d38f; --code-comment:#7f9d90;
+    --shadow:0 1px 2px rgba(16,47,41,.05), 0 12px 28px -14px rgba(16,47,41,.2);
+    --diagram-ink:#102f29; --diagram-line:#74877f;
+  }
+
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,sans-serif; font-size:16px; line-height:1.6; overflow-x:hidden; }
+  code,.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;}
+  kbd{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; font-size:.85em; background:var(--panel-2); border:1px solid var(--rule-strong); border-radius:4px; padding:1px 6px;}
+  h1,h2,h3{font-family:var(--display); font-weight:600; margin:0; text-wrap:balance;}
+  p{margin:0 0 1em;}
+  a{color:var(--accent);}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+  section{padding:64px 0;}
+  .rule-top{border-top:1px solid var(--rule);}
+
+  /* ---------------- nav ---------------- */
+  nav.top{ position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--rule); }
+  nav.top .inner{ max-width:1080px; margin:0 auto; padding:14px 28px; display:flex; align-items:center; justify-content:space-between; }
+  .brand{ display:flex; align-items:center; gap:9px; font-weight:750; font-size:15px; }
+  .navlinks{ display:flex; gap:22px; font-size:13.5px; font-weight:600; color:var(--ink-dim); }
+  .navlinks a{ color:var(--ink-dim); text-decoration:none; white-space:nowrap; }
+  .navlinks a:hover{ color:var(--accent); }
+  .navdrop{ position:relative; flex:none; }
+  .navdrop-trigger{ display:flex; align-items:center; gap:5px; font:inherit; color:inherit; background:none; border:none; padding:0; cursor:pointer; white-space:nowrap; }
+  .navdrop-trigger:hover{ color:var(--accent); }
+  .navdrop-trigger .caret{ font-size:9px; transition:transform .15s; }
+  .navdrop:hover .navdrop-trigger .caret, .navdrop:focus-within .navdrop-trigger .caret{ transform:rotate(180deg); }
+  .navdrop-menu{ display:none; position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:14px; padding:6px; background:var(--panel); border:1px solid var(--rule); border-radius:10px; box-shadow:var(--shadow); min-width:168px; z-index:30; }
+  .navdrop-menu::before{ content:""; position:absolute; top:-14px; left:0; right:0; height:14px; }
+  .navdrop:hover .navdrop-menu, .navdrop:focus-within .navdrop-menu{ display:block; }
+  .navdrop-menu a{ display:block; padding:8px 10px; border-radius:6px; font-weight:600; white-space:nowrap; }
+  .navdrop-menu a:hover{ background:var(--panel-2); }
+  .brandwrap{ display:flex; align-items:center; gap:10px; flex:none; }
+  .brand-docs{ font-size:12px; font-weight:650; color:var(--ink-dim); text-decoration:none; border:1px solid var(--rule-strong); border-radius:6px; padding:2px 8px; }
+  .brand-docs:hover{ color:var(--accent); border-color:var(--accent); }
+  .navcta{ display:flex; gap:10px; flex:none; }
+  @media (max-width:860px){
+    .navlinks{ display:none; }
+    nav.top .inner{ gap:12px; }
+  }
+  @media (max-width:520px){
+    .navcta .btn:not(.primary){ display:none; }
+  }
+
+  .btn{ display:inline-flex; align-items:center; gap:7px; font-size:13.5px; font-weight:650; padding:9px 16px; border-radius:9px; border:1px solid var(--rule-strong); background:var(--panel); color:var(--ink); text-decoration:none; }
+  .btn:hover{ border-color:var(--accent); color:var(--accent); }
+  .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+  .btn.primary:hover{ opacity:.92; color:#fff; }
+  .btn.small{ padding:6px 12px; font-size:12px; }
+
+  /* ---------------- hero ---------------- */
+  .hero{ padding:88px 0 56px; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--accent); background:var(--accent-soft); padding:5px 12px; border-radius:999px; margin-bottom:22px; }
+  .hero h1{ font-size:52px; line-height:1.08; max-width:760px; margin-bottom:20px; }
+  .hero h1 em{ font-style:normal; color:var(--accent); }
+  .hero p.lede{ color:var(--ink-dim); font-size:18.5px; max-width:640px; margin-bottom:32px; }
+  .hero-ctas{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:44px; }
+  .hero-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:14px; overflow:hidden; }
+  @media (max-width:760px){ .hero-stats{ grid-template-columns:repeat(2,1fr);} .hero h1{font-size:38px;} }
+  .hero-stat{ background:var(--panel); padding:18px 20px; }
+  .hero-stat .v{ font-size:22px; font-weight:750; font-variant-numeric:tabular-nums; }
+  .hero-stat .l{ font-size:11.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.04em; margin-top:2px; }
+
+  /* ---------------- section chrome ---------------- */
+  .section-head{ margin-bottom:8px; }
+  .kicker{ font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--accent); margin-bottom:10px; }
+  .section-head h2{ font-size:32px; margin-bottom:14px; }
+  .section-sub{ color:var(--ink-dim); font-size:16px; max-width:680px; margin-bottom:36px; }
+  .capjump{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:34px; }
+  .capjump a{ font-size:12.4px; font-weight:650; padding:6px 13px; border-radius:999px; border:1px solid var(--rule-strong); color:var(--ink-dim); text-decoration:none; }
+  .capjump a:hover{ border-color:var(--accent); color:var(--accent); }
+  .capgroup{ margin-top:40px; scroll-margin-top:90px; }
+  .capgroup:first-of-type{ margin-top:0; }
+  .capgroup-head{ display:flex; align-items:baseline; gap:8px; width:100%; font:inherit; font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-dim); margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid var(--rule); background:none; border-left:none; border-right:none; border-top:none; cursor:pointer; text-align:left; }
+  .capgroup-head:hover{ color:var(--accent); }
+  .capgroup-head .n{ font-variant-numeric:tabular-nums; color:var(--ink-faint); font-weight:600; text-transform:none; letter-spacing:normal; }
+  .capgroup-head .chev{ margin-left:auto; font-size:13px; transition:transform .15s ease; color:var(--ink-faint); }
+  .capgroup.open .capgroup-head .chev{ transform:rotate(90deg); }
+  .capgroup .grid4{ display:none; }
+  .capgroup.open .grid4{ display:grid; }
+
+  .model-strip{ display:flex; align-items:stretch; gap:0; margin-bottom:16px; }
+  .model-step{ flex:1; background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:18px 16px; box-shadow:var(--shadow); }
+  .model-step .model-num{ font-family:var(--display); font-size:12px; font-weight:650; color:var(--accent); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
+  .model-step h4{ font-size:16.5px; font-weight:750; margin-bottom:6px; }
+  .model-step p{ font-size:12.6px; color:var(--ink-dim); margin:0; }
+  .model-arrow{ display:flex; align-items:center; justify-content:center; width:34px; flex:none; color:var(--ink-faint); font-size:20px; }
+  @media (max-width:820px){ .model-strip{ flex-direction:column; gap:10px; } .model-arrow{ width:auto; height:20px; transform:rotate(90deg); } }
+  .model-governed{ border:1.5px dashed var(--rule-strong); border-radius:12px; padding:12px 18px; text-align:center; font-size:12.8px; font-weight:650; color:var(--ink-dim); margin-bottom:32px; }
+  .model-governed b{ color:var(--ink); }
+
+  /* ---------------- feature grid ---------------- */
+  .grid4{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .grid4 > *, .grid2 > *, .footer-grid > *{ min-width:0; }
+  .conn-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(108px,1fr)); gap:10px; }
+  .conn-tile{ display:flex; flex-direction:column; align-items:center; gap:7px; padding:12px 6px; border-radius:12px; background:var(--panel); border:1px solid var(--rule); text-align:center; }
+  .conn-badge{ width:34px; height:34px; border-radius:9px; display:grid; place-items:center; color:#fff; font-size:11.5px; font-weight:800; letter-spacing:-0.02em; flex:none; }
+  .conn-tile .conn-label{ font-size:11px; font-weight:600; color:var(--ink-dim); line-height:1.25; }
+  .conn-tile.ghost{ background:var(--panel-2); border-style:dashed; }
+  .conn-tile.ghost .conn-label{ color:var(--ink-faint); }
+  @media (max-width:900px){ .grid4{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .grid4{grid-template-columns:1fr;} }
+  .feature{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:22px 20px; box-shadow:var(--shadow); }
+  .feature .num{ font-family:var(--display); font-size:13px; font-weight:650; color:var(--ink-faint); margin-bottom:10px; }
+  .feature h3{ font-family:'Inter'; font-size:15.5px; font-weight:700; margin-bottom:8px; }
+  .feature p{ font-size:13.6px; color:var(--ink-dim); margin:0; }
+
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .grid3 > *{ min-width:0; }
+  .usecase{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:22px 20px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:14px; }
+  .usecase-label{ font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); }
+  .usecase-q{ font-family:var(--display); font-size:17px; font-weight:650; line-height:1.35; color:var(--ink); }
+  .usecase-sys{ display:flex; flex-wrap:wrap; gap:6px; }
+  .sys-pill{ font-size:11.5px; font-weight:650; padding:4px 10px; border-radius:999px; border:1px solid var(--rule-strong); color:var(--ink-dim); }
+  .usecase-out{ font-size:13.6px; color:var(--ink-dim); margin-top:auto; padding-top:10px; border-top:1px solid var(--rule); }
+
+  /* IT-risk workflow example */
+  .wf{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; box-shadow:var(--shadow); padding:26px 24px; margin-top:26px; }
+  .wf-q{ font-family:var(--display); font-size:21px; font-weight:650; line-height:1.35; margin:0 0 6px; }
+  .wf-who{ font-size:13px; color:var(--ink-faint); margin-bottom:20px; }
+  .wf-steps{ list-style:none; margin:0; padding:0; display:grid; gap:0; }
+  .wf-steps li{ display:grid; grid-template-columns:44px 1fr; gap:14px; padding:16px 0; border-top:1px solid var(--rule); }
+  .wf-n{ width:30px; height:30px; border-radius:50%; background:var(--accent-soft); color:var(--accent-strong); font-weight:750; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  .wf-steps h4{ margin:0 0 4px; font-size:15px; }
+  .wf-steps p{ margin:0 0 8px; font-size:14.2px; color:var(--ink-dim); }
+  .wf-facts{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .wf-fact{ font-size:12.5px; padding:4px 10px; border-radius:8px; background:var(--panel-2); border:1px solid var(--rule); color:var(--ink); }
+  .wf-fact b{ color:var(--accent-strong); font-weight:700; }
+  .wf-note{ margin-top:18px; padding-top:14px; border-top:1px solid var(--rule); font-size:13px; color:var(--ink-dim); }
+  @media (max-width:560px){ .wf{ padding:20px 16px; } .wf-steps li{ grid-template-columns:36px 1fr; gap:10px; } .wf-q{ font-size:18px; } }
+  .problem-callout{ background:var(--panel-2); border:1px solid var(--rule-strong); border-radius:14px; padding:22px 24px; margin-top:24px; }
+  .problem-callout .pc-label{ font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; color:var(--amber); margin-bottom:10px; }
+  .problem-callout p{ font-size:13.8px; color:var(--ink-dim); margin:0; line-height:1.6; max-width:820px; }
+  .problem-callout p + p{ margin-top:12px; }
+
+  /* ---------------- diagrams ---------------- */
+  figure.diagram{ margin:0 0 40px; background:var(--panel); border:1px solid var(--rule); border-radius:16px; padding:26px 22px 20px; box-shadow:var(--shadow); }
+  figure.diagram.flywheel-diagram{ border:1.5px solid var(--teal); box-shadow:0 0 0 1px var(--teal-soft), var(--shadow); }
+  .flywheel-badges{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px; }
+  .flywheel-badge{ background:var(--teal-soft); border:1px solid var(--teal); border-radius:999px; padding:7px 14px; font-size:12.5px; font-weight:650; color:var(--teal); }
+  figure.diagram svg{ width:100%; height:auto; display:block; }
+  figure.diagram figcaption{ font-size:13px; color:var(--ink-faint); margin-top:14px; text-align:center; }
+  .diagram text{ font-family:'Inter',sans-serif; }
+
+  /* ---------------- docs / code ---------------- */
+  .docs-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
+  .docs-grid > div{ min-width:0; }
+  @media (max-width:820px){ .docs-grid{grid-template-columns:1fr;} }
+  .table-scroll{ overflow-x:auto; border-radius:12px; }
+  .step{ display:flex; gap:12px; margin-bottom:22px; }
+  .step .num{ flex:none; width:26px; height:26px; border-radius:8px; background:var(--accent-soft); color:var(--accent); font-size:12px; font-weight:750; display:grid; place-items:center; margin-top:2px; }
+  .step .t{ font-size:14.5px; font-weight:650; margin-bottom:4px; }
+  .step .d{ font-size:13.5px; color:var(--ink-dim); }
+  pre.code{ background:var(--code-bg); color:var(--code-ink); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:13px; line-height:1.65; margin:8px 0 0; box-shadow:var(--shadow); }
+  pre.code .c{color:var(--code-comment);} pre.code .k{color:var(--code-accent);} pre.code .s{color:var(--code-string);}
+  .cfg-table{ width:100%; border-collapse:collapse; font-size:13px; background:var(--panel); border:1px solid var(--rule); border-radius:12px; overflow:hidden; box-shadow:var(--shadow); }
+  .cfg-table th{ text-align:left; background:var(--panel-2); font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-faint); padding:10px 14px; font-weight:700; }
+  .cfg-table td{ padding:10px 14px; border-top:1px solid var(--rule); vertical-align:top; }
+  .cfg-table td:first-child{ font-family:'JetBrains Mono',monospace; font-size:12px; white-space:nowrap; color:var(--accent-strong); }
+  .callout{ border:1px solid var(--rule); border-left:3px solid var(--accent); border-radius:10px; background:var(--panel); padding:16px 18px; font-size:13.8px; color:var(--ink-dim); box-shadow:var(--shadow); }
+  .callout b{ color:var(--ink); }
+
+  /* ---------------- editions ---------------- */
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:700px){ .grid2{grid-template-columns:1fr;} }
+  .edition{ background:var(--panel); border:1px solid var(--rule); border-radius:16px; padding:26px 24px; box-shadow:var(--shadow); }
+  .edition.commercial{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent), var(--shadow); }
+  .edition h3{ font-family:'Inter'; font-size:18px; font-weight:750; margin-bottom:4px; }
+  .edition .price{ font-size:13px; color:var(--ink-faint); margin-bottom:16px; }
+  .edition ul{ margin:0; padding:0 0 0 18px; font-size:13.8px; color:var(--ink-dim); }
+  .edition li{ margin-bottom:7px; }
+
+  /* ---------------- demo ---------------- */
+  .demo-frame-wrap{ border:1px solid var(--rule); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); background:var(--panel-2); }
+  .demo-frame-bar{ display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--rule); font-size:12px; color:var(--ink-faint); }
+  .demo-frame-bar .dots{ display:flex; gap:6px; }
+  .demo-frame-bar .dots span{ width:9px; height:9px; border-radius:50%; background:var(--rule-strong); }
+  iframe.demo{ width:100%; height:640px; border:none; display:block; background:var(--panel); }
+
+  /* ---------------- footer ---------------- */
+  footer{ padding:50px 0 70px; border-top:1px solid var(--rule); }
+  .footer-grid{ display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:24px; margin-bottom:36px; }
+  @media (max-width:760px){ .footer-grid{grid-template-columns:1fr 1fr;} }
+  .footer-grid h4{ font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-faint); font-weight:700; margin-bottom:12px; }
+  .footer-grid ul{ list-style:none; margin:0; padding:0; }
+  .footer-grid li{ margin-bottom:8px; }
+  .footer-grid a{ color:var(--ink-dim); text-decoration:none; font-size:13.5px; }
+  .footer-grid a:hover{ color:var(--accent); }
+  .footer-bottom{ font-size:12.5px; color:var(--ink-faint); border-top:1px solid var(--rule); padding-top:20px; }
+
+  /* ---------------- home: outcomes, proof, roles, packs, start ---------------- */
+  .outcome{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:22px 20px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px; }
+  .outcome-label,.role-label{ font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); }
+  .outcome h3,.role h3,.start-card h3{ font-family:var(--display); font-size:19px; font-weight:650; line-height:1.3; margin:0; }
+  .outcome p{ font-size:14.2px; color:var(--ink-dim); margin:0; }
+  .outcome-how{ margin-top:auto; padding-top:12px; border-top:1px solid var(--rule); font-size:13px; color:var(--ink-dim); }
+  .outcome-how b{ color:var(--ink); }
+  .proof-grid{ display:grid; grid-template-columns:1fr 1.5fr; gap:18px; }
+  .proof-grid > *{ min-width:0; }
+  @media (max-width:820px){ .proof-grid{ grid-template-columns:1fr; } }
+  .proof-col{ border:1px solid var(--rule); border-radius:12px; padding:18px 18px 8px; background:var(--panel-2); }
+  .proof-col.after{ border-color:var(--accent); background:var(--panel); box-shadow:0 0 0 1px var(--accent-soft); }
+  .proof-tag{ font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-faint); margin-bottom:10px; }
+  .proof-col.after .proof-tag{ color:var(--accent); }
+  .proof-col ul{ margin:0; padding:0 0 0 18px; display:grid; gap:10px; font-size:14.2px; color:var(--ink-dim); }
+  .proof-col li{ padding-bottom:2px; }
+  .proof-col.after li b{ color:var(--ink); }
+  .role{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:22px 20px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px; }
+  .role ul{ margin:0; padding:0 0 0 18px; display:grid; gap:9px; font-size:14px; color:var(--ink-dim); }
+  .pack-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+  .pack{ display:flex; flex-direction:column; gap:4px; padding:14px 16px; border:1px solid var(--rule); border-radius:12px; background:var(--panel); text-decoration:none; color:var(--ink); }
+  .pack:hover{ border-color:var(--accent); }
+  .pack b{ font-size:14.5px; }
+  .pack span{ font-size:12.5px; color:var(--ink-dim); }
+  .start-card{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:22px 20px; box-shadow:var(--shadow); min-width:0; }
+  .start-card.commercial{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent), var(--shadow); }
+  .start-card p{ font-size:14px; color:var(--ink-dim); }
+  .start-card p.small{ font-size:12.8px; color:var(--ink-faint); margin:14px 0 0; }
+  .start-links{ list-style:none; margin:0; padding:0; display:grid; gap:8px; font-size:14px; }
+  @media (max-width:900px){ .grid3{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:600px){ .grid3{ grid-template-columns:1fr; } .hero-stats{ grid-template-columns:1fr 1fr; } }
+
+
+
+
+
+  /* ---------------- home: governed-layer diagram ---------------- */
+  .layer-wrap{ background:var(--panel); border:1px solid var(--rule); border-radius:16px; box-shadow:var(--shadow); padding:22px 18px 14px; }
+  .layer-svg{ display:block; width:100%; height:auto; }
+  .layer-stack{ display:none; }
+  .layer-note{ font-size:12.8px; color:var(--ink-faint); margin:12px 4px 0; }
+  .ly-text{ font-family:'Inter',sans-serif; fill:var(--ink); }
+  .ly-dim{ fill:var(--ink-dim); }
+  .ly-faint{ fill:var(--ink-faint); }
+  .ly-cap{ font-size:12.5px; font-weight:700; letter-spacing:.09em; }
+  .ly-sub{ font-size:11.5px; }
+  .ly-chip-t{ font-size:11.5px; font-weight:600; }
+  .ly-panel{ fill:var(--panel-2); stroke:var(--rule-strong); stroke-width:1.2; }
+  .ly-shadow{ fill:var(--rule); }
+  .ly-slab{ fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.4; }
+  .ly-slab-edge{ fill:var(--accent); opacity:.35; }
+  .ly-grid{ stroke:var(--accent); opacity:.14; stroke-width:1; }
+  .ly-link{ stroke:var(--accent); stroke-width:1.5; opacity:.6; fill:none; }
+  .ly-flow{ stroke:var(--accent); stroke-width:1.3; opacity:.5; fill:none; }
+  .ly-flow-g{ stroke:var(--teal); stroke-width:1.3; opacity:.65; fill:none; }
+  .ly-flow-p{ stroke:var(--purple); stroke-width:1.3; opacity:.6; fill:none; }
+  .ly-node{ fill:var(--panel); stroke:var(--accent); stroke-width:1.6; }
+  .ly-act{ fill:var(--teal-soft); stroke:var(--teal); stroke-width:1.4; }
+  .ly-chip-d{ fill:var(--accent-soft); stroke:var(--accent); stroke-width:1; }
+  .ly-chip-l{ fill:var(--purple-soft); stroke:var(--purple); stroke-width:1; }
+  .ly-chip-a{ fill:var(--teal-soft); stroke:var(--teal); stroke-width:1; }
+  .ly-who{ fill:var(--panel); stroke:var(--rule-strong); stroke-width:1; }
+  .ly-ui{ fill:var(--accent-soft); stroke:none; }
+  .ly-ui-line{ stroke:var(--ink-faint); stroke-width:1.6; stroke-linecap:round; opacity:.7; }
+  .ls-tier{ border:1px solid var(--rule); border-radius:12px; padding:14px 14px 12px; background:var(--panel-2); }
+  .ls-tier h4{ margin:0 0 8px; font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-dim); }
+  .ls-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+  .ls-chips span{ font-size:12px; font-weight:600; padding:4px 10px; border-radius:8px; border:1px solid var(--rule-strong); color:var(--ink); background:var(--panel); }
+  .ls-d span{ background:var(--accent-soft); border-color:var(--accent); }
+  .ls-l span{ background:var(--purple-soft); border-color:var(--purple); }
+  .ls-a span{ background:var(--teal-soft); border-color:var(--teal); }
+  .ls-core{ border:1.5px solid var(--accent); border-radius:12px; padding:14px; background:var(--accent-soft); text-align:center; }
+  .ls-core b{ display:block; font-size:14.5px; margin-bottom:4px; }
+  .ls-core span{ font-size:12.8px; color:var(--ink-dim); }
+  .ls-arrow{ text-align:center; color:var(--ink-faint); font-size:18px; line-height:1; padding:6px 0; }
+  @media (max-width:760px){ .layer-svg{ display:none; } .layer-stack{ display:grid; gap:0; } .layer-wrap{ padding:16px 14px 12px; } }
+
+  /* ---------------- technical-guide pages ---------------- */
+  .up-link{ font-size:13.5px; color:var(--ink-faint); margin:-18px 0 0; }
+  .mini{ margin:0; padding:0 0 0 18px; display:grid; gap:5px; font-size:13.2px; color:var(--ink-dim); }
+  .linklist{ margin:14px 0 0; padding:0 0 0 18px; display:grid; gap:8px; font-size:15px; }
+  .hero + section.rule-top{ border-top:1px solid var(--rule); }
+
+  /* nav fit */
+  nav.top .inner{ max-width:1240px; gap:14px; }
+  .navlinks{ gap:16px; font-size:13px; }
+  .mobilenav{ display:none; position:relative; margin-left:auto; }
+  .mobilenav summary{ list-style:none; cursor:pointer; font-size:13px; font-weight:650; padding:7px 12px; border:1px solid var(--rule-strong); border-radius:9px; background:var(--panel); color:var(--ink); }
+  .mobilenav summary::-webkit-details-marker{ display:none; }
+  .mobilenav-panel{ position:absolute; right:0; top:calc(100% + 8px); z-index:40; min-width:220px; display:grid; padding:6px; background:var(--panel); border:1px solid var(--rule); border-radius:10px; box-shadow:var(--shadow); }
+  .mobilenav-panel a{ padding:9px 10px; border-radius:6px; font-size:14px; font-weight:600; color:var(--ink); text-decoration:none; }
+  .mobilenav-panel a:hover{ background:var(--panel-2); }
+  @media (max-width:1180px){ .brand-docs{ display:none; } }
+  @media (max-width:980px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
+
+  /* ===== thinkingsense.ai skin ===== */
+  :root{ --radius:18px; }
+  html{ scroll-behavior:auto; }
+  body{ font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  code,.mono,kbd{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; }
+  h1,h2,h3,.model-step .model-num{ font-family:var(--display); }
+  h1,h2{ font-weight:500; letter-spacing:-.04em; line-height:1.06; }
+  h3{ font-weight:600; letter-spacing:-.01em; }
+  .wrap, nav.top .inner{ max-width:1160px; }
+  nav.top{ background:var(--bg); backdrop-filter:none; }
+  .brand{ font-size:1.18rem; font-weight:760; letter-spacing:-.06em; color:var(--ink); }
+  .brand-docs{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.06em; text-transform:uppercase; font-size:10.5px; border-radius:5px; color:var(--accent); border-color:var(--accent); }
+  .navlinks a, .navlinks .navdrop-trigger{ font-weight:660; }
+  .btn{ border-radius:8px; border-color:var(--rule-strong); background:transparent; min-height:41px; }
+  .btn:hover{ background:var(--mist); color:var(--ink); border-color:var(--rule-strong); }
+  .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+  .btn.primary:hover{ background:var(--accent-strong); border-color:var(--accent-strong); color:var(--on-accent); opacity:1; }
+  :focus-visible{ outline:3px solid #987219; outline-offset:4px; }
+  .eyebrow, .kicker{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.085em; font-weight:680; }
+  .eyebrow{ background:var(--accent-soft); border:1px solid var(--rule); border-radius:6px; font-size:11px; }
+  .kicker{ font-size:12px; }
+  .hero{ padding:clamp(56px,8vw,104px) 0 clamp(36px,5vw,56px); }
+  .hero h1{ font-size:clamp(2rem,3.9vw,3.2rem); max-width:22ch; letter-spacing:-.045em; line-height:1.03; }
+  .hero h1 em{ color:var(--accent); }
+  .hero-ctas{ margin-bottom:40px; }
+  .hero-stats{ border-radius:var(--radius); }
+  .hero-stat .v{ font-family:var(--display); font-weight:500; font-size:1.55rem; letter-spacing:-.02em; }
+  .hero-stat .l{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.05em; font-size:10.5px; }
+  .section-head h2{ font-size:clamp(1.5rem,2.5vw,2.15rem); }
+  section{ padding:clamp(48px,7vw,88px) 0; }
+  section.rule-top:nth-of-type(even){ background:var(--mist); }
+  .rule-top{ border-top:1px solid var(--rule); }
+  .outcome, .role, .start-card, .stack-card, .hero-stat, .card, .panel, figure.diagram, .layer-wrap, .wf, .pack, .model-step, .conn-tile{ border-radius:var(--radius); }
+  :root{ --hero-glow:#e5f1e7; }
+
+
+  nav.top + .wrap{ background:radial-gradient(ellipse at 78% 20%, var(--hero-glow) 0, transparent 60%); max-width:none; padding:0; }
+  nav.top + .wrap > .hero{ max-width:1160px; margin:0 auto; padding-left:28px; padding-right:28px; }
+  pre.code{ background:var(--code-bg); border-radius:12px; }
+  footer{ background:var(--bg); }
+  /* diagram: data = slate, logic = amber, action = green */
+  .ly-chip-d{ fill:var(--purple-soft); stroke:var(--purple); }
+  .ls-d span{ background:var(--purple-soft); border-color:var(--purple); }
+  .ly-chip-l{ fill:var(--amber-soft); stroke:var(--amber); }
+  .ls-l span{ background:var(--amber-soft); border-color:var(--amber); }
+  .ly-flow-p{ stroke:var(--amber); }
+
+    /* logo */
+  .brand .logo{ width:34px; height:auto; flex:none; }
+  .logo .lg-hex{ stroke:var(--logo-hex); }
+  .logo .lg-spoke{ stroke:var(--logo-node); }
+  .logo .lg-node{ fill:var(--logo-node); }
+  .logo .lg-hub{ fill:var(--logo-hub); }
+  /* ===== mobile fit ===== */
+  .stepcard > *, .grid2 > *, .grid3 > *, .split > *, .proof-grid > *, .footer-grid > *, .hero-stats > *{ min-width:0; }
+  pre, pre.code{ max-width:100%; overflow-x:auto; }
+  @media (max-width:760px){
+    p, li, h1, h2, h3, h4, td, th, dd, code{ overflow-wrap:anywhere; }
+    table{ display:block; max-width:100%; overflow-x:auto; }
+    .navcta .btn.small{ padding:6px 10px; }
+    nav.top .inner{ padding-left:16px; padding-right:16px; gap:8px; }
+    .brand{ font-size:1.05rem; }
+    .wrap{ padding-left:20px; padding-right:20px; }
+  }
+  .ly-node-s{ fill:var(--accent-soft); stroke:var(--accent); stroke-width:2.4; }
+  .ly-dom{ font-size:10px; font-weight:700; letter-spacing:.12em; }
+
+  /* PAGE:start */
+  .hero-aside{ font-size:14px; color:var(--ink-dim); margin:18px 0 0; }
+  .ag{ scroll-margin-top:70px; }
+  .ag h2{ font-size:clamp(1.4rem,2.2vw,1.9rem); margin-bottom:14px; }
+  .ag p, .ag li{ color:var(--ink-dim); font-size:15px; }
+  .ag-row{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:36px; align-items:start; }
+  @media (max-width:900px){ .ag-row{ grid-template-columns:1fr; gap:10px; } }
+  .ag-list{ margin:0; padding:0 0 0 18px; display:grid; gap:10px; }
+  .ag-list b, .ag p b{ color:var(--ink); }
+  .ag code{ font-size:13px; background:var(--panel-2); border:1px solid var(--rule); padding:1px 6px; border-radius:5px; }
+  .g-fig{ margin:6px 0 0; border:1px solid var(--rule); border-radius:12px; overflow:hidden; background:var(--panel); box-shadow:var(--shadow); }
+  .g-fig img{ display:block; width:100%; height:auto; }
+  .g-fig figcaption{ padding:10px 16px; font-size:13px; color:var(--ink-dim); border-top:1px solid var(--rule); }
+  .g-table{ width:100%; border-collapse:collapse; font-size:14.5px; margin:12px 0; background:var(--panel); border:1px solid var(--rule); border-radius:12px; }
+  .g-table th, .g-table td{ text-align:left; padding:10px 14px; border-bottom:1px solid var(--rule); vertical-align:top; }
+  .g-table th{ font-size:12px; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-faint); }
+  .g-table td:first-child{ color:var(--ink); font-weight:600; width:34%; }
+  .g-table td{ color:var(--ink-dim); }
+  /* PAGE:end */
+
+  /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
+  /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
+  :root{ color-scheme:light;
+    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f3f7f0; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#5f746b;
+    --rule:#d6e1d8; --rule-strong:#a8bcb0; --forest:#102f29; --forest-2:#194138; --mint:#c5efdc; --on-accent:#ffffff;
+    --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f; --navy:#102f29; --navy-soft:#edf5ef;
+    --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34; --teal:#2f7a62; --teal-soft:#dff0e6;
+    --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#0b6e70; --purple-soft:#e0f1ef;
+    --hero-dark:#102e34; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a5f3d5; --foot-text:#c9ddd5;
+    --hero-glow:transparent; --radius:14px;
+    --sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
+  body{ font-family:var(--sans); }
+  h1, h2, h3{ font-family:var(--display); font-weight:700; }
+  h1{ letter-spacing:-.03em; }
+  h2{ letter-spacing:-.02em; }
+  .eyebrow, .kicker{ font-family:var(--sans); font-weight:600; letter-spacing:.1em; color:var(--accent); }
+  .eyebrow{ background:none; border:0; border-radius:0; padding:0; font-size:12.5px; }
+  .btn{ font-weight:600; }
+  #main .btn, #main .btn.large{ border-radius:999px; }
+  nav.top .btn{ border-radius:8px; }
+  nav.top{ background:rgba(251,252,248,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  #main > section:nth-of-type(even){ background:var(--mist); }
+  #main > section.rule-top{ border-top:0; }
+  footer{ background:var(--forest); color:var(--foot-text); border-top:0; }
+  footer .brand span{ color:#fff; }
+  .footer-grid.site-footer h4{ color:#fff; letter-spacing:.1em; }
+  .footer-grid.site-footer a{ color:var(--foot-text); }
+  .footer-grid.site-footer a:hover{ color:#fff; }
+  .footer-blurb{ font-size:13.5px; color:var(--foot-text); max-width:300px; }
+  .footer-blurb a{ color:var(--hero-mint); }
+  footer .footer-bottom{ color:var(--foot-text); border-top-color:rgba(255,255,255,.14); }
+  .navlinks{ display:flex; align-items:center; gap:2px; font-size:13.5px; }
+  .navdrop-trigger{ padding:8px 9px; border-radius:8px; font-weight:560; color:var(--ink); }
+  .navdrop-trigger:hover, .navdrop.open > .navdrop-trigger{ color:var(--accent); background:var(--mist); }
+  .navdrop.current > .navdrop-trigger{ color:var(--accent); }
+  .navdrop-menu{ margin-top:8px; min-width:292px; padding:6px; text-align:left; }
+  .navdrop-menu::before{ top:-10px; height:10px; }
+  .navdrop:last-child .navdrop-menu{ left:auto; right:0; transform:none; }
+  .navdrop-menu a{ display:block; padding:8px 10px; border-radius:7px; white-space:normal; text-decoration:none; color:var(--ink); }
+  .navdrop-menu a b{ display:block; font-size:13.5px; font-weight:680; }
+  .navdrop-menu a span{ display:block; font-size:12px; font-weight:500; color:var(--ink-faint); line-height:1.35; margin-top:1px; }
+  .navdrop-menu a:hover{ background:var(--panel-2); }
+  .navdrop-menu a:hover b{ color:var(--accent); }
+  .navdrop-menu a[aria-current="page"] b{ color:var(--accent); }
+  .navdrop.open .navdrop-menu{ display:block; }
+  .mobilenav-panel{ min-width:250px; max-height:calc(100vh - 90px); overflow-y:auto; padding:8px; }
+  .mobilenav-panel .mn-head{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); padding:10px 10px 4px; }
+  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); margin-top:4px; }
+  .mobilenav-panel a{ display:block; padding:7px 10px; }
+  .mobilenav-panel a[aria-current="page"]{ color:var(--accent); }
+  .mobilenav{ display:none; position:relative; margin-left:auto; }
+  @media (max-width:1060px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
+  .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
+  .skip-link:focus{ left:12px; }
+  .section-head h1{ font-size:clamp(1.5rem,2.5vw,2.15rem); margin-bottom:14px; }
+  .toc{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin-top:26px; padding:14px 16px; border:1px solid var(--rule); border-radius:12px; background:var(--panel); font-size:13.5px; }
+  .toc .toc-h{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-right:4px; }
+  .toc a{ text-decoration:none; }
+  .toc a:hover{ text-decoration:underline; }
+  .tablewrap{ max-width:100%; overflow-x:auto; }
+  .cfg-table code{ font-size:12px; }
+  .cfg-table.plain td:first-child{ font-family:inherit; font-size:13px; white-space:normal; color:var(--ink); font-weight:650; }
+  .sub-h{ font-family:var(--display); font-size:17px; font-weight:700; letter-spacing:-.01em; margin:30px 0 12px; }
+  .tech-steps{ margin:6px 0 20px; padding-left:22px; display:grid; gap:10px; font-size:14.5px; color:var(--ink-dim); max-width:960px; }
+  .tech-steps b{ color:var(--ink); }
+  .tech-steps pre.code{ margin-top:10px; font-size:12.5px; }
+  .tech-list{ margin:6px 0 18px; padding-left:20px; display:grid; gap:9px; font-size:14.5px; color:var(--ink-dim); max-width:960px; }
+  .tech-list b{ color:var(--ink); }
+  .tech-steps, .tech-list{ grid-template-columns:minmax(0,1fr); }
+  .tech-steps li, .tech-list li{ min-width:0; overflow-wrap:anywhere; }
+  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(6,1fr); gap:20px; }
+  .footer-grid.site-footer h4{ margin-bottom:10px; }
+  .footer-grid.site-footer li{ margin-bottom:6px; line-height:1.35; }
+  .footer-grid.site-footer a{ font-size:13px; }
+  @media (max-width:1060px){ .footer-grid.site-footer{ grid-template-columns:repeat(3,1fr); } .footer-grid.site-footer > div:first-child{ grid-column:1 / -1; } }
+  @media (max-width:560px){ .footer-grid.site-footer{ grid-template-columns:1fr 1fr; } }
+  /* SITE-NAV:end */
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Documentation">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="inner">
+    <div class="brandwrap">
+      <a class="brand" href="https://www.thinkingsense.ai/" title="ThinkingSense product site" style="text-decoration:none; color:var(--ink);">
+        <svg class="logo" viewBox="150 124 724 740" aria-hidden="true" focusable="false"><polygon class="lg-hex" points="512,190 805,350 805,672 512,830 218,672 218,350" fill="none" stroke-width="36" stroke-linejoin="round"/><g class="lg-spoke" stroke-width="34"><line x1="512" y1="190" x2="512" y2="512"/><line x1="218" y1="672" x2="512" y2="512"/><line x1="805" y1="672" x2="512" y2="512"/></g><circle class="lg-node" cx="512" cy="192" r="53"/><circle class="lg-node" cx="218" cy="672" r="53"/><circle class="lg-node" cx="805" cy="672" r="53"/><circle class="lg-hub" cx="512" cy="512" r="93"/></svg><span>thinking sense</span>
+      </a>
+      <a class="brand-docs" href="index.html">Docs</a>
+    </div>
+    <div class="navlinks">
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-start">Get started <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-start">
+          <a href="deploy-docker.html"><b>Quick start with Docker</b><span>The free edition on your machine, then a first question</span></a>
+          <a href="deploy.html"><b>Choose a deployment</b><span>Local Docker, AWS, Azure, Google Cloud or Oracle Cloud</span></a>
+          <a href="demo-data.html"><b>Sample data</b><span>Data sets with approved questions, and what to ask them</span></a>
+          <a href="demo.html"><b>Product tour</b><span>45 screens from a running server, no setup</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Architecture <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-how">
+          <a href="platform.html"><b>Architecture overview</b><span>Components, the query path, and where permissions apply</span></a>
+          <a href="ontology.html"><b>Ontology &amp; knowledge graph</b><span>Entities, metrics and terms, and how they are reviewed</span></a>
+          <a href="agents.html"><b>Governed agents</b><span>Triggers, tools, rules and approvals</span></a>
+          <a href="models.html"><b>Model tuning</b><span>Train a small model for a task you repeat</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-reference">Reference <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-reference">
+          <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
+          <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
+          <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
+          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
+        </div>
+      </div>
+      <div class="navdrop current">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-guides">
+          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
+          <a href="ask-guide.html" aria-current="page"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
+          <a href="guide.html#operate"><b>Deployment operations</b><span>Health, replicas, upgrades and backups</span></a>
+          <a href="guide.html#troubleshooting"><b>Troubleshooting</b><span>Common problems and what to do</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-usecases">
+          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
+          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
+          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
+          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-trust">Security <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-trust">
+          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
+          <a href="evidence.html"><b>Evidence</b><span>Benchmark results and how they were measured</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="mobilenav">
+      <details>
+        <summary>Menu</summary>
+        <div class="mobilenav-panel">
+          <div class="mn-group"><div class="mn-head">Get started</div>
+            <a href="deploy-docker.html">Quick start with Docker</a>
+            <a href="deploy.html">Choose a deployment</a>
+            <a href="demo-data.html">Sample data</a>
+            <a href="demo.html">Product tour</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">Architecture</div>
+            <a href="platform.html">Architecture overview</a>
+            <a href="ontology.html">Ontology &amp; knowledge graph</a>
+            <a href="agents.html">Governed agents</a>
+            <a href="models.html">Model tuning</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">Reference</div>
+            <a href="api.html">APIs and protocols</a>
+            <a href="configuration.html">Configuration</a>
+            <a href="connectors.html">Connectors</a>
+            <a href="releases.html">Release notes</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">Guides</div>
+            <a href="guide.html">Administer ThinkingSense</a>
+            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+            <a href="ask-guide.html" aria-current="page">Use the Ask app</a>
+            <a href="guide.html#operate">Deployment operations</a>
+            <a href="guide.html#troubleshooting">Troubleshooting</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">Use cases</div>
+            <a href="solutions.html">All use cases</a>
+            <a href="it-risk.html">IT and operational risk</a>
+            <a href="code-risk.html">Code risk</a>
+            <a href="vendor-risk.html">Vendor risk</a>
+          </div>
+          <div class="mn-group"><div class="mn-head">Security</div>
+            <a href="security.html">Security</a>
+            <a href="evidence.html">Evidence</a>
+          </div>
+        </div>
+      </details>
+    </div>
+    <div class="navcta">
+      <a class="btn small primary" href="deploy-docker.html">Quick start</a>
+    </div>
+  </div>
+</nav>
+<main id="main">
+<div class="wrap">
+  <div class="hero">
+    <span class="eyebrow">● Guides · For business users</span>
+    <h1>Use the Ask app</h1>
+    <p class="lede">Ask a question in plain words, check how the answer was built, and keep what you find. You only ever see what your
+      access allows: a column you may not read is left out, and a masked one shows as <code>***</code>, part of the value or a band.</p>
+    <nav class="capjump" aria-label="On this page">
+      <a href="#sign-in">Sign in</a><a href="#ask">Ask</a><a href="#check">Check the answer</a><a href="#keep">Keep it</a>
+      <a href="#files">Your own files</a><a href="#bigger">Bigger questions</a><a href="#shortcuts">Shortcuts</a>
+      <a href="#pages">Agents and risk pages</a><a href="#help">When something looks wrong</a>
+    </nav>
+    <p class="hero-aside">Setting it up for others? That is the <a href="guide.html">administrator's guide</a>.</p>
+  </div>
+</div>
+
+<section class="rule-top ag" id="sign-in">
+  <div class="wrap ag-row">
+    <div>
+      <div class="kicker">1 · Sign in</div>
+      <h2>Sign in, and pick a Workspace</h2>
+      <p>Open the Ask app at the address your administrator gives you, and sign in with single sign-on or your own account. On a
+        <a href="deploy-docker.html">local Docker run</a> it is <code>http://localhost:8080/</code>, user <code>demo</code>, password <code>demo</code>.</p>
+      <p>If you can use more than one Workspace, choose one. The Workspace decides which data a question can use and which
+        approved questions you are offered.</p>
+    </div>
+    <figure class="g-fig"><img src="img/ask-login.jpg" alt="Ask sign-in page with a single sign-on button" loading="lazy"><figcaption>The sign-in page, with the single sign-on button above the local form.</figcaption></figure>
+  </div>
+</section>
+
+<section class="rule-top ag" id="ask">
+  <div class="wrap ag-row">
+    <div>
+      <div class="kicker">2 · Ask</div>
+      <h2>Ask in plain words</h2>
+      <p>The first screen offers questions an administrator approved for your Workspace, by topic. Click one, or type your own the
+        way you would ask a colleague. An approved question runs SQL that was written once and checked against the data, so it is
+        the dependable choice; a question in your own words is written by the model each time.</p>
+      <p>The composer offers <b>Quick answer</b> for a direct question, <b>Deep analysis</b> for a bigger one, and <b>Attach file</b>.
+        Follow-ups such as "now break that down by month" build on the question before.</p>
+    </div>
+    <figure class="g-fig"><img src="img/tour/as-home.jpg" alt="The Ask app's first screen with approved questions offered by topic" loading="lazy"><figcaption>Approved questions by topic, and the composer with Quick answer, Deep analysis and Attach file.</figcaption></figure>
+  </div>
+</section>
+
+<section class="rule-top ag" id="check">
+  <div class="wrap ag-row">
+    <div>
+      <div class="kicker">3 · Check the answer</div>
+      <h2>Every answer says how it was built</h2>
+      <p>The steps line shows what happened. The chips under the answer say where it came from: a governed metric as it is defined,
+        a trusted question an administrator approved, or neither ("Not from a certified metric"), plus the data source, how confident
+        it is and how many checks passed.</p>
+      <p><b>How this was answered</b> opens the record of the answer: the steps with their times, the checks and their results, the
+        sources and tables it read, and what it cost. The SQL that ran is there too if you have the SQL grant.</p>
+    </div>
+    <figure class="g-fig"><img src="img/tour/as-answer.jpg" alt="An answer with its steps line and chips for the metric, the source, confidence and checks" loading="lazy"><figcaption>"Revenue by territory last quarter": built from the governed revenue metric, from the shop database, with all checks passed.</figcaption></figure>
+  </div>
+</section>
+
+<section class="rule-top ag" id="keep">
+  <div class="wrap ag-row">
+    <div>
+      <div class="kicker">4 · Keep it</div>
+      <h2>Save it, watch it, or build a dashboard</h2>
+      <ul class="ag-list">
+        <li><b>Save</b> adds the answer to one of your dashboards, or to a new one.</li>
+        <li><b>Alert me when</b> sets a condition on the answer's figures. The server re-checks it and tells you under Alerts.</li>
+        <li><b>A dashboard in one request.</b> Ask for it in plain words, for example "a dashboard with revenue by region and orders by month". Each tile is answered under your own access. To change it, say so: "change the first tile to a bar chart".</li>
+        <li>The <b>⋯</b> menu under an answer lists what else you can do with it.</li>
+      </ul>
+    </div>
+    <figure class="g-fig"><img src="img/tour/as-dashboard.jpg" alt="A dashboard built from one request, with a region filter" loading="lazy"><figcaption>A dashboard built from one request, from governed metrics, with a region filter and a drill-down to country.</figcaption></figure>
+  </div>
+</section>
+
+<section class="rule-top ag" id="files">
+  <div class="wrap ag-row">
+    <div>
+      <div class="kicker">5 · Your own files</div>
+      <h2>Ask about a file you attach</h2>
+      <p>If your administrator allows uploads, attach a CSV, Excel, Parquet or JSON file and ask about it. It becomes tables the
+        answer can join to your Workspace's data ("budget vs actual revenue by region last quarter"). A PDF, Word, PowerPoint, text
+        or image file is answered from its own text, with each statement citing the page, slide or heading it came from.</p>
+      <p>The file is yours, in that conversation only: nobody else can use or see it. It is kept, encrypted, until the Workspace's
+        retention runs out (7 days unless your administrator sets otherwise), or until you remove it.</p>
+    </div>
+    <figure class="g-fig"><img src="img/tour/as-attach-answer.jpg" alt="An answer from an attached deliveries file" loading="lazy"><figcaption>Answered from an attached <code>deliveries.csv</code>. The chips say the answer came from the file, not from a certified metric.</figcaption></figure>
+  </div>
+</section>
+
+<section class="rule-top ag" id="bigger">
+  <div class="wrap ag-row">
+    <div>
+      <div class="kicker">6 · Bigger questions</div>
+      <h2>A plan first, then the run</h2>
+      <p>In <b>Deep analysis</b>, Ask proposes a plan of steps, each calculated from live data, and runs nothing until you approve
+        it, ask for a change or dismiss it. The plan says plainly that its steps can show what moved together, not prove a cause.</p>
+      <p>If your question leaves out something it needs, such as which period, Ask may ask one short question first and then
+        answers your original question. Two more options appear only when an administrator turns them on for you:
+        <b>Include the web</b>, which answers beside your data with numbered sources and sends out only the search words, and
+        Python analysis for forecasts and statistics, which runs in a locked-down container on data you may already see.</p>
+    </div>
+    <figure class="g-fig"><img src="img/tour/as-deep-plan.jpg" alt="A Deep analysis plan waiting for approval" loading="lazy"><figcaption>A Deep analysis plan: nothing runs until you approve it.</figcaption></figure>
+  </div>
+</section>
+
+<section class="rule-top ag" id="shortcuts">
+  <div class="wrap ag-row">
+    <div>
+      <div class="kicker">7 · Shortcuts</div>
+      <h2>Commands, skills and what Ask remembers</h2>
+      <ul class="ag-list">
+        <li><b>Type <code>/</code></b> in the composer for commands (a new thread, Deep analysis, copy or export the last answer) and the skills your administrator defined. <code>/name</code> asks that skill's question.</li>
+        <li><b>Tell Ask about yourself.</b> "Remember that our fiscal year starts in April" is kept at once. "My region is West" is kept only if you choose <b>Remember</b>, and then questions that do not name a region show West, saying so, with a button to ask for all regions. A remembered default only ever narrows what you can already see.</li>
+        <li><b>What I remember</b> (the brain icon) lists what is kept, and lets you change or delete it.</li>
+      </ul>
+    </div>
+    <figure class="g-fig"><img src="img/tour/as-slash.jpg" alt="The list of commands shown after typing a slash" loading="lazy"><figcaption>Typing <code>/</code> lists the commands.</figcaption></figure>
+  </div>
+</section>
+
+<section class="rule-top ag" id="pages">
+  <div class="wrap">
+    <div class="kicker">8 · More in the sidebar</div>
+    <h2>Agents, Code risk and Vendor risk</h2>
+    <div class="grid3" style="margin-top:18px">
+      <div class="start-card"><h3>Agents</h3><p>Describe an agent in plain words. It reads data with your own access, runs in shadow first so you can see what it would do, and goes live only when you say so. Its proposals wait in your inbox for a person to approve.</p><ul class="start-links"><li><a href="agents.html">How agents work →</a></li></ul></div>
+      <div class="start-card"><h3>Code risk</h3><p>For IT risk analysts and approvers: the threats that touch your software, and the changes worth making this week. It appears once your administrator gives you a role.</p><ul class="start-links"><li><a href="code-risk.html">Code risk: start here →</a></li></ul></div>
+      <div class="start-card"><h3>Vendor risk</h3><p>For third-party risk teams: vendors, what their evidence says, and what is still open. Your administrator gives each person a role: analyst, approver or auditor.</p><ul class="start-links"><li><a href="vendor-risk.html">Vendor risk: start here →</a></li></ul></div>
+    </div>
+    <p class="section-sub" style="margin:22px 0 0">Ask also works in Microsoft Teams, under your own identity, when your administrator sets it up.</p>
+  </div>
+</section>
+
+<section class="rule-top ag" id="help">
+  <div class="wrap">
+    <div class="kicker">9 · Help</div>
+    <h2>When something looks wrong</h2>
+    <div class="table-scroll">
+      <table class="g-table">
+        <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td>The answer is wrong, or answers a different question</td><td>Choose <b>Not right</b> under the answer and say what is wrong (the data, the numbers, the question, the period or the chart) and what you expected. It goes to the administrators' review queue.</td></tr>
+          <tr><td>"Not from a certified metric"</td><td>The answer was written for your question rather than built from a defined metric. Check it in <b>How this was answered</b>, or ask an approved question instead.</td></tr>
+          <tr><td>A column is missing, or shows <code>***</code> or a band</td><td>Your access does not include that column, or shows it masked. That is the policy working; ask your administrator if you need it.</td></tr>
+          <tr><td>The answer says the model could not be reached</td><td>The model server is down or its key was rejected. Tell your administrator.</td></tr>
+          <tr><td>No Code risk, Vendor risk or Include the web</td><td>Each needs a role or grant from your administrator.</td></tr>
+          <tr><td>A file is refused</td><td>The reason is shown. The type is read from the file's contents, and macro-enabled Office files are refused.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-sub" style="margin:22px 0 0">Want to see all of this on a running server first? <a href="demo.html">Take the product tour</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid site-footer">
+      <div>
+        <div class="brand" style="margin-bottom:12px">
+          <svg class="logo" viewBox="150 124 724 740" aria-hidden="true" focusable="false"><polygon class="lg-hex" points="512,190 805,350 805,672 512,830 218,672 218,350" fill="none" stroke-width="36" stroke-linejoin="round"/><g class="lg-spoke" stroke-width="34"><line x1="512" y1="190" x2="512" y2="512"/><line x1="218" y1="672" x2="512" y2="512"/><line x1="805" y1="672" x2="512" y2="512"/></g><circle class="lg-node" cx="512" cy="192" r="53"/><circle class="lg-node" cx="218" cy="672" r="53"/><circle class="lg-node" cx="805" cy="672" r="53"/><circle class="lg-hub" cx="512" cy="512" r="93"/></svg><span>thinking sense</span>
+        </div>
+        <p class="footer-blurb">Technical documentation for ThinkingSense: architecture, APIs, configuration, deployment and operations. Product information is on <a href="https://www.thinkingsense.ai/">thinkingsense.ai</a>.</p>
+      </div>
+      <div>
+        <h4>Get started</h4>
+        <ul>
+          <li><a href="deploy-docker.html">Quick start with Docker</a></li>
+          <li><a href="deploy.html">Choose a deployment</a></li>
+          <li><a href="demo-data.html">Sample data</a></li>
+          <li><a href="demo.html">Product tour</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Architecture</h4>
+        <ul>
+          <li><a href="platform.html">Architecture overview</a></li>
+          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
+          <li><a href="agents.html">Governed agents</a></li>
+          <li><a href="models.html">Model tuning</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="api.html">APIs and protocols</a></li>
+          <li><a href="configuration.html">Configuration</a></li>
+          <li><a href="connectors.html">Connectors</a></li>
+          <li><a href="releases.html">Release notes</a></li>
+          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
+          <li><a href="llms.txt">llms.txt for AI tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="guide.html">Administer ThinkingSense</a></li>
+          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
+          <li><a href="ask-guide.html" aria-current="page">Use the Ask app</a></li>
+          <li><a href="guide.html#operate">Deployment operations</a></li>
+          <li><a href="guide.html#troubleshooting">Troubleshooting</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Use cases</h4>
+        <ul>
+          <li><a href="solutions.html">All use cases</a></li>
+          <li><a href="it-risk.html">IT and operational risk</a></li>
+          <li><a href="code-risk.html">Code risk</a></li>
+          <li><a href="vendor-risk.html">Vendor risk</a></li>
+          <li><a href="https://thinkingsense-ai.github.io/Docker/video-demo/">Recorded demos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Security</h4>
+        <ul>
+          <li><a href="security.html">Security</a></li>
+          <li><a href="evidence.html">Evidence</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 ThinkingSense. ThinkingSense is proprietary software; the free-edition Docker image is publicly available — see the Docker repo for its terms.</div>
+  </div>
+</footer>
+
+<!-- SITE-NAV:js:start (written by tools/site_nav.py) -->
+<script>
+(function(){
+  var drops = document.querySelectorAll('nav.top .navdrop');
+  function closeAll(except){
+    drops.forEach(function(d){ if(d!==except){ d.classList.remove('open'); var b=d.querySelector('.navdrop-trigger'); if(b) b.setAttribute('aria-expanded','false'); } });
+  }
+  drops.forEach(function(d){
+    var b = d.querySelector('.navdrop-trigger');
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = !d.classList.contains('open');
+      closeAll(d);
+      d.classList.toggle('open', open);
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  document.addEventListener('click', function(e){ if(!e.target.closest('nav.top .navdrop')) closeAll(null); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeAll(null); });
+})();
+</script>
+<!-- SITE-NAV:js:end -->
+</body>
+</html>
