@@ -376,16 +376,16 @@
  <p class="section-sub">Code risk finds the published vulnerabilities in the software you run, tells you which ones matter this week, and takes each fix through approval. An administrator sets it up once; IT risk analysts then work in the Ask app. Every screenshot below is from a running build (0.10.35).</p>
 
  <div class="callout" style="margin:0 0 16px;max-width:760px"><b>Prefer to click through it?</b> <a href="code-risk-demo.html">Open the click-through demo</a>: 13 real screens, from the administrator's setup to the analyst's questions and agent to the approver's approval, about three minutes.</div>
- <div class="callout" style="margin:0 0 16px;max-width:760px"><b>Who you need.</b> Two people are enough: an <b>analyst</b> and an <b>approver</b>. One analyst alone can see the threats, ask about them, make agents and raise changes. A second person is needed only to approve a change, because nobody approves a change they raised.</div>
+ <div class="callout" style="margin:0 0 16px;max-width:760px"><b>Who you need.</b> Two people are enough for most changes: an <b>analyst</b> and an <b>approver</b>. One analyst alone can see the threats, ask about them, make agents and raise changes. A second person is needed to approve a change, because nobody approves a change they raised. Changes to tier-1 software and emergency changes need two approvals, so a third person.</div>
 
  <h3 id="admin">For the administrator: one page, about five minutes</h3>
  <p>Open the admin console and go to <strong>Ship &rarr; More &rarr; Code risk</strong>. The page has a checklist that ticks itself off.</p>
  <ol>
-  <li><strong>Add the repositories you run.</strong> Paste their https addresses, or the name of a GitHub organisation to add all its public repositories. Pick a tier (1 is most critical) and say whether each one faces the internet. Code risk copies each repository read-only, reads its package lists in the background, and runs nothing from it.</li>
+  <li><strong>Add the repositories you run.</strong> Paste their https addresses, or the name of a GitHub organisation to add up to 20 of its public repositories (the most recently pushed; no forks or archived ones). Pick a tier (1 is most critical) and say whether each one faces the internet. Code risk copies each repository read-only, reads its package lists in the background, and runs nothing from it.</li>
   <li><strong>Private repositories only: add a Git sign-in.</strong> Give one read-only token per Git host, or per organisation on a host, for example <code>github.com/acme</code>. On GitHub, a fine-grained token with <em>Contents: read</em> is enough. The token works at once and is never shown again. It is kept encrypted, so the server needs <code>OMNIGATE_CONFIG_ENCRYPTION_KEY</code>; without it, paste a vault reference (<code>vault://…</code>) instead.</li>
   <li><strong>Give people a role.</strong> Under People, pick a role for each business user: <em>Analyst</em>, <em>Approver</em>, <em>Analyst and approver</em>, or <em>Auditor</em> (read only). If someone is missing, add them first on <em>Users &amp; access</em>.</li>
  </ol>
- <figure class="g-fig"><img src="img/coderisk-admin-start.jpg" alt="Admin console Code risk page with a three-step getting-started checklist and the form to add repositories"><figcaption>Ship &rarr; Code risk: the checklist, and the form to add repositories or a whole GitHub organisation.</figcaption></figure>
+ <figure class="g-fig"><img src="img/coderisk-admin-start.jpg" alt="Admin console Code risk page with a three-step getting-started checklist and the form to add repositories"><figcaption>Ship &rarr; More &rarr; Code risk: the checklist, and the form to add repositories or a whole GitHub organisation.</figcaption></figure>
  <figure class="g-fig"><img src="img/coderisk-admin-signins-people.jpg" alt="Repositories with their vulnerability counts, the Git sign-ins form, and the People list with a role for each person"><figcaption>The repositories being watched, a Git sign-in for private ones (the token is never shown), and one role per person.</figcaption></figure>
  <p>The administrator can add and change software but can never approve a change. Approvals stay with the business users you made approvers.</p>
 
@@ -400,7 +400,7 @@
  </tbody></table>
  <figure class="g-fig"><img src="img/coderisk-ask-answer.jpg" alt="An Ask answer listing the most urgent upgrades, with an Open Code risk button"><figcaption>"What should we patch this week?" answered in Ask, with the button that opens Code risk.</figcaption></figure>
 
- <p><strong>2. Make the agent.</strong> On the Code risk page, pick how serious a threat must be (critical, high or medium) and click <strong>Make the agent</strong>. You get a <em>Vulnerability watch</em> agent that wakes whenever Code risk finds new threats in your repositories, checks each one and drafts the fix. It starts in <em>shadow</em>: it shows what it would draft and drafts nothing. When its runs look right, move it to <em>live</em> on the Agents page.</p>
+ <p><strong>2. Make the agent.</strong> On the Code risk page, pick how serious a threat must be (critical, high or medium) and click <strong>Make the agent</strong>. You get a <em>Vulnerability watch</em> agent that wakes whenever Code risk finds new threats in your repositories, and drafts fixes for up to three threats each time: those that are exploited, or critical with your code using the package. It needs a model to run. It starts in <em>shadow</em>: it shows what it would draft and drafts nothing. When its runs look right, an administrator can move it to <em>live</em> on the Agents page; live agents need the commercial edition.</p>
  <figure class="g-fig"><img src="img/coderisk-ask-page.jpg" alt="The Code risk page in the Ask app with tips for asking and a Make the agent button"><figcaption>The Code risk page: what to ask, the one-click agent, and this week's plan.</figcaption></figure>
 
  <p><strong>3. Send a change for approval.</strong> Open a change drafted by you or your agent, check it and send it. The change says who can approve it. If nobody can yet, it says so: ask your administrator to make someone an approver.</p>
@@ -409,7 +409,7 @@
 
  <h3 id="faq">Common questions</h3>
  <ul>
-  <li><strong>I don't see Code risk in the Ask app.</strong> You have no role yet. Ask your administrator to give you one (Ship &rarr; Code risk &rarr; People).</li>
+  <li><strong>I don't see Code risk in the Ask app.</strong> You have no role yet. Ask your administrator to give you one (Ship &rarr; More &rarr; Code risk &rarr; People).</li>
   <li><strong>"Nobody can approve this change yet".</strong> Only the person who raised it holds the approver role. The administrator makes someone else an approver.</li>
   <li><strong>A private repository fails with "could not sign in".</strong> The administrator adds a Git sign-in for its host or organisation.</li>
   <li><strong>Nothing is scheduled this week.</strong> Set each team's change windows on the Code risk page (Software &rarr; Change windows). Until then, Ask lists the most urgent changes.</li>
