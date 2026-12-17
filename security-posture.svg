@@ -1,14 +1,7 @@
 <svg viewBox="0 0 1008 756" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How a question is protected: from the people and agents who ask, through the gateway pipeline that authenticates, scopes, guards and applies row and column policy, to six kinds of data source. Every statement passes the same checks whatever the source, and databases that can enforce security themselves also receive the end user.">
 <defs>
   <style>
-    :root { --bg:#ffffff; --panel:#fbfbf9; --panel2:#f5f6f4; --ink:#191d24; --dim:#565f6e; --faint:#6b7483; --rule:#c9cbc6; --rule2:#8992a1;
-            --accent:#3457d5; --accent-soft:#e7ecfc; --navy:#1c2b4a; --navy-soft:#e8ecf4;
-            --ok:#2f6f63; --ok-soft:#e2f0ec; --part:#b5751f; --part-soft:#f7ecdb; --gap:#b4372f; --gap-soft:#f8e4e1; --gap-ink:#ffffff; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg:#12141a; --panel:#1b1e26; --panel2:#1f222b; --ink:#ecedf1; --dim:#a7adba; --faint:#8f96a4; --rule:#3a3e4a; --rule2:#4c515e;
-              --accent:#7f9cd6; --accent-soft:#1c2740; --navy:#7f9cd6; --navy-soft:#212b40;
-              --ok:#7cbfae; --ok-soft:#182b26; --part:#d9a251; --part-soft:#2c2417; --gap:#e0857b; --gap-soft:#33201e; --gap-ink:#12141a; }
-    }
+    :root { --bg:#ffffff; --panel:#fbfcf8; --panel2:#edf5ef; --ink:#172a26; --dim:#4e635c; --faint:#4e635c; --rule:#d6e1d8; --rule2:#a8bcb0; --accent:#185c4b; --accent-soft:#e3f1e8; --navy:#102f29; --navy-soft:#edf5ef; --ok:#185c4b; --ok-soft:#e3f1e8; --part:#8a4b14; --part-soft:#fbefe3; --gap:#9b2c1f; --gap-soft:#fbe3e0; --gap-ink:#ffffff; }
     text { font-family: 'Inter', -apple-system, Helvetica, Arial, sans-serif; fill: var(--ink); }
     .title { font-size: 16px; font-weight: 700; }
     .band { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; fill: var(--faint); text-transform: uppercase; }
@@ -28,7 +21,7 @@
     .sok { fill: var(--ok); } .spartring { fill: none; stroke: var(--part); stroke-width: 1.6; } .spartfill { fill: var(--part); }
     .sgap { fill: none; stroke: var(--gap); stroke-width: 1.8; } .sna { stroke: var(--faint); stroke-width: 1.6; }
   </style>
-  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8992a1"/></marker>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a8bcb0"/></marker>
   <g id="s-ok"><circle cx="6" cy="6" r="5" class="sok"/></g>
   <g id="s-part"><circle cx="6" cy="6" r="4.6" class="spartring"/><path d="M6,1.4 A4.6,4.6 0 0 0 6,10.6 z" class="spartfill"/></g>
   <g id="s-gap"><circle cx="6" cy="6" r="4.6" class="sgap"/></g>

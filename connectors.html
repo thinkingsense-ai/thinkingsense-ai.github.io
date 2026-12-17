@@ -73,14 +73,14 @@
 <style>
   :root{
     color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f3f7f0; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#5f746b;
+    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
     --rule:#d6e1d8; --rule-strong:#a8bcb0;
-    --forest:#102f29; --forest-2:#194138; --mint:#c5efdc; --on-accent:#ffffff; --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f;
+    --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff; --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f;
     --navy:#102f29; --navy-soft:#edf5ef; --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34;
-    --teal:#2f7a62; --teal-soft:#dff0e6; --amber:#8a5a14; --amber-soft:#fcf1d9; --purple:#3f5f86; --purple-soft:#e4ecf5;
-    --code-bg:#102f29; --code-ink:#d9ebe1; --code-accent:#9edcba; --code-string:#e6d38f; --code-comment:#7f9d90;
+    --teal:#205b51; --teal-soft:#e6f0ec; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
+    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
     --shadow:0 1px 2px rgba(16,47,41,.05), 0 12px 28px -14px rgba(16,47,41,.2);
-    --diagram-ink:#102f29; --diagram-line:#74877f;
+    --diagram-ink:#102f29; --diagram-line:#78988d;
   }
 
 
@@ -177,7 +177,7 @@
   .grid4 > *, .grid2 > *, .footer-grid > *{ min-width:0; }
   .conn-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(108px,1fr)); gap:10px; }
   .conn-tile{ display:flex; flex-direction:column; align-items:center; gap:7px; padding:12px 6px; border-radius:12px; background:var(--panel); border:1px solid var(--rule); text-align:center; }
-  .conn-badge{ width:34px; height:34px; border-radius:9px; display:grid; place-items:center; color:#fff; font-size:11.5px; font-weight:800; letter-spacing:-0.02em; flex:none; }
+  .conn-badge{ width:34px; height:34px; border-radius:9px; display:grid; place-items:center; background:var(--forest); color:var(--mint); font-size:11.5px; font-weight:800; letter-spacing:-0.02em; flex:none; }
   .conn-tile .conn-label{ font-size:11px; font-weight:600; color:var(--ink-dim); line-height:1.25; }
   .conn-tile.ghost{ background:var(--panel-2); border-style:dashed; }
   .conn-tile.ghost .conn-label{ color:var(--ink-faint); }
@@ -383,7 +383,7 @@
   .btn:hover{ background:var(--mist); color:var(--ink); border-color:var(--rule-strong); }
   .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
   .btn.primary:hover{ background:var(--accent-strong); border-color:var(--accent-strong); color:var(--on-accent); opacity:1; }
-  :focus-visible{ outline:3px solid #987219; outline-offset:4px; }
+  :focus-visible{ outline:3px solid #185c4b; outline-offset:4px; }
   .eyebrow, .kicker{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.085em; font-weight:680; }
   .eyebrow{ background:var(--accent-soft); border:1px solid var(--rule); border-radius:6px; font-size:11px; }
   .kicker{ font-size:12px; }
@@ -399,7 +399,7 @@
   section.rule-top:nth-of-type(even){ background:var(--mist); }
   .rule-top{ border-top:1px solid var(--rule); }
   .outcome, .role, .start-card, .stack-card, .hero-stat, .card, .panel, figure.diagram, .layer-wrap, .wf, .pack, .model-step, .conn-tile{ border-radius:var(--radius); }
-  :root{ --hero-glow:#e5f1e7; }
+  :root{ --hero-glow:#e3f1e8; }
 
 
   nav.top + .wrap{ background:radial-gradient(ellipse at 78% 20%, var(--hero-glow) 0, transparent 60%); max-width:none; padding:0; }
@@ -473,11 +473,13 @@
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
   :root{ color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f3f7f0; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#5f746b;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0; --forest:#102f29; --forest-2:#194138; --mint:#c5efdc; --on-accent:#ffffff;
+    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
+    --rule:#d6e1d8; --rule-strong:#a8bcb0; --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff;
     --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f; --navy:#102f29; --navy-soft:#edf5ef;
-    --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34; --teal:#2f7a62; --teal-soft:#dff0e6;
-    --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#0b6e70; --purple-soft:#e0f1ef;
+    --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34; --teal:#205b51; --teal-soft:#e6f0ec;
+    --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
+    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
+    --diagram-ink:#102f29; --diagram-line:#78988d;
     --hero-dark:#102e34; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a5f3d5; --foot-text:#c9ddd5;
     --hero-glow:transparent; --radius:14px;
     --sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
@@ -697,80 +699,80 @@
 
     <h3 id="databases" style="font-family:'Inter'; font-size:14.5px; margin-bottom:12px">Databases — named JDBC presets, cost-based federated planning</h3>
     <div class="conn-grid" style="margin-bottom:32px">
-      <div class="conn-tile"><div class="conn-badge" style="background:#c74634">OR</div><div class="conn-label">Oracle</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#336791">PG</div><div class="conn-label">Postgres</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#00758f">My</div><div class="conn-label">MySQL / MariaDB</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#cc2927">MS</div><div class="conn-label">SQL Server</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#29b5e8">SF</div><div class="conn-label">Snowflake</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#8c4fff">RS</div><div class="conn-label">Redshift</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#4285f4">BQ</div><div class="conn-label">BigQuery</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#ff3621">DB</div><div class="conn-label">Databricks</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#527fff">AU</div><div class="conn-label">Aurora</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#669df6">AD</div><div class="conn-label">AlloyDB</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#3ecf8e">SB</div><div class="conn-label">Supabase</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#ffcc01;color:#1c2b4a">CH</div><div class="conn-label">ClickHouse</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#6933ff">CR</div><div class="conn-label">CockroachDB</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#003b57">Sq</div><div class="conn-label">SQLite</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#2a2a2a">Dr</div><div class="conn-label">Druid</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#3b6cf6">Pn</div><div class="conn-label">Pinot</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#054ada">Db</div><div class="conn-label">IBM Db2</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#0091da">Vt</div><div class="conn-label">Vertica</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#aa00ff">Ss</div><div class="conn-label">SingleStore</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#0faaff">HA</div><div class="conn-label">SAP HANA</div></div>
+      <div class="conn-tile"><div class="conn-badge">OR</div><div class="conn-label">Oracle</div></div>
+      <div class="conn-tile"><div class="conn-badge">PG</div><div class="conn-label">Postgres</div></div>
+      <div class="conn-tile"><div class="conn-badge">My</div><div class="conn-label">MySQL / MariaDB</div></div>
+      <div class="conn-tile"><div class="conn-badge">MS</div><div class="conn-label">SQL Server</div></div>
+      <div class="conn-tile"><div class="conn-badge">SF</div><div class="conn-label">Snowflake</div></div>
+      <div class="conn-tile"><div class="conn-badge">RS</div><div class="conn-label">Redshift</div></div>
+      <div class="conn-tile"><div class="conn-badge">BQ</div><div class="conn-label">BigQuery</div></div>
+      <div class="conn-tile"><div class="conn-badge">DB</div><div class="conn-label">Databricks</div></div>
+      <div class="conn-tile"><div class="conn-badge">AU</div><div class="conn-label">Aurora</div></div>
+      <div class="conn-tile"><div class="conn-badge">AD</div><div class="conn-label">AlloyDB</div></div>
+      <div class="conn-tile"><div class="conn-badge">SB</div><div class="conn-label">Supabase</div></div>
+      <div class="conn-tile"><div class="conn-badge">CH</div><div class="conn-label">ClickHouse</div></div>
+      <div class="conn-tile"><div class="conn-badge">CR</div><div class="conn-label">CockroachDB</div></div>
+      <div class="conn-tile"><div class="conn-badge">Sq</div><div class="conn-label">SQLite</div></div>
+      <div class="conn-tile"><div class="conn-badge">Dr</div><div class="conn-label">Druid</div></div>
+      <div class="conn-tile"><div class="conn-badge">Pn</div><div class="conn-label">Pinot</div></div>
+      <div class="conn-tile"><div class="conn-badge">Db</div><div class="conn-label">IBM Db2</div></div>
+      <div class="conn-tile"><div class="conn-badge">Vt</div><div class="conn-label">Vertica</div></div>
+      <div class="conn-tile"><div class="conn-badge">Ss</div><div class="conn-label">SingleStore</div></div>
+      <div class="conn-tile"><div class="conn-badge">HA</div><div class="conn-label">SAP HANA</div></div>
     </div>
 
     <h3 id="lakehouse" style="font-family:'Inter'; font-size:14.5px; margin-bottom:6px">Lakehouse table formats — real schema evolution and partition pruning, not flat files</h3>
     <p style="font-size:12.6px; color:var(--ink-faint); margin-bottom:12px">Beyond flat Parquet/CSV objects: real table metadata, snapshots, and schema evolution, read directly — no separate query engine required.</p>
     <div class="conn-grid" style="margin-bottom:32px">
-      <div class="conn-tile"><div class="conn-badge" style="background:#0b6cb3">Ic</div><div class="conn-label">Apache Iceberg</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#00add4">De</div><div class="conn-label">Delta Lake</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#c62a88">Hu</div><div class="conn-label">Apache Hudi</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#00294d">DS</div><div class="conn-label">Delta Sharing</div></div>
+      <div class="conn-tile"><div class="conn-badge">Ic</div><div class="conn-label">Apache Iceberg</div></div>
+      <div class="conn-tile"><div class="conn-badge">De</div><div class="conn-label">Delta Lake</div></div>
+      <div class="conn-tile"><div class="conn-badge">Hu</div><div class="conn-label">Apache Hudi</div></div>
+      <div class="conn-tile"><div class="conn-badge">DS</div><div class="conn-label">Delta Sharing</div></div>
     </div>
 
     <h3 id="nosql" style="font-family:'Inter'; font-size:14.5px; margin-bottom:6px">NoSQL &amp; document stores</h3>
     <div class="conn-grid" style="margin-bottom:32px">
-      <div class="conn-tile"><div class="conn-badge" style="background:#00684a">Mo</div><div class="conn-label">MongoDB</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#1287b1">Ca</div><div class="conn-label">Cassandra</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#4053d6">Dy</div><div class="conn-label">DynamoDB</div></div>
+      <div class="conn-tile"><div class="conn-badge">Mo</div><div class="conn-label">MongoDB</div></div>
+      <div class="conn-tile"><div class="conn-badge">Ca</div><div class="conn-label">Cassandra</div></div>
+      <div class="conn-tile"><div class="conn-badge">Dy</div><div class="conn-label">DynamoDB</div></div>
     </div>
 
     <h3 id="streaming" style="font-family:'Inter'; font-size:14.5px; margin-bottom:6px">Streaming</h3>
     <p style="font-size:12.6px; color:var(--ink-faint); margin-bottom:12px">A real bounded-snapshot scan per query — each partition's watermark captured once, same semantics Trino's own Kafka connector uses.</p>
     <div class="conn-grid" style="margin-bottom:32px">
-      <div class="conn-tile"><div class="conn-badge" style="background:#000000">Ka</div><div class="conn-label">Apache Kafka</div></div>
+      <div class="conn-tile"><div class="conn-badge">Ka</div><div class="conn-label">Apache Kafka</div></div>
     </div>
 
     <h3 id="saas" style="font-family:'Inter'; font-size:14.5px; margin-bottom:6px">SaaS &amp; productivity — via the generic REST connector</h3>
     <p style="font-size:12.6px; color:var(--ink-faint); margin-bottom:12px">One connector reaches any authenticated JSON API — these are real, working examples, not a fixed list.</p>
     <div class="conn-grid" style="margin-bottom:32px">
-      <div class="conn-tile"><div class="conn-badge" style="background:#00a1e0">SF</div><div class="conn-label">Salesforce</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#ff7a59">Hu</div><div class="conn-label">HubSpot</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#62d84e">SN</div><div class="conn-label">ServiceNow</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#4a154b">Sl</div><div class="conn-label">Slack</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#181717">Gh</div><div class="conn-label">GitHub</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#0078d4">Sp</div><div class="conn-label">SharePoint</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#000000">No</div><div class="conn-label">Notion</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#fcb400;color:#1c2b4a">At</div><div class="conn-label">Airtable</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#0079bf">Tr</div><div class="conn-label">Trello</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#f06a6a">As</div><div class="conn-label">Asana</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#0052cc">Ji</div><div class="conn-label">Jira</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#2684ff">Co</div><div class="conn-label">Confluence</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#003d2b">NS</div><div class="conn-label">NetSuite</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#c74634">OF</div><div class="conn-label">Oracle Fusion Apps</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#03363d">Ze</div><div class="conn-label">Zendesk</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#95bf47">Sh</div><div class="conn-label">Shopify</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#635bff">St</div><div class="conn-label">Stripe</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#5865f2">Di</div><div class="conn-label">Discord</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#ff0000">Yt</div><div class="conn-label">YouTube</div></div>
+      <div class="conn-tile"><div class="conn-badge">SF</div><div class="conn-label">Salesforce</div></div>
+      <div class="conn-tile"><div class="conn-badge">Hu</div><div class="conn-label">HubSpot</div></div>
+      <div class="conn-tile"><div class="conn-badge">SN</div><div class="conn-label">ServiceNow</div></div>
+      <div class="conn-tile"><div class="conn-badge">Sl</div><div class="conn-label">Slack</div></div>
+      <div class="conn-tile"><div class="conn-badge">Gh</div><div class="conn-label">GitHub</div></div>
+      <div class="conn-tile"><div class="conn-badge">Sp</div><div class="conn-label">SharePoint</div></div>
+      <div class="conn-tile"><div class="conn-badge">No</div><div class="conn-label">Notion</div></div>
+      <div class="conn-tile"><div class="conn-badge">At</div><div class="conn-label">Airtable</div></div>
+      <div class="conn-tile"><div class="conn-badge">Tr</div><div class="conn-label">Trello</div></div>
+      <div class="conn-tile"><div class="conn-badge">As</div><div class="conn-label">Asana</div></div>
+      <div class="conn-tile"><div class="conn-badge">Ji</div><div class="conn-label">Jira</div></div>
+      <div class="conn-tile"><div class="conn-badge">Co</div><div class="conn-label">Confluence</div></div>
+      <div class="conn-tile"><div class="conn-badge">NS</div><div class="conn-label">NetSuite</div></div>
+      <div class="conn-tile"><div class="conn-badge">OF</div><div class="conn-label">Oracle Fusion Apps</div></div>
+      <div class="conn-tile"><div class="conn-badge">Ze</div><div class="conn-label">Zendesk</div></div>
+      <div class="conn-tile"><div class="conn-badge">Sh</div><div class="conn-label">Shopify</div></div>
+      <div class="conn-tile"><div class="conn-badge">St</div><div class="conn-label">Stripe</div></div>
+      <div class="conn-tile"><div class="conn-badge">Di</div><div class="conn-label">Discord</div></div>
+      <div class="conn-tile"><div class="conn-badge">Yt</div><div class="conn-label">YouTube</div></div>
       <div class="conn-tile ghost"><div class="conn-badge" style="background:var(--rule-strong);color:var(--ink-dim)">+</div><div class="conn-label">any REST API</div></div>
     </div>
 
     <h3 id="storage" style="font-family:'Inter'; font-size:14.5px; margin-bottom:12px">Storage &amp; custom sources</h3>
     <div class="conn-grid">
-      <div class="conn-tile"><div class="conn-badge" style="background:#ff9900">S3</div><div class="conn-label">Amazon S3</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#c9a227">S3</div><div class="conn-label">S3-compatible</div></div>
-      <div class="conn-tile"><div class="conn-badge" style="background:#0078d4">Az</div><div class="conn-label">Azure Blob</div></div>
+      <div class="conn-tile"><div class="conn-badge">S3</div><div class="conn-label">Amazon S3</div></div>
+      <div class="conn-tile"><div class="conn-badge">S3</div><div class="conn-label">S3-compatible</div></div>
+      <div class="conn-tile"><div class="conn-badge">Az</div><div class="conn-label">Azure Blob</div></div>
       <div class="conn-tile ghost"><div class="conn-badge" style="background:var(--purple);color:#fff">+</div><div class="conn-label">custom via SDK</div></div>
     </div>
 
