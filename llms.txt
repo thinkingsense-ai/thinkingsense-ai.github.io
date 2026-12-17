@@ -20,6 +20,7 @@ This site is the technical documentation: architecture, APIs, configuration, dep
 ## Reference
 
 - [APIs and protocols](https://thinkingsense-ai.github.io/api.html): ThinkingSense API reference: the SQL query API, Ask API, semantic layer REST and GraphQL, published answers, embed API and JavaScript SDK, workflows API, webhooks, MCP server and client, PostgreSQL, MySQL and Oracle wire protocols, the JDBC driver, SCIM and observability.
+- [Configuration](https://thinkingsense-ai.github.io/configuration.html): ThinkingSense configuration reference: every OMNIGATE_* environment variable with its default and what it changes — ports and TLS, sources and query engine, sign-in and audit, models and Ask, agents, workflows, MCP and the risk modules, plus the image, model sidecar and add-on variables.
 - [Connectors](https://thinkingsense-ai.github.io/connectors.html): The data sources ThinkingSense reads in place: databases, lakehouse tables, NoSQL, Kafka, SaaS through the REST connector, object storage, and custom sources through the connector SDK.
 - [Release notes](https://thinkingsense-ai.github.io/releases.html): What changed in each ThinkingSense release, newest first, with links to the full notes.
 
