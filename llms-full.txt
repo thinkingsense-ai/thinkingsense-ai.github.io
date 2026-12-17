@@ -239,7 +239,7 @@ psql -h localhost -p 5433 -U myuser -d mydb
 
 Serve Ask on its own port, if you need to
 
-To expose the Ask app while keeping the admin console internal, set `OMNIGATE_ASK_PORT` (for example `8081`) alongside `OMNIGATE_HTTP_PORT`. Only the pages are split: the admin pages stay on the main port and the Ask app's pages move to the Ask port, while `/api`, `/app`, `/mcp`, `/auth` and `/scim` answer on both ports, and HTTPS is not split. Admin API calls still need an admin sign-in on either port. Leave it unset to keep one port.
+To expose the Ask app while keeping the admin console internal, set `OMNIGATE_ASK_PORT` (for example `8081`) alongside `OMNIGATE_HTTP_PORT`. It's a hard split: once set, the admin port stops serving Ask-app routes and the Ask port stops serving admin routes, the admin APIs included. Embedded answers, public dashboards, inbound agent webhooks and `/mcp/groups` carry their own credentials and answer on both. The HTTPS port follows the admin port. Leave it unset to keep one port.
 
 4
 
@@ -255,7 +255,7 @@ Everything else is additive: set only what you need.
 | OMNIGATE_STATS_REFRESH_INTERVAL_MINUTES | How often statistics for cost-based federated planning are refreshed. |
 | OMNIGATE_SQL_PLAN_HISTORY_SIZE | Turns on Federation Plans — measured per-backend leaf-scan timing. |
 | OMNIGATE_CONNECTORS_DIR | Drop-in directory for dynamically-loaded connector JARs — new sources with zero core rebuild. |
-| OMNIGATE_ASK_PORT | Serves the Ask app's pages on their own port; the APIs answer on both ports (see step 3). |
+| OMNIGATE_ASK_PORT | Serves the Ask app on its own port, hard-split from the admin console (see step 3). |
 | OMNIGATE_APP_USERS | Business-user accounts for the Ask app (distinct from admin login). |
 | OMNIGATE_INSIGHTS_INTERVAL_MINUTES | Turns on Proactive Insights — scheduled re-checks of approved questions, flags material changes. |
 | OMNIGATE_SLACK_WEBHOOK_URL | Sends Proactive Insights findings to a Slack channel. |
@@ -281,7 +281,7 @@ Alternative
 If you only want the application itself (for example on an ARM server or an Apple-silicon Mac) and will bring your own database, a pre-built arm64-only image is published in our public Oracle registry. It does not include the demo database or the local models, and it is not built for Intel/AMD machines.
 
 ```
-docker pull ocir.us-phoenix-1.oci.oraclecloud.com/ax8tpjdxhykk/omnigate:v0.10.35
+docker pull ocir.us-phoenix-1.oci.oraclecloud.com/ax8tpjdxhykk/omnigate:v1.1.0
 ```
 
 Most people should use the Compose route above, which works on both architectures and wires everything together for you.
@@ -1457,7 +1457,7 @@ Overview
 | SCIM 2.0 | `/scim/v2/Users` | A SCIM bearer token | Free and commercial |
 | Observability | `/metrics`, `/api/metrics.json`, audit and OTLP export | Reader role, or push from the server | Free and commercial |
 
-All HTTP interfaces are on port 8080 by default (`OMNIGATE_HTTP_PORT`), and on 8443 (`OMNIGATE_HTTPS_PORT`) when `OMNIGATE_TLS_KEYSTORE` is set. With `OMNIGATE_ASK_PORT` set, the admin pages (`/admin`) stay on the main port and the Ask app's pages (`/`, `/login`, `/c/*`) move to the Ask port; `/api`, `/app`, `/mcp`, `/auth` and `/scim` answer on both, and the HTTPS port is not split. Every port: [Architecture → Ports](https://thinkingsense-ai.github.io/platform.html#ports).
+All HTTP interfaces are on port 8080 by default (`OMNIGATE_HTTP_PORT`), and on 8443 (`OMNIGATE_HTTPS_PORT`) when `OMNIGATE_TLS_KEYSTORE` is set. With `OMNIGATE_ASK_PORT` set it is a hard split: the main and HTTPS ports serve the admin console and its APIs, and the Ask port serves the Ask app (its pages, `/app/*` and `/api/ask`); each refuses the other's routes with a 404. Embedded answers (`/api/embed/*`), public dashboards (`/api/pub/*`), inbound agent webhooks and `/mcp/groups` answer on both. Every port: [Architecture → Ports](https://thinkingsense-ai.github.io/platform.html#ports).
 
 Authentication
 
@@ -1636,7 +1636,7 @@ The server speaks MCP over Streamable HTTP on the HTTP port, and over stdio. Shi
 | Endpoint | Who may call | Tools |
 |---|---|---|
 | `/mcp` | An API token with the `admin` role, or an admin session | `run_query {sql, workspaceId}` (no end-user identity), `list_backends`, `schema_catalog`, `ontology_search`, `ontology_hybrid_search`, `ontology_vector_search` (needs embeddings), `ontology_export`, `ontology_conflicts`, `ontology_resolve_conflict` |
-| `/mcp/agent` | Each request's end-user JWT decides the identity. With admin sign-in on and no end-user identity provider, a configured API token or a console session is required (`OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true` lifts that). `OMNIGATE_AGENT_MCP_ENABLED=false` turns the endpoint off. | `ask_omnigate {question, workspaceId, conversationId}` |
+| `/mcp/agent` | Each request's end-user JWT decides the identity. With admin sign-in on and no end-user identity provider, an admin API token (or an admin session) is required (`OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true` lifts that). `OMNIGATE_AGENT_MCP_ENABLED=false` turns the endpoint off. | `ask_omnigate {question, workspaceId, conversationId}` |
 | `/mcp/groups` | An end-user JWT is required (configure `OMNIGATE_ACCESS_JWT_*`); tools run as that person | `ask_question`, `run_sql`, `run_federated_query`, `list_my_groups`, `list_agents`, `get_ontology`, `get_technical_catalog`, `column_stats`, `correlation`, `search_question_bank`, `list_skills`, `run_skill`, `list_dashboards`, `run_dashboard`, `get_recent_findings`, `list_csv_uploads`, `browse_semantics`, `resolve_semantics`, `list_views`, `describe_view`, `query_metrics`, `render_chart` |
 | stdio | A local process: `java -cp omnigate.jar com.omnigate.mcp.OmniGateMcpServer` | The same tools as `/mcp` |
 
@@ -3305,7 +3305,7 @@ Keep connecting each data source with a `SELECT`-only database account: the data
 
 ### Securing /mcp/agent
 
-When admin sign-in is on and no end-user identity provider is configured, `/mcp/agent` requires a configured API token (`Authorization: Bearer ...`) or a console session. Set `OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true` to restore anonymous access, or `OMNIGATE_AGENT_MCP_ENABLED=false` to switch the endpoint off. Changed in 0.10.5.
+When admin sign-in is on and no end-user identity provider is configured, `/mcp/agent` requires an admin API token (`Authorization: Bearer ...`). Set `OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true` to restore anonymous access, or `OMNIGATE_AGENT_MCP_ENABLED=false` to switch the endpoint off. Changed in 0.10.5.
 
 Quality
 
@@ -4620,7 +4620,7 @@ Title: Deploy to AWS — ThinkingSense
 
 A single CloudFormation stack brings up a right-sized Amazon EKS cluster, a seeded Postgres demo backend, and ThinkingSense itself — entirely from your browser. Nothing to build, nothing to push: the stack pulls the app from our public registry and builds its own small deploy helper into your account automatically.
 
-[Launch Stack →](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https%3A%2F%2Fthinkingsense-cfn-templates.s3.amazonaws.com%2Feks-stack-v1.0.44%2Ftemplate.yaml&stackName=omnigate-eks) [View the template ↓](https://github.com/thinkingsense-ai/Docker/releases/tag/eks-stack-v1.0.44)
+[Launch Stack →](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https%3A%2F%2Fthinkingsense-cfn-templates.s3.amazonaws.com%2Feks-stack-v1.0.45%2Ftemplate.yaml&stackName=omnigate-eks) [View the template ↓](https://github.com/thinkingsense-ai/Docker/releases/tag/eks-stack-v1.0.45)
 
 Opens the AWS Console's Create Stack wizard, pre-loaded from our published CloudFormation template. You'll need your own AWS account — [sign up](https://aws.amazon.com/free/) if you don't have one yet.
 
@@ -4719,7 +4719,7 @@ Pulls the same published CloudFormation template.
 ```
 aws cloudformation create-stack \
   --stack-name omnigate-eks \
-  --template-url https://thinkingsense-cfn-templates.s3.amazonaws.com/eks-stack-v1.0.44/template.yaml \
+  --template-url https://thinkingsense-cfn-templates.s3.amazonaws.com/eks-stack-v1.0.45/template.yaml \
   --capabilities CAPABILITY_NAMED_IAM \
   --parameters ParameterKey=OmnigateAppPassword,ParameterValue=<plain-text-password>
 ```
@@ -4798,7 +4798,7 @@ Title: Deploy to Azure — ThinkingSense
 
 ThinkingSense is a governed ontology platform for the enterprise. A form-driven Bicep/ARM template brings up a right-sized AKS cluster running ThinkingSense, with its federated query engine, the Ask App, and a seeded Postgres demo backend, entirely from your browser. Nothing to build, nothing to push: the stack pulls a pre-built image from our own public registry.
 
-[Download the template ↓](https://github.com/thinkingsense-ai/Docker/releases/tag/aks-stack-v1.0.34)
+[Download the template ↓](https://github.com/thinkingsense-ai/Docker/releases/tag/aks-stack-v1.0.35)
 
 Opens the Azure Portal's Custom Deployment wizard, pre-loaded from our published Bicep/ARM template. You'll need your own Azure subscription — a [free account](https://azure.microsoft.com/free/) covers everything this stack defaults to (Ampere Altra quota permitting — see Prerequisites).
 
@@ -4906,7 +4906,7 @@ Pulls the same published Bicep/ARM template.
 ```
 az deployment group create \
   --resource-group omnigate-aks-rg \
-  --template-uri https://github.com/thinkingsense-ai/Docker/releases/download/aks-stack-v1.0.34/azuredeploy.json \
+  --template-uri https://github.com/thinkingsense-ai/Docker/releases/download/aks-stack-v1.0.35/azuredeploy.json \
   --parameters appPassword='<plain-text-password>' llmApiKey='<anthropic-api-key>'
 ```
 
@@ -5136,7 +5136,7 @@ Title: Deploy to Oracle Cloud — ThinkingSense
 
 A schema-driven OCI Resource Manager stack brings up a right-sized Oracle Kubernetes Engine cluster, a seeded Postgres demo backend, and ThinkingSense itself — entirely from your browser. Nothing to build, nothing to push: the stack pulls a pre-built image from our own public registry.
 
-[Download the zip ↓](https://github.com/thinkingsense-ai/Docker/releases/tag/oke-stack-v1.1.37)
+[Download the zip ↓](https://github.com/thinkingsense-ai/Docker/releases/tag/oke-stack-v1.1.38)
 
 Opens the OCI Console's Create Stack wizard, pre-loaded from our published Resource Manager stack. You'll need your own OCI tenancy — [sign up for Always Free](https://signup.oraclecloud.com/) if you don't have one yet.
 
@@ -5243,7 +5243,7 @@ The CLI's `--config-source` only accepts a local zip, not a URL directly (confir
 
 ```
 curl -sL -o omnigateokestack.zip \
-  https://github.com/thinkingsense-ai/Docker/releases/download/oke-stack-v1.1.37/omnigateokestack-v1.1.37.zip
+  https://github.com/thinkingsense-ai/Docker/releases/download/oke-stack-v1.1.38/omnigateokestack-v1.1.38.zip
 
 oci resource-manager stack create \
   --compartment-id <compartment-ocid> \
