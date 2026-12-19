@@ -1740,7 +1740,7 @@ Title: Configuration — ThinkingSense
 
 # Configuration
 
-Every environment variable an operator sets to run ThinkingSense: what it changes, and what the server does when it is unset. Defaults were read from the server code in December 2026 (release 0.10.55).
+Every environment variable an operator sets to run ThinkingSense: what it changes, and what the server does when it is unset. Defaults were read from the server code in December 2026 (release 1.1.0).
 
 Filter settings
 
@@ -1750,7 +1750,7 @@ Basics
 
 - Environment variables, read at start-up. The server's settings are named `OMNIGATE_*`. In the Docker quick start they are set on the server service in `docker-compose.yml`; the cloud stacks' Helm charts set them on the server container. Settings that people change while the server runs (sources, workspaces, access rules, models) are kept in the metadata store, not here.
 - Defaults. The Default column is what the server does when the variable is unset. Where the Compose file or a Helm chart sets a different value, both are given.
-- Secrets. Rows tagged secret hold passwords, keys, tokens or connection strings with credentials. The ten tagged _FILE · enc:v1: · vault:// can also be given as `NAME_FILE=/path` (a mounted file), as an `enc:v1:` value made with `java -cp omnigate.jar com.omnigate.secrets.SecretEnv NAME value` (decrypted with `OMNIGATE_CONFIG_ENCRYPTION_KEY`), or as a `vault://` or `cyberark://` reference. The encryption key itself accepts a `_FILE` path or a reference. Every other setting is read as a plain value.
+- Secrets. Rows tagged secret hold passwords, keys, tokens or connection strings with credentials. Every setting tagged _FILE · enc:v1: · vault:// can also be given as `NAME_FILE=/path` (a mounted file), as an `enc:v1:` value made with `java -cp omnigate.jar com.omnigate.secrets.SecretEnv NAME value` (decrypted with `OMNIGATE_CONFIG_ENCRYPTION_KEY`), or as a `vault://` or `cyberark://` reference. A value in one of these forms is resolved, never used as written: a broken one stops the server at start for a setting read at start, and is logged once and treated as unset for an optional one. Settings tagged enc:v1: · vault:// take an encrypted value or a reference but not `_FILE`, whose name already means something else for them. The encryption key itself accepts a `_FILE` path or a reference, and its older keys a `_FILE` path. Give every other setting as a plain value.
 - Scope. Listed here: the settings operators set, and the variables the images, the Compose files, the local model sidecar and the add-ons read. The server also reads internal tuning and test switches that are not listed; they can change between releases without notice.
 - Related. Each interface with its sign-in and limits: [APIs and protocols](https://thinkingsense-ai.github.io/api.html). Every port: [Architecture → Ports](https://thinkingsense-ai.github.io/platform.html#ports). Hardening a deployment: [Security](https://thinkingsense-ai.github.io/security.html).
 
@@ -1764,7 +1764,7 @@ Server
 |---|---|---|
 | OMNIGATE_HTTP_PORT | `8080`; compose publishes `8080:8080` | Port of the HTTP listener that serves the admin console (`/admin`), the Ask app (`/`), `/api`, `/app`, `/mcp`, `/auth` and `/scim`.Values: port number |
 | OMNIGATE_HTTPS_PORT | `8443` (listens only when `OMNIGATE_TLS_KEYSTORE` is set); compose has the `8443` mapping commented out | Port of the separate HTTPS listener for the same routes as the HTTP port.Values: port number |
-| OMNIGATE_ASK_PORT | unset (one port serves everything) | Starts a second HTTP listener for the Ask app; once set, the Ask pages (`/`, `/login`, `/c/*`) are refused on the main port and `/admin` pages are refused on the Ask port, while `/api`, `/app`, `/mcp`, `/auth` and `/scim` answer on both and HTTPS is not split.Values: port number |
+| OMNIGATE_ASK_PORT | unset (one port serves everything) | Starts a second HTTP listener for the Ask app and splits the two apps, every refusal a 404. The main port and the HTTPS port serve the admin console and refuse `/`, `/login`, `/c/*`, `/app`, `/app/*` and every route behind the Ask sign-in. The Ask port serves the Ask app and refuses `/admin`, every route behind the admin sign-in (the admin APIs, `/metrics`), `/auth/*`, `/logout`, `/mcp` and everything under it except `/mcp/groups`, `/scim`, `/api/semantic/*` and `/api/oauth-providers/*`. Embedded answers (`/api/embed/*`), public dashboards (`/api/pub/*`, `/pub/*`), inbound webhooks (`/agents/*`) and `/mcp/groups` answer on both.Values: port number |
 | OMNIGATE_PGWIRE_PORT | `5433`; compose publishes `5433:5433` | Port of the PostgreSQL wire-protocol listener for SQL clients and BI tools.Values: port number |
 | OMNIGATE_MYWIRE_PORT | `3306`; compose publishes `3306:3306` | Port of the MySQL wire-protocol listener.Values: port number |
 | OMNIGATE_GRPC_PORT | `7070`; compose publishes `7070:7070` | Port of the gRPC listener used by the native JDBC driver (plaintext).Values: port number |
@@ -1778,7 +1778,7 @@ Note: the Oracle wire listener always listens on `1521`; no variable changes it.
 | Variable | Default | What it does |
 |---|---|---|
 | OMNIGATE_TLS_KEYSTORE | unset (TLS off); compose has it commented out; the cloud Helm charts set a self-signed keystore under the data volume, or the operator's certificate when one is supplied | Path to a PKCS12 keystore; setting it starts the HTTPS listener and the Oracle TCPS listener, and lets the PostgreSQL and MySQL listeners upgrade a client that asks for TLS.Values: file path |
-| OMNIGATE_TLS_KEYSTORE_PASSWORDsecret | unset | Password of the keystore named by `OMNIGATE_TLS_KEYSTORE` (keystore and key). |
+| OMNIGATE_TLS_KEYSTORE_PASSWORDsecret_FILE · enc:v1: · vault:// | unset | Password of the keystore named by `OMNIGATE_TLS_KEYSTORE` (keystore and key). |
 | OMNIGATE_WIRE_REQUIRE_TLS | `false` | When `true`, the PostgreSQL and MySQL wire listeners refuse a client that does not use TLS (needs `OMNIGATE_TLS_KEYSTORE`).Values: `true` / `false` |
 | OMNIGATE_WIRE_USERSsecret_FILE · enc:v1: · vault:// | unset (the shared development login applies, see `OMNIGATE_AUTH_USER` in the sign-in section) | Separate logins for the PostgreSQL, MySQL, Oracle and gRPC listeners, each running as that user's identity; setting it switches the shared development login off.Values: `user:password` pairs, comma-separated (first colon splits; a password cannot contain a comma); also accepts a `_FILE`, `enc:v1:` or vault reference |
 | OMNIGATE_PGWIRE_PASSWORD_AUTH | `scram-sha-256` | How the PostgreSQL listener asks for the password; `password` sends it in clear text for old clients.Values: `scram-sha-256` (also `scram`), `password` |
@@ -1800,7 +1800,7 @@ Note: the Oracle wire listener always listens on `1521`; no variable changes it.
 
 | Variable | Default | What it does |
 |---|---|---|
-| OMNIGATE_PUBLIC_URL | unset (the scheme and host the request arrived on) | Base address used in links the server sends out: action and alert links, vendor questionnaire links, catalog links and the Teams messaging endpoint.Values: URL |
+| OMNIGATE_PUBLIC_URL | unset: links use the scheme and host the request arrived on; SAML stays off unless `OMNIGATE_AUTH_SAML_BASE_URL` or `OMNIGATE_APP_SAML_BASE_URL` is set, and answers in Slack carry no link back | Base address used in links the server sends out: action and alert links, vendor questionnaire links, catalog links, the Teams messaging endpoint and the link under answers in Slack. SAML sign-in builds its addresses from it (`/auth/saml/acs`, `/app/saml/acs` and the metadata addresses) unless `OMNIGATE_AUTH_SAML_BASE_URL` or `OMNIGATE_APP_SAML_BASE_URL` is set.Values: URL |
 | OMNIGATE_APP_BANNER | unset (no banner) | Text shown as a banner in the Ask app, including its sign-in page, for example a demo or classification notice.Values: free text |
 | OMNIGATE_WEB_DIST_DIR | `web/dist`; the Docker image sets `/app/web/dist` | Folder of the built web app (admin console and Ask app) that the server serves.Values: directory path |
 
@@ -1821,7 +1821,7 @@ Note: the Oracle wire listener always listens on `1521`; no variable changes it.
 |---|---|---|
 | OMNIGATE_EDITION | Docker build argument, default `free`, written into the marker file `/opt/omnigate/EDITION`, which wins over the runtime variable; with no marker file and the variable unset the server runs as `commercial` | Selects the edition when the image has no edition marker; the free edition caps 100 connections, 3 sources, 1 question in flight, 8 join threads, 1 agent and no clustering.Values: `free`; anything else = `commercial` |
 | OMNIGATE_EDITION_FILE | `/opt/omnigate/EDITION` | Path of the edition marker file baked into the image.Values: file path |
-| OMNIGATE_LICENSEsecret | unset | A signed licence token that lets the free image run as the commercial edition; verified offline and re-checked every minute, and an invalid or expired licence falls back to free instead of stopping the server.Values: licence token |
+| OMNIGATE_LICENSEsecretenc:v1: · vault:// | unset | A signed licence token that lets the free image run as the commercial edition; verified offline and re-checked every minute, and an invalid or expired licence falls back to free instead of stopping the server.Values: licence token, an `enc:v1:` value or a `vault://` / `cyberark://` reference |
 | OMNIGATE_LICENSE_FILE | `/opt/omnigate/license`; the cloud Helm charts set `/etc/omnigate-license/license` | File the licence token is read from when `OMNIGATE_LICENSE` is unset.Values: file path |
 
 ### Cluster and Kubernetes
@@ -1832,9 +1832,9 @@ Note: the Oracle wire listener always listens on `1521`; no variable changes it.
 | OMNIGATE_CLUSTER_SEED_NODES | unset; the OKE chart builds it from the replica count | Static list of peers to discover (discovery port 47500 unless given).Values: `host:port`, comma-separated |
 | OMNIGATE_CLUSTER_DISPATCH_TIMEOUT_SECONDS | `120` | How long work sent to another replica may take before it is cancelled and run locally.Values: seconds; `0` = no limit |
 | OMNIGATE_CLUSTER_TLS_KEYSTORE | unset (replica traffic unencrypted, with a warning) | PKCS12 keystore that encrypts and mutually authenticates traffic between replicas; needs `OMNIGATE_CLUSTER_TLS_TRUSTSTORE` too, or the server refuses to start.Values: file path |
-| OMNIGATE_CLUSTER_TLS_KEYSTORE_PASSWORDsecret | unset | Password of the cluster keystore. |
+| OMNIGATE_CLUSTER_TLS_KEYSTORE_PASSWORDsecret_FILE · enc:v1: · vault:// | unset | Password of the cluster keystore. |
 | OMNIGATE_CLUSTER_TLS_TRUSTSTORE | unset | PKCS12 truststore naming which peers a replica trusts.Values: file path |
-| OMNIGATE_CLUSTER_TLS_TRUSTSTORE_PASSWORDsecret | unset | Password of the cluster truststore. |
+| OMNIGATE_CLUSTER_TLS_TRUSTSTORE_PASSWORDsecret_FILE · enc:v1: · vault:// | unset | Password of the cluster truststore. |
 | OMNIGATE_EXPECTED_REPLICAS | unset; the Helm charts set it (`1`, or the replica count on OKE) | The replica count the deployment asked for, so the admin Infrastructure page can say when fewer replicas are live.Values: integer |
 | OMNIGATE_KUBERNETES_VIEW | unset (no Kubernetes section); the Helm charts set it from `observability.kubernetes.enabled` | Shows a read-only Kubernetes section on the admin Infrastructure page (pod states, restarts, events, storage, load balancer), read through the in-cluster API with the chart's Role.Values: `true` / `false` |
 | OMNIGATE_KUBERNETES_NODES | `false` | Also reads nodes (zones, room, drain impact) for that section, when the chart's Role grants it.Values: `true` / `false` |
@@ -1846,7 +1846,7 @@ These are read by the Docker images, Compose files and helper containers, not by
 
 | Variable | Default | What it does |
 |---|---|---|
-| OMNIGATE_RELEASE_TAG | `v0.10.55` (build argument in the Dockerfile and compose) | Which published release's jar and web app the image build downloads.Values: release tag, e.g. `v0.10.55` |
+| OMNIGATE_RELEASE_TAG | `v1.1.0` (build argument in the Dockerfile and compose) | Which published release's jar and web app the image build downloads.Values: release tag, e.g. `v1.1.0` |
 | DUCKDB_VERSION | `v2.0.0` (build argument) | DuckDB extension version baked into the image; must match the DuckDB in the jar.Values: version tag |
 | JDK_JAVA_OPTIONS | set by the image to a list of `--add-opens` flags | JVM options; the image's flags are needed for cluster mode, so keep them when adding your own (for example heap size).Values: JVM flags |
 | OMNIGATE_URL | `http://omnigate:8080` | Address the one-shot `seed-questions` helper uses to reach the server and approve the demo questions.Values: URL |
@@ -1885,7 +1885,7 @@ Sources and queries
 | OMNIGATE_PG_PORT | `5432`; compose sets `5432` | Port of the default PostgreSQL connection. |
 | OMNIGATE_PG_DATABASE | `postgres`; compose sets `postgres?currentSchema=suppliers` | Database of the default PostgreSQL connection, appended to its JDBC URL as written, so URL parameters such as `?currentSchema=` can follow the name. |
 | OMNIGATE_PG_USER | unset (no user name, for a trust-authentication PostgreSQL); compose sets `postgres` | User name of the default PostgreSQL connection. |
-| OMNIGATE_PG_PASSWORDsecret | unset; demo value set in compose | Password of the default PostgreSQL connection. |
+| OMNIGATE_PG_PASSWORDsecret_FILE · enc:v1: · vault:// | unset; demo value set in compose | Password of the default PostgreSQL connection. |
 | OMNIGATE_ORACLE_HOST | `localhost`; compose has `oracle` in a commented-out line | Host of the real Oracle database that statements arriving on the Oracle-wire listener also run against when dual execution is on. |
 | OMNIGATE_ORACLE_PORT | `1521`; compose has `1521` in a commented-out line | Port of that Oracle database (not the gateway's own Oracle-wire listener, which is fixed at 1521). |
 | OMNIGATE_ORACLE_SERVICE | `orcl`; compose has `FREEPDB1` in a commented-out line | Service name of that Oracle database. |
@@ -1951,6 +1951,9 @@ Sources and queries
 | OMNIGATE_SQL_PROBES | on | Before a generated query runs, a few small read-only queries, run as the person asking, check it against the data (for example a filter value that is not stored when a near miss is).Values: `off`, `false` or `0` turn them off |
 | OMNIGATE_SQL_PROBE_MAX_QUERIES | `10` | Most probe queries one question may run.Values: Non-negative integer |
 | OMNIGATE_INSIGHTS_INTERVAL_MINUTES | unset (Proactive Insights off) | Turns on Proactive Insights, which re-runs approved question-bank entries every this many minutes and flags material changes.Values: Positive integer (minutes); unset or `0` = off |
+| OMNIGATE_CATALOG_JOIN_FULL_CONFIDENCE_COUNT | `20` | Joins an OpenMetadata source counted between two tables that give the join full confidence when the source is read to propose: its score is the count ÷ this, at most 1, and it must still reach `OMNIGATE_ESTATE_JOIN_MIN_SCORE`.Values: Number, at least 1 |
+| OMNIGATE_CATALOG_LINEAGE_MAX_CALLS | `2000` | Most lineage calls one read of an OpenMetadata source makes, one per table; tables past it are read without lineage and counted. `0` reads no lineage.Values: Non-negative integer |
+| OMNIGATE_CATALOG_LINEAGE_MAX_UPSTREAMS | `100` | Most upstream relationships read for one DataHub dataset.Values: Integer, at least 1 |
 
 ### Allowed hosts for sign-in, catalog, BI and semantic imports
 
@@ -1964,10 +1967,298 @@ Every `*_HOSTS` variable below except `OMNIGATE_AWS_STS_HOSTS` works the same wa
 | OMNIGATE_OPENMETADATA_HOSTS | unset (public hosts only) | Hosts on your own network that an OpenMetadata catalog source may call.Values: Comma-separated `host` or `host:port` |
 | OMNIGATE_GLUE_HOSTS | unset (public hosts only) | Hosts on your own network, such as a VPC endpoint, that an AWS Glue Data Catalog source may call.Values: Comma-separated `host` or `host:port` |
 | OMNIGATE_PURVIEW_HOSTS | unset (public hosts only) | Hosts on your own network that a Microsoft Purview catalog source may call.Values: Comma-separated `host` or `host:port` |
-| OMNIGATE_SEMANTIC_GIT_HOSTS | unset (public hosts only) | Hosts on your own network that semantic imports of SQL and model files from Git, and of dbt Core projects, may call.Values: Comma-separated `host` or `host:port` |
+| OMNIGATE_SEMANTIC_GIT_HOSTS | unset (public hosts only) | Hosts on your own network that semantic imports of SQL and model files from Git and of dbt Core projects, and the readers of models and SQL in application code, may call.Values: Comma-separated `host` or `host:port` |
 | OMNIGATE_TABLEAU_HOSTS | unset (public hosts only) | Hosts on your own network that a Tableau semantic import may call.Values: Comma-separated `host` or `host:port` |
 | OMNIGATE_METABASE_HOSTS | unset (public hosts only) | Hosts on your own network that a Metabase semantic import may call.Values: Comma-separated `host` or `host:port` |
 | OMNIGATE_SUPERSET_HOSTS | unset (public hosts only) | Hosts on your own network that a Superset semantic import may call.Values: Comma-separated `host` or `host:port` |
+| OMNIGATE_LOOKER_HOSTS | unset (public hosts only) | Hosts on your own network that the Looker read for BI lineage (at `OMNIGATE_LOOKER_BASE_URL`) may call.Values: Comma-separated `host` or `host:port` |
+
+Reading your platforms
+
+## Estate harvest, lineage, popularity, BI tools and code
+
+### Estate harvest
+
+| Variable | Default | What it does |
+|---|---|---|
+| OMNIGATE_BIGQUERY_HISTORY_REGION | unset: the BigQuery JDBC URL's `Location`, else `region-us` | Location whose `INFORMATION_SCHEMA` job views a BigQuery source's query history is read from: by the SQL-history and question-bank reads, and by the estate harvest when `OMNIGATE_BIGQUERY_HISTORY_REGIONS` is unset. `eu` and `region-eu` are the same; a value with anything but letters, digits and hyphens fails the read.Values: A BigQuery location, such as `us`, `eu` or `europe-west2` |
+| OMNIGATE_BIGQUERY_HISTORY_REGIONS | unset: the one region `OMNIGATE_BIGQUERY_HISTORY_REGION` gives | Regions the estate harvest reads on a BigQuery source: each region's jobs, datasets, tables, views and keys. The SQL-history and question-bank reads still use the single region.Values: Comma-separated BigQuery locations, such as `us,eu` |
+| OMNIGATE_ESTATE_ACCESS_HISTORY | off | Also reads Snowflake's `ACCOUNT_USAGE.ACCESS_HISTORY` (Enterprise edition; database role `GOVERNANCE_VIEWER`): what each statement read and wrote, column by column, kept as the platform's own lineage. Other platforms ignore it.Values: `on`, `true`, `1` or `yes` turn it on |
+| OMNIGATE_ESTATE_BACKENDS | unset (every data source whose platform the harvest reads) | Data sources the estate harvest reads, by name (case ignored); the others are skipped.Values: Comma-separated data source names |
+| OMNIGATE_ESTATE_BIGQUERY_DATASETS_PER_QUERY | `100` | Datasets whose key views (`TABLE_CONSTRAINTS`, `KEY_COLUMN_USAGE`, `CONSTRAINT_COLUMN_USAGE`) one BigQuery statement reads; a lower value means more statements, each billed at least the minimum.Values: Integer, at least 1 |
+| OMNIGATE_ESTATE_BIGQUERY_INTERACTIVE_JOBS | `BQUXJOB_%` (jobs started in the BigQuery console) | Job ids that mark a BigQuery job as a person working in the console; a user whose jobs mostly match counts as a person (`OMNIGATE_ESTATE_PERSON_INTERACTIVE_SHARE`).Values: Comma-separated `LIKE` patterns (case ignored) |
+| OMNIGATE_ESTATE_BIGQUERY_JOBS_BY_ORGANIZATION | off | Reads `INFORMATION_SCHEMA.JOBS_BY_ORGANIZATION`, every project of the organization, instead of the connected project's `JOBS`; the reader needs `bigquery.jobs.listAll` on the organization.Values: `on`, `true`, `1` or `yes` turn it on |
+| OMNIGATE_ESTATE_BIGQUERY_LINEAGE_API | off | Also asks Google's Data Lineage API which tables each table a run saw written was written from. The API is billed apart from BigQuery; the reader needs Data Lineage Viewer on the project.Values: `on`, `true`, `1` or `yes` turn it on |
+| OMNIGATE_ESTATE_BIGQUERY_LINEAGE_MAX_TABLES | `100` | Most written tables one run asks the Data Lineage API about; `0` asks about none.Values: Non-negative integer |
+| OMNIGATE_ESTATE_BIGQUERY_LINEAGE_TOKENsecret_FILE · enc:v1: · vault:// | unset: the BigQuery connection's key file (`OAuthPvtKeyPath` on its JDBC URL), else Google's application default credentials | Bearer token sent to the Data Lineage API when `OMNIGATE_ESTATE_BIGQUERY_LINEAGE_API=on`.Values: A Google OAuth access token |
+| OMNIGATE_ESTATE_BIGQUERY_LINEAGE_URL | `https://datalineage.googleapis.com` | Base URL of the Data Lineage API, such as a private endpoint; the lineage token is sent there.Values: URL |
+| OMNIGATE_ESTATE_BIGQUERY_MIN_BYTES_BILLED | `10485760` (10 MB) | Bytes BigQuery bills one `INFORMATION_SCHEMA` statement at least; a run's estimated cost is its statements times this, until BigQuery's own bill for the run is read.Values: Non-negative integer (bytes) |
+| OMNIGATE_ESTATE_DATABASES | unset (every database the reader can see) | Limits the objects, view and routine text, dependencies and keys a run keeps to these: catalogs on Databricks, projects or datasets on BigQuery, databases on Snowflake and Redshift, databases or schemas on the other databases. Statement history is not limited by it.Values: Comma-separated names (case ignored) |
+| OMNIGATE_ESTATE_DATABRICKS_CATALOG | unset: the JDBC URL's `ConnCatalog`, else none | Catalog an unqualified table name in a Databricks statement is read against.Values: A catalog name |
+| OMNIGATE_ESTATE_DATABRICKS_DBU_PER_HOUR | unset: from the SQL warehouse's size in `system.compute.warehouses` | DBUs an hour of the SQL warehouse the harvest runs on; a run's cost is this times the hours its statements took.Values: Number |
+| OMNIGATE_ESTATE_DATABRICKS_INTERACTIVE_CLIENTS | `Databricks SQL Editor%,Databricks Notebook%` | Client applications (`client_application` in `system.query.history`) that mark a statement as a person at work; a user whose statements mostly match counts as a person.Values: Comma-separated `LIKE` patterns (case ignored) |
+| OMNIGATE_ESTATE_DATABRICKS_SCHEMA | unset: the JDBC URL's `ConnSchema`, else `default` | Schema an unqualified table name in a Databricks statement is read against.Values: A schema name |
+| OMNIGATE_ESTATE_DATABRICKS_STATEMENT_TEXT | off | Reads each statement's text from `system.query.history`, which Databricks shows only to account admins and members of `databricks_pii_access`. Without it, users, lineage, objects and keys are still read, but no joins are found.Values: `on`, `true`, `1` or `yes` turn it on |
+| OMNIGATE_ESTATE_FIRST_DAYS | `30` | Days back the first run on a data source reads; later runs read from where the last one ended.Values: Integer, 1 to 365 (larger values read 365) |
+| OMNIGATE_ESTATE_HARVEST | off | Runs the estate harvest on a schedule: each data source's own query history, users, objects, view text, dependencies and keys, kept in the estate store and filed as join, segment and lineage proposals for a steward. Reading the usage views runs on the platform and costs credits. On or off, `POST /api/catalog-auto/run` with `{"job": "estate"}` runs it once.Values: `on`, `true`, `1` or `yes` turn it on |
+| OMNIGATE_ESTATE_INTERACTIVE_CLIENTS | `SNOWFLAKE UI%,SNOWFLAKE WEB APP%,SNOWSIGHT%` | Snowflake client applications (`SESSIONS.CLIENT_APPLICATION_ID`) that mark a statement as a person at work; a user whose statements mostly match counts as a person. Snowflake only: Databricks, BigQuery and the databases have their own settings.Values: Comma-separated `LIKE` patterns (case ignored) |
+| OMNIGATE_ESTATE_INTERACTIVE_CLIENTS_<DIALECT> | `ORACLE`: `SQL Developer%,sqldeveloper%,Toad%`; `SQL_SERVER`: `Microsoft SQL Server Management Studio%,Azure Data Studio%,%Visual Studio Code%`; `TERADATA`: `SQLA%,TERADATA STUDIO%,TDSTUDIO%,TERADATASQLASSISTANT%`; `CLICKHOUSE`: `ClickHouse client%,ClickHouse Play%,DBeaver%,DataGrip%` | Query tools a person works in on Oracle, SQL Server and Fabric Warehouse (`SQL_SERVER`), Teradata or ClickHouse, matched against the program or client the platform logs; a user whose statements mostly match counts as a person. No other suffix is read: PostgreSQL, MySQL and Redshift logs name no client.Values: Suffix `ORACLE`, `SQL_SERVER`, `TERADATA` or `CLICKHOUSE`; value: comma-separated `LIKE` patterns (case ignored) |
+| OMNIGATE_ESTATE_INTERVAL_HOURS | `24` | Hours between scheduled estate harvests (with `OMNIGATE_ESTATE_HARVEST=on`).Values: Integer, at least 1 |
+| OMNIGATE_ESTATE_JOIN_FULL_CONFIDENCE_PEOPLE | `5` | Distinct people writing a join no key declares that give it full confidence: its score is (people + services × `OMNIGATE_ESTATE_SERVICE_WEIGHT`) ÷ this, at most 1.Values: Integer, at least 1 |
+| OMNIGATE_ESTATE_JOIN_MIN_SCORE | `0.2` | Lowest score a join needs to be proposed and drawn in lineage; at the defaults that is one person or five services. Joins from a data catalog's counts must reach it too.Values: Number from 0 to 1 |
+| OMNIGATE_ESTATE_LAG_HOURS | `3` | Newest hours a run leaves for the next one, since the platforms' usage views fill in late.Values: Non-negative integer |
+| OMNIGATE_ESTATE_MAX_LOG_ROWS | `200000` | Most rows one run reads from a log with a time per statement, newest first: Oracle's `UNIFIED_AUDIT_TRAIL` (and `DBA_HIST_SQLSTAT` with the Diagnostics Pack) and Teradata's query log. The run notes when it stopped there.Values: Integer, at least 1 |
+| OMNIGATE_ESTATE_MAX_ROUTINES | `5000` | Most functions and procedures whose text one run reads on PostgreSQL and on MySQL or MariaDB.Values: Integer, at least 1 |
+| OMNIGATE_ESTATE_MAX_SHAPES | `20000` | Most statement shapes (statements with their values taken out) one run reads from a data source, the most-run first.Values: Integer, at least 1 |
+| OMNIGATE_ESTATE_MAX_SOURCE_LINES | `500000` | Most lines of Oracle PL/SQL source (`DBA_SOURCE` or `ALL_SOURCE`) one run reads.Values: Integer, at least 1 |
+| OMNIGATE_ESTATE_MAX_TOTALS | `100000` | Most running-total rows one run reads, the most-run first: PostgreSQL's `pg_stat_statements`, MySQL and MariaDB statement digests, Oracle's `V$SQL` cursors and the SQL Server plan cache.Values: Integer, at least 1 |
+| OMNIGATE_ESTATE_ORACLE_DIAGNOSTICS_PACK | off | Also reads `DBA_HIST_SQLSTAT`, `DBA_HIST_SNAPSHOT` and `DBA_HIST_SQLTEXT`, whose executions then replace the differences read from `V$SQL`. Oracle licenses these views with its Diagnostics Pack, so turn it on only where that licence is held.Values: `on`, `true`, `1` or `yes` turn it on |
+| OMNIGATE_ESTATE_PASSWORDsecret_FILE · enc:v1: · vault:// | unset | Password for the database `OMNIGATE_ESTATE_URL` names.Values: A password |
+| OMNIGATE_ESTATE_PERSON_INTERACTIVE_SHARE | `0.5` | Share of a user's statements that must come from an interactive client (a web console or query tool) for the user to count as a person, however many statements it runs; a declared service stays a service.Values: Number from 0 to 1 |
+| OMNIGATE_ESTATE_REDSHIFT_SCHEMA | `public` | Schema an unqualified table name in a Redshift statement is read against.Values: A schema name |
+| OMNIGATE_ESTATE_SEGMENTS | on | Proposes a segment for a filter with fixed values that enough people write (`OMNIGATE_ESTATE_SEGMENT_MIN_PEOPLE`); only values `OMNIGATE_FILTER_VALUES` keeps can become one.Values: `off` turns it off; any other value leaves it on |
+| OMNIGATE_ESTATE_SEGMENT_MIN_PEOPLE | `3` | Distinct people who must write the same filter before it is proposed as a segment of the column's entity.Values: Integer, at least 1 |
+| OMNIGATE_ESTATE_SERVICE_HOURS_OF_DAY | `20` | A user with enough statements (`OMNIGATE_ESTATE_SERVICE_MIN_RUNS`) that is active in this many different hours of the day counts as a service.Values: Integer (hours of the 24) |
+| OMNIGATE_ESTATE_SERVICE_MIN_RUNS | `50` | Statements a user needs in the window a run reads before its behaviour can class it a service; with fewer it counts as a person.Values: Integer |
+| OMNIGATE_ESTATE_SERVICE_PEAK_RUNS_PER_HOUR | `300` | Statements in one hour that make a user with enough statements a service.Values: Integer |
+| OMNIGATE_ESTATE_SERVICE_TAGGED_SHARE | `0.9` | Share of a user's statements carrying a query tag or job label that makes a user with enough statements a service.Values: Number from 0 to 1 |
+| OMNIGATE_ESTATE_SERVICE_WEIGHT | `0.2` | How much one service counts beside one person when a join people write is scored.Values: Number |
+| OMNIGATE_ESTATE_TERADATA_QUERYTEXT_CHARS | `200` | Characters of a request Teradata's query log keeps in `DBC.QryLogV`: a request with no `DBC.QryLogSQLV` text that is this long is taken as cut, counted but not parsed.Values: Integer, at least 1 |
+| OMNIGATE_ESTATE_URLsecret | unset: a DuckDB file `estate.duckdb` in `OMNIGATE_DATA_DIR` | JDBC URL of the estate store, which holds harvest evidence, the lineage graph, BI and OpenLineage mappings, code-SQL coverage and table health. A DuckDB file has one writer, so gateways that share a data folder need a PostgreSQL URL here.Values: A JDBC URL: PostgreSQL, HSQLDB or DuckDB |
+| OMNIGATE_ESTATE_USER | unset | User name for the database `OMNIGATE_ESTATE_URL` names.Values: A user name |
+| OMNIGATE_FILTER_VALUES | on | Keeps a filter's value from the statements a harvest or an OpenLineage event gives, only for a column with no blocked tag (`OMNIGATE_FILTER_VALUES_BLOCKED_TAGS`) and only when the value is one of the column's profiled top values; the column and operator are always kept.Values: `off` keeps no values; any other value leaves it on |
+| OMNIGATE_FILTER_VALUES_BLOCKED_TAGS | `pii` | Column tags whose columns never keep a filter value; a tag covers the tags under it (`pii` covers `pii.email`). On Databricks the platform's own column and table tags count too.Values: Comma-separated tag names |
+| OMNIGATE_PARSE_RATE_TARGET_<DIALECT> | `POSTGRES` `0.95`; `MYSQL`, `SNOWFLAKE`, `REDSHIFT` `0.90`; `ORACLE`, `SQL_SERVER`, `BIGQUERY`, `DATABRICKS` `0.85`; any other (`TERADATA`, `CLICKHOUSE`) `0.80` | Share of a platform's kept statement shapes the SQL parser should read. Each run's message and `GET /api/catalog-auto/estate/parse-rate` (`meetsTarget`) report against it; it changes nothing read or filed. `MYSQL` covers MariaDB and `SQL_SERVER` Fabric Warehouse.Values: Suffix: the dialect name (`POSTGRES`, `MYSQL`, `SNOWFLAKE`, `REDSHIFT`, `ORACLE`, `SQL_SERVER`, `BIGQUERY`, `DATABRICKS`, `TERADATA`, `CLICKHOUSE`); value: a number from 0 to 1 (anything else uses the default) |
+
+### Lineage, the lineage explorer and OpenLineage
+
+| Variable | Default | What it does |
+|---|---|---|
+| OMNIGATE_LINEAGE_AGREEMENT_TARGET | `0.9` | Agreement the parsed lineage should reach against the platform's own record (such as Snowflake's `ACCESS_HISTORY` or Databricks' lineage tables): the share of statements whose tables match, and the precision and recall of the column edges. `GET /api/catalog-auto/lineage/agreement` and each run's message report against it; it changes nothing filed.Values: Number above 0, at most 1 |
+| OMNIGATE_LINEAGE_IMPACT_DEPTH | `10` | Hops downstream the impact view follows from an asset; change notices and table-health incidents count what a change reaches the same way.Values: Integer, at least 1 |
+| OMNIGATE_LINEAGE_IMPACT_MAX_NODES | `5000` | Most assets one impact list holds; past it the nearest are kept and the list is marked cut.Values: Integer, at least 1 |
+| OMNIGATE_LINEAGE_MAX_NODES | `300` | Most nodes the lineage explorer draws for one asset; past it the nearest are kept and the drawing is marked cut.Values: Integer, at least 1 |
+| OMNIGATE_LINEAGE_PEOPLE_PER_STATEMENT | `3` | People recorded in the lineage graph as running each writing statement, most runs first; services always are.Values: Non-negative integer |
+| OMNIGATE_OPENLINEAGE | off | Turns on `POST /api/lineage/openlineage`, which takes OpenLineage run events (from Spark, Airflow, dbt, Flink or Trino) from a `lineage_ingest` token or an administrator and files them as lineage proposals; while it is off, a post is answered 404.Values: `on` or `true` turn it on |
+| OMNIGATE_OPENLINEAGE_EVENTS_PER_MINUTE | `1200` | Events each caller (by token, else by address) may post a minute; past it the endpoint answers 429 with `Retry-After`, and one request holding more is refused 413. `0` sets no limit.Values: Non-negative integer |
+| OMNIGATE_OPENLINEAGE_FAILED | unset (a `FAIL` event is kept and its run marked failed) | With `drop`, a failed run's events file nothing.Values: `drop`, or unset |
+| OMNIGATE_OPENLINEAGE_HOLD_HOURS | `24` | Hours a run's held events wait in memory for its `COMPLETE` or `FAIL` before they are dropped.Values: Integer, at least 1 |
+| OMNIGATE_OPENLINEAGE_HOLD_RUNNING | on | Holds a run's `START`, `RUNNING` and `OTHER` events in memory so their datasets and facets join the run's `COMPLETE` or `FAIL`; with `off` they are ignored.Values: `off` turns it off |
+| OMNIGATE_OPENLINEAGE_HOLD_RUNS | `10000` | Most runs held in memory at once; past it the oldest is dropped.Values: Integer, at least 1 |
+| OMNIGATE_OPENLINEAGE_MAX_EVENT_BYTES | `2097152` (2 MiB) | Largest single event taken; a larger one in a batch is refused while the rest go on, and a lone one is answered 413.Values: Integer (bytes), at least 1024 |
+| OMNIGATE_OPENLINEAGE_MAX_REQUEST_BYTES | `16777216` (16 MiB) | Largest request body read, counted after gzip is undone; a larger one is answered 413.Values: Integer (bytes), at least 1024 |
+| OMNIGATE_OPENLINEAGE_UNMAPPED | unset (a dataset whose namespace has no approved data source is filed on a stand-in) | With `hold`, nothing is filed for such a dataset until a steward approves its namespace's mapping; the job's latest lineage is kept and filed at the next post after that.Values: `hold`, or unset |
+
+### Popularity and trust signals
+
+| Variable | Default | What it does |
+|---|---|---|
+| OMNIGATE_ASK_POPULARITY_RANKING | unset (each workspace's own setting from the Usage page or `POST /api/popularity/policy`, else the organisation's; off until turned on) | Fixes for every workspace whether Ask may use popularity to order tables that match a question equally well; it never brings a table in or pushes one out, and the per-workspace switch is ignored while this is set.Values: `on` (also `true`, `1`, `yes`); any other value is off |
+| OMNIGATE_POPULARITY | on | Schedules the popularity snapshot, which scores each table, view, column, join, metric and BI report from Ask's answered questions, the estate harvest's evidence and BI tools' view counts, without sending a query to a data source; when off, it runs only when asked (`POST /api/catalog-auto/run` with `{"job": "popularity"}`).Values: `off`, `false`, `0` or `no` turn the schedule off |
+| OMNIGATE_POPULARITY_HALF_LIFE_DAYS | `30` | Days over which a person's use counts half as much in an asset's score: someone who used it today counts 1, someone whose last use was this many days ago counts 0.5.Values: Integer (days), at least 1 |
+| OMNIGATE_POPULARITY_INTERVAL_HOURS | `24` | Hours between popularity snapshots.Values: Integer, at least 1 |
+| OMNIGATE_POPULARITY_KEEP_DAYS | `400` | Days of snapshots, top users and captured Ask and BI uses kept; older ones are deleted after each snapshot.Values: Integer (days), at least 30 |
+| OMNIGATE_POPULARITY_PASSWORDsecret_FILE · enc:v1: · vault:// | unset | Password for the database named by `OMNIGATE_POPULARITY_URL`.Values: any string; also accepts a `_FILE`, `enc:v1:` or vault reference |
+| OMNIGATE_POPULARITY_RUN_WEIGHT | `0.5` | Weight of how often people ran an asset: its score adds this times `log10(1 + recent runs by people)`, so many runs by one person do not outrank several people.Values: Non-negative number |
+| OMNIGATE_POPULARITY_SERVICE_WEIGHT | `0.2` | How much a service account's use of an asset counts, where a person's counts 1.Values: Non-negative number |
+| OMNIGATE_POPULARITY_TOP_USERS | off | Keeps who used each asset most with each snapshot; they are shown to administrators and stewards in the console and listed as a data product's consumers.Values: `on` (also `true`, `1`, `yes`) |
+| OMNIGATE_POPULARITY_TOP_USERS_KEPT | `5` | How many top users are kept per asset when `OMNIGATE_POPULARITY_TOP_USERS` is on.Values: 0–50 (clamped) |
+| OMNIGATE_POPULARITY_TREND_SHARE | `0.2` | Relative change in an asset's score against an earlier snapshot above which it is shown as rising or falling.Values: Non-negative number (a share: `0.2` is 20%) |
+| OMNIGATE_POPULARITY_UNUSED_DAYS | `90` | Days without use after which a known asset is listed as unused, a retirement candidate (`GET /api/popularity/unused`).Values: Integer (days), at least 1 |
+| OMNIGATE_POPULARITY_URLsecret | unset: a DuckDB file `popularity.duckdb` in `OMNIGATE_DATA_DIR` | JDBC URL of another database, such as PostgreSQL, for the popularity snapshots, with `OMNIGATE_POPULARITY_USER` and `_PASSWORD`; a DuckDB file has one writer, so several gateways on one data folder need this.Values: A JDBC URL |
+| OMNIGATE_POPULARITY_USER | unset | User name for the database named by `OMNIGATE_POPULARITY_URL`.Values: A user name |
+| OMNIGATE_POPULARITY_WINDOW_DAYS | `90` | Days of use read into each score; older uses are not counted.Values: 1–3650 (clamped) |
+
+### BI tools and code
+
+| Variable | Default | What it does |
+|---|---|---|
+| OMNIGATE_TABLEAU_AGREEMENT_TARGET | `0.9` | Precision and recall the columns worked out for Tableau calculated fields should reach against Tableau's own lineage (the Metadata API's `upstreamColumns`); `GET /api/catalog-auto/bi/agreement` reports against it, and it changes nothing filed.Values: Number above 0, at most 1 |
+| OMNIGATE_BI_MATCH_ACCOUNT_WEIGHT | `0.6` | Confidence a BI connection's match to a data source gains when both name the same account (a Snowflake account, a Redshift cluster, a BigQuery project) but not the same host.Values: 0–1 (other values: the default) |
+| OMNIGATE_BI_MATCH_DATABASE_WEIGHT | `0.3` | Confidence added when the BI connection and the data source name the same database.Values: 0–1 (other values: the default) |
+| OMNIGATE_BI_MATCH_HOST_WEIGHT | `0.6` | Confidence a BI connection's match to a data source gains when both name the same host.Values: 0–1 (other values: the default) |
+| OMNIGATE_BI_MATCH_MIN_CONFIDENCE | `0.6` | Least confidence at which the best-matching data source is proposed for a BI connection, and only when no other scores the same; otherwise the connection waits for a steward with its candidates. The same weights match OpenLineage dataset namespaces.Values: 0–1 (other values: the default) |
+| OMNIGATE_BI_MATCH_TABLES_WEIGHT | `0.1` | Confidence added when every table the BI connection reads is in the data source's catalog.Values: 0–1 (other values: the default) |
+| OMNIGATE_BI_MAX_REPORTS | `200` | Most report definitions one BI read takes: Power BI report exports, Tableau workbook files (when the Metadata API is not used), MicroStrategy and Looker objects.Values: Integer, at least 1 |
+| OMNIGATE_BI_TABLEAU_METADATA | unset (the Metadata API is tried first; workbook files when the site refuses it) | With `off`, Tableau sites are read from their workbook files only, never through the Metadata API.Values: `off`; any other value is the default |
+| OMNIGATE_BI_UNMAPPED | unset (an unmapped connection's lineage is filed on stand-in nodes and moved when its mapping is approved) | With `hold`, a BI connection not yet mapped to a data source files no table or column lineage until a steward approves its mapping.Values: `hold` |
+| OMNIGATE_BI_VISUAL_NODES | on | With `off`, report visuals are not lineage nodes of their own: what a visual shows is filed on its page.Values: `off` |
+| OMNIGATE_CODE_CATALOG_KEEP_SECONDS | `60` | When no model is set up for Ask (so Ask's catalog is empty), the checks of models and SQL read from application code list the data sources' tables themselves; this is how long one listing is reused.Values: Seconds, 0 or more; `0` lists the tables for every lookup |
+| OMNIGATE_CODE_DEFAULT_DIALECT | unset (the generic parser) | SQL dialect a statement read from application code is parsed in when neither the code, the source's settings nor its data source names one; an unknown name is ignored.Values: A data source type such as `postgres`, `oracle`, `mysql`, `sql_server`, `snowflake`, `bigquery`, `databricks`, `redshift` or `trino`, or an alias: `postgresql`, `pg`, `mssql`, `tsql`, `spark`, `bq`, `mariadb`, `plsql`, `presto`, `athena` |
+| OMNIGATE_CODE_MODELS_ENUM_TOLERANCE | `0.01` | Largest share of non-empty rows that may hold a value the code does not declare before an enum or choices column is not proposed.Values: 0–1 (other values: the default) |
+| OMNIGATE_CODE_MODELS_ENUM_MAX_VALUES | `200` | Distinct values read from an enum or choices column; a column holding more is not checked as a list of codes.Values: Integer, at least 1 |
+| OMNIGATE_CODE_MODELS_SOFT_DELETE_MIN_SHARE | `0.0` | Smallest share of rows a soft-delete flag may mark as deleted for the soft delete to be proposed.Values: 0–1 (other values: the default) |
+| OMNIGATE_CODE_MODELS_SOFT_DELETE_MAX_SHARE | `0.5` | Largest share of rows a soft-delete flag may mark as deleted for the soft delete to be proposed.Values: 0–1 (other values: the default) |
+| OMNIGATE_CODE_MODELS_SOFT_DELETE_COLUMNS | `deleted_at, deleted_on, deleted, is_deleted, date_deleted, removed_at` | Column names read as soft-delete flags in Python models; the value replaces the list.Values: Names separated by commas or spaces |
+| OMNIGATE_CODE_MODELS_TENANT_COLUMNS | `tenant_id, tenant, organization_id, org_id, account_id` | Column names read as tenant keys in Python models, which become row-policy suggestions; the value replaces the list.Values: Names separated by commas or spaces |
+| OMNIGATE_CODE_MODELS_TENANT_ATTRIBUTE | `tenant_id` | The user attribute a suggested row policy filters by.Values: An attribute name |
+| OMNIGATE_CODE_MODELS_MAX_FILES | `5000` | Most files Models in application code reads from one repository; the rest are listed as left out.Values: Positive integer |
+| OMNIGATE_CODE_MODELS_MAX_FILE_BYTES | `1048576` (1 MiB) | Largest file Models in application code reads.Values: Positive integer (bytes) |
+| OMNIGATE_CODE_MODELS_MAX_TOTAL_BYTES | `67108864` (64 MiB) | Most bytes Models in application code reads from one repository in all.Values: Positive integer (bytes) |
+| OMNIGATE_CODE_MODELS_TIMEOUT_SECONDS | `120` | Network timeout of one Git call when Models in application code fetches a repository.Values: Positive integer (seconds) |
+| OMNIGATE_CODE_RULES | off | Lets this deployment have a model read application code for business rules; an administrator must then also turn it on for the organisation (`POST /api/code-rules/settings`), and runs are started with `POST /api/code-rules/run`.Values: `on` (also `true`, `1`, `yes`) |
+| OMNIGATE_CODE_RULES_ENDPOINT | unset (the strong model Ask escalates to, else the installation's own model when it is a hosted one) | An OpenAI-compatible endpoint of your own that reads code for rules, configured with `OMNIGATE_CODE_RULES_MODEL`, `_API_KEY`, `_PROVIDER` and `_RUNS`; under `OMNIGATE_LLM_MODE=local-only` it must be declared to run on your own infrastructure. The small local model is never used.Values: URL |
+| OMNIGATE_CODE_RULES_MODEL | unset | Model name sent to `OMNIGATE_CODE_RULES_ENDPOINT`; the model's size is read from it unless `OMNIGATE_CODE_RULES_MODEL_PARAMS_B` is set.Values: A model name |
+| OMNIGATE_CODE_RULES_API_KEYsecret_FILE · enc:v1: · vault:// | unset | API key sent to `OMNIGATE_CODE_RULES_ENDPOINT`.Values: any string; also accepts a `_FILE`, `enc:v1:` or vault reference |
+| OMNIGATE_CODE_RULES_PROVIDER | unset (the endpoint is used as written) | Provider profile of `OMNIGATE_CODE_RULES_ENDPOINT`, as for `OMNIGATE_LLM_PROVIDER`; a self-hosted profile also declares that the endpoint runs on your own infrastructure. An unknown name refuses the run.Values: `vllm`, `llamacpp`, `ollama`, `lmstudio`, `openai`, `gemini`, `grok`, `mistral`, `groq`, `custom` |
+| OMNIGATE_CODE_RULES_MODEL_PARAMS_B | unset (read from the model's name) | The code-rules model's size in billions of parameters, for a model whose name does not say; a model on your own infrastructure whose size cannot be told is refused.Values: Positive number |
+| OMNIGATE_CODE_RULES_MIN_PARAMS_B | `3` | Smallest model allowed to read code for rules, in billions of parameters; a smaller one is refused.Values: Non-negative number |
+| OMNIGATE_CODE_RULES_PATHS | `**/*.java, **/*.py` | Glob patterns of the files a code-rules run reads; only Java and Python files are read, and test folders, migrations, vendored code, build output and files whose names say they hold secrets are left out whatever the patterns say.Values: Comma-separated glob patterns |
+| OMNIGATE_CODE_RULES_MAX_FILES | `2000` | Most files one code-rules run reads from the repository; the rest are listed as left out.Values: Positive integer |
+| OMNIGATE_CODE_RULES_MAX_FILE_BYTES | `1048576` (1 MiB) | Largest file a code-rules run reads.Values: Positive integer (bytes) |
+| OMNIGATE_CODE_RULES_MAX_TOTAL_BYTES | `33554432` (32 MiB) | Most bytes one code-rules run reads from the repository in all.Values: Positive integer (bytes) |
+| OMNIGATE_CODE_RULES_TIMEOUT_SECONDS | `120` | Network timeout of one Git call when a code-rules run fetches the repository.Values: Positive integer (seconds) |
+| OMNIGATE_CODE_RULES_MAX_METHODS | `60` | Most methods one code-rules run gives the model to read.Values: Integer, at least 1 |
+| OMNIGATE_CODE_RULES_MAX_TURNS | `8` | Model turns on one method: its tool calls and its final proposals.Values: Integer, at least 1 |
+| OMNIGATE_CODE_RULES_MAX_TOOL_CALLS | `400` | Tool calls the model may make in one code-rules run.Values: Integer, at least 1 |
+| OMNIGATE_CODE_RULES_MAX_TOKENS | `400000` | Tokens (prompt and reply) one code-rules run may spend; once they are spent, no new method is started.Values: Integer, at least 1 |
+| OMNIGATE_CODE_RULES_REPLY_TOKENS | `2000` | Longest reply the model may write in one turn, in tokens.Values: Integer, at least 1 |
+| OMNIGATE_CODE_RULES_MODEL_TIMEOUT_SECONDS | `120` | How long one model call in a code-rules run may take.Values: Integer (seconds), at least 1 |
+| OMNIGATE_CODE_RULES_SPAN_LINES | `200` | Most lines of one method shown to the model.Values: Integer, at least 1 |
+| OMNIGATE_CODE_RULES_SQL_CHECK | `limit0` | How a proposed rule's SQL is checked without reading rows: run inside `SELECT * FROM (...) q LIMIT 0`, run as `EXPLAIN`, or only parsed, with nothing run.Values: `limit0`, `explain`, `parse` (other values: `limit0`) |
+| OMNIGATE_CODE_RULES_ENTROPY_BITS | `4.5` | Entropy per character above which a quoted string is taken for a random key; a file with one is withheld from the model whole.Values: Number (bits per character) |
+| OMNIGATE_CODE_RULES_ENTROPY_MIN_LENGTH | `24` | Shortest quoted string tested for that entropy.Values: Integer (characters), at least 1 |
+| OMNIGATE_CODE_RULES_SECRET_PATTERNS | unset (the built-in secret shapes only) | Your own secret patterns, added to the built-in ones; a file with a match is withheld from the model whole, and a pattern that does not compile is ignored.Values: Regular expressions, one per line |
+| OMNIGATE_CODE_RULES_RUNS | unset (the provider profile's own; with no profile, not declared) | Declares where `OMNIGATE_CODE_RULES_ENDPOINT` runs; under `OMNIGATE_LLM_MODE=local-only` the endpoint is used only when this is `on_our_infrastructure` or its provider is a self-hosted kind. An unknown value refuses the run.Values: `on_our_infrastructure` (also `local`, `self_hosted`), `hosted_service` (also `hosted`, `cloud`) |
+| OMNIGATE_CODE_SQL_DYNAMIC | `widest` | With `skip`, SQL built in branches or loops is flagged without being parsed; by default its widest form (every branch included) is parsed and flagged.Values: `skip`; any other value is `widest` |
+| OMNIGATE_CODE_SQL_COUNT | `code, jpql, mapper, program, notebook, dag` | Kinds of access point the coverage figure of SQL in application code counts.Values: Comma-separated subset of `code`, `jpql`, `mapper`, `program`, `notebook`, `dag`; unknown kinds are ignored |
+| OMNIGATE_CODE_SQL_MAX_STATEMENTS | `20000` | Most statements one read of SQL in application code checks; the rest are listed as left out.Values: Positive integer |
+| OMNIGATE_CODE_SQL_KEEP_SQL_CHARS | `4000` | Characters of statement text the estate graph and the coverage report keep, per statement and per process.Values: Positive integer |
+| OMNIGATE_CODE_SQL_COVERAGE_LOW | `0.715` | Low end of the expected share of access points that parse; the coverage report says whether a read is below, within or above the range.Values: 0–1, not above `OMNIGATE_CODE_SQL_COVERAGE_HIGH` (otherwise both defaults apply) |
+| OMNIGATE_CODE_SQL_COVERAGE_HIGH | `0.99` | High end of that expected share.Values: 0–1, not below `OMNIGATE_CODE_SQL_COVERAGE_LOW` (otherwise both defaults apply) |
+| OMNIGATE_CODE_SQL_HELPER_DEPTH | `4` | How many helper methods deep SQL that a Java method passes on is followed to its callers.Values: 0–16; `0` follows none |
+| OMNIGATE_CODE_SQL_MAX_FILES | `5000` | Most files SQL in application code reads from one repository; the rest are listed as left out.Values: Positive integer |
+| OMNIGATE_CODE_SQL_MAX_FILE_BYTES | `1048576` (1 MiB) | Largest file SQL in application code reads.Values: Positive integer (bytes) |
+| OMNIGATE_CODE_SQL_MAX_TOTAL_BYTES | `67108864` (64 MiB) | Most bytes SQL in application code reads from one repository in all.Values: Positive integer (bytes) |
+| OMNIGATE_CODE_SQL_TIMEOUT_SECONDS | `120` | Network timeout of one Git call when SQL in application code fetches a repository.Values: Positive integer (seconds) |
+| OMNIGATE_RECONCILE_GRAIN_SPLITS | off | With `on`, the same aggregate at two grains (by region and by month) counts as two definitions of a word instead of one queried two ways.Values: `on` or `true` |
+| OMNIGATE_RECONCILE_LOG_MIN_PEOPLE | `2` | People who must use a definition seen only in the query log before it counts as a definition of the word; with fewer it is left out as an ad hoc query.Values: Integer, at least 1 |
+| OMNIGATE_RECONCILE_REPORT_WEIGHT | `0.1` | What each report showing a definition adds to its usage score, beside its popularity score; the most used definition is the one suggested.Values: Non-negative number |
+| OMNIGATE_RECONCILE_SUGGEST_MARGIN | `0.2` | By how much the most used definition must lead the next before it is suggested; within the margin, none is.Values: Non-negative number (a share: `0.2` is 20%) |
+| OMNIGATE_RECONCILE_TOTALS | on | With `off`, Compare now compares the definitions' forms only: no definition's total is run on the data sources or asked of its tool.Values: `off` |
+| OMNIGATE_RECONCILE_TOTAL_TOLERANCE | `1e-6` | Relative difference within which two definitions' totals are said to agree.Values: Non-negative number |
+
+### Trusted questions from history
+
+| Variable | Default | What it does |
+|---|---|---|
+| OMNIGATE_MINED_PAIRS_ALLOW_REDACTED | `false` | With `true`, statements with a literal the harvest removed are also drafted as question and SQL pairs, though such SQL cannot run as it stands.Values: `true` |
+| OMNIGATE_MINED_PAIRS_MAX | `20` | Most pairs one run of Popular queries in harvested history drafts, one model call each; a request may give its own limit.Values: 1–500 (clamped) |
+| OMNIGATE_MINED_PAIRS_MIN_DEPTH | `2` | Kinds of analysis a harvested statement must do to be drafted: aggregates, `GROUP BY`, joins, windows, `HAVING`, `WITH` or subqueries.Values: Integer, 0 or more |
+| OMNIGATE_MINED_PAIRS_MIN_PEOPLE | `2` | Different people (not service accounts) who must have run a statement in the harvested query history for it to be drafted.Values: Integer, at least 1 |
+| OMNIGATE_MINED_PAIRS_MIN_RUNS | `3` | Runs in all a harvested statement needs to be drafted.Values: Integer, at least 1 |
+
+Trust layer
+
+## Stewards, search, health, contracts, access and curation
+
+### Stewards, owners, review tasks and trust flags
+
+| Variable | Default | What it does |
+|---|---|---|
+| OMNIGATE_STEWARDSHIP | on | With `off`, stewards, owners, review tasks, reminders and trust flags are off: every review queue stays with administrators, answers carry no trust-flag notes and `/api/stewardship` answers 404.Values: `off` |
+| OMNIGATE_STEWARD_REMINDER_DESTINATION | unset (only tasks whose domain names a Destination are reminded) | Destination that review-task reminders go to when the task's domain names none; with neither, nothing is sent and the Tasks page still shows what is due.Values: The id of a destination (Ship › Destinations) |
+| OMNIGATE_STEWARD_REMINDER_HOURS | `24` | Least hours between two reminders of one review task.Values: Integer, at least 1 |
+| OMNIGATE_STEWARD_REMINDER_LEAD_HOURS | `24` | How many hours before a review task's due date reminders start; the reminder job runs every hour and also reminds overdue tasks.Values: Integer, 0 or more |
+| OMNIGATE_STEWARD_TASK_DUE_DAYS | `7` | Days from a review task's creation to its due date.Values: Integer, at least 1 |
+| OMNIGATE_TRUST_FLAG_DEPTH | `6` | Lineage steps upstream an answer looks for warned or deprecated tables, columns and data sources to mention; also how far downstream a flag's reach is shown.Values: Integer, at least 1 |
+
+### Search, asset pages and adoption
+
+| Variable | Default | What it does |
+|---|---|---|
+| OMNIGATE_ADOPTION_REFINE_SECONDS | `60` | In the adoption report (Monitor → Usage → Adoption), searches by one person in the console or in Ask less than this many seconds apart count as one search, with the last words typed.Values: Whole seconds, 1 or more |
+| OMNIGATE_SEARCH_EMBEDDING_MIN | `0.55` | Least embedding similarity at which search lists a table that no word matched, marked as found by meaning.Values: Number, 0 to 1 |
+| OMNIGATE_SEARCH_EMBEDDING_TIMEOUT_MS | `400` | How long a search of three letters or more waits for the table embedding index before answering from words alone.Values: Milliseconds, 0 or more |
+| OMNIGATE_SEARCH_EMBEDDING_WEIGHT | `4` | How much a table's embedding similarity (0 to 1), times this, adds to its word score in search.Values: Number |
+| OMNIGATE_SEARCH_REFRESH_SECONDS | `300` | Age of the search index after which the next search starts a rebuild in the background, answered from the current index meanwhile.Values: Whole seconds, 1 or more |
+
+### Table health, incidents and health in answers
+
+| Variable | Default | What it does |
+|---|---|---|
+| OMNIGATE_HEALTH | on | Turns on table health: freshness, volume and schema checks on catalog tables, quality results read from the platforms or imported, and incidents. `off` also turns off what is built on it: health notes in answers, the agent gate, change notices and contract quality queries.Values: `off` turns it off; any other value keeps it on |
+| OMNIGATE_HEALTH_AGENT_GATE | on | When an agent run has read a failing table through `ask_data`, each of its actions with a side effect waits for a person to approve it, with the reason.Values: `off` turns it off; any other value keeps it on |
+| OMNIGATE_HEALTH_ANSWER_POLICY | unset: `caveat` | What Ask does with an answer that read an unhealthy table, for workspaces and an organisation with no policy saved on the Health page's Settings tab: `caveat` answers with a note, `prefer` reads a healthy certified copy of the table (same name, same column names) instead, `refuse` withholds an answer that read a failing table.Values: `caveat` \| `prefer` \| `refuse`; anything else is `caveat` |
+| OMNIGATE_HEALTH_ANSWER_UPSTREAM_DEPTH | `3` | Steps of approved lineage walked upstream from each table an answer reads, looking for an unhealthy table it is built from; `0` checks only the tables the statement names.Values: Integer, 0 or more |
+| OMNIGATE_HEALTH_AUTO_RESOLVE | on | Resolves an incident once its table is out of the incident state again, or when no check reports on the table any more; `off` leaves incidents open until a person resolves them.Values: `off` turns it off; any other value keeps it on |
+| OMNIGATE_HEALTH_DATAPLEX_LOCATIONS | unset: the BigQuery connection URL's `Location`, else `us` | Locations whose Google Knowledge Catalog (Dataplex) data quality scans are read, in the BigQuery connection's project, after each harvest of a BigQuery source.Values: Comma-separated location names |
+| OMNIGATE_HEALTH_DATAPLEX_URL | `https://dataplex.googleapis.com` | Base URL of the Google Knowledge Catalog (Dataplex) API that BigQuery data quality scans are read from; the BigQuery connection's Google access token is sent to it.Values: URL |
+| OMNIGATE_HEALTH_DESTINATION | unset: the table's domain Destination, else `OMNIGATE_STEWARD_REMINDER_DESTINATION`; with neither, incidents are not announced | Destination every new incident is announced on, with its failing checks, who holds it and how much downstream could be affected.Values: Destination id |
+| OMNIGATE_HEALTH_DRIFT_DAYS | `7` | Days a schema change found on a table keeps counting in its health.Values: Whole days, 1 or more |
+| OMNIGATE_HEALTH_FRESHNESS_FAIL | `4` | A table fails freshness once it has gone this many times its usual gap between changes without one; a gap inferred from row counts alone only warns.Values: Number, 1 or more |
+| OMNIGATE_HEALTH_FRESHNESS_MIN_HOURS | `1` | Shortest usual gap between changes that freshness assumes for any table.Values: Hours, decimals allowed, 0 or more |
+| OMNIGATE_HEALTH_FRESHNESS_WARN | `2` | A table warns on freshness once it has gone this many times its usual gap between changes without one.Values: Number, 1 or more |
+| OMNIGATE_HEALTH_HISTORY_DAYS | `90` | Days each harvest's row-count and last-change readings are kept for the freshness and volume checks; older readings are dropped at the next harvest of that source.Values: Whole days, 1 or more |
+| OMNIGATE_HEALTH_INCIDENTS | on | Opens an incident when a table reaches the state in `OMNIGATE_HEALTH_INCIDENT_ON`; `off` keeps the health states but opens and updates no incident.Values: `off` turns it off; any other value keeps it on |
+| OMNIGATE_HEALTH_INCIDENT_ON | `failing` | Health state at which a table opens an incident.Values: `failing` \| `warning`; anything else is `failing` |
+| OMNIGATE_HEALTH_INTERVAL_MINUTES | `60` | Minutes between scheduled health runs, which call the MCP sources in `OMNIGATE_HEALTH_MCP_SOURCES` and then evaluate every table; the first runs 20 minutes after start. `0` leaves only the runs after each harvest, after each import and by hand.Values: Whole minutes; `0` = no scheduled run |
+| OMNIGATE_HEALTH_MAX_IMPORT_BYTES | `67108864` (64 MiB) | Largest request body `POST /api/health/import` reads; a larger one is answered 413. A value under 1 MiB is raised to 1 MiB.Values: Bytes |
+| OMNIGATE_HEALTH_MAX_IMPORT_RESULTS | `20000` | Most results one health import may carry; an import with more is answered 413.Values: Integer, 1 or more |
+| OMNIGATE_HEALTH_MCP_SOURCES | unset (none) | MCP tools called at each scheduled health run, their answers read as test results (an observability results document or a plain result list); each server must be one the MCP federation already knows.Values: Comma-separated `server:tool` pairs |
+| OMNIGATE_HEALTH_MIN_HISTORY | `3` | Changes a table must have shown before its usual cadence or usual row-count change is trusted; until then its freshness and volume are not known yet.Values: Integer, 1 or more |
+| OMNIGATE_HEALTH_PLATFORM_RESULTS | on | After each harvest, reads the platform's own quality results over the harvest's connection: Snowflake data metric functions, Databricks data quality monitoring, and Google Knowledge Catalog scans for BigQuery.Values: `off` turns it off; any other value keeps it on |
+| OMNIGATE_HEALTH_RESULT_MAX_AGE_HOURS | `168` | An imported or platform result older than this is shown as too old and no longer counts; results are deleted at four times this age.Values: Whole hours, 1 or more |
+| OMNIGATE_HEALTH_VOLUME_DEVIATION | `4` | How many robust deviations (MAD) the latest row-count change must stand from the table's usual change, as well as outside every earlier change, to be unusual.Values: Number, 0.5 or more |
+| OMNIGATE_HEALTH_VOLUME_FAIL_DROP | `0.5` | An unusual drop in rows of at least this fraction fails the table; any other unusual change warns.Values: Fraction, e.g. `0.5` = 50% |
+| OMNIGATE_HEALTH_VOLUME_MIN_CHANGE | `0.1` | A row-count change smaller than this fraction is never unusual.Values: Fraction, 0 or more |
+
+### Data contracts
+
+| Variable | Default | What it does |
+|---|---|---|
+| OMNIGATE_CONTRACT_MAX_BYTES | `1000000` (1 MB) | Largest data contract document (ODCS, YAML or JSON) an import reads; a larger one is refused.Values: Bytes, 1024 or more |
+| OMNIGATE_CONTRACT_QUALITY_QUERIES | off | Measures approved contracts' quality rules with queries on the data source itself, each checked as read-only and run in a read-only transaction; while off, health sends no query to a data source for contracts. Needs table health on.Values: `on`, `true`, `yes` or `1` turn it on; anything else keeps it off |
+| OMNIGATE_CONTRACT_QUALITY_QUERIES_EVERY_MINUTES | `60` | Minutes between contract quality query runs while `OMNIGATE_CONTRACT_QUALITY_QUERIES` is on; the first runs 10 minutes after start.Values: Whole minutes, 5 or more |
+| OMNIGATE_CONTRACT_QUALITY_QUERY_TIMEOUT_SECONDS | `30` | Time limit of each contract quality query.Values: Whole seconds, 1 or more |
+
+### Change notices
+
+| Variable | Default | What it does |
+|---|---|---|
+| OMNIGATE_CHANGE_DESTINATION | unset: the table's domain Destination, else `OMNIGATE_STEWARD_REMINDER_DESTINATION` | Destination every change notice is announced on, in place of the table's domain Destination.Values: Destination id |
+| OMNIGATE_CHANGE_DIGEST | unset (one announcement per change) | `daily` announces change notices once a day, one message per Destination listing that day's changes; inboxes are still told at once.Values: `daily`; anything else = one message per change |
+| OMNIGATE_CHANGE_DROP_CONFIRMATIONS | `2` | Health evaluations in a row a table must be missing from its source, while that source still lists other tables, before it counts as dropped and a notice goes out.Values: Integer, 1 or more |
+| OMNIGATE_CHANGE_NOTICES | on | When health finds a breaking schema change (a column dropped, renamed or retyped, or a table gone), tells the owners and followers of what it reaches downstream in their inbox and announces it on a Destination. Needs table health on and the metadata store; `off` also stops dropped tables being noticed.Values: `off`, `false`, `no` or `0` turn it off; any other value keeps it on |
+| OMNIGATE_CHANGE_NOTICES_KEEP | `500` | Change notices kept for the Health page's Changes tab; beyond this the oldest are dropped. At least 10 are kept.Values: Integer, 1 or more |
+
+### Access requests, native policy and tags
+
+| Variable | Default | What it does |
+|---|---|---|
+| OMNIGATE_ACCESS_REQUESTS | unset: requests are decided in the console | `ticket` posts each new access request as JSON to `OMNIGATE_ACCESS_REQUEST_WEBHOOK` instead, and the ticket system reports the outcome on `POST /api/access-requests/ticket` with an administrator's token; it takes effect only when the webhook is set.Values: `ticket`; anything else = decided in the console |
+| OMNIGATE_ACCESS_REQUEST_DEFAULT_DAYS | `90` | Last day given to an access request that names none, counted from today.Values: Whole days, 1 or more |
+| OMNIGATE_ACCESS_REQUEST_MAX_DAYS | `365` | Latest last day an access request may ask for, counted from today; a later one is refused.Values: Whole days, 1 or more |
+| OMNIGATE_ACCESS_REQUEST_WEBHOOKsecret_FILE · enc:v1: · vault:// | unset | URL each new access request is posted to as JSON when `OMNIGATE_ACCESS_REQUESTS=ticket`; a reply's `ticket` (or `id`) and `url` are kept on the request, and if the URL cannot be reached the request waits in the console.Values: URL |
+| OMNIGATE_ACCESS_REQUEST_WEBHOOK_TOKENsecret_FILE · enc:v1: · vault:// | unset (no `Authorization` header) | Bearer token sent in the `Authorization` header of each post to the access request webhook.Values: Token |
+| OMNIGATE_CLASSIFY | off (classification runs only when asked) | `on` also runs classification from samples after each estate harvest: text columns are sampled at the source with the source's own account and suggested `financial`, `pii.id` or `pii.contact` for an administrator to approve; only counts are kept. The Classify from samples button and the `classify` job always work.Values: `on`; anything else = only when asked |
+| OMNIGATE_CLASSIFY_MAX_TABLES | `200` | Most tables one classification run samples.Values: Integer, 1 to 100000 |
+| OMNIGATE_CLASSIFY_MIN_MATCHES | `3` | Fewest sampled values of a column that must match a tag's pattern before the column is suggested that tag.Values: Integer, 1 to 10000 |
+| OMNIGATE_CLASSIFY_MIN_SHARE | `0.5` | Smallest share of a column's non-empty sampled values that must match before the tag is suggested.Values: Fraction, 0.01 to 1 |
+| OMNIGATE_CLASSIFY_SAMPLE_ROWS | `100` | Rows read from each table's text columns in a classification run.Values: Integer, 1 to 10000 |
+| OMNIGATE_CLASSIFY_TIMEOUT_SECONDS | `20` | Time limit of each table's sample query in a classification run.Values: Whole seconds, 1 to 600 |
+| OMNIGATE_NATIVE_POLICY_APPLY | off | Lets an administrator apply a reviewed native policy plan to a Snowflake, Databricks or PostgreSQL source with that source's privileged account (`OMNIGATE_NATIVE_POLICY_USER_<SOURCE>`); plans can always be written and copied, and BigQuery plans are applied by a person.Values: `on`; anything else = off |
+| OMNIGATE_NATIVE_POLICY_DATABRICKS_ABAC | off | Also writes an attribute-based policy for each tag rule into Databricks plans, besides row filters and column masks.Values: `on`; anything else = off |
+| OMNIGATE_NATIVE_POLICY_DRIFT_DESTINATION | unset (drift is shown on the Native policy tab and audited only) | Destination that changes to applied native policies made outside the product (changed, removed or added) are reported to.Values: Destination id |
+| OMNIGATE_NATIVE_POLICY_DRIFT_HOURS | `6` | Hours between read-backs of applied native policies to find drift; the first runs 20 minutes after start. `0` leaves only the Check drift button. A value that is not a whole number stops the server from starting.Values: Whole hours; `0` = no scheduled check |
+| OMNIGATE_NATIVE_POLICY_ROLE_FORMAT | `{role}` | Turns a gateway role into the warehouse role that native policies let see every row (a rule's bypass roles); a value without `{role}` is ignored.Values: Pattern containing `{role}` |
+| OMNIGATE_NATIVE_POLICY_SCHEMA | `omnigate_policy` | Schema in each warehouse that holds the native policies' entitlements table and functions. A value that is not a plain name (letters, digits, `_`) stops the server from starting.Values: Plain SQL name |
+| OMNIGATE_NATIVE_POLICY_USER_FORMAT | `{user}` | Turns a gateway user name into the warehouse principal that native policies compare with the signed-in user, for example `{user}@corp.example`; a value without `{user}` is ignored.Values: Pattern containing `{user}` |
+| OMNIGATE_NATIVE_POLICY_USER_<SOURCE> | unset (that source's plans cannot be applied) | User name of the separate privileged account a native policy plan is applied with on one source. `<SOURCE>` is the source name upper-cased, with every character other than `A`–`Z` and `0`–`9` written as `_` (source `sales-db`: `OMNIGATE_NATIVE_POLICY_USER_SALES_DB`). The source's own account is refused.Values: User name |
+| OMNIGATE_NATIVE_POLICY_PASSWORD_<SOURCE>secret_FILE · enc:v1: · vault:// | unset (empty password) | Password of that source's privileged native policy account; `<SOURCE>` is formed as for `OMNIGATE_NATIVE_POLICY_USER_<SOURCE>`.Values: Password |
+| OMNIGATE_NATIVE_POLICY_URL_<SOURCE>secret_FILE · enc:v1: · vault:// | unset: the source's own JDBC URL | JDBC URL the source's privileged native policy account connects with to apply plans; `<SOURCE>` is formed as for `OMNIGATE_NATIVE_POLICY_USER_<SOURCE>`.Values: JDBC URL |
+| OMNIGATE_TAG_PROPAGATION | on | After each estate harvest, suggests each approved column tag for columns computed from the tagged column along approved lineage, and for same-name columns of tables built from its table; an administrator approves the suggestions.Values: `off` turns it off; any other value keeps it on |
+| OMNIGATE_TAG_PROPAGATION_HOPS | `3` | Steps downstream along approved lineage that tag propagation follows.Values: Integer, 1 to 10 |
+| OMNIGATE_TAG_PROPAGATION_MAX_NODES | `500` | Most lineage nodes one tag-propagation walk reads.Values: Integer, 10 to 10000 |
+
+### Curation agent
+
+| Variable | Default | What it does |
+|---|---|---|
+| OMNIGATE_CURATION_INTERVAL_HOURS | `24` | Hours between the curation agent's own runs, which check the estate against the metadata standards administrators saved and file proposals to Review tasks; the first scheduled run is this long after start.Values: Integer, 0 or more; `0` runs it only on request (Run now) |
+| OMNIGATE_CURATION_MAX_DRAFTS | `20` | Most descriptions one curation run asks the model to draft.Values: Integer, 0 or more; `0` drafts none |
+| OMNIGATE_CURATION_MAX_PROPOSALS | `50` | Most proposals one curation run files.Values: Integer, at least 1 |
+| OMNIGATE_CURATION_MIN_CONFIDENCE | `0.5` | Owner suggestions and drafted descriptions below this confidence are not filed.Values: 0–1 (clamped) |
 
 Sign-in and audit
 
@@ -1978,7 +2269,7 @@ Sign-in and audit
 | Variable | Default | What it does |
 |---|---|---|
 | OMNIGATE_CONFIG_DBsecret_FILE · enc:v1: · vault:// | unset: an embedded file database (HSQLDB) at `<OMNIGATE_DATA_DIR>/omnigate-config` | Points the metadata store (sources, workspaces, access policy, rollups, metrics, users created in the console, encrypted settings) at an external database given as `jdbcUrl\|user\|password`, which is what several replicas must share; if the database cannot be reached at start the server runs without a metadata store (no fallback to the embedded one) and logs a warning; it accepts `_FILE`, `enc:v1:` and `vault://` forms.Values: — (any JDBC URL; PostgreSQL is the documented choice, and the table definition also adapts to Oracle) |
-| OMNIGATE_DATA_DIR | `./omnigate-data`; the published images set `/var/lib/omnigate/data` | Directory for the node's own files: the embedded metadata store, uploaded CSVs and kept tables (all of which fall back to `./omnigate-data`), plus the embedded audit log, the first-boot administrator's hash, pre-aggregations and attachments, which use it only when it is set explicitly; the server stops at start if the directory is not writable.Values: — (a directory path) |
+| OMNIGATE_DATA_DIR | `./omnigate-data`; the published images set `/var/lib/omnigate/data` | Directory for the node's own files: the embedded metadata store, the embedded audit log, the estate store (`estate.duckdb`, unless `OMNIGATE_ESTATE_URL` is set), the popularity store (`popularity.duckdb`, unless `OMNIGATE_POPULARITY_URL` is set), uploaded CSVs and kept tables (all of which fall back to `./omnigate-data`), plus the first-boot administrator's hash, pre-aggregations and attachments, which use it only when it is set explicitly; the server stops at start if the directory is not writable.Values: — (a directory path) |
 | OMNIGATE_CONFIG_CACHE_SECONDS | `5` | How many seconds a replica may serve its cached copy of an admin-edited list before reading the metadata store again (it always rereads before a write); `0` rereads every time and a non-number falls back to 5.Values: — (whole seconds, 0 or more) |
 
 ### Secrets and encryption
@@ -1987,15 +2278,15 @@ Sign-in and audit
 |---|---|---|
 | OMNIGATE_CONFIG_ENCRYPTION_KEYsecret_FILE · vault:// | unset: stored settings are kept as plain text and a warning is logged; the cloud Helm charts generate one on first install | AES-GCM key that encrypts every value in the metadata store (source passwords, OAuth tokens, model keys, destination secrets), re-encrypting older plain values at the next start, and that decrypts `enc:v1:` environment values; a malformed key stops the server at start.Values: base64 of 16, 24 or 32 bytes (for example `openssl rand -base64 32`), or a `vault://` / `cyberark://` reference |
 | OMNIGATE_CONFIG_ENCRYPTION_KEY_FILE | unset | Path to a file holding the base64 key, read when `OMNIGATE_CONFIG_ENCRYPTION_KEY` itself is unset (a mounted Kubernetes secret or a Vault agent file); an unreadable file stops the server at start.Values: — (a file path) |
-| OMNIGATE_CONFIG_ENCRYPTION_KEY_PREVIOUSsecret | unset | Older keys tried after the current one, for rotation: set the new key, list the old one here and restart, and stored values are re-encrypted under the new key.Values: comma-separated base64 keys (plain base64 only; references are not resolved here) |
+| OMNIGATE_CONFIG_ENCRYPTION_KEY_PREVIOUSsecret_FILE | unset | Older keys tried after the current one, for rotation: set the new key, list the old one here and restart, and stored values are re-encrypted under the new key.Values: comma-separated base64 keys (or a file holding them, named by `OMNIGATE_CONFIG_ENCRYPTION_KEY_PREVIOUS_FILE`; no `enc:v1:` value or reference) |
 | OMNIGATE_EXPORT_SIGNING_KEY_FILE | unset: an Ed25519 key is generated on first use and kept in the metadata store (encrypted when the store is) | Path to the Ed25519 private key (PKCS#8, base64 or PEM) that signs exported agent decision records, keeping the key out of the metadata store; its public key is published at `/app/agents/audit/key`.Values: — (a file path) |
 
 ### Admin console and API sign-in
 
 | Variable | Default | What it does |
 |---|---|---|
-| OMNIGATE_AUTH_USERSsecret_FILE · enc:v1: · vault:// | unset: with no other sign-in and no `OMNIGATE_INSECURE=true`, a first-boot `admin` account is created with a random password logged once; the quick-start compose sets `OMNIGATE_INSECURE=true` instead, so its console is open | Local accounts for the admin console, API and MCP endpoints, written `user:saltB64:hashB64[:role[:tenant]]` and comma-separated, with the hash made by `java -cp omnigate.jar com.omnigate.http.auth.PasswordHash <password>`; accounts added in the console are kept in addition to these; it accepts `_FILE`, `enc:v1:` and `vault://` forms.Values: role `admin` (default) or `reader`; `sql_reader` becomes `reader`, and an unrecognised role name falls back to `admin`; tenant: one tenancy id |
-| OMNIGATE_AUTH_API_TOKENSsecret_FILE · enc:v1: · vault:// | unset (no tokens); the cloud Helm charts set an admin token and a `sql_reader` token | Static bearer tokens for scripts, scrapers and add-ons (`Authorization: Bearer <token>`), written `token[:role]` and comma-separated; a `sql_reader` token may call only `POST /api/query`, read-only; it accepts `_FILE`, `enc:v1:` and `vault://` forms.Values: role `admin` (default), `reader`, `sql_reader` (or `sql-reader`); an unrecognised role name falls back to `admin` |
+| OMNIGATE_AUTH_USERSsecret_FILE · enc:v1: · vault:// | unset: with no other sign-in and no `OMNIGATE_INSECURE=true`, a first-boot `admin` account is created with a random password logged once; the quick-start compose sets `OMNIGATE_INSECURE=true` instead, so its console is open | Local accounts for the admin console, API and MCP endpoints, written `user:saltB64:hashB64[:role[:tenant]]` and comma-separated, with the hash made by `java -cp omnigate.jar com.omnigate.http.auth.PasswordHash <password>`; accounts added in the console are kept in addition to these; it accepts `_FILE`, `enc:v1:` and `vault://` forms.Values: role `admin` (default, also when left empty), `reader` or `steward`; any other word, such as `viewer`, a typo or the token roles `sql_reader` and `lineage_ingest`, makes a `reader`, never an admin; tenant: one tenancy id |
+| OMNIGATE_AUTH_API_TOKENSsecret_FILE · enc:v1: · vault:// | unset (no tokens); the cloud Helm charts set an admin token and a `sql_reader` token | Static bearer tokens for scripts, scrapers and add-ons (`Authorization: Bearer <token>`), written `token[:role]` and comma-separated; a `sql_reader` token may call only `POST /api/query`, read-only, and a `lineage_ingest` token may only post OpenLineage events, test results and data contracts (`POST /api/lineage/openlineage`, `/api/health/import`, `/api/contracts/import`); it accepts `_FILE`, `enc:v1:` and `vault://` forms.Values: role `admin` (default), `reader`, `sql_reader` or `lineage_ingest` (either also with a hyphen); a word that names no role, such as `viewer` or a typo, makes a `reader`, never an admin |
 | OMNIGATE_AUTH_AWS_IAM_ADMIN_ARNS | unset (AWS IAM sign-in off) | AWS principals that become admins by signing in at `/auth/aws-iam/login` with a signed STS `GetCallerIdentity` request; it does not count as "sign-in configured" for the first-boot administrator check.Values: comma-separated ARNs; a trailing `*` matches a prefix |
 | OMNIGATE_AUTH_AWS_IAM_READER_ARNS | unset | AWS principals that get read-only console access through the same AWS IAM sign-in; an ARN in neither list is refused.Values: comma-separated ARNs; a trailing `*` matches a prefix |
 
@@ -2003,36 +2294,52 @@ Sign-in and audit
 
 | Variable | Default | What it does |
 |---|---|---|
-| OMNIGATE_APP_USERSsecret | unset: no password accounts from the environment (business users created in the console still work); the quick-start compose sets a demo account; the cloud Helm charts require a value | Business-user password accounts for the Ask app, separate from admin sign-in, written `user:saltB64:hashB64:roles:attributes` with users separated by `;`, roles by `\|` and attributes as `key=value\|key=value`, all five fields present (empty is allowed); roles and attributes feed row and column rules (plain value only). |
+| OMNIGATE_APP_USERSsecret_FILE · enc:v1: · vault:// | unset: no password accounts from the environment (business users created in the console still work); the quick-start compose sets a demo account; the cloud Helm charts require a value | Business-user password accounts for the Ask app, separate from admin sign-in, written `user:saltB64:hashB64:roles:attributes` with users separated by `;`, roles by `\|` and attributes as `key=value\|key=value`, all five fields present (empty is allowed); roles and attributes feed row and column rules. |
 
 ### SQL listener development login
 
 | Variable | Default | What it does |
 |---|---|---|
 | OMNIGATE_AUTH_USER | `orapg` while `OMNIGATE_WIRE_USERS` is unset and the strict profile is off; otherwise no development login | User name of the single development login for the PostgreSQL, MySQL, Oracle and gRPC listeners (not the admin console, despite the name); it is switched off by `OMNIGATE_WIRE_USERS` unless this and `OMNIGATE_AUTH_PASSWORD` are both set, and always under `OMNIGATE_SECURITY_PROFILE=strict`. |
-| OMNIGATE_AUTH_PASSWORDsecret | built-in development default (same conditions as `OMNIGATE_AUTH_USER`) | Password of that development login (plain value only). |
+| OMNIGATE_AUTH_PASSWORDsecret_FILE · enc:v1: · vault:// | built-in development default (same conditions as `OMNIGATE_AUTH_USER`) | Password of that development login. |
 
-### Single sign-on (OIDC) and provisioning
+### Single sign-on (OIDC and SAML) and provisioning
 
-The admin console reads `OMNIGATE_AUTH_OIDC_*`. The Ask app reads `OMNIGATE_APP_OIDC_*` and falls back, field by field, to the `OMNIGATE_AUTH_OIDC_*` value, so one app registration with both redirect URIs (`/auth/oidc/callback` and `/app/oidc/callback`) serves both. The admin-only settings (`_ADMIN_USERS`, `_ADMIN_GROUPS`, `_ALLOWED_GROUPS`) never apply to the Ask app, where a person must already exist as a single-sign-on business user.
+The admin console reads `OMNIGATE_AUTH_OIDC_*`. The Ask app reads `OMNIGATE_APP_OIDC_*` and falls back, field by field, to the `OMNIGATE_AUTH_OIDC_*` value, so one app registration with both redirect URIs (`/auth/oidc/callback` and `/app/oidc/callback`) serves both. The admin-only settings (`_ADMIN_USERS`, `_ADMIN_GROUPS`, `_ALLOWED_GROUPS`) never apply to the Ask app, where a person must already exist as a single-sign-on business user or, with SCIM on, be an active person SCIM provisioned.
 
 | Variable | Default | What it does |
 |---|---|---|
 | OMNIGATE_AUTH_OIDC_ISSUER | unset (single sign-on off) | Issuer URL of the identity provider (its `/.well-known/openid-configuration` is read); admin single sign-on is on only when the issuer, client id and client secret are all set, and the Ask app uses it when `OMNIGATE_APP_OIDC_ISSUER` is unset.Values: — (an https URL) |
 | OMNIGATE_AUTH_OIDC_CLIENT_ID | unset | Client id of the app registration at the provider, for the admin console and, by fallback, the Ask app. |
-| OMNIGATE_AUTH_OIDC_CLIENT_SECRETsecret_FILE · enc:v1: · vault:// | unset | Client secret of that registration; accepts `_FILE`, `enc:v1:`, `vault://` for the admin console, but the Ask app's fallback reads the plain variable only, so set `OMNIGATE_APP_OIDC_CLIENT_SECRET` when you supply the secret in another form. |
+| OMNIGATE_AUTH_OIDC_CLIENT_SECRETsecret_FILE · enc:v1: · vault:// | unset | Client secret of that registration, for the admin console and, by fallback, the Ask app; it accepts `_FILE`, `enc:v1:` and `vault://` forms. |
 | OMNIGATE_AUTH_OIDC_SCOPES | `openid email profile`; the OKE Helm chart sets `openid profile email` | Scopes requested at admin sign-in (add `groups` where the provider needs it to send groups), also the Ask app's fallback.Values: — (space-separated scopes) |
 | OMNIGATE_AUTH_OIDC_GROUPS_CLAIM | `groups` | ID-token claim that carries the user's groups (a JSON array or a space- or comma-separated string), for example `cognito:groups`; also the Ask app's fallback.Values: — (a claim name) |
-| OMNIGATE_AUTH_OIDC_ADMIN_GROUPS | unset (no group grants admin) | Groups whose members get the admin role in the console; everyone else who signs in through the provider is read-only (Entra ID sends group object ids, not names).Values: — (comma-separated group values) |
+| OMNIGATE_AUTH_OIDC_ADMIN_GROUPS | unset (no group grants admin) | Groups whose members get the admin role in the console, checked on every request against the groups the sign-in carried plus the person's SCIM groups, names compared ignoring case; everyone else who signs in through the provider is a reader, or a steward where named one. SAML uses it when `OMNIGATE_AUTH_SAML_ADMIN_GROUPS` is unset (Entra ID sends group object ids, not names).Values: — (comma-separated group values) |
 | OMNIGATE_AUTH_OIDC_ADMIN_USERS | unset | People who get the admin role when they sign in through the provider, matched case-insensitively against the ID token's `email` claim (or `sub` when there is no email).Values: — (comma-separated emails) |
-| OMNIGATE_AUTH_OIDC_ALLOWED_GROUPS | unset: anyone the provider signs in gets read-only access | When set, a provider sign-in is refused unless the user is in one of these groups or is made an admin by `_ADMIN_GROUPS` or `_ADMIN_USERS`.Values: — (comma-separated group values) |
+| OMNIGATE_AUTH_OIDC_ALLOWED_GROUPS | unset: anyone the provider signs in gets in, as a reader unless made an admin or named a steward | When set, a provider sign-in is refused unless the user is in one of these groups or is made an admin by `_ADMIN_GROUPS` or `_ADMIN_USERS`; it is checked again on every request against the sign-in's groups plus the person's current SCIM groups, and someone who no longer qualifies is signed out.Values: — (comma-separated group values) |
 | OMNIGATE_APP_OIDC_ISSUER | falls back to `OMNIGATE_AUTH_OIDC_ISSUER` | Issuer for a separate Ask app registration; Ask app single sign-on is on when an issuer, client id and client secret resolve (from either prefix).Values: — (an https URL) |
 | OMNIGATE_APP_OIDC_CLIENT_ID | falls back to `OMNIGATE_AUTH_OIDC_CLIENT_ID` | Client id of a separate Ask app registration. |
-| OMNIGATE_APP_OIDC_CLIENT_SECRETsecret | falls back to the plain value of `OMNIGATE_AUTH_OIDC_CLIENT_SECRET` | Client secret of a separate Ask app registration (plain value only). |
+| OMNIGATE_APP_OIDC_CLIENT_SECRETsecret_FILE · enc:v1: · vault:// | falls back to `OMNIGATE_AUTH_OIDC_CLIENT_SECRET` | Client secret of a separate Ask app registration. |
 | OMNIGATE_APP_OIDC_SCOPES | falls back to `OMNIGATE_AUTH_OIDC_SCOPES`, then `openid email profile` | Scopes requested at Ask app sign-in; on Entra ID, adding `api://<client id>/access_as_user` lets Ask query Power BI datasets with row-level security as the signed-in user.Values: — (space-separated scopes) |
 | OMNIGATE_APP_OIDC_GROUPS_CLAIM | falls back to `OMNIGATE_AUTH_OIDC_GROUPS_CLAIM`, then `groups` | ID-token claim whose group names become the Ask user's roles at sign-in, so a workspace rule such as `access: { roles: [...] }` can admit a whole provider group.Values: — (a claim name) |
-| OMNIGATE_OIDC_STATE_SECRETsecret | unset: each process signs with its own random key (a warning is logged when clustering is on) | Key that signs the short-lived (10 minute) sign-in state cookie for both admin and Ask single sign-on; set the same value on every replica so a sign-in can start on one and finish on another (plain value only).Values: — (any long random string) |
-| OMNIGATE_SCIM_BEARER_TOKENsecret_FILE · enc:v1: · vault:// | unset: the SCIM endpoint is not mounted at all | Bearer token your directory's SCIM connector sends to `/scim/v2` to provision users, roles and attributes; it accepts `_FILE`, `enc:v1:` and `vault://` forms. |
+| OMNIGATE_OIDC_STATE_SECRETsecret_FILE · enc:v1: · vault:// | unset: each process signs with its own random key (a warning is logged when clustering is on) | Key that signs the short-lived (10 minute) sign-in state cookie for both admin and Ask single sign-on; set the same value on every replica so a sign-in can start on one and finish on another.Values: — (any long random string) |
+| OMNIGATE_SCIM_BEARER_TOKENsecret_FILE · enc:v1: · vault:// | unset: the SCIM endpoint is not mounted at all | Bearer token your directory's SCIM connector sends to `/scim/v2` to provision users (with roles and attributes) and groups, which are kept in the metadata store. A person it deactivates or deletes loses every session, token and sign-in at once; an active person may sign in to Ask through single sign-on without a business user; and its groups count for console roles, stewards and workspace rules. It accepts `_FILE`, `enc:v1:` and `vault://` forms. |
+| OMNIGATE_AUTH_SAML_IDP_METADATA | unset: console SAML is off unless `_IDP_ENTITY_ID`, `_IDP_SSO_URL` and `_IDP_CERT` are all set | The identity provider's SAML metadata. With a base address (`OMNIGATE_PUBLIC_URL` or `_BASE_URL`) it turns on SAML sign-in to the console at `/auth/saml/login`, `/auth/saml/acs` and `/auth/saml/metadata`, and the sign-in page gets a "Continue with" button. An address is tried three times at start and re-read every `_METADATA_REFRESH_HOURS`; metadata that cannot be read leaves SAML off, with a warning. Responses must be signed with SHA-256 or stronger; encrypted assertions, signed requests and single logout are not supported.Values: a file path, an `https://` address (`http://` only to this machine), or the XML itself |
+| OMNIGATE_AUTH_SAML_IDP_ENTITY_ID | unset | The identity provider's entity ID, for a provider given by its values instead of `_IDP_METADATA`; needs `_IDP_SSO_URL` and `_IDP_CERT` too, and is ignored when `_IDP_METADATA` is set.Values: — (the provider's entity ID) |
+| OMNIGATE_AUTH_SAML_IDP_SSO_URL | unset | The identity provider's sign-in address (HTTP-Redirect binding), with `_IDP_ENTITY_ID` and `_IDP_CERT` when `_IDP_METADATA` is unset; the button's default label is read from it.Values: — (an https URL) |
+| OMNIGATE_AUTH_SAML_IDP_CERT | unset | The certificate the provider signs with, with `_IDP_ENTITY_ID` and `_IDP_SSO_URL` when `_IDP_METADATA` is unset; give more than one during a certificate rollover.Values: one or more PEM certificates, or the path of a file holding them |
+| OMNIGATE_AUTH_SAML_BASE_URL | unset: `OMNIGATE_PUBLIC_URL`; with neither set, SAML stays off and a warning is logged | This server's address as people's browsers reach it. The assertion consumer address (`<base>/auth/saml/acs`) and the default entity ID are built from it, never from the request's host.Values: URL |
+| OMNIGATE_AUTH_SAML_SP_ENTITY_ID | `<base>/auth/saml/metadata` | This server's entity ID, which the provider must name as the assertion's audience.Values: — (an entity ID, usually a URL) |
+| OMNIGATE_AUTH_SAML_USERNAME_ATTRIBUTE | unset: the NameID (a transient NameID is refused) | Assertion attribute whose first value names the person, instead of the NameID; an assertion without it is refused.Values: — (an attribute name) |
+| OMNIGATE_AUTH_SAML_GROUPS_ATTRIBUTE | the first of `groups`, `http://schemas.microsoft.com/ws/2008/06/identity/claims/groups` and `memberOf` the assertion carries | Assertion attribute that carries the person's groups: with their SCIM groups they decide console roles, and in Ask they become the person's roles.Values: — (one attribute name) |
+| OMNIGATE_AUTH_SAML_LABEL | the provider's name read from its sign-in address (from the metadata or `_IDP_SSO_URL`), else `single sign-on` | Name on the sign-in page's "Continue with …" button.Values: — (text) |
+| OMNIGATE_AUTH_SAML_IDP_INITIATED | `true` | Whether a sign-in started at the identity provider, with no request from this server, is accepted.Values: `false` turns it off; any other value leaves it on |
+| OMNIGATE_AUTH_SAML_CLOCK_SKEW_SECONDS | `120` | Seconds of clock difference allowed when the assertion's time limits are checked.Values: whole seconds (a value that is not a number means 120) |
+| OMNIGATE_AUTH_SAML_METADATA_REFRESH_HOURS | `24` | How often metadata given as an address is read again, so a certificate rollover is picked up; when a read fails the last good copy is kept.Values: hours; `0` or less reads it only at start |
+| OMNIGATE_AUTH_SAML_ADMIN_GROUPS | unset: the value of `OMNIGATE_AUTH_OIDC_ADMIN_GROUPS` | Groups whose members get the admin role in the console through SAML, from the assertion's groups plus the person's SCIM groups, compared ignoring case and checked on every request; everyone else is a reader, or a steward where named one.Values: — (comma-separated group values) |
+| OMNIGATE_AUTH_SAML_ALLOWED_GROUPS | unset: the value of `OMNIGATE_AUTH_OIDC_ALLOWED_GROUPS`; with neither, anyone the provider signs in gets in | When set, a SAML sign-in to the console is refused unless the person is in one of these groups or is made an admin; checked again on every request, so someone who no longer qualifies is signed out.Values: — (comma-separated group values) |
+| OMNIGATE_AUTH_SAML_ADMIN_USERS | unset: the value of `OMNIGATE_AUTH_OIDC_ADMIN_USERS` | People who get the admin role in the console through SAML, matched ignoring case against their username (the NameID, or `_USERNAME_ATTRIBUTE`).Values: — (comma-separated usernames, usually emails) |
+| OMNIGATE_APP_SAML_* | each falls back to the `OMNIGATE_AUTH_SAML_*` setting of the same name | SAML sign-in to the Ask app at `/app/saml/login`, `/app/saml/acs` and `/app/saml/metadata`, set with the same suffixes as `OMNIGATE_AUTH_SAML_*` (for example `OMNIGATE_APP_SAML_IDP_METADATA`). Each one left unset takes the console's value, so one provider application that lists both assertion consumer addresses serves both; the default entity ID is `<base>/app/saml/metadata`, but a console `_SP_ENTITY_ID` is used here too unless this app has its own. A person gets in if they are an Ask user with single sign-on or an active SCIM person, and the assertion's groups become their roles; `_ADMIN_GROUPS`, `_ALLOWED_GROUPS` and `_ADMIN_USERS` do not apply.Values: as for `OMNIGATE_AUTH_SAML_*` |
 
 ### End-user tokens for the API
 
@@ -2057,13 +2364,13 @@ The admin console reads `OMNIGATE_AUTH_OIDC_*`. The Ask app reads `OMNIGATE_APP_
 
 | Variable | Default | What it does |
 |---|---|---|
-| OMNIGATE_AUDIT_LOG_DBsecret_FILE · enc:v1: · vault:// | unset: an embedded hash-chained database at `<OMNIGATE_DATA_DIR>/omnigate-audit` when `OMNIGATE_DATA_DIR` is set, otherwise memory only (last 1,000 events, lost at restart); the published images set the data directory | Durable, hash-chained audit store given as `jdbcUrl\|user\|password`, or `off` for the in-memory log only; if it cannot be reached at start the server keeps the in-memory (and file) log and logs a warning; it accepts `_FILE`, `enc:v1:` and `vault://` forms.Values: a connection string, or `off` |
+| OMNIGATE_AUDIT_LOG_DBsecret_FILE · enc:v1: · vault:// | unset: an embedded hash-chained database at `<OMNIGATE_DATA_DIR>/omnigate-audit`, or at `./omnigate-data/omnigate-audit` when `OMNIGATE_DATA_DIR` is unset (the folder is created if needed; if it cannot be, memory only); the published images set the data directory | Durable, hash-chained audit store given as `jdbcUrl\|user\|password`, or `off` for the in-memory log only (last 1,000 events, lost at restart); if it cannot be reached at start the server keeps the in-memory (and file) log and logs a warning; it accepts `_FILE`, `enc:v1:` and `vault://` forms.Values: a connection string, or `off` |
 | OMNIGATE_AUDIT_LOG_FILE | unset (no file) | Also appends every audit event as one JSON line to this file.Values: — (a file path) |
 | OMNIGATE_AUDIT_LOG_WEBHOOK | unset | Also posts every audit event as JSON to this URL, in the background (a failure is logged, never blocks the request); an invalid URL disables it with a warning.Values: — (a URL; use https) |
-| OMNIGATE_AUDIT_LOG_WEBHOOK_AUTHORIZATIONsecret | unset | Value sent as the `Authorization` header with each webhook post, for example `Bearer <token>` (plain value only). |
+| OMNIGATE_AUDIT_LOG_WEBHOOK_AUTHORIZATIONsecret_FILE · enc:v1: · vault:// | unset | Value sent as the `Authorization` header with each webhook post, for example `Bearer <token>`. |
 | OMNIGATE_AUDIT_LOG_SYSLOG | unset | Also sends every audit event as an RFC 5424 syslog message over UDP (facility `authpriv`) to this collector.Values: `host:port` (port defaults to 514) |
 | OMNIGATE_AUDIT_LOG_OTLP_ENDPOINT | unset | Also posts every audit event as an OpenTelemetry log record (OTLP/HTTP JSON) to `<endpoint>/v1/logs`.Values: — (a base URL, for example `https://collector:4318`) |
-| OMNIGATE_AUDIT_LOG_OTLP_HEADERSsecret | unset | Extra headers for those OTLP posts, typically a vendor key (plain value only).Values: `Name=value,Name2=value2` |
+| OMNIGATE_AUDIT_LOG_OTLP_HEADERSsecret_FILE · enc:v1: · vault:// | unset | Extra headers for those OTLP posts, typically a vendor key.Values: `Name=value,Name2=value2` |
 
 ### Telemetry (OpenTelemetry metrics and traces)
 
@@ -2074,9 +2381,9 @@ The admin console reads `OMNIGATE_AUTH_OIDC_*`. The Ask app reads `OMNIGATE_APP_
 | OMNIGATE_OTEL_ENDPOINT | unset: export off unless `OMNIGATE_OTEL_VENDOR` is set, in which case the preset's endpoint, or `http://localhost:4317` (gRPC) / `http://localhost:4318` (HTTP) | Turns on OTLP export of metrics and traces to this collector or vendor endpoint; `disabled` switches export off even when a vendor is set.Values: a URL, or `disabled` |
 | OMNIGATE_OTEL_VENDOR | `otlp` (applies once export is on) | Preset for the target's endpoint, header and transport; an unrecognised value stops the server at start, and `grafana-cloud` needs an explicit endpoint.Values: `otlp`, `datadog`, `datadog-eu`, `newrelic`, `newrelic-eu`, `grafana-cloud`, `cloudwatch`, `azure-monitor`, `gcp` (the last three are aliases of `otlp`, through a local collector) |
 | OMNIGATE_OTEL_PROTOCOL | `grpc` | OTLP transport; `grafana-cloud` always uses HTTP, and an unrecognised value stops the server at start.Values: `grpc`, `http` |
-| OMNIGATE_OTEL_API_KEYsecret | unset | Credential for the preset's header (`dd-api-key` for `datadog`, `api-key` for `newrelic`) or the Basic-auth password for `grafana-cloud`; ignored by `otlp` and its aliases (plain value only). |
+| OMNIGATE_OTEL_API_KEYsecret_FILE · enc:v1: · vault:// | unset | Credential for the preset's header (`dd-api-key` for `datadog`, `api-key` for `newrelic`) or the Basic-auth password for `grafana-cloud`; ignored by `otlp` and its aliases. |
 | OMNIGATE_OTEL_GRAFANA_INSTANCE_ID | unset | Basic-auth user name (instance id) for `grafana-cloud`, which refuses to start without both this and `OMNIGATE_OTEL_API_KEY`. |
-| OMNIGATE_OTEL_HEADERSsecret | unset | Extra headers added on top of any preset, for a target or auth scheme the presets do not cover (plain value only).Values: `key1=value1,key2=value2` |
+| OMNIGATE_OTEL_HEADERSsecret_FILE · enc:v1: · vault:// | unset | Extra headers added on top of any preset, for a target or auth scheme the presets do not cover.Values: `key1=value1,key2=value2` |
 | OMNIGATE_OTEL_EXPORT_INTERVAL_MS | `5000` | How often metrics are pushed, in milliseconds.Values: — (milliseconds) |
 
 Models and Ask
@@ -2179,6 +2486,9 @@ Models and Ask
 | OMNIGATE_ASK_APPROVED_ANSWERS | `written` | How Ask answers an approved (trusted) question: `written` writes it like any other answer with the model's summary, and `rows` answers from its rows alone with no model call (a data-derived headline and no summary, documents, tiles or suggestions).Values: `written`, `rows` |
 | OMNIGATE_ASK_CLARIFY | on | Lets Ask ask one short clarifying question before running SQL when a question leaves out a value or a definition; `false` turns this off.Values: `false` turns it off; anything else is on |
 | OMNIGATE_QUESTION_BANK_RETRIEVAL_ENABLED | `false`; compose sets `false` unless your `.env` overrides it; the Helm charts set `true` for the sample-pack datasets | Serves an approved question-bank entry's SQL with no model call when a new question matches it closely (embedding similarity of at least 0.97), which needs the embeddings server.Values: `true` / `false` |
+| OMNIGATE_ASK_LINEAGE | on | Ask's What it used shows what each table the answer read is made from, two steps upstream along approved lineage; `off` hides it.Values: `off` |
+| OMNIGATE_NL2SQL_TRUSTED_EXAMPLES | `2` | How many approved trusted questions with SQL are shown to the model as examples when Ask writes SQL, best match first; an entry is shown only when it shares at least two words with the question and reads only tables chosen for it.Values: Integer, 0 or more; `0` turns this off |
+| OMNIGATE_NL2SQL_TRUSTED_EXAMPLES_MIN_SCORE | `0.5` | Share of a trusted question's own words (stop words left out) that the asked question must contain for it to be shown as an example.Values: 0–1 |
 
 ### Memory, web search and Python
 
@@ -2187,7 +2497,7 @@ Models and Ask
 | OMNIGATE_MEMORY_MODE | unset (the mode saved on the admin Knowledge page, else `user`) | What Ask remembers about people: `user` keeps each person's memories for that person, `workspace` also lets people propose facts for everyone that an administrator confirms, and `off` learns and uses nothing personal; when set, it fixes the mode on the admin page.Values: `user`, `workspace`, `off` (an invalid value is ignored) |
 | OMNIGATE_MEMORY_MAX_PER_USER | `50` | Most memories one person keeps per workspace (clamped to 1 to 500); past it, the oldest is dropped. |
 | OMNIGATE_WEBSEARCH_PROVIDER | unset (the console's choice; off until one is chosen) | Which web search service Ask, agents and Deep analysis use, overriding the admin console.Values: `brave`, `tavily`, `searxng`, `off` (also `none`, `false`) |
-| OMNIGATE_WEBSEARCH_KEYsecret | unset (the key saved on the console) | API key for the chosen web search service, overriding a key saved on the console. |
+| OMNIGATE_WEBSEARCH_KEYsecret_FILE · enc:v1: · vault:// | unset (the key saved on the console) | API key for the chosen web search service, overriding a key saved on the console. |
 | OMNIGATE_WEBSEARCH_URL | unset (the console's address, else the service's public address; SearXNG needs one) | Address of the web search service, such as your own SearXNG or a proxy, overriding the console. |
 | OMNIGATE_WEBSEARCH_RESULTS | `5` | Default number of results per search (clamped to 1 to 10), which the console may change. |
 | OMNIGATE_WEBSEARCH_DAILY_LIMIT | `50` | Default number of searches per person per day (clamped to 1 to 10,000), which the console may change. |
@@ -2209,7 +2519,7 @@ What is on when nothing is set:
 
 - Agents are on (`OMNIGATE_AGENTS=off` removes them). Code risk and Vendor risk are on too, but only while agents are on: both are built inside the agents switch.
 - AI decision workflows are off. They need `OMNIGATE_WORKFLOW_ENGINE` and `OMNIGATE_WORKFLOW_MANIFEST`, and they run only on the commercial edition.
-- The agent-facing MCP endpoint `/mcp/agent` is mounted by default. When admin sign-in is on and no end-user token issuer is set, it needs an API token or a console session.
+- The agent-facing MCP endpoint `/mcp/agent` is mounted by default. When admin sign-in is on and no end-user token issuer is set, it needs an admin API token or an admin console session; any other role gets 403. With `OMNIGATE_ASK_PORT` set it answers on the admin port only.
 - Calling other MCP servers is off until `OMNIGATE_MCP_SERVERS` is set.
 - Outbound calls are switched off by `OMNIGATE_CODERISK_OFFLINE=true` (vulnerability sources) and `OMNIGATE_VENDORRISK_OFFLINE=true` (ratings, status pages, news, sanctions downloads, exploited-vulnerability catalog, DNS lookups). Each source can also be pointed at a mirror or switched off on its own.
 
@@ -2221,7 +2531,7 @@ What is on when nothing is set:
 | OMNIGATE_AGENTS_RETENTION_DAYS | `30` | How many days an agent event's payload and a finished run's text are kept; after that only what was decided remains.Values: 1 to 3650 (clamped) |
 | OMNIGATE_AGENT_BREAKER_RUNS | `5` | An agent whose last N runs all failed, or were all stopped by policy, is paused and its owner is told.Values: 2 to 50 (clamped) |
 | OMNIGATE_AGENT_ESCALATION | unset (hand-over on) | Set to `off` so that a run which stops trusting its model waits for a person instead of being handed to a stronger model.Values: `off` |
-| OMNIGATE_AGENT_ESCALATION_ENDPOINT | unset (falls back to the cloud model Ask escalates to, if the installation runs local-first with one; else none) | Any OpenAI-compatible endpoint a struggling agent run is handed to once (used when `_PORT` is unset), configured with the companion settings `OMNIGATE_AGENT_ESCALATION_MODEL`, `_API_KEY`, `_PROVIDER` and `_RUNS`.Values: URL; `_PROVIDER` is a provider profile (`llamacpp`, `vllm`, `ollama`, `openai`,...); `_RUNS` is `on_our_infrastructure` or `hosted_service` |
+| OMNIGATE_AGENT_ESCALATION_ENDPOINT | unset (falls back to the cloud model Ask escalates to, if the installation runs local-first with one; else none) | Any OpenAI-compatible endpoint a struggling agent run is handed to once (used when `_PORT` is unset), configured with the companion settings `OMNIGATE_AGENT_ESCALATION_MODEL`, `_API_KEY` (which takes `_FILE`, `enc:v1:` and `vault://` forms), `_PROVIDER` and `_RUNS`. Under `OMNIGATE_LLM_MODE=local-only` it is ignored, and such a run waits for a person, unless `_PROVIDER` is a self-hosted kind (`llamacpp`, `vllm`, `ollama`, `lmstudio`) or `_RUNS` is `on_our_infrastructure`.Values: URL; `_PROVIDER` is a provider profile (`llamacpp`, `vllm`, `ollama`, `openai`,...); `_RUNS` is `on_our_infrastructure` or `hosted_service` |
 | OMNIGATE_AGENT_ESCALATION_PORT | unset | Port of a second OpenAI-compatible model server on `127.0.0.1` (for example a 14B model beside a 4B one) that a struggling run is handed to; it takes precedence over `_ENDPOINT`.Values: 1 to 65535 (out of range: hand-over off, with a warning) |
 | OMNIGATE_AGENT_FEED_SIMILARITY_LOOSE | `0.50` | The lowest embedding similarity a feed item needs to pass an agent set to "loose" closeness, with `_NORMAL` (0.55) and `_STRICT` (0.62) for the other levels; change all three when you use an embedding model other than nomic-embed.Values: number (cosine similarity) |
 | OMNIGATE_AGENT_LEASE_SECONDS | `300` | How long a replica holds an agent event between renewals, and so how soon another replica takes over a crashed replica's events.Values: 250 to 600 (clamped) |
@@ -2233,7 +2543,7 @@ What is on when nothing is set:
 |---|---|---|
 | OMNIGATE_WORKFLOW_ENGINE | unset (workflows off: the `/app/workflows/*` routes do not exist) | Turns on AI decision workflows and picks their engine; the commercial edition is required, and so is `OMNIGATE_WORKFLOW_MANIFEST`.Values: `local` (built-in engine, runs in memory), `local:/path/runs.json` (built-in engine, state kept in that file), `http://…` or `https://…` (an engine gateway); any other value leaves workflows off |
 | OMNIGATE_WORKFLOW_MANIFEST | unset (workflows stay off even with an engine set) | Path to the JSON manifest of workflow definitions and their action steps.Values: file path |
-| OMNIGATE_WORKFLOW_ENGINE_TOKENsecret | unset (no `Authorization` header) | Bearer token the server sends to an `http(s)://` engine gateway. |
+| OMNIGATE_WORKFLOW_ENGINE_TOKENsecret_FILE · enc:v1: · vault:// | unset (no `Authorization` header) | Bearer token the server sends to an `http(s)://` engine gateway. |
 | OMNIGATE_WORKFLOW_DECISION_FILE | `<runs file>.decisions.jsonl` with `local:<file>`; otherwise in memory | File holding the hash-chained workflow decision record; every event is also written to the audit log.Values: file path |
 | OMNIGATE_WORKFLOW_LOCAL_STAGE_MILLIS | `1500` | Shortest time the built-in engine spends showing each stage of a run; an agentic stage also waits for its work.Values: milliseconds |
 | OMNIGATE_WORKFLOW_MODEL | unset (agentic runs ask the configured model, falling back to the fixed rule) | Set to `off` so that agentic runs on the built-in engine never call the model and the fixed rule always recommends.Values: `off` |
@@ -2251,7 +2561,7 @@ What is on when nothing is set:
 | Variable | Default | What it does |
 |---|---|---|
 | OMNIGATE_MCP_SERVERS | unset (MCP federation off: no tools are discovered or called) | The external MCP servers whose tools a question may call, discovered at startup; only tools an admin approved, or that declare themselves read-only, run without approval.Values: `id=url;id2=url2` (`;`-separated; a malformed entry is skipped). Credentials go in `OMNIGATE_MCP_SERVER_AUTH`, which uses the same `id=value;...` form. |
-| OMNIGATE_MCP_IDENTITY_SIGNING_SECRETsecret | unset (no signed identity is sent; the user id is passed as plain context) | Shared HMAC-SHA256 key that signs a short-lived, audience-bound assertion of the asking user's identity sent with each MCP tool call (per-server keys: `OMNIGATE_MCP_IDENTITY_SIGNING_SECRET_<SERVERID>`; issuer: `OMNIGATE_MCP_IDENTITY_ISSUER`, default `thinkingsense`).Values: any string |
+| OMNIGATE_MCP_IDENTITY_SIGNING_SECRETsecret_FILE · enc:v1: · vault:// | unset (no signed identity is sent; the user id is passed as plain context) | Shared HMAC-SHA256 key that signs a short-lived, audience-bound assertion of the asking user's identity sent with each MCP tool call (per-server keys, which take the same forms: `OMNIGATE_MCP_IDENTITY_SIGNING_SECRET_<SERVERID>`; issuer: `OMNIGATE_MCP_IDENTITY_ISSUER`, default `thinkingsense`).Values: any string |
 | OMNIGATE_MCP_CONTEXT_SERVERS | unset (no context source) | Servers from `OMNIGATE_MCP_SERVERS` (others are left out) that Ask searches for definitions, such as Unity Ontology, while it answers, never running their tools as data steps.Values: comma-separated `id` or `id:searchTool:readTool` (default tools `ontology_search` and `ontology_get_asset_info`) |
 | OMNIGATE_MCP_CONTEXT_TIMEOUT_MS | `3000` | How long a question waits for context servers before it goes on with whatever came back.Values: milliseconds (at least 100) |
 | OMNIGATE_MCP_CONTEXT_CACHE_MINUTES | `10` | How long context-server searches and page reads are cached.Values: minutes (`0` = no cache) |
@@ -2264,7 +2574,7 @@ What is on when nothing is set:
 |---|---|---|
 | OMNIGATE_SMTP_HOST | unset (email off) | The SMTP server for email destinations and Vendor risk links, used only together with `OMNIGATE_SMTP_FROM` and the companion settings `_PORT` (587), `_USER`, `_PASSWORD`, `_STARTTLS` (true) and `_SSL` (false).Values: host name |
 | OMNIGATE_SMTP_FROM | unset (email off) | Sender address for every email the server sends; required with `OMNIGATE_SMTP_HOST`.Values: email address |
-| OMNIGATE_SLACK_WEBHOOK_URLsecret | unset (no deployment-wide Slack posts) | Deployment-wide Slack Incoming Webhook for Proactive Insights findings, alerts saved with the Slack channel, and infrastructure-failure alerts when `OMNIGATE_INFRA_ALERTS_WEBHOOK_URL` is unset.Values: URL |
+| OMNIGATE_SLACK_WEBHOOK_URLsecret_FILE · enc:v1: · vault:// | unset (no deployment-wide Slack posts) | Deployment-wide Slack Incoming Webhook for Proactive Insights findings, alerts saved with the Slack channel, and infrastructure-failure alerts when `OMNIGATE_INFRA_ALERTS_WEBHOOK_URL` is unset.Values: URL |
 | OMNIGATE_TEAMS_TOKEN_ISSUER | `https://api.botframework.com` | Issuer the server expects in Bot Framework tokens on Microsoft Teams messages; change it for a national cloud.Values: URL |
 | OMNIGATE_TEAMS_TOKEN_SCOPE | `https://api.botframework.com/.default` | Scope of the token the Teams bot requests in order to reply; change it for a national cloud.Values: URL scope |
 
@@ -2275,7 +2585,7 @@ What is on when nothing is set:
 | OMNIGATE_ATTACHMENTS_STORE | `database` when the control database is external (clusters); otherwise `dir:<OMNIGATE_DATA_DIR>/attachments` (the system temp folder's `omnigate-attachments` if `OMNIGATE_DATA_DIR` is unset) | Where the encrypted bytes of files attached in Ask are kept.Values: `database` (or `db`), `dir:/path`, `s3://bucket/prefix`, `azure://account.blob.core.windows.net/container/prefix` |
 | OMNIGATE_ATTACHMENTS_S3_REGION | `us-east-1` | AWS region for an `s3://` attachment store; credentials come from the default AWS chain.Values: AWS region |
 | OMNIGATE_ATTACHMENTS_S3_ENDPOINT | unset (AWS S3) | Endpoint of an S3-compatible store such as MinIO, used with path-style addressing.Values: URL |
-| OMNIGATE_ATTACHMENTS_AZURE_CONNECTION_STRINGsecret | unset (default Azure credential: managed identity, workload identity or CLI) | Connection string for an `azure://` attachment store. |
+| OMNIGATE_ATTACHMENTS_AZURE_CONNECTION_STRINGsecret_FILE · enc:v1: · vault:// | unset (default Azure credential: managed identity, workload identity or CLI) | Connection string for an `azure://` attachment store. |
 | OMNIGATE_ATTACHMENTS_MAX_MB | `100` | Size limit for one attached file until an admin sets one on the console.Values: megabytes, capped at 2 GB |
 | OMNIGATE_ATTACHMENTS_RETENTION_DAYS | `7` | How many days attached files are kept until an admin sets a retention, by default or per Workspace.Values: 1 to 365 (clamped) |
 | OMNIGATE_OCR_TESSERACT_PATH | unset (no OCR: scanned PDFs and images are not read) | Path to the `tesseract` binary used to read scanned PDFs and images in Ask attachments, knowledge sources and Vendor risk evidence (the published images do not include Tesseract).Values: file path |
@@ -2290,13 +2600,13 @@ What is on when nothing is set:
 | OMNIGATE_CODERISK | unset (on while agents are on) | Set to `off` to remove Code risk: its pages, its API and its two agent tools.Values: `off` |
 | OMNIGATE_CODERISK_OFFLINE | `false` | Set to `true` to stop all calls to the vulnerability sources (OSV, NVD, CISA's known-exploited list, FIRST EPSS), so advisories are never refreshed (even when `false`, nothing is called until software has been added).Values: `true` / `false` |
 | OMNIGATE_CODERISK_SYNC_HOURS | `6` | How often the vulnerability sources are checked.Values: 1 to 168 (clamped) |
-| OMNIGATE_NVD_API_KEYsecret | unset (NVD's anonymous rate, about one request every 6.5 s) | API key for NVD's higher request rate, which makes the first check of a large estate much faster. |
+| OMNIGATE_NVD_API_KEYsecret_FILE · enc:v1: · vault:// | unset (NVD's anonymous rate, about one request every 6.5 s) | API key for NVD's higher request rate, which makes the first check of a large estate much faster. |
 | OMNIGATE_CODERISK_OSV_URL | `https://api.osv.dev` | Base URL of OSV, or of a mirror.Values: URL |
 | OMNIGATE_CODERISK_NVD_URL | `https://services.nvd.nist.gov` | Base URL of NVD, or of a mirror.Values: URL |
 | OMNIGATE_CODERISK_KEV_URL | `https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json` | Address of CISA's known-exploited-vulnerabilities feed, or of a mirror.Values: URL |
 | OMNIGATE_CODERISK_EPSS_URL | `https://api.first.org` | Base URL of FIRST EPSS (the chance of exploitation in the next 30 days), or of a mirror.Values: URL |
 | OMNIGATE_CODERISK_FOLDERS | unset (reading server folders is off) | Folders on the server that software may be read from, for code the server cannot clone.Values: comma-separated absolute paths |
-| OMNIGATE_CODERISK_GIT_CREDENTIALSsecret | unset | Read-only tokens for private Git repositories, one per host or host-and-path prefix (longest match wins), used beside the admin console's Git sign-ins and winning over them for the same prefix.Values: one per line or `;;`-separated: `prefix=token` or `prefix=user:token` (for example `github.com/acme=TOKEN`); a bare token is sent as user `x-access-token` |
+| OMNIGATE_CODERISK_GIT_CREDENTIALSsecretenc:v1: · vault:// | unset | Read-only tokens for private Git repositories, one per host or host-and-path prefix (longest match wins), used beside the admin console's Git sign-ins and winning over them for the same prefix.Values: one per line or `;;`-separated: `prefix=token` or `prefix=user:token` (for example `github.com/acme=TOKEN`); a bare token is sent as user `x-access-token` |
 | OMNIGATE_CODERISK_GIT_CREDENTIALS_FILE | unset | Path to a file, such as a mounted secret, that holds Git sign-ins in the same format; it is read in addition to `OMNIGATE_CODERISK_GIT_CREDENTIALS`.Values: file path |
 | OMNIGATE_CODERISK_ALLOW_PRIVATE_GIT | `false` | Set to `true` to allow Git hosts that resolve to loopback, private or link-local addresses, such as a self-hosted GitLab or a GitHub Enterprise Server inside the network.Values: `true` / `false` |
 | OMNIGATE_CODERISK_WORKDIR | `<java.io.tmpdir>/omnigate-coderisk` | Folder where Git checkouts and working copies for build checks are kept.Values: directory path |
@@ -2673,6 +2983,8 @@ Title: Release notes — ThinkingSense
 # Release notes
 
 What changed in each version, newest first. Each entry links to the full notes for that release. Before you upgrade a running deployment, read the [upgrading guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
+
+New in 1.1.0: ThinkingSense reads your platforms, BI tools and code, and your stewards decide what it becomes. The release reads what your warehouses, databases, BI tools, pipelines and Git repositories already record: who runs which statements, what each table is built from, the reports on top, each tool’s metrics and the SQL and rules in application code. All of it arrives as proposals for the people who own the data. Around it sits a trust layer: stewards, owners and review tasks; search and a page for every asset; a lineage explorer with impact; table health with incidents, and a note on any answer that read an unhealthy table; ODCS data contracts; change notices; access requests and policies pushed to the warehouse; data products; comments and follows; Ask in Slack; and a curation agent that proposes owners and descriptions against your standards. SAML sign-in, SCIM groups and deprovisioning complete single sign-on. An account or token given a role word that is not a role is now a reader, never an admin. The floating image tag moves from `:0.10` to `:1.1`. [Release notes](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0)
 
 New in 0.10.55: saving a data source keeps the others’ credentials, and Test connection works for files and APIs. Adding or changing one source on the Data sources page no longer removes the saved passwords and secret keys of the sources already there: a field left blank keeps what was saved, and a value typed replaces it. Test connection now works for object storage, REST and SaaS sources and lists the schemas they set up; their files and APIs are first read by a query, so run one to check the credentials. [Release notes](https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.55).
 
@@ -3198,7 +3510,7 @@ Troubleshooting
 | A business user signs in through single sign-on and is turned away | Add them on Users & access as a Single sign-on user whose username is the email the provider sends. Sign in with your identity provider. |
 | Ask or the Tests page says the model could not be reached | The model server is down, or its key was rejected. The Infrastructure page's AI model row shows when it last answered, and when and why it last failed. Infrastructure. |
 | The Infrastructure page says Needs attention or Problem | It lists each reason in plain words, such as a replica that has not joined, an image tag that cannot be pulled or a data source that does not answer. Infrastructure. |
-| Test connection fails on a database source that is already saved | A known limit in 0.10.55: the page has no saved password to send. Saving and querying the source work. To test it, type the credentials again first. |
+| Test connection fails on a database source that is already saved | Fixed in 1.1.0: the page sends the saved source’s name, and its saved login is used. On 0.10.55, type the credentials again first. |
 | A question that joins sources is slow or runs short of memory | The server log says which engine ran each statement. Memory and spill limits for the DuckDB engine are set per statement. The DuckDB engine and Large joins and memory. |
 | A question over MCP tools stops partway | Ask names the input that was incomplete. With a checkpoint directory set, the same question can resume from the inputs that completed. Resuming a federated question. |
 | Power BI or an older client cannot sign in to the PostgreSQL endpoint | Clients sign in with SCRAM-SHA-256. `OMNIGATE_PGWIRE_PASSWORD_AUTH=password` restores cleartext for an old client. Definitions from your other tools. |
