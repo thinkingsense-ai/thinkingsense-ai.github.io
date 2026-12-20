@@ -1892,6 +1892,8 @@ Sources and queries
 | OMNIGATE_DUAL_EXEC_ENABLED | `false`; compose has `true` in a commented-out line | Runs each statement from the Oracle-wire listener on both the default PostgreSQL connection and the Oracle database in `OMNIGATE_ORACLE_*`, returning the result of the authority side (`OMNIGATE_DUAL_EXEC_AUTHORITY`, default `postgres`).Values: `true` / `false` |
 | OMNIGATE_ACCESS_NATIVE_RLS_DIALECT | unset (the gateway's own row and column rules only) | Also passes the end user into each source's own row-level security (PostgreSQL `set_config`, Oracle VPD, SQL Server session context, MySQL/MariaDB session variables, Snowflake role), on top of the gateway's rules.Values: `auto` (every type below, read from each connection), or a comma list of `postgres`, `oracle`, `sqlserver`, `mysql` (alias `mariadb`), `snowflake`; an unknown name is rejected with an error |
 | OMNIGATE_SOURCE_ACCOUNT_AUDIT | on | At start-up, warns in the log about any named source whose service account can do more than read.Values: `false` turns it off; any other value keeps it on |
+| OMNIGATE_OAUTH_<ID>_CLIENT_ID | unset (that connector's Connect is refused) | Client id of the OAuth app this deployment registered with a SaaS connector (Salesforce, GitHub, Microsoft Graph and others); `<ID>` is the connector's id in capitals with `-` as `_`, such as `SALESFORCE` or `AZURE_DEVOPS`. Needs `OMNIGATE_OAUTH_<ID>_CLIENT_SECRET` too.Values: client id |
+| OMNIGATE_OAUTH_<ID>_CLIENT_SECRETsecret | unset | Client secret of that OAuth app, sent when a person connects and when their token is refreshed (plain value only).Values: client secret |
 
 ### Query engine and federation
 
@@ -2561,6 +2563,7 @@ What is on when nothing is set:
 | Variable | Default | What it does |
 |---|---|---|
 | OMNIGATE_MCP_SERVERS | unset (MCP federation off: no tools are discovered or called) | The external MCP servers whose tools a question may call, discovered at startup; only tools an admin approved, or that declare themselves read-only, run without approval.Values: `id=url;id2=url2` (`;`-separated; a malformed entry is skipped). Credentials go in `OMNIGATE_MCP_SERVER_AUTH`, which uses the same `id=value;...` form. |
+| OMNIGATE_MCP_SERVER_AUTHsecret | unset (no `Authorization` header is sent) | How the server signs in to each external MCP server named in `OMNIGATE_MCP_SERVERS`, including the first tool listing at startup. A server with no entry is called without credentials (plain value only).Values: `id=bearer:<token>` or `id=oauth:<connection id>` (an OAuth connection saved on the console, whose token refreshes itself), `;`-separated |
 | OMNIGATE_MCP_IDENTITY_SIGNING_SECRETsecret_FILE · enc:v1: · vault:// | unset (no signed identity is sent; the user id is passed as plain context) | Shared HMAC-SHA256 key that signs a short-lived, audience-bound assertion of the asking user's identity sent with each MCP tool call (per-server keys, which take the same forms: `OMNIGATE_MCP_IDENTITY_SIGNING_SECRET_<SERVERID>`; issuer: `OMNIGATE_MCP_IDENTITY_ISSUER`, default `thinkingsense`).Values: any string |
 | OMNIGATE_MCP_CONTEXT_SERVERS | unset (no context source) | Servers from `OMNIGATE_MCP_SERVERS` (others are left out) that Ask searches for definitions, such as Unity Ontology, while it answers, never running their tools as data steps.Values: comma-separated `id` or `id:searchTool:readTool` (default tools `ontology_search` and `ontology_get_asset_info`) |
 | OMNIGATE_MCP_CONTEXT_TIMEOUT_MS | `3000` | How long a question waits for context servers before it goes on with whatever came back.Values: milliseconds (at least 100) |
@@ -2574,6 +2577,7 @@ What is on when nothing is set:
 |---|---|---|
 | OMNIGATE_SMTP_HOST | unset (email off) | The SMTP server for email destinations and Vendor risk links, used only together with `OMNIGATE_SMTP_FROM` and the companion settings `_PORT` (587), `_USER`, `_PASSWORD`, `_STARTTLS` (true) and `_SSL` (false).Values: host name |
 | OMNIGATE_SMTP_FROM | unset (email off) | Sender address for every email the server sends; required with `OMNIGATE_SMTP_HOST`.Values: email address |
+| OMNIGATE_SMTP_PASSWORDsecret_FILE · enc:v1: · vault:// | unset | Password for `OMNIGATE_SMTP_USER` on the SMTP server; read only when a user is set.Values: password |
 | OMNIGATE_SLACK_WEBHOOK_URLsecret_FILE · enc:v1: · vault:// | unset (no deployment-wide Slack posts) | Deployment-wide Slack Incoming Webhook for Proactive Insights findings, alerts saved with the Slack channel, and infrastructure-failure alerts when `OMNIGATE_INFRA_ALERTS_WEBHOOK_URL` is unset.Values: URL |
 | OMNIGATE_TEAMS_TOKEN_ISSUER | `https://api.botframework.com` | Issuer the server expects in Bot Framework tokens on Microsoft Teams messages; change it for a national cloud.Values: URL |
 | OMNIGATE_TEAMS_TOKEN_SCOPE | `https://api.botframework.com/.default` | Scope of the token the Teams bot requests in order to reply; change it for a national cloud.Values: URL scope |
@@ -2633,6 +2637,8 @@ What is on when nothing is set:
 | OMNIGATE_VENDORRISK_KEV | `https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json` | Where the catalog of exploited vulnerabilities is read from (daily) to open exposure findings against vendors' products.Values: URL or file path, or `off` |
 | OMNIGATE_VENDORRISK_EXPOSURE_DAYS | `30` | How recent a catalog entry must be to open a finding.Values: 1 to 365 days (clamped) |
 | OMNIGATE_VENDORRISK_DNS | unset (the system's resolver) | Resolvers used to look up vendors' public DNS records (MX, SPF, NS, verification TXT) and suggest their suppliers; `off` turns the lookup off.Values: `off`, or resolver IPs or host names separated by commas or spaces (for example `1.1.1.1, 8.8.8.8`) |
+| OMNIGATE_VENDORRISK_<PROVIDER>_KEYsecret | unset (that ratings service is not read) | API key for a security ratings service read by API; `<PROVIDER>` is the service's id as the Vendor risk admin page lists it. A key added on that page wins over this one (plain value only).Values: API key |
+| OMNIGATE_VENDORRISK_<PROVIDER>_URL | the service's public API address | Another address for that ratings service's API, such as a regional endpoint or a proxy; an address saved with a key on the Vendor risk admin page wins over it.Values: URL |
 
 Add-ons
 
