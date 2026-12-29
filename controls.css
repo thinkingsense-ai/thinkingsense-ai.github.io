@@ -1,0 +1,108 @@
+/* Control roles used on the product site: inline links, text actions, page buttons and navigation. */
+:root {
+  --control-ink: #112e30;
+  --control-link: #087969;
+  --control-deep: #0c3c38;
+  --control-hover: #176055;
+  --control-mist: #f4f8f5;
+  --control-rule: #d8e5df;
+  --control-outline: #a8bfb8;
+  --menu-shadow: 0 12px 30px rgba(16,47,41,.1);
+}
+a { text-underline-offset: 3px; }
+main#main :is(p, li, dd, td) a:not(.btn, .var, .act),
+#finalwrap p a:not(.ghost) { color: var(--control-link); text-decoration: underline; }
+main#main :is(p, li, dd, td) a:not(.btn, .var, .act):hover,
+#finalwrap p a:not(.ghost):hover { color: var(--control-deep); }
+#main :is(.home-actions, .home-routes, .start-links, .platform-links, .tuning-links, .evidence-links) a:not(.btn),
+#main a.guide-back { color: var(--control-link); font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+#main :is(.home-actions, .home-routes, .start-links, .platform-links, .tuning-links, .evidence-links) a:not(.btn):hover,
+#main a.guide-back:hover, #main a.var:hover { color: var(--control-deep); }
+#main :is(.toc, .capjump, .cs-toc) a, #main a.act {
+  display: inline-block; padding: 6px 14px; border: 1px solid var(--control-outline);
+  border-radius: 99px; background: white; color: var(--control-ink); text-decoration: none;
+}
+#main :is(.toc, .capjump, .cs-toc) a:hover, #main a.act:hover,
+#main a:is(.dep, .part):hover { border-color: var(--control-link); color: var(--control-ink); }
+#main :is(.toc, .capjump, .cs-toc) { flex-wrap: wrap; }
+footer .site-footer a:not(.brand) { text-decoration: none; }
+footer .site-footer a:not(.brand):hover { color: var(--control-link); text-decoration: underline; text-underline-offset: 4px; }
+
+#main a.btn, .tour-toolbar button, .notes .nav button, .final .ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 0; font: 600 .98rem/1.6 var(--sans,system-ui,sans-serif); padding: 12px 20px;
+  border: 1px solid var(--control-outline); border-radius: 7px;
+  background: transparent; color: var(--control-ink); box-shadow: none; text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+#main a.btn.large { border-radius: 7px; }
+#main a.btn:hover, .tour-toolbar button:hover, .notes .nav button:enabled:hover, .final .ghost:hover {
+  background: var(--control-mist); color: var(--control-ink); border-color: var(--control-outline); text-decoration: none;
+}
+#main a.btn.primary, .notes .nav button.primary, .tour-toolbar button[aria-pressed=true] {
+  background: var(--control-deep); color: white; border-color: transparent;
+}
+#main a.btn.primary:hover, .notes .nav button.primary:enabled:hover, .tour-toolbar button[aria-pressed=true]:hover {
+  background: var(--control-hover); color: white; border-color: transparent; opacity: 1;
+}
+#main .home-actions a.btn.primary { gap: 10px; padding: 15px 21px; border: 0; font-size: var(--type-body); font-weight: 650; }
+.tour-toolbar .seg button { flex-direction: column; gap: 0; padding: 8px 12px; }
+.notes .nav button:disabled { cursor: default; opacity: .55; }
+
+nav.top .navlinks { display: flex; gap: 6px; margin-left: auto; }
+nav.top .navdrop-trigger, nav.top .navdrop-menu a {
+  color: var(--control-ink); border: 0; border-radius: 8px; background: transparent;
+  font-size: var(--type-menu); font-weight: 400; line-height: 1.6; text-decoration: none;
+}
+nav.top .navdrop-trigger { display: block; list-style: none; padding: 8px 12px; cursor: pointer; }
+nav.top summary::-webkit-details-marker { display: none; }
+nav.top .navdrop-trigger::after { content: " ▾"; color: var(--ink-dim); font-size: .75em; }
+nav.top .navdrop-trigger:hover { text-decoration: underline; text-underline-offset: 4px; }
+nav.top .navdrop-menu {
+  display: none; left: 0; right: auto; transform: none; top: calc(100% + 6px); margin: 0;
+  min-width: 300px; width: max-content; max-width: 340px; max-height: calc(100dvh - 82px);
+  overflow-y: auto; padding: 8px; border: 1px solid var(--control-rule); border-radius: 12px;
+  background: white; color: var(--control-ink); box-shadow: var(--menu-shadow);
+}
+nav.top .navdrop[open] > .navdrop-menu { display: block; }
+nav.top .navdrop:not([open]) > .navdrop-menu, nav.top .navdrop-menu::before { display: none; }
+nav.top .navdrop:last-child .navdrop-menu { left: auto; right: 0; }
+nav.top .navdrop-menu a { display: block; padding: 10px 12px; white-space: normal; }
+nav.top .navdrop-menu a b { display: block; color: inherit; font-weight: 400; }
+nav.top .navdrop-menu a span { display: block; margin: 0; color: var(--ink-dim); font-weight: 400; line-height: 1.6; }
+nav.top .navdrop-menu a:hover { background: var(--control-mist); color: var(--control-ink); }
+nav.top a[aria-current=page] { box-shadow: inset 2px 0 var(--control-link); }
+nav.top .navcta a.btn {
+  padding: 10px 17px; font-size: var(--type-menu); font-weight: 600; line-height: 1.6;
+  border: 1px solid var(--control-outline); border-radius: 7px; min-height: 0;
+  background: white; color: var(--control-ink); text-decoration: none; box-shadow: none;
+}
+nav.top .navcta a.btn:hover { background: var(--control-mist); opacity: 1; }
+nav.top .mobilenav { display: none; }
+
+@media (max-width: 960px) {
+  nav.top .navlinks, nav.top .navcta { display: none; }
+  nav.top .inner, nav.top .mobilenav { position: static; }
+  nav.top .mobilenav { display: block; margin-left: auto; }
+  nav.top .mobilenav > details > summary {
+    padding: 8px 12px; border: 1px solid var(--control-rule); border-radius: 8px;
+    background: transparent; color: var(--control-ink); font-weight: 400; line-height: 1.6;
+  }
+  nav.top .mobilenav-panel {
+    position: absolute; top: var(--header-row); inset-inline: 0; margin: 0;
+    display: block; min-width: 0; max-height: calc(100dvh - var(--header-row)); overflow: auto;
+    overscroll-behavior: contain; padding: 8px 16px 20px; border: 0; border-bottom: 1px solid var(--control-rule);
+    border-radius: 0; background: white; box-shadow: var(--menu-shadow);
+  }
+  nav.top .mobilenav-panel a {
+    display: block; padding: 12px 4px; color: var(--control-ink); background: transparent;
+    text-decoration: none; font-weight: 400; border: 0; border-bottom: 1px solid var(--control-rule); border-radius: 0;
+  }
+  nav.top .mn-group-title { padding: 14px 4px 2px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-dim); font-size: var(--type-menu-group); }
+}
+
+/* Include keyboard users in every navigation and tour interaction. */
+:is(a, button, summary, input, select):focus-visible { outline: 2px solid var(--control-link); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  #main a.btn, .tour-toolbar button, .notes .nav button { transition: none; }
+}

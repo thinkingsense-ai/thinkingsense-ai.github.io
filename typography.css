@@ -22,11 +22,10 @@
 }
 
 body { font-size: var(--type-body); line-height: 1.6; }
-nav.top :is(.navdrop-trigger, .navdrop-menu a b, .mobilenav > details > summary, .navcta .btn, .compact-action .btn),
+nav.top :is(.navdrop-trigger, .navdrop-menu a b, .mobilenav > details > summary, .navcta .btn),
 .tour-toolbar :is(.seg button, .ghost), .notes .nav button { font-size: var(--type-menu); }
 nav.top .navdrop-menu a span { font-size: var(--type-menu-detail); }
 nav.top .mobilenav-panel a { font-size: var(--type-body); }
-nav.top .mobilenav-panel .mn-group summary { font-size: var(--type-menu-group); }
 
 main#main h1, #finalwrap h1 { font-size: var(--type-title); line-height: 1.04; }
 main#main h2, #main .notes h2 { font-size: var(--type-section); line-height: 1.11; }
