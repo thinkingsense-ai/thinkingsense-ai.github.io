@@ -2058,19 +2058,29 @@ For example, join incident records in PostgreSQL to an inventory exposed by a RE
 Page: https://thinkingsense-ai.github.io/ontology.html
 Title: Ontology & knowledge graph — ThinkingSense docs
 
-● Ontology & knowledge graph · technical guide
+# Ontology and knowledge graph
 
-# How business meaning is built, reviewed and used
+Invoice 90017 Vendor ID `V-142`
 
-The ontology defines what a term means and how records relate. For example, an invoice belongs to a vendor. The knowledge graph connects a specific invoice to its vendor while both records stay in your systems.
+issued by
 
-See how a question uses it[Architecture reference](https://thinkingsense-ai.github.io/platform.html#architecture)
+Vendor Northstar Components Vendor ID `V-142`
 
-This is the technical guide. The overview for your team is at [thinkingsense.ai](https://thinkingsense.ai).
+The ontology defines “issued by” as the link from an invoice to its vendor. The knowledge graph links these two sample records. Both stay in their source systems.
+
+## “Who issued invoice 90017?”
+
+Northstar Components. ThinkingSense reads vendor ID `V-142` from the invoice header and matches it to the name in the vendor master, using the caller’s permissions.
+
+See how the query runs
+
+Other relationships for this invoice
+
+The invoice references a purchase order. A payment settles the invoice, and an approval rule governs its review. The workflow confirms the vendor’s identity before comparing payment records.
 
 What it holds
 
-## Four kinds of knowledge, kept apart on purpose
+## What the ontology and graph hold
 
 You can review a term, join or access rule independently.
 
@@ -2100,7 +2110,7 @@ Sources are classified L0 (public) to L4 (confidential). Row and column rules ar
 
 How it is learned
 
-## Registering a backend starts the learning
+## How ThinkingSense finds relationships
 
 Four signals suggest terms and relationships for review.
 
@@ -2130,9 +2140,9 @@ Extracts business terms and threshold clauses from documents you upload.
 
 Review
 
-## Inference proposes. A person decides.
+## Which relationships need review
 
-Every inferred candidate lands in a review queue. Declared foreign keys are written to the ontology when a source is registered. Everything inferred, whether a value-overlap join, a mined query pattern or a document-derived term, waits for a human decision in ontology review, unless an administrator turns on the auto-accept threshold for high-confidence value-overlap joins (off by default). Grants on PII columns are never applied automatically. A bad join degrades one answer. A bad access grant is a security decision, and no inference is allowed to make that on its own.
+Declared foreign keys are added when a source is registered. Reviewers check joins suggested by matching values or query history, and terms extracted from documents. An administrator can enable automatic acceptance for high-confidence value-overlap joins. It is off by default. Access grants for personally identifiable information always require approval.
 
 What reviewers see, and how usage feeds the queue, is described in the [feedback loop](https://thinkingsense-ai.github.io/platform.html#flywheel).
 
@@ -2146,7 +2156,7 @@ In use
 
 #### Resolve the terms
 
-Resolve the terms first. For example, use the same definition of “paid amount” in both sources.
+Use the same definition of “paid amount” in both sources.
 
 -
 
@@ -2172,28 +2182,6 @@ Use source statistics and measured timings to decide where each part runs. Join 
 
 Whatever the model writes is checked again before it runs. The answer names its sources and the checks it passed.
 
-Worked example · illustrative
-
-## One invoice across systems
-
-The same illustrative example as on thinkingsense.ai. The data is invented.
-
-Relationships
-
-- Vendor issues Invoice
-- Invoice references Purchase order
-- Payment settles Invoice
-- Approval rule governs Invoice review
-
-Selected: Vendor issues invoice
-
-| Layer | Content |
-|---|---|
-| Definition | Every invoice has an issuing vendor. |
-| Record | Northstar Components issued invoice 90017. |
-| Evidence | Vendor master ID V-142 and the invoice header. |
-| Workflow use | Confirm vendor identity before comparing payment records. |
-
 Go deeper
 
 ## Reference
@@ -2202,7 +2190,8 @@ Go deeper
 - [How every request flows through one pipeline](https://thinkingsense-ai.github.io/platform.html#architecture)
 - [Connectors](https://thinkingsense-ai.github.io/connectors.html)
 - [Administer ThinkingSense: the semantic model and definitions](https://thinkingsense-ai.github.io/admin-sources.html#meaning)
-- [Next: what an agent does with the graph →](https://thinkingsense-ai.github.io/agents.html)
+- [How agents use the graph](https://thinkingsense-ai.github.io/agents.html)
+- [Thinking Sense product overview](https://thinkingsense.ai)
 
 
 ---

@@ -9,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ThinkingSense documentation">
 <meta property="og:title" content="Ontology &amp; knowledge graph — ThinkingSense docs">
-<meta property="og:description" content="How ThinkingSense builds, reviews and uses business meaning: definitions, relationships, records and policy.">
+<meta property="og:description" content="See how an invoice links to its issuing vendor, then explore how ThinkingSense discovers, reviews and uses relationships in a query.">
 <meta property="og:url" content="https://thinkingsense-ai.github.io/ontology.html">
 <meta name="twitter:card" content="summary">
 <link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
@@ -20,9 +20,9 @@
   {
    "@type": "TechArticle",
    "@id": "https://thinkingsense-ai.github.io/ontology.html#article",
-   "headline": "How business meaning is built, reviewed and used",
+   "headline": "Ontology and knowledge graph",
    "name": "Ontology & knowledge graph — ThinkingSense docs",
-   "description": "How ThinkingSense builds, reviews and uses business meaning: definitions, relationships, records and policy.",
+   "description": "See how an invoice links to its issuing vendor, then explore how ThinkingSense discovers, reviews and uses relationships in a query.",
    "url": "https://thinkingsense-ai.github.io/ontology.html",
    "inLanguage": "en",
    "isPartOf": {
@@ -56,7 +56,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "How business meaning is built, reviewed and used",
+     "name": "Ontology and knowledge graph",
      "item": "https://thinkingsense-ai.github.io/ontology.html"
     }
    ]
@@ -65,7 +65,7 @@
 }
 </script>
 <!-- SITE-META:end -->
-<meta name="description" content="How ThinkingSense builds, reviews and uses business meaning: definitions, relationships, records and policy.">
+<meta name="description" content="See how an invoice links to its issuing vendor, then explore how ThinkingSense discovers, reviews and uses relationships in a query.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
@@ -428,6 +428,34 @@
     .wrap{ padding-left:20px; padding-right:20px; }
   }
 
+  main#main > section[id]{ background:var(--bg); scroll-margin-top:5rem; }
+  #main > section.rule-top[id]{ border-top:1px solid var(--rule); }
+  #example{ padding-block:clamp(1.5rem,4vw,3rem); }
+  #ontology-title{ margin:0 0 1.25rem; font-size:clamp(2rem,3.8vw,3rem); line-height:1.1; letter-spacing:-.035em; }
+  .invoice-example{ margin:0; max-width:48rem; }
+  .invoice-relationship{ display:grid; grid-template-columns:minmax(0,1fr) minmax(5rem,.45fr) minmax(0,1fr); align-items:center; }
+  .invoice-record{ padding:1rem 1.25rem; border:1px solid var(--rule-strong); border-radius:var(--radius); background:var(--mist); }
+  .invoice-record > span, .invoice-record strong{ display:block; }
+  .invoice-record .record-type{ font-weight:650; color:var(--accent); }
+  .invoice-record strong{ margin:.2rem 0; color:var(--ink); font-size:1.2rem; }
+  .invoice-record > span:last-child, .invoice-example figcaption{ color:var(--ink-dim); font-size:.92rem; }
+  .invoice-edge{ display:grid; gap:.25rem; text-align:center; color:var(--accent); font-size:.875rem; }
+  .invoice-arrow{ position:relative; display:block; border-top:2px solid currentColor; }
+  .invoice-arrow::after{ content:""; position:absolute; right:2px; top:-5px; width:7px; height:7px; border-top:2px solid currentColor; border-right:2px solid currentColor; transform:rotate(45deg); }
+  .invoice-example figcaption{ margin:.7rem 0 0; max-width:72ch; }
+  .invoice-answer{ margin:1.5rem 0 1rem; max-width:72ch; scroll-margin-top:5rem; }
+  .invoice-answer h2{ font-size:clamp(1.2rem,2vw,1.5rem); }
+  .invoice-answer p, .invoice-other p{ margin:.45rem 0; }
+  .invoice-other{ max-width:72ch; }
+  .invoice-other summary{ color:var(--accent); cursor:pointer; }
+  @media(max-width:600px){
+    .invoice-relationship{ grid-template-columns:minmax(0,1fr); }
+    .invoice-record{ padding:.7rem 1rem; }
+    .invoice-edge{ position:relative; display:flex; align-items:center; padding:.45rem 0 .45rem calc(1.1rem + 1em); }
+    .invoice-arrow{ position:absolute; inset:0 auto 0 1.1rem; border-top:0; border-left:2px solid currentColor; }
+    .invoice-arrow::after{ top:auto; bottom:2px; right:-3px; transform:rotate(135deg); }
+  }
+
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
   :root{ color-scheme:light;
@@ -634,19 +662,40 @@
   </div>
 </nav>
 <main id="main">
-<div class="wrap">
-  <div class="hero">
-    <span class="eyebrow">● Ontology &amp; knowledge graph · technical guide</span>
-    <h1>How business meaning is built, reviewed and <em>used</em></h1>
-    <p class="lede">The ontology defines what a term means and how records relate. For example, an invoice belongs to a vendor. The knowledge graph connects a specific invoice to its vendor while both records stay in your systems.</p>
-    <div class="hero-ctas"><a class="btn primary" href="#use">See how a question uses it</a><a class="btn" href="platform.html#architecture">Architecture reference</a></div>
-    <p class="up-link">This is the technical guide. The overview for your team is at <a href="https://thinkingsense.ai">thinkingsense.ai</a>.</p>
+<section id="example" aria-labelledby="ontology-title">
+  <div class="wrap">
+    <h1 id="ontology-title">Ontology and knowledge graph</h1>
+    <figure class="invoice-example" aria-label="An invoice and its issuing vendor">
+      <div class="invoice-relationship">
+        <div class="invoice-record">
+          <span class="record-type">Invoice</span>
+          <strong>90017</strong>
+          <span>Vendor ID <code>V-142</code></span>
+        </div>
+        <div class="invoice-edge">issued by<span class="invoice-arrow" aria-hidden="true"></span></div>
+        <div class="invoice-record">
+          <span class="record-type">Vendor</span>
+          <strong>Northstar Components</strong>
+          <span>Vendor ID <code>V-142</code></span>
+        </div>
+      </div>
+      <figcaption>The ontology defines “issued by” as the link from an invoice to its vendor. The knowledge graph links these two sample records. Both stay in their source systems.</figcaption>
+    </figure>
+    <div class="invoice-answer" id="invoice-question">
+      <h2>“Who issued invoice 90017?”</h2>
+      <p><strong>Northstar Components.</strong> ThinkingSense reads vendor ID <code>V-142</code> from the invoice header and matches it to the name in the vendor master, using the caller’s permissions.</p>
+      <a href="#use">See how the query runs</a>
+    </div>
+    <details class="invoice-other">
+      <summary>Other relationships for this invoice</summary>
+      <p>The invoice references a purchase order. A payment settles the invoice, and an approval rule governs its review. The workflow confirms the vendor’s identity before comparing payment records.</p>
+    </details>
   </div>
-</div>
+</section>
 
 <section id="holds" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">What it holds</div><h2>Four kinds of knowledge, kept apart on purpose</h2></div>
+    <div class="section-head"><div class="kicker">What it holds</div><h2>What the ontology and graph hold</h2></div>
     <p class="section-sub">You can review a term, join or access rule independently.</p>
     <div class="grid4"><div class="feature"><div class="num">01</div><h3>Definitions</h3><p>Entities, metrics and computed terms a schema cannot express: “revenue” means quantity × price, a credit policy’s threshold becomes a queryable term.</p></div><div class="feature"><div class="num">02</div><h3>Relationships</h3><p>Every foreign key becomes a relationship. A detected junction table becomes a many-to-many edge. Joins no key declares are proposed from value overlap and query history.</p></div><div class="feature"><div class="num">03</div><h3>Records</h3><p>The knowledge graph points at specific records in your sources and reads them at question time. Nothing is copied into a new store.</p></div><div class="feature"><div class="num">04</div><h3>Policy</h3><p>Sources are classified L0 (public) to L4 (confidential). Row and column rules are written against user attributes, and apply to people and AI alike.</p></div></div>
   </div>
@@ -654,7 +703,7 @@
 
 <section id="learned" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">How it is learned</div><h2>Registering a backend starts the learning</h2></div>
+    <div class="section-head"><div class="kicker">How it is learned</div><h2>How ThinkingSense finds relationships</h2></div>
     <p class="section-sub">Four signals suggest terms and relationships for review.</p>
     <div class="grid4"><div class="feature"><div class="num">01 · immediate</div><h3>Schema metadata</h3><p>Mechanical, with no model call. Foreign keys and junction tables become relationships the moment the backend is registered.</p></div><div class="feature"><div class="num">02 · async</div><h3>Row data</h3><p>Samples real column values to find joins no key declares, and flags PII-typed columns for access policy.</p></div><div class="feature"><div class="num">03 · continuous</div><h3>Query logs</h3><p>Mines the audit log of executed statements. A join analysts use repeatedly is stronger evidence than a schema guess.</p></div><div class="feature"><div class="num">04 · on upload</div><h3>Policy and reference documents</h3><p>Extracts business terms and threshold clauses from documents you upload.</p></div></div>
   </div>
@@ -662,9 +711,9 @@
 
 <section id="review" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">Review</div><h2>Inference proposes. A person decides.</h2></div>
+    <div class="section-head"><div class="kicker">Review</div><h2>Which relationships need review</h2></div>
     
-    <div class="callout"><b>Every inferred candidate lands in a review queue.</b> Declared foreign keys are written to the ontology when a source is registered. Everything inferred, whether a value-overlap join, a mined query pattern or a document-derived term, waits for a human decision in ontology review, unless an administrator turns on the auto-accept threshold for high-confidence value-overlap joins (off by default). Grants on PII columns are never applied automatically. A bad join degrades one answer. A bad access grant is a security decision, and no inference is allowed to make that on its own.</div><p style="margin-top:18px">What reviewers see, and how usage feeds the queue, is described in the <a href="platform.html#flywheel">feedback loop</a>.</p>
+    <div class="callout"><b>Declared foreign keys are added when a source is registered.</b> Reviewers check joins suggested by matching values or query history, and terms extracted from documents. An administrator can enable automatic acceptance for high-confidence value-overlap joins. It is off by default. Access grants for personally identifiable information always require approval.</div><p style="margin-top:18px">What reviewers see, and how usage feeds the queue, is described in the <a href="platform.html#flywheel">feedback loop</a>.</p>
   </div>
 </section>
 
@@ -672,25 +721,7 @@
   <div class="wrap">
     <div class="section-head"><div class="kicker">In use</div><h2>What a question does with it</h2></div>
     
-    <div class="wf"><ol class="wf-steps"><li><div class="wf-n">1</div><div><h4>Resolve the terms</h4><p>Resolve the terms first. For example, use the same definition of “paid amount” in both sources.</p></div></li><li><div class="wf-n">2</div><div><h4>Apply the asker’s access</h4><p>Carry the caller’s roles and attributes with the query. Show the model only the columns that person may read.</p></div></li><li><div class="wf-n">3</div><div><h4>Plan across sources</h4><p>Use source statistics and measured timings to decide where each part runs. Join the results when the question is asked.</p></div></li><li><div class="wf-n">4</div><div><h4>Check and answer</h4><p>Whatever the model writes is checked again before it runs. The answer names its sources and the checks it passed.</p></div></li></ol></div>
-  </div>
-</section>
-
-<section id="example" class="rule-top">
-  <div class="wrap">
-    <div class="section-head"><div class="kicker">Worked example · illustrative</div><h2>One invoice across systems</h2></div>
-    <p class="section-sub">The same illustrative example as on thinkingsense.ai. The data is invented.</p>
-    <div class="grid2">
-      <div class="callout"><b>Relationships</b><ul style="margin:8px 0 0;padding-left:18px">
-        <li>Vendor <b>issues</b> Invoice</li><li>Invoice <b>references</b> Purchase order</li>
-        <li>Payment <b>settles</b> Invoice</li><li>Approval rule <b>governs</b> Invoice review</li></ul></div>
-      <div class="callout"><b>Selected: Vendor issues invoice</b>
-        <table class="cfg-table" style="margin-top:10px"><tr><th>Layer</th><th>Content</th></tr>
-        <tr><td>Definition</td><td>Every invoice has an issuing vendor.</td></tr>
-        <tr><td>Record</td><td>Northstar Components issued invoice 90017.</td></tr>
-        <tr><td>Evidence</td><td>Vendor master ID V-142 and the invoice header.</td></tr>
-        <tr><td>Workflow use</td><td>Confirm vendor identity before comparing payment records.</td></tr></table></div>
-    </div>
+    <div class="wf"><ol class="wf-steps"><li><div class="wf-n">1</div><div><h4>Resolve the terms</h4><p>Use the same definition of “paid amount” in both sources.</p></div></li><li><div class="wf-n">2</div><div><h4>Apply the asker’s access</h4><p>Carry the caller’s roles and attributes with the query. Show the model only the columns that person may read.</p></div></li><li><div class="wf-n">3</div><div><h4>Plan across sources</h4><p>Use source statistics and measured timings to decide where each part runs. Join the results when the question is asked.</p></div></li><li><div class="wf-n">4</div><div><h4>Check and answer</h4><p>Whatever the model writes is checked again before it runs. The answer names its sources and the checks it passed.</p></div></li></ol></div>
   </div>
 </section>
 
@@ -698,7 +729,7 @@
   <div class="wrap">
     <div class="section-head"><div class="kicker">Go deeper</div><h2>Reference</h2></div>
     
-    <ul class="linklist"><li><a href="platform.html#ontology-generation">Ontology generation, in detail</a></li><li><a href="platform.html#architecture">How every request flows through one pipeline</a></li><li><a href="connectors.html">Connectors</a></li><li><a href="admin-sources.html#meaning">Administer ThinkingSense: the semantic model and definitions</a></li><li><a href="agents.html">Next: what an agent does with the graph →</a></li></ul>
+    <ul class="linklist"><li><a href="platform.html#ontology-generation">Ontology generation, in detail</a></li><li><a href="platform.html#architecture">How every request flows through one pipeline</a></li><li><a href="connectors.html">Connectors</a></li><li><a href="admin-sources.html#meaning">Administer ThinkingSense: the semantic model and definitions</a></li><li><a href="agents.html">How agents use the graph</a></li><li><a href="https://thinkingsense.ai">Thinking Sense product overview</a></li></ul>
   </div>
 </section>
 </main>

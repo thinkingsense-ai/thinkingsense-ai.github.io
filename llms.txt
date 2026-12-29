@@ -30,7 +30,7 @@ This site is the technical documentation: architecture, APIs, configuration, dep
 ## Platform & security
 
 - [Architecture overview](https://thinkingsense-ai.github.io/platform.html): See the ThinkingSense architecture, follow a risk question from live data to an approved action, and explore the query pipeline, permissions and technical reference.
-- [Ontology & knowledge graph](https://thinkingsense-ai.github.io/ontology.html): How ThinkingSense builds, reviews and uses business meaning: definitions, relationships, records and policy.
+- [Ontology & knowledge graph](https://thinkingsense-ai.github.io/ontology.html): See how an invoice links to its issuing vendor, then explore how ThinkingSense discovers, reviews and uses relationships in a query.
 - [Governed agents](https://thinkingsense-ai.github.io/agents.html): How ThinkingSense agents gather evidence, apply rules and route a proposed action to a named reviewer.
 - [Model tuning](https://thinkingsense-ai.github.io/models.html): How ThinkingSense captures decisions, tunes a small model, evaluates it on unseen cases and decides whether to promote it.
 - [Security](https://thinkingsense-ai.github.io/security.html): See how the same salary question gives two people different results. Explore the policies behind sign-in, data access, AI, encryption and audit.
