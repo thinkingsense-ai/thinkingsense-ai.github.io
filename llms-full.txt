@@ -12,13 +12,9 @@ Title: ThinkingSense documentation
 
 # Documentation
 
-Start with a sample question, connect your own data or set up a review workflow.
+Run a sample locally, then [connect your own data](https://thinkingsense-ai.github.io/admin-sources.html#connect).
 
 [Run with Docker](https://thinkingsense-ai.github.io/deploy-docker.html) [Take the product tour](https://thinkingsense-ai.github.io/demo.html)
-
-## Find a guide
-
-[Ask your first question](https://thinkingsense-ai.github.io/ask-guide.html) [Connect a data source](https://thinkingsense-ai.github.io/admin-sources.html#connect) [Understand the architecture](https://thinkingsense-ai.github.io/platform.html) [Check supported connectors](https://thinkingsense-ai.github.io/connectors.html)
 
 Quick start
 
@@ -34,7 +30,7 @@ docker compose up --build
 
 Needs Docker with Compose and Git. The first run builds the images and downloads small local models; later starts take seconds. An Anthropic API key is optional.
 
-Then ask the demo supply-chain data: Which suppliers do we hold the most stock from?
+Open the [Ask app](https://thinkingsense-ai.github.io/ask-guide.html) and ask the sample data: Which suppliers do we hold the most stock from?
 
 [Full quick start, ports and your own database →](https://thinkingsense-ai.github.io/deploy-docker.html)
 
@@ -209,39 +205,19 @@ Use Docker for a local trial or deploy in your cloud account. Each option starts
 
 [On your own machine Local Docker Run Postgres and small local models with Docker Compose. You need Docker with Compose, Git, and several GB of free disk for the first run. Docker quick start →](https://thinkingsense-ai.github.io/deploy-docker.html) [Amazon Web Services AWS Launch an EKS stack from AWS CloudFormation. You need your own AWS account. Deploy to AWS →](https://thinkingsense-ai.github.io/deploy-aws.html) [Microsoft Azure Azure Deploy the AKS stack with the Azure portal template. You need an Azure subscription. A free account covers the defaults, quota permitting. Deploy to Azure →](https://thinkingsense-ai.github.io/deploy-azure.html) [Google Cloud Google Cloud Run the GKE setup script in Cloud Shell. You need a Google Cloud project with billing enabled. Deploy to Google Cloud →](https://thinkingsense-ai.github.io/deploy-gcp.html) [Oracle Cloud Infrastructure Oracle Cloud Launch the OKE stack in OCI Resource Manager. You need an OCI tenancy. Always Free sign-up is available. Deploy to Oracle Cloud →](https://thinkingsense-ai.github.io/deploy-oci.html)
 
-## Your own machine, or a shared deployment
+## Before you share a deployment
 
-| If you want to | Choose | Why |
-|---|---|---|
-| Look around on your own | [Local Docker](https://thinkingsense-ai.github.io/deploy-docker.html) | Fastest to start and needs no cloud account. The quick start opens the admin console without a login, so keep it on your machine. |
-| Show it to a team | A cloud stack | The one-click stacks ask for the admin password while you deploy, give it an address your team can reach, and can limit which addresses reach it. |
-| Use your existing cloud | [AWS](https://thinkingsense-ai.github.io/deploy-aws.html), [Azure](https://thinkingsense-ai.github.io/deploy-azure.html), [Google Cloud](https://thinkingsense-ai.github.io/deploy-gcp.html) or [Oracle Cloud](https://thinkingsense-ai.github.io/deploy-oci.html) | Each guide lists the account prerequisites, what gets deployed, how to sign in, and how to take it down again. |
-| Bring your own database only | [The ARM image](https://thinkingsense-ai.github.io/deploy-docker.html#arm) | The application alone, for ARM servers and Apple-silicon Macs, without the demo database or the local models. |
+The Docker quick start opens the admin console without a login. Keep it on your machine. For a team, use a cloud stack, set the admin password during deployment and limit which addresses can reach it.
+
+On ARM servers and Apple-silicon Macs, the [standalone ARM image](https://thinkingsense-ai.github.io/deploy-docker.html#arm) runs the app against your own database, without the sample database or local models.
 
 Every option can load the [sample data sets](https://thinkingsense-ai.github.io/demo-data.html). The free edition's limits are listed on the [Docker page](https://thinkingsense-ai.github.io/deploy-docker.html#limits); a commercial licence switches a running deployment over without a rebuild ([info@thinkingsense.ai](mailto:info@thinkingsense.ai)).
 
-## Where to go next
+## Check your first deployment
 
-### Ask a first question
-
-What the Ask app shows, how to check an answer, and what to do with it.
-
-- [Use the Ask app →](https://thinkingsense-ai.github.io/ask-guide.html)
-- [Your first ten minutes →](https://thinkingsense-ai.github.io/demo-data.html#first)
-
-### Connect your own data
-
-Add a source, set who can see what, and check answer quality.
-
-- [Connect a source →](https://thinkingsense-ai.github.io/admin-sources.html#connect)
-- [Supported connectors →](https://thinkingsense-ai.github.io/connectors.html)
-
-### Keep it healthy
-
-The Infrastructure page, replicas, upgrades and backups.
-
-- [Deployment operations →](https://thinkingsense-ai.github.io/admin-operations.html#operate)
-- [Troubleshooting →](https://thinkingsense-ai.github.io/admin-operations.html#troubleshooting)
+- Open Ask and run a [sample question](https://thinkingsense-ai.github.io/demo-data.html#first).
+- [Connect your own database](https://thinkingsense-ai.github.io/admin-sources.html#connect) and check a record you know.
+- Check [deployment health](https://thinkingsense-ai.github.io/admin-operations.html#operate). If a check fails, follow the [troubleshooting guide](https://thinkingsense-ai.github.io/admin-operations.html#troubleshooting).
 
 
 ---
@@ -497,27 +473,13 @@ A Deep analysis plan: nothing runs until you approve it.
 
 Typing `/` lists the commands.
 
-8 · More in the sidebar
+8 · In the Ask sidebar
 
 ## Agents, Code risk and Vendor risk
 
-### Agents
-
-Describe what your agent should watch. It uses your access and previews its actions in shadow mode. You decide when it goes live. A person reviews its proposals in the inbox.
-
-- [How agents work →](https://thinkingsense-ai.github.io/agents.html)
-
-### Code risk
-
-For IT risk analysts and approvers: the threats that touch your software, and the changes worth making this week. It appears once your administrator gives you a role.
-
-- [Code risk: start here →](https://thinkingsense-ai.github.io/code-risk.html)
-
-### Vendor risk
-
-For third-party risk teams: vendors, what their evidence says, and what is still open. Your administrator gives each person a role: analyst, approver or auditor.
-
-- [Vendor risk: start here →](https://thinkingsense-ai.github.io/vendor-risk.html)
+- [Agents](https://thinkingsense-ai.github.io/agents.html) use your access. Preview actions in shadow mode before going live, then review proposals in the inbox.
+- [Code risk](https://thinkingsense-ai.github.io/code-risk.html) shows analysts and approvers which threats affect their software and which changes to review this week.
+- [Vendor risk](https://thinkingsense-ai.github.io/vendor-risk.html) shows vendor evidence and open findings. An administrator assigns each person an analyst, approver or auditor role.
 
 Ask also works in Microsoft Teams, under your own identity, when your administrator sets it up.
 
@@ -1354,17 +1316,9 @@ Also in the sample data: a sample of the Smithsonian Open Access collection, whe
 
 ## Three properties every use case shares
 
-Where the data stays
-
-Queries run against the systems that own the data. Nothing is copied into a new store, and each source is named beside the result it supplied. [Architecture](https://thinkingsense-ai.github.io/platform.html#overview)
-
-Who sees what
-
-Access is checked before anything runs, as the signed-in person. A workspace can scope a use case to the sources it needs. [Security](https://thinkingsense-ai.github.io/security.html)
-
-Who decides
-
-Rules set what is allowed, a model proposes within them, and a person approves. The starter and any AI identity cannot approve, and every step is recorded. [Governed agents](https://thinkingsense-ai.github.io/agents.html)
+- [Queries run at the source.](https://thinkingsense-ai.github.io/platform.html#overview) Each result names the system that supplied it.
+- [Access follows the signed-in person.](https://thinkingsense-ai.github.io/security.html) A workspace can limit queries to specific sources.
+- [A person approves each proposed action.](https://thinkingsense-ai.github.io/agents.html) Rules limit what a model can propose. Neither the requester nor an AI can approve it. Every step is recorded.
 
 Workflows are part of the commercial edition. Approved questions are the dependable demonstration; a question in your own words is written by the model each time and is less reliable on multi-table data sets.
 
@@ -1467,27 +1421,11 @@ The 12 approved questions
 - Which tier-1 services have both an open critical vulnerability and an outage in the last 90 days?
 - How much revenue was at risk from outages in the last 12 months, by business service?
 
-## More on the same data
+## Investigate a payment outage
 
-### ABBA for IT Risk
+[Enable ABBA for IT Risk](https://thinkingsense-ai.github.io/demo-data.html#abba) in the deployment form to work with the same data alongside the Ask app.
 
-A second front end beside the Ask app for risk management on the same data, turned on in the deploy form.
-
-- [How to turn it on →](https://thinkingsense-ai.github.io/demo-data.html#abba)
-
-### A swarm investigates an outage
-
-Four agents trace a payment outage to the vendors and tier-1 services it reaches, and propose a problem record for a person to approve.
-
-- [Watch the narrated demo →](https://thinkingsense-ai.github.io/Docker/video-demo/#agent-swarm)
-- [How agents work →](https://thinkingsense-ai.github.io/agents.html#abba)
-
-### Related use cases
-
-The same risk team often owns the software inventory and the vendor register.
-
-- [Code risk →](https://thinkingsense-ai.github.io/code-risk.html)
-- [Vendor risk →](https://thinkingsense-ai.github.io/vendor-risk.html)
+In the [narrated demo](https://thinkingsense-ai.github.io/Docker/video-demo/#agent-swarm), four [agents](https://thinkingsense-ai.github.io/agents.html#abba) trace a payment outage to its vendors and tier-1 services, then propose a problem record for a person to approve.
 
 
 ---
@@ -2011,7 +1949,7 @@ The ontology defines “issued by” as the link from an invoice to its vendor. 
 
 ## “Who issued invoice 90017?”
 
-Northstar Components. ThinkingSense reads vendor ID `V-142` from the invoice header and matches it to the name in the vendor master, using the caller’s permissions.
+Northstar Components. [Thinking Sense](https://thinkingsense.ai) reads vendor ID `V-142` from the invoice header and matches it to the name in the vendor master, using the caller’s permissions.
 
 See how the query runs
 
@@ -2021,7 +1959,7 @@ The invoice references a purchase order. A payment settles the invoice, and an a
 
 ## What the ontology and graph hold
 
-You can review a term, join or access rule independently.
+In the [admin console](https://thinkingsense-ai.github.io/admin-sources.html#meaning), you can review a term, join or access rule independently.
 
 01
 
@@ -2049,7 +1987,7 @@ Sources are classified L0 (public) to L4 (confidential). Row and column rules ar
 
 ## How ThinkingSense finds relationships
 
-Four signals suggest terms and relationships for review.
+These four signals feed [ontology generation](https://thinkingsense-ai.github.io/platform.html#ontology-generation).
 
 01 · immediate
 
@@ -2119,14 +2057,7 @@ Use source statistics and measured timings to decide where each part runs. Join 
 
 Whatever the model writes is checked again before it runs. The answer names its sources and the checks it passed.
 
-## Reference
-
-- [Ontology generation, in detail](https://thinkingsense-ai.github.io/platform.html#ontology-generation)
-- [How every request flows through one pipeline](https://thinkingsense-ai.github.io/platform.html#architecture)
-- [Connectors](https://thinkingsense-ai.github.io/connectors.html)
-- [Administer ThinkingSense: the semantic model and definitions](https://thinkingsense-ai.github.io/admin-sources.html#meaning)
-- [How agents use the graph](https://thinkingsense-ai.github.io/agents.html)
-- [Thinking Sense product overview](https://thinkingsense.ai)
+Follow the [query pipeline](https://thinkingsense-ai.github.io/platform.html#architecture) to see where each step runs.
 
 
 ---
@@ -2376,13 +2307,9 @@ Each agent’s page shows how often people agreed with it, its false positives a
 
 ## Agents that run without being asked
 
-Scheduled agents run on a trigger, query the data, summarize, and deliver the result by email or Slack. An admin can approve or flag an individual past run to vouch for that exact output. Proactive insights re-check approved questions and flag material changes.
+[Thinking Sense](https://thinkingsense.ai) runs [scheduled agents](https://thinkingsense-ai.github.io/admin-operations.html#agents) on a trigger. They query the data, summarize, and deliver the result by email or Slack. An admin can approve or flag an individual past run to vouch for that exact output. Proactive insights re-check approved questions and flag material changes.
 
-- [See the full IT-risk workflow](https://thinkingsense-ai.github.io/it-risk.html)
-- [Setting up agents (administrator's guide)](https://thinkingsense-ai.github.io/admin-operations.html#agents)
-- [Tune a small model for a repeatable task](https://thinkingsense-ai.github.io/models.html)
-- [Take the product tour](https://thinkingsense-ai.github.io/demo.html)
-- [Thinking Sense product overview](https://thinkingsense.ai)
+Follow an agent from trigger to approval in the [IT risk walkthrough](https://thinkingsense-ai.github.io/it-risk.html).
 
 
 ---
@@ -2925,7 +2852,7 @@ Published internal benchmark
 
 ## Model routing on TPC-H
 
-A company-published test used 22 business questions over TPC-H data split between PostgreSQL and object storage. The counts describe the benchmark setup. A pilot measures results on your own workflow and baseline.
+A test published by [Thinking Sense](https://thinkingsense.ai) used 22 business questions over TPC-H data split between PostgreSQL and object storage. The counts describe the benchmark setup. A pilot measures results on your own workflow and baseline.
 
 15/22Local small model alone
 
@@ -2939,12 +2866,7 @@ With TPC-H's business terms and relationships in the semantic layer, the local 4
 
 Each pack includes fictional data and approved questions backed by checked SQL. Choose a dataset and a question on the [sample data page](https://thinkingsense-ai.github.io/demo-data.html#packs).
 
-## Try an evaluation
-
-- [IT risk walkthrough](https://thinkingsense-ai.github.io/it-risk.html) — follow evidence across systems to a dry-run decision.
-- [Product tour](https://thinkingsense-ai.github.io/demo.html) — explore the Ask app and admin console captured from a running server.
-- [Docker guide](https://thinkingsense-ai.github.io/deploy-docker.html) — run the free edition against an approved sample or evaluation source.
-- [Thinking Sense product overview](https://thinkingsense.ai)
+[Run a pack locally](https://thinkingsense-ai.github.io/deploy-docker.html), then use the [IT risk walkthrough](https://thinkingsense-ai.github.io/it-risk.html) to check a decision against evidence from two systems.
 
 ## What to measure on your data
 
@@ -4393,6 +4315,8 @@ Northstar Components. In this example, each connector reads its record in place.
 
 [Connect a source](https://thinkingsense-ai.github.io/admin-sources.html#connect) Browse connectors
 
+See how a [two-source query runs](https://thinkingsense-ai.github.io/platform.html#it-risk-workflow) and where [permissions are checked](https://thinkingsense-ai.github.io/security.html#sources).
+
 ## Connector catalog
 
 ThinkingSense reads 50+ data sources using their native protocols.
@@ -4481,12 +4405,7 @@ For a custom source, implement `ConnectorProvider`, package it as a JAR and plac
 
 For an authenticated JSON API, use the REST connector directly.
 
-## Related guides
-
-- [Follow a query across two sources](https://thinkingsense-ai.github.io/platform.html#it-risk-workflow)
-- [Check gateway and database permissions](https://thinkingsense-ai.github.io/security.html#sources)
-- [Configure cross-source joins](https://thinkingsense-ai.github.io/admin-operations.html#cross-source)
-- [Read about the DuckDB engine](https://thinkingsense-ai.github.io/admin-operations.html#duckdb-engine)
+For joins across connectors, see the [join settings](https://thinkingsense-ai.github.io/admin-operations.html#cross-source) and the [DuckDB engine](https://thinkingsense-ai.github.io/admin-operations.html#duckdb-engine).
 
 
 ---

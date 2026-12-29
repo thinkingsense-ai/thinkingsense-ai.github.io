@@ -656,7 +656,7 @@
     </figure>
     <div class="invoice-answer" id="invoice-question">
       <h2>“Who issued invoice 90017?”</h2>
-      <p><strong>Northstar Components.</strong> ThinkingSense reads vendor ID <code>V-142</code> from the invoice header and matches it to the name in the vendor master, using the caller’s permissions.</p>
+      <p><strong>Northstar Components.</strong> <a href="https://thinkingsense.ai">Thinking Sense</a> reads vendor ID <code>V-142</code> from the invoice header and matches it to the name in the vendor master, using the caller’s permissions.</p>
       <a href="#use">See how the query runs</a>
     </div>
     <details class="invoice-other">
@@ -669,7 +669,7 @@
 <section id="holds" class="rule-top">
   <div class="wrap">
     <div class="section-head"><h2>What the ontology and graph hold</h2></div>
-    <p class="section-sub">You can review a term, join or access rule independently.</p>
+    <p class="section-sub">In the <a href="admin-sources.html#meaning">admin console</a>, you can review a term, join or access rule independently.</p>
     <div class="grid4"><div class="feature"><div class="num">01</div><h3>Definitions</h3><p>Entities, metrics and computed terms a schema cannot express: “revenue” means quantity × price, a credit policy’s threshold becomes a queryable term.</p></div><div class="feature"><div class="num">02</div><h3>Relationships</h3><p>Every foreign key becomes a relationship. A detected junction table becomes a many-to-many edge. Joins no key declares are proposed from value overlap and query history.</p></div><div class="feature"><div class="num">03</div><h3>Records</h3><p>The knowledge graph points at specific records in your sources and reads them at question time. Nothing is copied into a new store.</p></div><div class="feature"><div class="num">04</div><h3>Policy</h3><p>Sources are classified L0 (public) to L4 (confidential). Row and column rules are written against user attributes, and apply to people and AI alike.</p></div></div>
   </div>
 </section>
@@ -677,7 +677,7 @@
 <section id="learned" class="rule-top">
   <div class="wrap">
     <div class="section-head"><h2>How ThinkingSense finds relationships</h2></div>
-    <p class="section-sub">Four signals suggest terms and relationships for review.</p>
+    <p class="section-sub">These four signals feed <a href="platform.html#ontology-generation">ontology generation</a>.</p>
     <div class="grid4"><div class="feature"><div class="num">01 · immediate</div><h3>Schema metadata</h3><p>Mechanical, with no model call. Foreign keys and junction tables become relationships the moment the backend is registered.</p></div><div class="feature"><div class="num">02 · async</div><h3>Row data</h3><p>Samples real column values to find joins no key declares, and flags PII-typed columns for access policy.</p></div><div class="feature"><div class="num">03 · continuous</div><h3>Query logs</h3><p>Mines the audit log of executed statements. A join analysts use repeatedly is stronger evidence than a schema guess.</p></div><div class="feature"><div class="num">04 · on upload</div><h3>Policy and reference documents</h3><p>Extracts business terms and threshold clauses from documents you upload.</p></div></div>
   </div>
 </section>
@@ -695,14 +695,7 @@
     <div class="section-head"><div class="kicker">In use</div><h2>What a question does with it</h2></div>
     
     <div class="wf"><ol class="wf-steps"><li><div class="wf-n">1</div><div><h4>Resolve the terms</h4><p>Use the same definition of “paid amount” in both sources.</p></div></li><li><div class="wf-n">2</div><div><h4>Apply the asker’s access</h4><p>Carry the caller’s roles and attributes with the query. Show the model only the columns that person may read.</p></div></li><li><div class="wf-n">3</div><div><h4>Plan across sources</h4><p>Use source statistics and measured timings to decide where each part runs. Join the results when the question is asked.</p></div></li><li><div class="wf-n">4</div><div><h4>Check and answer</h4><p>Whatever the model writes is checked again before it runs. The answer names its sources and the checks it passed.</p></div></li></ol></div>
-  </div>
-</section>
-
-<section id="next" class="rule-top">
-  <div class="wrap">
-    <div class="section-head"><h2>Reference</h2></div>
-    
-    <ul class="linklist"><li><a href="platform.html#ontology-generation">Ontology generation, in detail</a></li><li><a href="platform.html#architecture">How every request flows through one pipeline</a></li><li><a href="connectors.html">Connectors</a></li><li><a href="admin-sources.html#meaning">Administer ThinkingSense: the semantic model and definitions</a></li><li><a href="agents.html">How agents use the graph</a></li><li><a href="https://thinkingsense.ai">Thinking Sense product overview</a></li></ul>
+    <p id="next">Follow the <a href="platform.html#architecture">query pipeline</a> to see where each step runs.</p>
   </div>
 </section>
 </main>
@@ -712,18 +705,14 @@
     <div class="docs-foot-cols">
       <div>
         <a class="product-wordmark" href="https://www.thinkingsense.ai/"><svg class="logo" viewBox="150 124 724 740" aria-hidden="true" focusable="false"><polygon class="lg-hex" points="512,190 805,350 805,672 512,830 218,672 218,350" fill="none" stroke-width="36" stroke-linejoin="round"/><g class="lg-spoke" stroke-width="34"><line x1="512" y1="190" x2="512" y2="512"/><line x1="218" y1="672" x2="512" y2="512"/><line x1="805" y1="672" x2="512" y2="512"/></g><circle class="lg-node" cx="512" cy="192" r="53"/><circle class="lg-node" cx="218" cy="672" r="53"/><circle class="lg-node" cx="805" cy="672" r="53"/><circle class="lg-hub" cx="512" cy="512" r="93"/></svg> <span>thinking sense</span></a>
-        <p>Technical documentation for Thinking Sense.</p>
+        <p>Guides and technical reference for running Thinking Sense.</p>
       </div>
-      <div>
-        <div class="foot-group"><h4>Get started</h4>
+        <div class="foot-group"><h4>Guides</h4>
         <ul>
           <li><a href="deploy-docker.html">Quick start with Docker</a></li>
           <li><a href="deploy.html">Choose a deployment</a></li>
           <li><a href="demo-data.html">Sample data</a></li>
           <li><a href="demo.html">Product tour</a></li>
-        </ul></div>
-        <div class="foot-group"><h4>Guides</h4>
-        <ul>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
           <li><a href="guide.html">Admin guide</a></li>
           <li><a href="admin-sources.html">Data sources</a></li>
@@ -732,9 +721,7 @@
           <li><a href="admin-operations.html">Deployment operations</a></li>
           <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
         </ul></div>
-      </div>
-      <div>
-        <div class="foot-group"><h4>Platform &amp; security</h4>
+        <div class="foot-group"><h4>Platform &amp; use cases</h4>
         <ul>
           <li><a href="platform.html">Architecture overview</a></li>
           <li><a href="ontology.html" aria-current="page">Ontology &amp; knowledge graph</a></li>
@@ -742,32 +729,23 @@
           <li><a href="models.html">Model tuning</a></li>
           <li><a href="security.html">Security</a></li>
           <li><a href="evidence.html">Benchmarks and evidence</a></li>
-        </ul></div>
-        <div class="foot-group"><h4>Use cases</h4>
-        <ul>
           <li><a href="solutions.html">All use cases</a></li>
           <li><a href="it-risk.html">IT and operational risk</a></li>
           <li><a href="code-risk.html">Code risk</a></li>
           <li><a href="vendor-risk.html">Vendor risk</a></li>
           <li><a href="https://thinkingsense-ai.github.io/Docker/video-demo/">Recorded demos</a></li>
         </ul></div>
-      </div>
-      <div>
-        <div class="foot-group"><h4>Reference</h4>
+        <div class="foot-group"><h4>Resources</h4>
         <ul>
           <li><a href="api.html">APIs and protocols</a></li>
           <li><a href="configuration.html">Configuration</a></li>
           <li><a href="connectors.html">Connectors</a></li>
           <li><a href="releases.html">What’s new</a></li>
-        </ul></div>
-        <div class="foot-group"><h4>Resources</h4>
-        <ul>
           <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
           <li><a href="llms.txt">llms.txt for AI tools</a></li>
           <li><a href="llms-full.txt">Full docs in Markdown</a></li>
           <li><a href="sitemap.xml">Sitemap</a></li>
         </ul></div>
-      </div>
     </div>
     <div class="foot-fine">© 2026 Thinking Sense. Thinking Sense is proprietary software. The free-edition Docker image is publicly available. See the Docker repository for its terms.</div>
   </div>

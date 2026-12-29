@@ -62,13 +62,6 @@ body > footer {
 .docs-foot-cols a.product-wordmark { display: block; white-space: normal; margin-bottom: 12px; }
 .docs-foot-cols .product-wordmark span { white-space: nowrap; }
 .docs-foot-cols p { margin: 0 0 1em; }
-.foot-group + .foot-group { margin-top: 24px; }
-@media (max-width: 600px) {
-  .docs-foot-cols > :first-child { grid-column: 1 / -1; }
-  .docs-foot-cols > :not(:first-child) { display: contents; }
-  .docs-foot-cols a.product-wordmark { display: inline-flex; }
-  .docs-foot-cols p, .foot-group + .foot-group { margin: 0; }
-}
 .foot-group h4 {
   margin: 0 0 12px;
   color: #112e30;
@@ -85,11 +78,7 @@ footer #find { scroll-margin-top: var(--header-row); }
 /* The homepage leads into the quick start and worked example. */
 main#main:has(> .home-start) { padding-bottom: 0; }
 main#main > .home-start:first-child {
-  gap: clamp(38px, 5vw, 85px);
   padding-block: var(--home-hero-pad);
-}
-@media (max-width: 900px) {
-  main#main > .home-start:first-child { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }
 main#main:has(> .home-start) > :is(#quickstart, #example) { padding-block: var(--home-example-pad); }
 
