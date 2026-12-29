@@ -13,12 +13,11 @@ from the repository root. In each page that has them, the script replaces:
   * <footer> ... </footer>                          the footer columns
   * <main id="main"> ... </main>                    the landmark around the page content
   * <!-- SITE-META:start --> ... :end -->           canonical link, social tags, structured data
-  * <!-- SITE-DIRECTORY:start --> ... :end -->      the homepage's list of every page
   * /* SITE-NAV:start */ ... /* SITE-NAV:end */      the navigation CSS, at the end of <style>
   * <!-- SITE-NAV:js:start --> ... :end -->         the small script that opens menus on tap
 
 Each page keeps its own call-to-action button (the one on the right of the bar). Pages with
-no <nav class="top"> (the full-screen click-throughs) get only the head tags.
+no <nav class="top"> (the full-screen click-throughs) get the shared footer and head tags.
 
 It also writes, at the repository root:
 
@@ -113,7 +112,6 @@ GROUP_HOME = {
 
 # Footer links beyond the menus (label, href).
 FOOTER_EXTRA = {
-    "reference": [("Docker repository", DOCKER_REPO), ("llms.txt for AI tools", "llms.txt")],
     "usecases": [("Recorded demos", VIDEO_DEMOS)],
 }
 
@@ -172,12 +170,6 @@ CSS = """/* SITE-NAV:start (written by tools/site_nav.py; edit there) */
     .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
   }
   @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
-  footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
-  footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
-  .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
-  .footer-grid.site-footer a:hover, .footer-blurb a{ color:var(--accent); }
-  .footer-blurb{ font-size:13.5px; max-width:300px; }
-  footer .footer-bottom{ color:var(--ink-dim); border-top-color:var(--rule); }
   .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
   .skip-link:focus{ left:12px; }
   .section-head h1{ font-size:clamp(1.5rem,2.5vw,2.15rem); margin-bottom:14px; }
@@ -196,12 +188,6 @@ CSS = """/* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   .tech-list b{ color:var(--ink); }
   .tech-steps, .tech-list{ grid-template-columns:minmax(0,1fr); }
   .tech-steps li, .tech-list li{ min-width:0; overflow-wrap:anywhere; }
-  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(5,1fr); gap:20px; }
-  .footer-grid.site-footer h4{ margin-bottom:10px; }
-  .footer-grid.site-footer li{ margin-bottom:6px; line-height:1.35; }
-  .footer-grid.site-footer a{ font-size:13px; }
-  @media (max-width:1060px){ .footer-grid.site-footer{ grid-template-columns:repeat(3,1fr); } .footer-grid.site-footer > div:first-child{ grid-column:1 / -1; } }
-  @media (max-width:560px){ .footer-grid.site-footer{ grid-template-columns:1fr 1fr; } }
   /* SITE-NAV:end */"""
 
 JS = """<!-- SITE-NAV:js:start (written by tools/site_nav.py) -->
@@ -299,26 +285,36 @@ def build_nav(page, cta):
 
 
 def build_footer(page):
-    cols = []
+    def link_group(label, links):
+        rows = []
+        for text, href in links:
+            current = ' aria-current="page"' if is_current(href, page) else ""
+            rows.append(f'          <li><a href="{esc(href)}"{current}>{esc(text)}</a></li>')
+        return (f'        <div class="foot-group"><h4>{esc(label)}</h4>\n'
+                '        <ul>\n' + "\n".join(rows) + '\n        </ul></div>')
+
+    groups = {}
     for key, label, items in NAV:
-        lis = []
-        for text, href, _ in items + [(t, h, "") for t, h in FOOTER_EXTRA.get(key, [])]:
-            cur = ' aria-current="page"' if is_current(href, page) else ""
-            lis.append(f'          <li><a href="{esc(href)}"{cur}>{esc(text)}</a></li>')
-        cols.append(f'      <div>\n        <h4>{esc(label)}</h4>\n        <ul>\n' + "\n".join(lis) + "\n        </ul>\n      </div>")
+        links = [(text, href) for text, href, _ in items] + FOOTER_EXTRA.get(key, [])
+        groups[key] = link_group(label, links)
+    groups["resources"] = link_group("Resources", [
+        ("Docker repository", DOCKER_REPO), ("llms.txt for AI tools", "llms.txt"),
+        ("Full docs in Markdown", "llms-full.txt"), ("Sitemap", "sitemap.xml"),
+    ])
+    cols = []
+    for first, second in [("start", "guides"), ("how", "usecases"), ("reference", "resources")]:
+        cols.append('      <div>\n' + groups[first] + '\n' + groups[second] + '\n      </div>')
+    anchor = ' id="find"' if page == "index.html" else ""
     return (
         '<footer>\n'
-        '  <div class="wrap">\n'
-        '    <div class="footer-grid site-footer">\n'
+        f'  <div class="wrap"{anchor}>\n'
+        '    <div class="docs-foot-cols">\n'
         '      <div>\n'
-        '        <div class="brand" style="margin-bottom:12px">\n'
-        f'          {LOGO}<span>thinking sense</span>\n'
-        '        </div>\n'
-        '        <p class="footer-blurb">Technical documentation for ThinkingSense: '
-        'architecture, APIs, configuration, deployment and operations. Product information is on '
-        f'<a href="{PRODUCT_SITE}">thinkingsense.ai</a>.</p>\n'
+        f'        <a class="product-wordmark" href="{PRODUCT_SITE}">{LOGO} <span>thinking sense</span></a>\n'
+        '        <p>Technical documentation for Thinking Sense.</p>\n'
         '      </div>\n' + "\n".join(cols) + "\n    </div>\n"
-        '    <div class="footer-bottom">© 2026 ThinkingSense. ThinkingSense is proprietary software; the free-edition Docker image is publicly available — see the Docker repo for its terms.</div>\n'
+        '    <div class="foot-fine">© 2026 Thinking Sense. Thinking Sense is proprietary software. '
+        'The free-edition Docker image is publicly available. See the Docker repository for its terms.</div>\n'
         '  </div>\n'
         '</footer>')
 
@@ -431,18 +427,7 @@ CTA_RE = re.compile(r'<div class="navcta">\s*(.*?)\s*</div>', re.S)
 CSS_RE = re.compile(r'\s*/\* SITE-NAV:start.*?/\* SITE-NAV:end \*/', re.S)
 JS_RE = re.compile(r'\s*<!-- SITE-NAV:js:start.*?<!-- SITE-NAV:js:end -->', re.S)
 META_RE = re.compile(r'\n?<!-- SITE-META:start.*?<!-- SITE-META:end -->', re.S)
-DIR_RE = re.compile(r'<!-- SITE-DIRECTORY:start -->.*?<!-- SITE-DIRECTORY:end -->', re.S)
 MAIN_OPEN, MAIN_CLOSE = '\n<main id="main">\n', '\n</main>\n'
-
-
-def build_directory():
-    """The homepage's list of every destination and page, from the same table as the menus."""
-    cols = []
-    for key, label, items in NAV:
-        lis = "\n".join(f'          <li><a href="{esc(href)}">{esc(text)}</a></li>' for text, href, _ in items)
-        cols.append(f'      <div class="dest">\n        <h3>{esc(label)}</h3>\n        <ul>\n{lis}\n        </ul>\n      </div>')
-    return ('<!-- SITE-DIRECTORY:start -->\n    <div class="dest-grid">\n' + "\n".join(cols)
-            + '\n    </div>\n<!-- SITE-DIRECTORY:end -->')
 
 
 def rewrite(page, text):
@@ -450,6 +435,7 @@ def rewrite(page, text):
     anchor = re.search(r'<meta name="description"[^>]*>|<title>.*?</title>', text, re.S)
     text = text[:anchor.end()] + "\n" + build_meta(page, text) + text[anchor.end():]
 
+    text = FOOTER_RE.sub(lambda _: build_footer(page), text, count=1)
     m = NAV_RE.search(text)
     if not m:
         return text
@@ -458,8 +444,6 @@ def rewrite(page, text):
     cta_m = CTA_RE.search(m.group(0))
     cta = cta_m.group(1).strip() if cta_m else DEFAULT_CTA
     text = text[:m.start()] + build_nav(page, cta) + text[m.end():]
-    text = FOOTER_RE.sub(lambda _: build_footer(page), text, count=1)
-    text = DIR_RE.sub(lambda _: build_directory(), text, count=1)
 
     # The <main> landmark wraps everything between the menu bar and the footer.
     text = text.replace(MAIN_OPEN, "\n", 1).replace(MAIN_CLOSE, "\n", 1)

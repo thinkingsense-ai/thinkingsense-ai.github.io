@@ -44,9 +44,45 @@ main#main > section:is([id], [class]) { padding-block: var(--chapter-pad); }
 main#main > section:first-child { padding-block: 44px 32px; }
 main#main > :first-child + section { margin-top: 12px; }
 main#main > section > .wrap > h2:first-child { margin-top: 0; }
-body > footer { padding-block: 44px 28px; }
+body > footer {
+  background: white;
+  color: #506665;
+  padding: 44px 0 28px;
+  border-top: 1px solid #e2e9e6;
+  font: 400 var(--type-footer)/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+.docs-foot-cols {
+  display: grid;
+  grid-template-columns: 2fr repeat(3,1fr);
+  gap: 32px;
+}
+@media (max-width: 800px) {
+  .docs-foot-cols { grid-template-columns: 1fr 1fr; }
+}
+.docs-foot-cols a.product-wordmark { display: block; white-space: normal; margin-bottom: 12px; }
+.docs-foot-cols .product-wordmark span { white-space: nowrap; }
+.docs-foot-cols p { margin: 0 0 1em; }
+.foot-group + .foot-group { margin-top: 24px; }
+@media (max-width: 600px) {
+  .docs-foot-cols > :first-child { grid-column: 1 / -1; }
+  .docs-foot-cols > :not(:first-child) { display: contents; }
+  .docs-foot-cols a.product-wordmark { display: inline-flex; }
+  .docs-foot-cols p, .foot-group + .foot-group { margin: 0; }
+}
+.foot-group h4 {
+  margin: 0 0 12px;
+  color: #112e30;
+  font: 650 .76rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.foot-group ul { list-style: none; padding: 0; margin: 0; }
+.foot-group a { display: block; margin-bottom: 8px; color: inherit; text-decoration: none; }
+.docs-foot-cols a:hover { color: #087969; text-decoration: underline; text-underline-offset: 4px; }
+.foot-fine { border-top: 1px solid #d8e5df; margin-top: 40px; padding-top: 20px; font-size: .85rem; }
+footer #find { scroll-margin-top: var(--header-row); }
 
-/* On the homepage the directory follows the hero, then the worked examples. */
+/* The homepage leads into the quick start and worked example. */
 main#main:has(> .home-start) { padding-bottom: 0; }
 main#main > .home-start:first-child {
   gap: clamp(38px, 5vw, 85px);
@@ -55,7 +91,6 @@ main#main > .home-start:first-child {
 @media (max-width: 900px) {
   main#main > .home-start:first-child { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }
-main#main > .home-start + #find { border-top: 0; margin-top: 0; padding-block: 0 40px; }
 main#main:has(> .home-start) > :is(#quickstart, #example) { padding-block: var(--home-example-pad); }
 
 /* Tour controls have their own row so switching personas never changes the header height. */

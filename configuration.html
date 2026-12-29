@@ -516,12 +516,6 @@
     .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
   }
   @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
-  footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
-  footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
-  .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
-  .footer-grid.site-footer a:hover, .footer-blurb a{ color:var(--accent); }
-  .footer-blurb{ font-size:13.5px; max-width:300px; }
-  footer .footer-bottom{ color:var(--ink-dim); border-top-color:var(--rule); }
   .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
   .skip-link:focus{ left:12px; }
   .section-head h1{ font-size:clamp(1.5rem,2.5vw,2.15rem); margin-bottom:14px; }
@@ -540,12 +534,6 @@
   .tech-list b{ color:var(--ink); }
   .tech-steps, .tech-list{ grid-template-columns:minmax(0,1fr); }
   .tech-steps li, .tech-list li{ min-width:0; overflow-wrap:anywhere; }
-  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(5,1fr); gap:20px; }
-  .footer-grid.site-footer h4{ margin-bottom:10px; }
-  .footer-grid.site-footer li{ margin-bottom:6px; line-height:1.35; }
-  .footer-grid.site-footer a{ font-size:13px; }
-  @media (max-width:1060px){ .footer-grid.site-footer{ grid-template-columns:repeat(3,1fr); } .footer-grid.site-footer > div:first-child{ grid-column:1 / -1; } }
-  @media (max-width:560px){ .footer-grid.site-footer{ grid-template-columns:1fr 1fr; } }
   /* SITE-NAV:end */
 </style>
 <link rel="stylesheet" href="wordmark.css">
@@ -1798,24 +1786,20 @@
 
 <footer>
   <div class="wrap">
-    <div class="footer-grid site-footer">
+    <div class="docs-foot-cols">
       <div>
-        <div class="brand" style="margin-bottom:12px">
-          <svg class="logo" viewBox="150 124 724 740" aria-hidden="true" focusable="false"><polygon class="lg-hex" points="512,190 805,350 805,672 512,830 218,672 218,350" fill="none" stroke-width="36" stroke-linejoin="round"/><g class="lg-spoke" stroke-width="34"><line x1="512" y1="190" x2="512" y2="512"/><line x1="218" y1="672" x2="512" y2="512"/><line x1="805" y1="672" x2="512" y2="512"/></g><circle class="lg-node" cx="512" cy="192" r="53"/><circle class="lg-node" cx="218" cy="672" r="53"/><circle class="lg-node" cx="805" cy="672" r="53"/><circle class="lg-hub" cx="512" cy="512" r="93"/></svg><span>thinking sense</span>
-        </div>
-        <p class="footer-blurb">Technical documentation for ThinkingSense: architecture, APIs, configuration, deployment and operations. Product information is on <a href="https://www.thinkingsense.ai/">thinkingsense.ai</a>.</p>
+        <a class="product-wordmark" href="https://www.thinkingsense.ai/"><svg class="logo" viewBox="150 124 724 740" aria-hidden="true" focusable="false"><polygon class="lg-hex" points="512,190 805,350 805,672 512,830 218,672 218,350" fill="none" stroke-width="36" stroke-linejoin="round"/><g class="lg-spoke" stroke-width="34"><line x1="512" y1="190" x2="512" y2="512"/><line x1="218" y1="672" x2="512" y2="512"/><line x1="805" y1="672" x2="512" y2="512"/></g><circle class="lg-node" cx="512" cy="192" r="53"/><circle class="lg-node" cx="218" cy="672" r="53"/><circle class="lg-node" cx="805" cy="672" r="53"/><circle class="lg-hub" cx="512" cy="512" r="93"/></svg> <span>thinking sense</span></a>
+        <p>Technical documentation for Thinking Sense.</p>
       </div>
       <div>
-        <h4>Get started</h4>
+        <div class="foot-group"><h4>Get started</h4>
         <ul>
           <li><a href="deploy-docker.html">Quick start with Docker</a></li>
           <li><a href="deploy.html">Choose a deployment</a></li>
           <li><a href="demo-data.html">Sample data</a></li>
           <li><a href="demo.html">Product tour</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Guides</h4>
+        </ul></div>
+        <div class="foot-group"><h4>Guides</h4>
         <ul>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
           <li><a href="guide.html">Admin guide</a></li>
@@ -1824,20 +1808,10 @@
           <li><a href="admin-quality.html">Answer quality</a></li>
           <li><a href="admin-operations.html">Deployment operations</a></li>
           <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
-        </ul>
+        </ul></div>
       </div>
       <div>
-        <h4>Use cases</h4>
-        <ul>
-          <li><a href="solutions.html">All use cases</a></li>
-          <li><a href="it-risk.html">IT and operational risk</a></li>
-          <li><a href="code-risk.html">Code risk</a></li>
-          <li><a href="vendor-risk.html">Vendor risk</a></li>
-          <li><a href="https://thinkingsense-ai.github.io/Docker/video-demo/">Recorded demos</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Platform &amp; security</h4>
+        <div class="foot-group"><h4>Platform &amp; security</h4>
         <ul>
           <li><a href="platform.html">Architecture overview</a></li>
           <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
@@ -1845,21 +1819,34 @@
           <li><a href="models.html">Model tuning</a></li>
           <li><a href="security.html">Security</a></li>
           <li><a href="evidence.html">Benchmarks and evidence</a></li>
-        </ul>
+        </ul></div>
+        <div class="foot-group"><h4>Use cases</h4>
+        <ul>
+          <li><a href="solutions.html">All use cases</a></li>
+          <li><a href="it-risk.html">IT and operational risk</a></li>
+          <li><a href="code-risk.html">Code risk</a></li>
+          <li><a href="vendor-risk.html">Vendor risk</a></li>
+          <li><a href="https://thinkingsense-ai.github.io/Docker/video-demo/">Recorded demos</a></li>
+        </ul></div>
       </div>
       <div>
-        <h4>Reference</h4>
+        <div class="foot-group"><h4>Reference</h4>
         <ul>
           <li><a href="api.html">APIs and protocols</a></li>
           <li><a href="configuration.html" aria-current="page">Configuration</a></li>
           <li><a href="connectors.html">Connectors</a></li>
           <li><a href="releases.html">What’s new</a></li>
+        </ul></div>
+        <div class="foot-group"><h4>Resources</h4>
+        <ul>
           <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
           <li><a href="llms.txt">llms.txt for AI tools</a></li>
-        </ul>
+          <li><a href="llms-full.txt">Full docs in Markdown</a></li>
+          <li><a href="sitemap.xml">Sitemap</a></li>
+        </ul></div>
       </div>
     </div>
-    <div class="footer-bottom">© 2026 ThinkingSense. ThinkingSense is proprietary software; the free-edition Docker image is publicly available — see the Docker repo for its terms.</div>
+    <div class="foot-fine">© 2026 Thinking Sense. Thinking Sense is proprietary software. The free-edition Docker image is publicly available. See the Docker repository for its terms.</div>
   </div>
 </footer>
 
