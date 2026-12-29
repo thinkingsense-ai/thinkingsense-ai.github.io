@@ -814,59 +814,67 @@ Title: Identity and access — ThinkingSense
 
 [← Admin guide](https://thinkingsense-ai.github.io/guide.html)
 
-# Identity and access
+# Users and access
 
-Set up sign-in, connect your identity provider and control which data each user or agent can reach.
+## Let a finance analyst read invoices
 
-Sign in
+The analyst needs invoice numbers and vendor IDs. Bank account and routing numbers are for treasury staff only.
 
-## Sign in and find your way
+- Grant invoice access. In Org settings → Users & access, add the analyst as a business user. In Groups, add them to a finance workspace scoped to the invoice table.
+- Protect the bank fields. Apply a column rule that denies access to both fields unless the caller has treasury clearance. Give the analyst finance clearance.
+- Check as the analyst. In Ask, try “What is the vendor ID on invoice 90017?” The example answer is `V-142`. Then ask for its bank account and routing numbers. Neither value should appear.
 
-Start with a local account or connect your identity provider.
+### Apply and review access policies
 
-### Signing in for the first time
+#### Column rule for the invoice example
 
-- On first boot without configured sign-in, read the one-time `admin` password with `docker logs <container>` or `kubectl logs deploy/<name>`. Only its salted hash is stored in `bootstrap-admin`.
+Replace these names with your invoice table and bank columns. Only callers with treasury clearance can query those columns.
+
+```
+column_grants:
+  - table_pattern: invoices
+    columns: [bank_account_number, routing_number]
+    required_attribute: clearance
+    allowed_values: [treasury]
+    on_violation: deny
+```
+
+- Column tags. In Settings → Security, add tags or select Suggest tags. Approve a suggestion to apply its matching rule. For example, `tag: pii` covers a newly approved `pii.email` column.
+- Policy history. Inspect changes, tests, authors and reviewers. Approve, reject or roll back a version. Set `OMNIGATE_POLICY_REVIEW=required` to require a second administrator’s approval.
+- Enforcement. Check each control’s status and each source’s classification, identity forwarding and model access. Missing critical controls block a production-ready rating. See the [security guide](https://thinkingsense-ai.github.io/security.html) for enforcement and auditing.
+
+## Set up sign-in
+
+### First local sign-in
+
+- If sign-in is unconfigured on first boot, read the one-time `admin` password with `docker logs <container>` or `kubectl logs deploy/<name>`. The server stores only its salted hash in `bootstrap-admin`.
 - Open `/admin`. Configure `OMNIGATE_AUTH_USERS`, API tokens or single sign-on to retire the generated account.
 
-One-click cloud stacks use the password set during deployment. For a local trial only, `OMNIGATE_INSECURE=true` allows access without sign-in and displays a banner.
+One-click cloud stacks use the deployment password. For local trials, `OMNIGATE_INSECURE=true` allows access without sign-in and displays a banner.
 
-### Admin console areas
+### Single sign-on (OIDC)
 
-New console layout. The console is arranged as Context, Develop, Monitor and Ship, with org-wide settings on their own page and a version bar on every page. The [Admin cheat sheet](https://thinkingsense-ai.github.io/admin-cheatsheet.html) covers every page in that layout. The table below shows the older layout.
+Admins and business users can use local accounts or a standard OIDC provider, including Entra ID, Okta, Auth0, Google Workspace and Keycloak.
 
-Overview — a five-step checklist to your first trusted answer, plus any deployment checks that need attention.
+- Register the app. Set `OMNIGATE_AUTH_OIDC_ISSUER`, `OMNIGATE_AUTH_OIDC_CLIENT_ID` and `OMNIGATE_AUTH_OIDC_CLIENT_SECRET`. Register `https://<host>/auth/oidc/callback` for the console and `https://<host>/app/oidc/callback` for Ask. Ask can have its own registration via `OMNIGATE_APP_OIDC_*`.
+- Console roles. SSO users get read-only console access by default. Grant admin by email with `OMNIGATE_AUTH_OIDC_ADMIN_USERS` or by group with `OMNIGATE_AUTH_OIDC_ADMIN_GROUPS`. Restrict console sign-in with `OMNIGATE_AUTH_OIDC_ALLOWED_GROUPS`. Keep one local admin for emergency access.
+- Business users. In Users & access, add the person and choose Single sign-on. Set the username to the provider’s email. Only provisioned users can sign in to Ask, and no local password is stored for SSO.
 
-| Area | What it is for |
-|---|---|
-| Data Sources | Databases, uploads, SaaS apps, MCP servers and documents — what the gateway can reach, and which external tools a question may call. |
-| Business Catalog | Terms & ontology, context builder, metrics, rules, column search — what your data means. |
-| Answer Quality | Review, question activity, the answer quality loop, trusted questions, signals, Explore and dashboards. |
-| Automation | Skills, agent registry, actions and proactive insights. |
-| Operations | Health, needs attention, [infrastructure](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure), cost & usage, rollups and the audit log. |
-| Settings | Models, groups, users & access, security (column tags and the access-policy history), and the API & MCP surfaces. |
+Sign-in and user settings screens
 
-### Sign in with your identity provider (OIDC)
-
-Admins and business users can both use single sign-on — Microsoft Entra ID, Okta, Auth0, Google Workspace, Keycloak or any standard OIDC provider — alongside local accounts.
-
-/admin/login — provider button and the local form side by side. Keep one local admin as a break-glass account.
-
-- Admins. Everyone who signs in through SSO is read-only unless their email is in `OMNIGATE_AUTH_OIDC_ADMIN_USERS` or they are in a group named in `OMNIGATE_AUTH_OIDC_ADMIN_GROUPS`. Set `OMNIGATE_AUTH_OIDC_ALLOWED_GROUPS` to keep everyone else out of the console.
-- Business users. In Users & access, add the user and choose Single sign-on. No password is stored; the email from the provider must equal the username. Anyone else the provider authenticates is turned away.
-- Setup. Set `OMNIGATE_AUTH_OIDC_ISSUER`, `_CLIENT_ID` and `_CLIENT_SECRET`. Register `https://<host>/auth/oidc/callback` and `https://<host>/app/oidc/callback` as redirect URIs. The Ask app can use its own registration via `OMNIGATE_APP_OIDC_*`.
+The provider and local sign-in options at `/admin/login`.
 
 Settings → Users & access → Business users.
 
-### Provider recipes
+### Set up an OIDC provider
 
-Register both redirect URIs with the provider: `https://<host>/auth/oidc/callback` and `https://<host>/app/oidc/callback`. These were checked against ThinkingSense with a test provider, not live vendor tenants — confirm menu names in the vendor docs.
+Register both callback URLs from the SSO settings. These recipes were checked with a test provider. Confirm current menu names in your provider’s documentation.
 
-#### Okta
+Okta
 
-- Applications → Create App Integration → OIDC – Web Application. Add the two redirect URIs.
-- Assign the people or groups who may sign in.
-- To use groups: Security → API → your authorization server → Claims → add a `groups` claim (ID token, "Matches regex" `.*` or a filter for your admin groups).
+- Under Applications → Create App Integration, choose OIDC – Web Application. Register both callbacks.
+- Assign users or groups.
+- For group roles, add a `groups` ID token claim under Security → API → authorization server → Claims. Use Matches regex with `.*` or filter for admin groups.
 
 ```
 OMNIGATE_AUTH_OIDC_ISSUER=https://your-org.okta.com/oauth2/default
@@ -876,10 +884,10 @@ OMNIGATE_AUTH_OIDC_SCOPES="openid profile email groups"
 OMNIGATE_AUTH_OIDC_ADMIN_GROUPS=ThinkingSense-Admins
 ```
 
-#### Microsoft Entra ID
+Microsoft Entra ID
 
-- App registrations → New registration, platform Web, add the two redirect URIs. Create a client secret.
-- Token configuration → add optional claim email (ID token). For groups, add a groups claim. Entra sends group object IDs, not names, so list the object IDs in `ADMIN_GROUPS`. Tenants where users belong to many groups may need "groups assigned to the application" to avoid claim overage.
+- In App registrations, register a Web app. Add both callbacks and create a client secret.
+- In Token configuration, add the optional email ID token claim. For group roles, add groups and list group object IDs in `ADMIN_GROUPS`. For users in many groups, choose “groups assigned to the application” to avoid claim overage.
 - Enterprise applications → assign users/groups.
 
 ```
@@ -889,12 +897,12 @@ OMNIGATE_AUTH_OIDC_CLIENT_SECRET=<secret value>
 OMNIGATE_AUTH_OIDC_ADMIN_GROUPS=<group object id>
 ```
 
-#### AWS (Amazon Cognito)
+AWS (Amazon Cognito)
 
-AWS IAM Identity Center issues SAML assertions to applications, so put an Amazon Cognito user pool in front: add Identity Center (or your corporate IdP) to the pool as a federated provider, then register ThinkingSense as an app client.
+To use IAM Identity Center’s SAML sign-in, add it or your corporate IdP as a federated provider in a Cognito user pool. Register ThinkingSense as an app client.
 
-- Cognito → user pool → App clients → create a confidential client (with secret). Add the two callback URLs and the scopes `openid email profile`.
-- Create a group (for example `thinkingsense-admins`) and add admins; Cognito puts it in the `cognito:groups` claim.
+- Under App clients, create a confidential client with a secret. Add both callbacks and the scopes `openid email profile`.
+- Add admins to a group such as `thinkingsense-admins`. Cognito supplies the `cognito:groups` claim.
 
 ```
 OMNIGATE_AUTH_OIDC_ISSUER=https://cognito-idp.<region>.amazonaws.com/<user-pool-id>
@@ -904,9 +912,9 @@ OMNIGATE_AUTH_OIDC_GROUPS_CLAIM=cognito:groups
 OMNIGATE_AUTH_OIDC_ADMIN_GROUPS=thinkingsense-admins
 ```
 
-For machine access from AWS workloads, use `OMNIGATE_AUTH_API_TOKENS` rather than SSO.
+For AWS workload access, use `OMNIGATE_AUTH_API_TOKENS`.
 
-#### Google Cloud (Google Workspace / Cloud Identity)
+Google Cloud (Google Workspace / Cloud Identity)
 
 - APIs & Services → Credentials → OAuth client ID, type Web application, add the two redirect URIs.
 - Consent screen: set it to Internal to limit sign-in to your Workspace domain.
@@ -921,10 +929,10 @@ OMNIGATE_AUTH_OIDC_ADMIN_USERS=alice@example.com,bob@example.com
 
 If you need group-based roles on GCP, use Identity Platform or a Workspace SAML/OIDC bridge that emits a groups claim.
 
-#### Oracle Cloud (OCI IAM identity domains)
+Oracle Cloud (OCI IAM identity domains)
 
-- Identity & Security → Domains → your domain → Integrated applications → Add application → Confidential application. Enable *Authorization code* as the grant type, add the two redirect URIs, and note the client ID and secret. Activate the application.
-- Use the domain URL as the issuer (it is shown on the domain page; the discovery document lives under it). Groups are sent when the `groups` scope or claim is enabled for the application.
+- In Identity & Security → Domains, open the domain’s Integrated applications. Add a confidential application, enable the authorization code grant and register both callbacks. Record the client ID and secret, then activate the app.
+- Use the domain URL as the issuer. It hosts the discovery document. For groups, enable the `groups` scope or claim.
 
 ```
 OMNIGATE_AUTH_OIDC_ISSUER=https://idcs-<domain-id>.identity.oraclecloud.com
@@ -933,48 +941,58 @@ OMNIGATE_AUTH_OIDC_CLIENT_SECRET=<client secret>
 OMNIGATE_AUTH_OIDC_ADMIN_USERS=alice@example.com
 ```
 
-#### Checking it worked
+Check sign-in. Open `/admin/login` and select “Continue with <provider>.” If sign-in fails, check the exact `issuer`, both redirect URIs and the client secret.
 
-Open `/admin/login` and choose “Continue with <provider>.” If login fails, check the exact `issuer`, both redirect URIs and the client secret.
+### Sign-in across replicas
 
-### Running several replicas
+Set the same long random `OMNIGATE_OIDC_STATE_SECRET` on every replica so any replica can verify the sign-in cookie after a redirect. Different keys cause intermittent failures. A single replica needs no setting.
 
-Set the same long random `OMNIGATE_OIDC_STATE_SECRET` on every replica. Any replica can then verify the sign-in cookie when the provider redirects the browser. Different keys cause intermittent login failures. A single replica needs no setting.
+### Map provider groups to workspaces
 
-### Workspaces from provider groups
+Create the person as an SSO business user. Roles come from the ID token’s `groups` claim. Use `OMNIGATE_APP_OIDC_GROUPS_CLAIM` for another claim, such as `cognito:groups`.
 
-Create the person as an SSO business user. At sign-in, the ID token’s `groups` claim supplies roles. To read a different claim, set `OMNIGATE_APP_OIDC_GROUPS_CLAIM`, for example to `cognito:groups`. In Settings → Groups, `access: { roles: ["Sales-Analysts"] }` admits that group. Explicit members also have access. Group changes apply at next sign-in. Sessions without a selected Workspace start in the first configured one.
+In Settings → Groups, `access: { roles: ["Sales-Analysts"] }` admits that group. Explicit members also have access. Group changes take effect at the next sign-in. Sessions start in the first configured workspace if none is selected.
 
-### Licence for the free image
+### Find a console setting
 
-The free image can run as the commercial edition with a signed licence: set `OMNIGATE_LICENSE` to the token, or mount it at `/opt/omnigate/license`. It is verified offline and re-checked every minute. An expired or invalid licence never stops the server: it stays on the free edition, and the Overview page and `GET /api/config` show the customer, the expiry and the reason.
+The console groups tasks under Context, Develop, Monitor and Ship. Organization settings have a separate page. Every page has a version bar. The [admin cheat sheet](https://thinkingsense-ai.github.io/admin-cheatsheet.html) maps each task to its page.
 
-Access
+Earlier console layout
 
-## Control who sees what
+Overview — a five-step checklist to your first trusted answer, plus any deployment checks that need attention.
 
-Set user grants in Org settings → Users & access, data access in Groups, and column tags in Security. See the [Security page](https://thinkingsense-ai.github.io/security.html) for enforcement and auditing.
+| Area | What it is for |
+|---|---|
+| Data Sources | Databases, uploads, SaaS apps, MCP servers and documents — what the gateway can reach, and which external tools a question may call. |
+| Business Catalog | Terms & ontology, context builder, metrics, rules, column search — what your data means. |
+| Answer Quality | Review, question activity, the answer quality loop, trusted questions, signals, Explore and dashboards. |
+| Automation | Skills, agent registry, actions and proactive insights. |
+| Operations | Health, needs attention, [infrastructure](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure), cost & usage, rollups and the audit log. |
+| Settings | Models, groups, users & access, security (column tags and the access-policy history), and the API & MCP surfaces. |
 
-### Security: column tags and policy history
+### Activate a commercial licence
 
-- Column tags. In Settings → Security, choose Suggest tags or add one yourself. Approve a suggested tag to apply the matching policy. For example, a `tag: pii` rule covers a newly approved `pii.email` column.
-- Policy history. Review changes, test results, authors and reviewers. Approve, reject or roll back a version. `OMNIGATE_POLICY_REVIEW=required` requires a second administrator’s approval.
-- What is actually on. Check each control’s status and each source’s classification, identity forwarding and model access. Missing critical controls block a production-ready rating. See [Security page](https://thinkingsense-ai.github.io/security.html).
+For the free image, set `OMNIGATE_LICENSE` to the signed token or mount it at `/opt/omnigate/license`. The server verifies it offline every minute. With an invalid or expired licence, the server keeps running on the free edition. Overview and `GET /api/config` show the customer, expiry and reason.
 
-### Read-only API tokens for add-ons
+## API and agent access
 
-`POST /api/query` runs SQL for scripts and add-ons. With an admin token it can also change data. Give anything that only reads a `sql_reader` token instead: `OMNIGATE_AUTH_API_TOKENS="<admin-token>:admin,<reader-token>:sql_reader"`.
+### Give an add-on a read-only token
 
-- What it can do. Call `/api/query`, and nothing else: every other admin route answers 403. Every statement it sends runs with the same read-only checks as Ask, so an `UPDATE` or `DELETE` is refused with SQLSTATE `42501` and never reaches the database.
-- For one call. An administrator can add `"readOnly": true` to the request body to get the same protection.
-- Audit. When an administrator's `/api/query` statement can change data, the audit log records it as `ADMIN_SQL_WRITE`, with who ran it and the outcome.
-- Cloud stacks. The charts make a `sql_reader` token from your admin token (or use `omnigate.sqlReaderApiToken`) and give it to the ABBA and payment workflow pods, which no longer get the admin token.
+Scripts and add-ons run SQL through `POST /api/query`. An admin token can change data. For reads, issue a `sql_reader` token.
 
-Use a `SELECT`-only database account for each source so the database also enforces read-only access.
+```
+OMNIGATE_AUTH_API_TOKENS="<admin-token>:admin,<reader-token>:sql_reader"
+```
 
-### Securing /mcp/agent
+- Scope. The token can call only `/api/query`. Other admin routes return 403. Ask’s read-only checks reject writes such as `UPDATE` or `DELETE` with SQLSTATE `42501` before they reach the database.
+- One request. An admin can add `"readOnly": true` to the request body for the same protection. For statements that can change data, the audit log records `ADMIN_SQL_WRITE`, the caller and the outcome.
+- Cloud stacks. The charts derive a `sql_reader` token from the admin token or use `omnigate.sqlReaderApiToken`. The ABBA and payment workflow pods receive the reader token.
 
-When admin sign-in is on and no end-user identity provider is configured, `/mcp/agent` requires an admin API token (`Authorization: Bearer ...`). Set `OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true` to restore anonymous access, or `OMNIGATE_AGENT_MCP_ENABLED=false` to switch the endpoint off.
+Give each source a `SELECT`-only database account to enforce read-only access at the database too.
+
+### Control agent access
+
+With admin sign-in enabled and no end-user identity provider configured, `/mcp/agent` requires an admin API token in `Authorization: Bearer ...`. Set `OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true` to allow anonymous access or `OMNIGATE_AGENT_MCP_ENABLED=false` to disable the endpoint.
 
 
 ---

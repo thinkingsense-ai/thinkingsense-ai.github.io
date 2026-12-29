@@ -9,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ThinkingSense documentation">
 <meta property="og:title" content="Identity and access — ThinkingSense">
-<meta property="og:description" content="Set up sign-in, connect your identity provider and control which data each user or agent can reach.">
+<meta property="og:description" content="Give a finance analyst invoice access while protecting bank details. Set up sign-in, workspace permissions, column rules and read-only tokens.">
 <meta property="og:url" content="https://thinkingsense-ai.github.io/admin-access.html">
 <meta name="twitter:card" content="summary">
 <link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
@@ -20,9 +20,9 @@
   {
    "@type": "TechArticle",
    "@id": "https://thinkingsense-ai.github.io/admin-access.html#article",
-   "headline": "Identity and access",
+   "headline": "Users and access",
    "name": "Identity and access — ThinkingSense",
-   "description": "Set up sign-in, connect your identity provider and control which data each user or agent can reach.",
+   "description": "Give a finance analyst invoice access while protecting bank details. Set up sign-in, workspace permissions, column rules and read-only tokens.",
    "url": "https://thinkingsense-ai.github.io/admin-access.html",
    "inLanguage": "en",
    "isPartOf": {
@@ -56,7 +56,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Identity and access",
+     "name": "Users and access",
      "item": "https://thinkingsense-ai.github.io/admin-access.html"
     }
    ]
@@ -65,7 +65,7 @@
 }
 </script>
 <!-- SITE-META:end -->
-<meta name="description" content="Set up sign-in, connect your identity provider and control which data each user or agent can reach.">
+<meta name="description" content="Give a finance analyst invoice access while protecting bank details. Set up sign-in, workspace permissions, column rules and read-only tokens.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
@@ -356,6 +356,23 @@
   .ops-links{ margin:0 0 18px; padding:0 0 0 18px; display:grid; gap:8px; max-width:760px; }
   .g-table.ts td:first-child{ width:34%; color:var(--ink); font-weight:600; }
   .g-table.ts td{ color:var(--ink-dim); }
+  .access-header{ padding-top:clamp(1.25rem,4vw,3rem); }
+  .access-header h1{ font-size:clamp(2rem,4vw,3rem); line-height:1.1; }
+  main#main > section.g-sec{ background:var(--bg); padding-block:clamp(1.5rem,4vw,3rem); }
+  main#main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .g-sec :is(ul,ol){ padding-inline-start:1.45rem; margin:.65rem 0 1rem; }
+  .g-sec li + li, .g-sec p + p{ margin-top:.55rem; }
+  .g-sec strong, .g-sec b{ color:var(--ink); }
+  .access-steps li::marker{ color:var(--accent); font-weight:700; }
+  .g-sec h4{ margin:1.5rem 0 .5rem; font-size:1.04rem; }
+  .g-sec code{ overflow-wrap:anywhere; }
+  .g-sec pre{ max-width:100%; overflow-x:auto; }
+  .g-sec .policy-example{ max-width:720px; margin:1rem 0; padding:1rem; background:var(--mist); border:1px solid var(--rule); border-radius:var(--radius); }
+  .g-sec pre code{ padding:0; border:0; background:transparent; }
+  .provider, #access .toc{ max-width:720px; }
+  .provider{ margin:.5rem 0; border-bottom:1px solid var(--rule); padding:.4rem 0; }
+  .provider summary{ cursor:pointer; font-weight:600; color:var(--accent); padding:.25rem 0; }
+  .provider[open] summary{ margin-bottom:.5rem; }
   /* PAGE:end */
 
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
@@ -565,30 +582,115 @@
   </div>
 </nav>
 <main id="main">
-<div class="wrap">
-  <header class="hero">
-    <a class="guide-back" href="guide.html">← Admin guide</a>
-    <h1>Identity and access</h1>
-    <p class="lede">Set up sign-in, connect your identity provider and control which data each user or agent can reach.</p>
-    <nav class="toc" aria-label="On this page"><span class="toc-h">On this page</span>
-      <a href="#setup">Sign in and find your way</a>
-      <a href="#access">Control who sees what</a>
-    </nav>
-  </header>
-</div>
+<div class="wrap"><header class="access-header">
+  <a class="guide-back" href="guide.html">← Admin guide</a>
+  <h1>Users and access</h1>
+</header></div>
+
+<section class="g-sec" id="access"><div class="wrap">
+  <h2>Let a finance analyst read invoices</h2>
+  <p>The analyst needs invoice numbers and vendor IDs. Bank account and routing numbers are for treasury staff only.</p>
+  <ol class="access-steps">
+    <li><strong>Grant invoice access.</strong> In <b>Org settings → Users &amp; access</b>, add the analyst as a business user. In <b>Groups</b>, add them to a finance workspace scoped to the invoice table.</li>
+    <li><strong>Protect the bank fields.</strong> Apply a <a href="#bank-rule">column rule</a> that denies access to both fields unless the caller has treasury clearance. Give the analyst finance clearance.</li>
+    <li><strong>Check as the analyst.</strong> In Ask, try “What is the vendor ID on invoice 90017?” The example answer is <code>V-142</code>. Then ask for its bank account and routing numbers. Neither value should appear.</li>
+  </ol>
+  <nav class="toc" aria-label="On this page">
+    <a href="#access">Invoice example</a><a href="#security-page">Data policies</a>
+    <a href="#setup">Sign-in</a><a href="#sso-providers">Provider setup</a>
+    <a href="#read-only-tokens">API and agent access</a>
+  </nav>
+  <h3 id="security-page">Apply and review access policies</h3>
+  <h4 id="bank-rule">Column rule for the invoice example</h4>
+  <p>Replace these names with your invoice table and bank columns. Only callers with treasury clearance can query those columns.</p>
+  <pre class="policy-example"><code>column_grants:
+  - table_pattern: invoices
+    columns: [bank_account_number, routing_number]
+    required_attribute: clearance
+    allowed_values: [treasury]
+    on_violation: deny</code></pre>
+  <ul>
+    <li><strong>Column tags.</strong> In <b>Settings → Security</b>, add tags or select <b>Suggest tags</b>. Approve a suggestion to apply its matching rule. For example, <code>tag: pii</code> covers a newly approved <code>pii.email</code> column.</li>
+    <li><strong>Policy history.</strong> Inspect changes, tests, authors and reviewers. Approve, reject or roll back a version. Set <code>OMNIGATE_POLICY_REVIEW=required</code> to require a second administrator’s approval.</li>
+    <li><strong>Enforcement.</strong> Check each control’s status and each source’s classification, identity forwarding and model access. Missing critical controls block a production-ready rating. See the <a href="security.html">security guide</a> for enforcement and auditing.</li>
+  </ul>
+</div></section>
 
 <section class="rule-top g-sec" id="setup"><div class="wrap">
- <div class="kicker">Sign in</div>
- <h2>Sign in and find your way</h2>
- <p class="section-sub">Start with a local account or connect your identity provider.</p>
+  <h2>Set up sign-in</h2>
+  <h3 id="first-signin">First local sign-in</h3>
+  <ol>
+    <li>If sign-in is unconfigured on first boot, read the one-time <code>admin</code> password with <code>docker logs &lt;container&gt;</code> or <code>kubectl logs deploy/&lt;name&gt;</code>. The server stores only its salted hash in <code>bootstrap-admin</code>.</li>
+    <li>Open <code>/admin</code>. Configure <code>OMNIGATE_AUTH_USERS</code>, API tokens or single sign-on to retire the generated account.</li>
+  </ol>
+  <p>One-click cloud stacks use the deployment password. For local trials, <code>OMNIGATE_INSECURE=true</code> allows access without sign-in and displays a banner.</p>
 
- <h3 id="first-signin">Signing in for the first time</h3>
- <ol><li>On first boot without configured sign-in, read the one-time <code>admin</code> password with <code>docker logs &lt;container&gt;</code> or <code>kubectl logs deploy/&lt;name&gt;</code>. Only its salted hash is stored in <code>bootstrap-admin</code>.</li><li>Open <code>/admin</code>. Configure <code>OMNIGATE_AUTH_USERS</code>, API tokens or single sign-on to retire the generated account.</li></ol><p>One-click cloud stacks use the password set during deployment. For a local trial only, <code>OMNIGATE_INSECURE=true</code> allows access without sign-in and displays a banner.</p>
+  <h3 id="sso">Single sign-on (OIDC)</h3>
+  <p>Admins and business users can use local accounts or a standard OIDC provider, including Entra ID, Okta, Auth0, Google Workspace and Keycloak.</p>
+  <ol>
+    <li><strong>Register the app.</strong> Set <code>OMNIGATE_AUTH_OIDC_ISSUER</code>, <code>OMNIGATE_AUTH_OIDC_CLIENT_ID</code> and <code>OMNIGATE_AUTH_OIDC_CLIENT_SECRET</code>. Register <code>https://&lt;host&gt;/auth/oidc/callback</code> for the console and <code>https://&lt;host&gt;/app/oidc/callback</code> for Ask. Ask can have its own registration via <code>OMNIGATE_APP_OIDC_*</code>.</li>
+    <li><strong>Console roles.</strong> SSO users get read-only console access by default. Grant admin by email with <code>OMNIGATE_AUTH_OIDC_ADMIN_USERS</code> or by group with <code>OMNIGATE_AUTH_OIDC_ADMIN_GROUPS</code>. Restrict console sign-in with <code>OMNIGATE_AUTH_OIDC_ALLOWED_GROUPS</code>. Keep one local admin for emergency access.</li>
+    <li><strong>Business users.</strong> In <b>Users &amp; access</b>, add the person and choose <b>Single sign-on</b>. Set the username to the provider’s email. Only provisioned users can sign in to Ask, and no local password is stored for SSO.</li>
+  </ol>
+  <details class="provider"><summary>Sign-in and user settings screens</summary>
+<figure class="g-fig"><img src="img/admin-login.jpg" alt="Admin sign-in page with a single sign-on button above the local form"><figcaption>The provider and local sign-in options at <code>/admin/login</code>.</figcaption></figure>
+<figure class="g-fig"><img src="img/admin-users.jpg" alt="Users and access page with a business user set to single sign-on"><figcaption>Settings → Users &amp; access → Business users.</figcaption></figure>
+  </details>
+<h3 id="sso-providers">Set up an OIDC provider</h3>
+<p>Register both callback URLs from the <a href="#sso">SSO settings</a>. These recipes were checked with a test provider. Confirm current menu names in your provider’s documentation.</p>
+<details class="provider"><summary>Okta</summary>
+<ol><li>Under <b>Applications → Create App Integration</b>, choose <b>OIDC – Web Application</b>. Register both callbacks.</li><li>Assign users or groups.</li><li>For group roles, add a <code>groups</code> ID token claim under <b>Security → API → authorization server → Claims</b>. Use <b>Matches regex</b> with <code>.*</code> or filter for admin groups.</li></ol>
+<pre style="background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:13px"><code style="background:none;border:0">OMNIGATE_AUTH_OIDC_ISSUER=https://your-org.okta.com/oauth2/default
+OMNIGATE_AUTH_OIDC_CLIENT_ID=&lt;client id&gt;
+OMNIGATE_AUTH_OIDC_CLIENT_SECRET=&lt;client secret&gt;
+OMNIGATE_AUTH_OIDC_SCOPES=&quot;openid profile email groups&quot;
+OMNIGATE_AUTH_OIDC_ADMIN_GROUPS=ThinkingSense-Admins</code></pre>
+</details>
+<details class="provider"><summary>Microsoft Entra ID</summary>
+<ol><li>In <b>App registrations</b>, register a <b>Web</b> app. Add both callbacks and create a client secret.</li><li>In <b>Token configuration</b>, add the optional <b>email</b> ID token claim. For group roles, add <b>groups</b> and list group object IDs in <code>ADMIN_GROUPS</code>. For users in many groups, choose “groups assigned to the application” to avoid claim overage.</li><li>Enterprise applications → assign users/groups.</li></ol>
+<pre style="background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:13px"><code style="background:none;border:0">OMNIGATE_AUTH_OIDC_ISSUER=https://login.microsoftonline.com/&lt;tenant-id&gt;/v2.0
+OMNIGATE_AUTH_OIDC_CLIENT_ID=&lt;application (client) id&gt;
+OMNIGATE_AUTH_OIDC_CLIENT_SECRET=&lt;secret value&gt;
+OMNIGATE_AUTH_OIDC_ADMIN_GROUPS=&lt;group object id&gt;</code></pre>
+</details>
+<details class="provider"><summary>AWS (Amazon Cognito)</summary>
+<p>To use IAM Identity Center’s SAML sign-in, add it or your corporate IdP as a federated provider in a Cognito user pool. Register ThinkingSense as an app client.</p>
+<ol><li>Under <b>App clients</b>, create a confidential client with a secret. Add both callbacks and the scopes <code>openid email profile</code>.</li><li>Add admins to a group such as <code>thinkingsense-admins</code>. Cognito supplies the <code>cognito:groups</code> claim.</li></ol>
+<pre style="background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:13px"><code style="background:none;border:0">OMNIGATE_AUTH_OIDC_ISSUER=https://cognito-idp.&lt;region&gt;.amazonaws.com/&lt;user-pool-id&gt;
+OMNIGATE_AUTH_OIDC_CLIENT_ID=&lt;app client id&gt;
+OMNIGATE_AUTH_OIDC_CLIENT_SECRET=&lt;app client secret&gt;
+OMNIGATE_AUTH_OIDC_GROUPS_CLAIM=cognito:groups
+OMNIGATE_AUTH_OIDC_ADMIN_GROUPS=thinkingsense-admins</code></pre>
+<p>For AWS workload access, use <code>OMNIGATE_AUTH_API_TOKENS</code>.</p>
+</details>
+<details class="provider"><summary>Google Cloud (Google Workspace / Cloud Identity)</summary>
+<ol><li>APIs &amp; Services → Credentials → <strong>OAuth client ID</strong>, type Web application, add the two redirect URIs.</li><li>Consent screen: set it to <strong>Internal</strong> to limit sign-in to your Workspace domain.</li><li>Google&#x27;s ID token has no groups claim, so grant admin by email.</li></ol>
+<pre style="background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:13px"><code style="background:none;border:0">OMNIGATE_AUTH_OIDC_ISSUER=https://accounts.google.com
+OMNIGATE_AUTH_OIDC_CLIENT_ID=&lt;client id&gt;.apps.googleusercontent.com
+OMNIGATE_AUTH_OIDC_CLIENT_SECRET=&lt;client secret&gt;
+OMNIGATE_AUTH_OIDC_ADMIN_USERS=alice@example.com,bob@example.com</code></pre>
+<p>If you need group-based roles on GCP, use Identity Platform or a Workspace SAML/OIDC bridge that emits a groups claim.</p>
+</details>
+<details class="provider"><summary>Oracle Cloud (OCI IAM identity domains)</summary>
+<ol><li>In <b>Identity &amp; Security → Domains</b>, open the domain’s <b>Integrated applications</b>. Add a confidential application, enable the authorization code grant and register both callbacks. Record the client ID and secret, then activate the app.</li><li>Use the domain URL as the issuer. It hosts the discovery document. For groups, enable the <code>groups</code> scope or claim.</li></ol>
+<pre style="background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:13px"><code style="background:none;border:0">OMNIGATE_AUTH_OIDC_ISSUER=https://idcs-&lt;domain-id&gt;.identity.oraclecloud.com
+OMNIGATE_AUTH_OIDC_CLIENT_ID=&lt;client id&gt;
+OMNIGATE_AUTH_OIDC_CLIENT_SECRET=&lt;client secret&gt;
+OMNIGATE_AUTH_OIDC_ADMIN_USERS=alice@example.com</code></pre>
+</details><p><strong>Check sign-in.</strong> Open <code>/admin/login</code> and select “Continue with &lt;provider&gt;.” If sign-in fails, check the exact <code>issuer</code>, both redirect URIs and the client secret.</p>
 
-<h3 id="console-areas">Admin console areas</h3>
- <div class="callout" style="margin:0 0 16px;max-width:760px"><b>New console layout.</b> The console is arranged as Context, Develop, Monitor and Ship, with org-wide settings on their own page and a version bar on every page. The <a href="admin-cheatsheet.html">Admin cheat sheet</a> covers every page in that layout. The table below shows the older layout.</div>
- <figure class="g-fig"><img src="img/admin-overview.jpg" alt="Admin overview with a getting-started checklist and deployment checks"><figcaption>Overview — a five-step checklist to your first trusted answer, plus any deployment checks that need attention.</figcaption></figure>
- <table class="g-table"><thead><tr><th>Area</th><th>What it is for</th></tr></thead><tbody>
+  <h3 id="sso-replicas">Sign-in across replicas</h3>
+  <p>Set the same long random <code>OMNIGATE_OIDC_STATE_SECRET</code> on every replica so any replica can verify the sign-in cookie after a redirect. Different keys cause intermittent failures. A single replica needs no setting.</p>
+
+  <h3 id="sso-workspaces">Map provider groups to workspaces</h3>
+  <p>Create the person as an SSO business user. Roles come from the ID token’s <code>groups</code> claim. Use <code>OMNIGATE_APP_OIDC_GROUPS_CLAIM</code> for another claim, such as <code>cognito:groups</code>.</p>
+  <p>In <b>Settings → Groups</b>, <code>access: { roles: ["Sales-Analysts"] }</code> admits that group. Explicit members also have access. Group changes take effect at the next sign-in. Sessions start in the first configured workspace if none is selected.</p>
+
+  <h3 id="console-areas">Find a console setting</h3>
+  <p>The console groups tasks under Context, Develop, Monitor and Ship. Organization settings have a separate page. Every page has a version bar. The <a href="admin-cheatsheet.html">admin cheat sheet</a> maps each task to its page.</p>
+  <details class="provider"><summary>Earlier console layout</summary>
+<figure class="g-fig"><img src="img/admin-overview.jpg" alt="Admin overview with a getting-started checklist and deployment checks"><figcaption>Overview — a five-step checklist to your first trusted answer, plus any deployment checks that need attention.</figcaption></figure>
+<table class="g-table"><thead><tr><th>Area</th><th>What it is for</th></tr></thead><tbody>
   <tr><td>Data Sources</td><td>Databases, uploads, SaaS apps, MCP servers and documents — what the gateway can reach, and which external tools a question may call.</td></tr>
   <tr><td>Business Catalog</td><td>Terms &amp; ontology, context builder, metrics, rules, column search — what your data means.</td></tr>
   <tr><td>Answer Quality</td><td>Review, question activity, the answer quality loop, trusted questions, signals, Explore and dashboards.</td></tr>
@@ -596,85 +698,24 @@
   <tr><td>Operations</td><td>Health, needs attention, <a href="admin-operations.html#infrastructure">infrastructure</a>, cost &amp; usage, rollups and the audit log.</td></tr>
   <tr><td>Settings</td><td>Models, groups, users &amp; access, security (column tags and the access-policy history), and the API &amp; MCP surfaces.</td></tr>
  </tbody></table>
-
-<h3 id="sso">Sign in with your identity provider (OIDC)</h3>
- <p>Admins and business users can both use single sign-on — Microsoft Entra ID, Okta, Auth0, Google Workspace, Keycloak or any standard OIDC provider — alongside local accounts.</p>
- <figure class="g-fig"><img src="img/admin-login.jpg" alt="Admin sign-in page with a single sign-on button above the local form"><figcaption>/admin/login — provider button and the local form side by side. Keep one local admin as a break-glass account.</figcaption></figure>
- <ul>
-  <li><strong>Admins.</strong> Everyone who signs in through SSO is read-only unless their email is in <code>OMNIGATE_AUTH_OIDC_ADMIN_USERS</code> or they are in a group named in <code>OMNIGATE_AUTH_OIDC_ADMIN_GROUPS</code>. Set <code>OMNIGATE_AUTH_OIDC_ALLOWED_GROUPS</code> to keep everyone else out of the console.</li>
-  <li><strong>Business users.</strong> In Users &amp; access, add the user and choose <em>Single sign-on</em>. No password is stored; the email from the provider must equal the username. Anyone else the provider authenticates is turned away.</li>
-  <li><strong>Setup.</strong> Set <code>OMNIGATE_AUTH_OIDC_ISSUER</code>, <code>_CLIENT_ID</code> and <code>_CLIENT_SECRET</code>. Register <code>https://&lt;host&gt;/auth/oidc/callback</code> and <code>https://&lt;host&gt;/app/oidc/callback</code> as redirect URIs. The Ask app can use its own registration via <code>OMNIGATE_APP_OIDC_*</code>.</li>
- </ul>
- <figure class="g-fig"><img src="img/admin-users.jpg" alt="Users and access page with a business user set to single sign-on"><figcaption>Settings → Users &amp; access → Business users.</figcaption></figure>
-
-<h3 id="sso-providers">Provider recipes</h3><p>Register both redirect URIs with the provider: <code>https://&lt;host&gt;/auth/oidc/callback</code> and <code>https://&lt;host&gt;/app/oidc/callback</code>. These were checked against ThinkingSense with a test provider, not live vendor tenants — confirm menu names in the vendor docs.</p>
-<h4>Okta</h4>
-<ol><li>Applications → Create App Integration → <strong>OIDC – Web Application</strong>. Add the two redirect URIs.</li><li>Assign the people or groups who may sign in.</li><li>To use groups: Security → API → your authorization server → Claims → add a <code>groups</code> claim (ID token, &quot;Matches regex&quot; <code>.*</code> or a filter for your admin groups).</li></ol>
-<pre style="background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:13px"><code style="background:none;border:0">OMNIGATE_AUTH_OIDC_ISSUER=https://your-org.okta.com/oauth2/default
-OMNIGATE_AUTH_OIDC_CLIENT_ID=&lt;client id&gt;
-OMNIGATE_AUTH_OIDC_CLIENT_SECRET=&lt;client secret&gt;
-OMNIGATE_AUTH_OIDC_SCOPES=&quot;openid profile email groups&quot;
-OMNIGATE_AUTH_OIDC_ADMIN_GROUPS=ThinkingSense-Admins</code></pre>
-<h4>Microsoft Entra ID</h4>
-<ol><li>App registrations → New registration, platform <strong>Web</strong>, add the two redirect URIs. Create a client secret.</li><li>Token configuration → add optional claim <strong>email</strong> (ID token). For groups, add a <strong>groups</strong> claim. Entra sends group <strong>object IDs</strong>, not names, so list the object IDs in <code>ADMIN_GROUPS</code>. Tenants where users belong to many groups may need &quot;groups assigned to the application&quot; to avoid claim overage.</li><li>Enterprise applications → assign users/groups.</li></ol>
-<pre style="background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:13px"><code style="background:none;border:0">OMNIGATE_AUTH_OIDC_ISSUER=https://login.microsoftonline.com/&lt;tenant-id&gt;/v2.0
-OMNIGATE_AUTH_OIDC_CLIENT_ID=&lt;application (client) id&gt;
-OMNIGATE_AUTH_OIDC_CLIENT_SECRET=&lt;secret value&gt;
-OMNIGATE_AUTH_OIDC_ADMIN_GROUPS=&lt;group object id&gt;</code></pre>
-<h4>AWS (Amazon Cognito)</h4>
-<p>AWS IAM Identity Center issues SAML assertions to applications, so put an Amazon Cognito user pool in front: add Identity Center (or your corporate IdP) to the pool as a federated provider, then register ThinkingSense as an app client.</p>
-<ol><li>Cognito → user pool → App clients → create a <strong>confidential</strong> client (with secret). Add the two callback URLs and the scopes <code>openid email profile</code>.</li><li>Create a group (for example <code>thinkingsense-admins</code>) and add admins; Cognito puts it in the <code>cognito:groups</code> claim.</li></ol>
-<pre style="background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:13px"><code style="background:none;border:0">OMNIGATE_AUTH_OIDC_ISSUER=https://cognito-idp.&lt;region&gt;.amazonaws.com/&lt;user-pool-id&gt;
-OMNIGATE_AUTH_OIDC_CLIENT_ID=&lt;app client id&gt;
-OMNIGATE_AUTH_OIDC_CLIENT_SECRET=&lt;app client secret&gt;
-OMNIGATE_AUTH_OIDC_GROUPS_CLAIM=cognito:groups
-OMNIGATE_AUTH_OIDC_ADMIN_GROUPS=thinkingsense-admins</code></pre>
-<p>For machine access from AWS workloads, use <code>OMNIGATE_AUTH_API_TOKENS</code> rather than SSO.</p>
-<h4>Google Cloud (Google Workspace / Cloud Identity)</h4>
-<ol><li>APIs &amp; Services → Credentials → <strong>OAuth client ID</strong>, type Web application, add the two redirect URIs.</li><li>Consent screen: set it to <strong>Internal</strong> to limit sign-in to your Workspace domain.</li><li>Google&#x27;s ID token has no groups claim, so grant admin by email.</li></ol>
-<pre style="background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:13px"><code style="background:none;border:0">OMNIGATE_AUTH_OIDC_ISSUER=https://accounts.google.com
-OMNIGATE_AUTH_OIDC_CLIENT_ID=&lt;client id&gt;.apps.googleusercontent.com
-OMNIGATE_AUTH_OIDC_CLIENT_SECRET=&lt;client secret&gt;
-OMNIGATE_AUTH_OIDC_ADMIN_USERS=alice@example.com,bob@example.com</code></pre>
-<p>If you need group-based roles on GCP, use Identity Platform or a Workspace SAML/OIDC bridge that emits a groups claim.</p>
-<h4>Oracle Cloud (OCI IAM identity domains)</h4>
-<ol><li>Identity &amp; Security → Domains → your domain → Integrated applications → Add application → <strong>Confidential application</strong>. Enable *Authorization code* as the grant type, add the two redirect URIs, and note the client ID and secret. Activate the application.</li><li>Use the domain URL as the issuer (it is shown on the domain page; the discovery document lives under it). Groups are sent when the <code>groups</code> scope or claim is enabled for the application.</li></ol>
-<pre style="background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:13px"><code style="background:none;border:0">OMNIGATE_AUTH_OIDC_ISSUER=https://idcs-&lt;domain-id&gt;.identity.oraclecloud.com
-OMNIGATE_AUTH_OIDC_CLIENT_ID=&lt;client id&gt;
-OMNIGATE_AUTH_OIDC_CLIENT_SECRET=&lt;client secret&gt;
-OMNIGATE_AUTH_OIDC_ADMIN_USERS=alice@example.com</code></pre>
-<h4>Checking it worked</h4><p>Open <code>/admin/login</code> and choose “Continue with &lt;provider&gt;.” If login fails, check the exact <code>issuer</code>, both redirect URIs and the client secret.</p>
-
-<h3 id="sso-replicas">Running several replicas</h3>
-<p>Set the same long random <code>OMNIGATE_OIDC_STATE_SECRET</code> on every replica. Any replica can then verify the sign-in cookie when the provider redirects the browser. Different keys cause intermittent login failures. A single replica needs no setting.</p>
-
-<h3 id="sso-workspaces">Workspaces from provider groups</h3>
-<p>Create the person as an SSO business user. At sign-in, the ID token’s <code>groups</code> claim supplies roles. To read a different claim, set <code>OMNIGATE_APP_OIDC_GROUPS_CLAIM</code>, for example to <code>cognito:groups</code>. In <b>Settings → Groups</b>, <code>access: { roles: ["Sales-Analysts"] }</code> admits that group. Explicit members also have access. Group changes apply at next sign-in. Sessions without a selected Workspace start in the first configured one.</p>
-
-<h3 id="licence">Licence for the free image</h3>
-<p>The free image can run as the commercial edition with a signed licence: set <code>OMNIGATE_LICENSE</code> to the token, or mount it at <code>/opt/omnigate/license</code>. It is verified offline and re-checked every minute. An expired or invalid licence never stops the server: it stays on the free edition, and the Overview page and <code>GET /api/config</code> show the customer, the expiry and the reason.</p>
+  </details>
+  <h3 id="licence">Activate a commercial licence</h3>
+  <p>For the free image, set <code>OMNIGATE_LICENSE</code> to the signed token or mount it at <code>/opt/omnigate/license</code>. The server verifies it offline every minute. With an invalid or expired licence, the server keeps running on the free edition. Overview and <code>GET /api/config</code> show the customer, expiry and reason.</p>
 </div></section>
 
-<section class="rule-top g-sec" id="access"><div class="wrap">
- <div class="kicker">Access</div>
- <h2>Control who sees what</h2>
- <p class="section-sub">Set user grants in <b>Org settings → Users &amp; access</b>, data access in <b>Groups</b>, and column tags in <b>Security</b>. See the <a href="security.html">Security page</a> for enforcement and auditing.</p>
-
- <h3 id="security-page">Security: column tags and policy history</h3>
- <ul><li><b>Column tags.</b> In <b>Settings → Security</b>, choose <em>Suggest tags</em> or add one yourself. Approve a suggested tag to apply the matching policy. For example, a <code>tag: pii</code> rule covers a newly approved <code>pii.email</code> column.</li><li><b>Policy history.</b> Review changes, test results, authors and reviewers. Approve, reject or roll back a version. <code>OMNIGATE_POLICY_REVIEW=required</code> requires a second administrator’s approval.</li><li><b>What is actually on.</b> Check each control’s status and each source’s classification, identity forwarding and model access. Missing critical controls block a production-ready rating. See <a href="security.html">Security page</a>.</li></ul>
-
-<h3 id="read-only-tokens">Read-only API tokens for add-ons</h3>
- <p><code>POST /api/query</code> runs SQL for scripts and add-ons. With an admin token it can also change data. Give anything that only reads a <code>sql_reader</code> token instead: <code>OMNIGATE_AUTH_API_TOKENS="&lt;admin-token&gt;:admin,&lt;reader-token&gt;:sql_reader"</code>.</p>
- <ul>
-  <li><strong>What it can do.</strong> Call <code>/api/query</code>, and nothing else: every other admin route answers 403. Every statement it sends runs with the same read-only checks as Ask, so an <code>UPDATE</code> or <code>DELETE</code> is refused with SQLSTATE <code>42501</code> and never reaches the database.</li>
-  <li><strong>For one call.</strong> An administrator can add <code>"readOnly": true</code> to the request body to get the same protection.</li>
-  <li><strong>Audit.</strong> When an administrator's <code>/api/query</code> statement can change data, the audit log records it as <code>ADMIN_SQL_WRITE</code>, with who ran it and the outcome.</li>
-  <li><strong>Cloud stacks.</strong> The charts make a <code>sql_reader</code> token from your admin token (or use <code>omnigate.sqlReaderApiToken</code>) and give it to the ABBA and payment workflow pods, which no longer get the admin token.</li>
- </ul>
- <p>Use a <code>SELECT</code>-only database account for each source so the database also enforces read-only access.</p>
-
-<h3 id="agent-mcp">Securing /mcp/agent</h3>
-<p>When admin sign-in is on and no end-user identity provider is configured, <code>/mcp/agent</code> requires an admin API token (<code>Authorization: Bearer ...</code>). Set <code>OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true</code> to restore anonymous access, or <code>OMNIGATE_AGENT_MCP_ENABLED=false</code> to switch the endpoint off.</p>
+<section class="rule-top g-sec" id="service-access"><div class="wrap">
+  <h2>API and agent access</h2>
+  <h3 id="read-only-tokens">Give an add-on a read-only token</h3>
+  <p>Scripts and add-ons run SQL through <code>POST /api/query</code>. An admin token can change data. For reads, issue a <code>sql_reader</code> token.</p>
+  <pre class="policy-example"><code>OMNIGATE_AUTH_API_TOKENS="&lt;admin-token&gt;:admin,&lt;reader-token&gt;:sql_reader"</code></pre>
+  <ul>
+    <li><strong>Scope.</strong> The token can call only <code>/api/query</code>. Other admin routes return 403. Ask’s read-only checks reject writes such as <code>UPDATE</code> or <code>DELETE</code> with SQLSTATE <code>42501</code> before they reach the database.</li>
+    <li><strong>One request.</strong> An admin can add <code>"readOnly": true</code> to the request body for the same protection. For statements that can change data, the audit log records <code>ADMIN_SQL_WRITE</code>, the caller and the outcome.</li>
+    <li><strong>Cloud stacks.</strong> The charts derive a <code>sql_reader</code> token from the admin token or use <code>omnigate.sqlReaderApiToken</code>. The ABBA and payment workflow pods receive the reader token.</li>
+  </ul>
+  <p>Give each source a <code>SELECT</code>-only database account to enforce read-only access at the database too.</p>
+  <h3 id="agent-mcp">Control agent access</h3>
+  <p>With admin sign-in enabled and no end-user identity provider configured, <code>/mcp/agent</code> requires an admin API token in <code>Authorization: Bearer ...</code>. Set <code>OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true</code> to allow anonymous access or <code>OMNIGATE_AGENT_MCP_ENABLED=false</code> to disable the endpoint.</p>
 </div></section>
 </main>
 
