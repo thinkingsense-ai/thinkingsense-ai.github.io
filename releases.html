@@ -557,9 +557,11 @@
         <div class="navdrop-menu" id="sitenav-guides">
           <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
           <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Source setup</b><span>Connect sources and define the semantic model</span></a>
+          <a href="admin-access.html"><b>Identity and access</b><span>Sign-in, single sign-on and permissions</span></a>
+          <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
+          <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
           <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
-          <a href="guide.html#operate"><b>Deployment operations</b><span>Health, replicas, upgrades and backups</span></a>
-          <a href="guide.html#troubleshooting"><b>Troubleshooting</b><span>Common problems and what to do</span></a>
         </div>
       </div>
       <div class="navdrop">
@@ -605,9 +607,11 @@
           <details class="mn-group"><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
             <a href="guide.html">Administer ThinkingSense</a>
+            <a href="admin-sources.html">Source setup</a>
+            <a href="admin-access.html">Identity and access</a>
+            <a href="admin-quality.html">Answer quality</a>
+            <a href="admin-operations.html">Deployment operations</a>
             <a href="admin-cheatsheet.html">Admin cheat sheet</a>
-            <a href="guide.html#operate">Deployment operations</a>
-            <a href="guide.html#troubleshooting">Troubleshooting</a>
           </details>
           <details class="mn-group"><summary>Use cases</summary>
             <a href="solutions.html">All use cases</a>
@@ -706,40 +710,40 @@
       <b>New in 0.10.40: skills in Ask, and dashboards that chart.</b> Typing <code>/</code> in Ask now lists the skills an admin defined, and <code>/name</code> asks the skill's question. Dashboards built in Ask draw a measure over time as a line per region or segment, with plain column names and rounded numbers, and building the same dashboard again no longer adds draft trusted questions for an admin to review. Answers built from a defined metric no longer carry a "not fully verified" note. <a href="https://github.com/thinkingsense-ai/Server/releases/tag/v0.10.40" target="_blank">Release notes</a>.
     </div>
     <div class="callout rel" id="v0.10.38">
-      <b>New in 0.10.38: rolling periods, worked out exactly.</b> A question over "the last 12 months" (or the last 30 days, the past 6 weeks) that the semantic model answers now runs from the same day a year back through today, worked out by the layer rather than left to the model, as "last quarter" already is. <a href="guide.html#semantic-model">How it works</a>.
+      <b>New in 0.10.38: rolling periods, worked out exactly.</b> A question over "the last 12 months" (or the last 30 days, the past 6 weeks) that the semantic model answers now runs from the same day a year back through today, worked out by the layer rather than left to the model, as "last quarter" already is. <a href="admin-sources.html#semantic-model">How it works</a>.
     </div>
     <div class="callout rel" id="v0.10.37">
-      <b>New in 0.10.37: a semantic model, and files Ask can join.</b> Metrics now belong to a declared business model (entities, dimensions, segments, joins, views, hierarchies and fiscal calendars), and Ask answers from it by default: the model writes a small semantic query and the layer writes the SQL, so "revenue from enterprise customers" uses the segment as defined. Files attached in Ask (CSV, Excel, Parquet, JSON) are kept encrypted and become tables an answer can join to warehouse data ("budget vs actual by region"), only for the person who attached them. <a href="guide.html#semantic-model">How it works</a>.
+      <b>New in 0.10.37: a semantic model, and files Ask can join.</b> Metrics now belong to a declared business model (entities, dimensions, segments, joins, views, hierarchies and fiscal calendars), and Ask answers from it by default: the model writes a small semantic query and the layer writes the SQL, so "revenue from enterprise customers" uses the segment as defined. Files attached in Ask (CSV, Excel, Parquet, JSON) are kept encrypted and become tables an answer can join to warehouse data ("budget vs actual by region"), only for the person who attached them. <a href="admin-sources.html#semantic-model">How it works</a>.
     </div>
     <div class="callout rel" id="v0.10.36">
-      <b>New in 0.10.36: a read-only token for add-ons.</b> Scripts and add-ons that only read data can now use their own API token, which can run SQL but never change data, instead of the admin token. The workflow pods in the cloud stacks use it out of the box, and SQL an administrator runs that can change data is recorded in the audit log. <a href="guide.html#read-only-tokens">How it works</a>.
+      <b>New in 0.10.36: a read-only token for add-ons.</b> Scripts and add-ons that only read data can now use their own API token, which can run SQL but never change data, instead of the admin token. The workflow pods in the cloud stacks use it out of the box, and SQL an administrator runs that can change data is recorded in the audit log. <a href="admin-access.html#read-only-tokens">How it works</a>.
     </div>
     <div class="callout rel" id="v0.10.35">
       <b>New in 0.10.35: Code risk in three steps.</b> An administrator adds the repositories you run, a token for private ones and a role for each person on one admin page. IT risk analysts then ask about it in Ask ("are we exposed to CVE-2021-44228?", "what should we patch this week?"), answered from Code risk's own facts, and make an agent that drafts the fixes with one click. Each change shows who can approve it. <a href="code-risk.html">Start here</a>.
     </div>
     <div class="callout rel" id="v0.10.34">
-      <b>New in 0.10.34: the meaning your other tools already hold.</b> Metrics and glossary terms from dbt Cloud, Snowflake semantic views, Power BI, Alation and MicroStrategy arrive as proposals a steward approves, each metric checked by running it against the source tool's own answer. Ask also works in Microsoft Teams under each person's own identity, reads OneLake Delta and Iceberg tables directly, and serves Power BI over its PostgreSQL connector. Each group can have its own Snowflake warehouse, statement limits and credit budget, and definitions can be managed as code through Azure DevOps. <a href="guide.html#semantic-interop">How it works</a>.
+      <b>New in 0.10.34: the meaning your other tools already hold.</b> Metrics and glossary terms from dbt Cloud, Snowflake semantic views, Power BI, Alation and MicroStrategy arrive as proposals a steward approves, each metric checked by running it against the source tool's own answer. Ask also works in Microsoft Teams under each person's own identity, reads OneLake Delta and Iceberg tables directly, and serves Power BI over its PostgreSQL connector. Each group can have its own Snowflake warehouse, statement limits and credit budget, and definitions can be managed as code through Azure DevOps. <a href="admin-sources.html#semantic-interop">How it works</a>.
     </div>
     <div class="callout rel" id="v0.10.33">
-      <b>New in 0.10.33: agents on a hosted Claude model.</b> Agents, the agent drafter and feed checks now run on Anthropic's API as well as on a local model or any OpenAI-compatible server, with each reply held to the agent's schema. Approved questions that join many tables on a Postgres source answer for signed-in users again (one went from stopped at 125 s to 6 s), and a file you attached still answers after you switch Workspace. <a href="guide.html#agent-models">Which model runs an agent</a>.
+      <b>New in 0.10.33: agents on a hosted Claude model.</b> Agents, the agent drafter and feed checks now run on Anthropic's API as well as on a local model or any OpenAI-compatible server, with each reply held to the agent's schema. Approved questions that join many tables on a Postgres source answer for signed-in users again (one went from stopped at 125 s to 6 s), and a file you attached still answers after you switch Workspace. <a href="admin-operations.html#agent-models">Which model runs an agent</a>.
     </div>
     <div class="callout rel" id="v0.10.32">
-      <b>New in 0.10.32: an agent that runs Code risk on its own.</b> An agent can watch the public repositories you depend on, wake when Code risk finds new threats in them, check each threat and draft the fix, on a small model on your own machine. When that model fails, the run is handed once to a stronger one. A person still sends each draft for approval. <a href="guide.html#code-risk-agents">How it works</a>.
+      <b>New in 0.10.32: an agent that runs Code risk on its own.</b> An agent can watch the public repositories you depend on, wake when Code risk finds new threats in them, check each threat and draft the fix, on a small model on your own machine. When that model fails, the run is handed once to a stronger one. A person still sends each draft for approval. <a href="admin-operations.html#code-risk-agents">How it works</a>.
     </div>
     <div class="callout rel" id="v0.10.31">
-      <b>New in 0.10.31: Code risk.</b> A page for IT risk analysts that matches the software you run against published vulnerabilities (OSV, NVD, CISA's exploited list, EPSS), shows whether your code actually uses each affected package, and plans a short, ranked set of changes into each team's change windows. Each change gets a build check and approval by a code owner and second-line risk, recorded in the decision record. <a href="guide.html#code-risk">How it works</a>.
+      <b>New in 0.10.31: Code risk.</b> A page for IT risk analysts that matches the software you run against published vulnerabilities (OSV, NVD, CISA's exploited list, EPSS), shows whether your code actually uses each affected package, and plans a short, ranked set of changes into each team's change windows. Each change gets a build check and approval by a code owner and second-line risk, recorded in the decision record. <a href="admin-operations.html#code-risk">How it works</a>.
     </div>
     <div class="callout rel" id="v0.10.30">
-      <b>New in 0.10.30: Ask on a local model asks before it guesses.</b> When a question leaves out a value, or offers two definitions without choosing one ("we track effort in jobs or labour hours"), Ask asks one short question first and then answers the original question. The small local model now builds analytical questions in stages (shares, distributions, ties, amounts net of adjustments), and a cross-source ranking fix makes "tied for the most" questions return the right rows on DuckDB. <a href="guide.html#local-model-ask">What changed</a>.
+      <b>New in 0.10.30: Ask on a local model asks before it guesses.</b> When a question leaves out a value, or offers two definitions without choosing one ("we track effort in jobs or labour hours"), Ask asks one short question first and then answers the original question. The small local model now builds analytical questions in stages (shares, distributions, ties, amounts net of adjustments), and a cross-source ranking fix makes "tied for the most" questions return the right rows on DuckDB. <a href="admin-quality.html#local-model-ask">What changed</a>.
     </div>
     <div class="callout rel" id="v0.10.29">
-      <b>New in 0.10.29: DuckDB runs questions that join sources.</b> A question that joins databases, REST APIs, S3/Parquet files or MCP tools has its join run in an embedded DuckDB, on single servers and clusters, after each source sends only the rows that can join. On TPC-H split across PostgreSQL, Oracle and object storage, all 22 queries return the reference results, and the slowest three-source query went from 60 seconds to 0.3. Oracle and MySQL tables can now be read in parallel slices too. <a href="guide.html#duckdb-engine">How it works and how to switch it off</a>.
+      <b>New in 0.10.29: DuckDB runs questions that join sources.</b> A question that joins databases, REST APIs, S3/Parquet files or MCP tools has its join run in an embedded DuckDB, on single servers and clusters, after each source sends only the rows that can join. On TPC-H split across PostgreSQL, Oracle and object storage, all 22 queries return the reference results, and the slowest three-source query went from 60 seconds to 0.3. Oracle and MySQL tables can now be read in parallel slices too. <a href="admin-operations.html#duckdb-engine">How it works and how to switch it off</a>.
     </div>
     <div class="callout rel" id="v0.10.28">
       <b>New in 0.10.28: ABBA agents you can audit and measure.</b> Your own rules service can block an agent's proposal or ask for more approvers; approvers can hold a proposal or send it back. A read-only auditor downloads each case's decision record signed. Each agent is scored against what people decided, any run can be replayed as a test with nothing sent, cost is shown by agent and swarm with budget alerts, and an agent that keeps failing pauses itself. <a href="agents.html#abba">How it works</a>.
     </div>
     <div class="callout rel" id="v0.10.27">
-      <b>New in 0.10.27: a Workspace is a namespace for the semantic layer.</b> A Workspace can be limited to schemas and tables of a shared database, and statements outside them are refused. Each Workspace has its own part of the ontology (descriptions, terms, relationships), its own approved questions, join keys, value labels and data assets, drafted and published with its context, and exportable as one file. <a href="guide.html#workspace-context">Setting it up</a>.
+      <b>New in 0.10.27: a Workspace is a namespace for the semantic layer.</b> A Workspace can be limited to schemas and tables of a shared database, and statements outside them are refused. Each Workspace has its own part of the ontology (descriptions, terms, relationships), its own approved questions, join keys, value labels and data assets, drafted and published with its context, and exportable as one file. <a href="admin-sources.html#workspace-context">Setting it up</a>.
       <p style="margin:8px 0 0"><b>ABBA agent swarms:</b> agents hand each other tasks as a team, with the intersection of everyone's authority, per-swarm limits and a kill switch, and templates for IT risk, cash risk and supply chain. <a href="agents.html#abba">How it works</a>.</p>
     </div>
     <div class="callout rel" id="v0.10.26">
@@ -785,9 +789,11 @@
         <ul>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
           <li><a href="guide.html">Administer ThinkingSense</a></li>
+          <li><a href="admin-sources.html">Source setup</a></li>
+          <li><a href="admin-access.html">Identity and access</a></li>
+          <li><a href="admin-quality.html">Answer quality</a></li>
+          <li><a href="admin-operations.html">Deployment operations</a></li>
           <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
-          <li><a href="guide.html#operate">Deployment operations</a></li>
-          <li><a href="guide.html#troubleshooting">Troubleshooting</a></li>
         </ul>
       </div>
       <div>

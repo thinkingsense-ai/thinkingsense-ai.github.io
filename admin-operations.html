@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deployment operations — ThinkingSense</title>
+<!-- SITE-META:start (written by tools/site_nav.py) -->
+<link rel="canonical" href="https://thinkingsense-ai.github.io/admin-operations.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ThinkingSense documentation">
+<meta property="og:title" content="Deployment operations — ThinkingSense">
+<meta property="og:description" content="Check deployment health, run agent workflows and troubleshoot problems in production.">
+<meta property="og:url" content="https://thinkingsense-ai.github.io/admin-operations.html">
+<meta name="twitter:card" content="summary">
+<link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://thinkingsense-ai.github.io/admin-operations.html#article",
+   "headline": "Deployment operations",
+   "name": "Deployment operations — ThinkingSense",
+   "description": "Check deployment health, run agent workflows and troubleshoot problems in production.",
+   "url": "https://thinkingsense-ai.github.io/admin-operations.html",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://thinkingsense-ai.github.io/#website"
+   },
+   "publisher": {
+    "@id": "https://www.thinkingsense.ai/#organization"
+   },
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "ThinkingSense",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://www.thinkingsense.ai/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Docs",
+     "item": "https://thinkingsense-ai.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://thinkingsense-ai.github.io/guide.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Deployment operations",
+     "item": "https://thinkingsense-ai.github.io/admin-operations.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- SITE-META:end -->
+<meta name="description" content="Check deployment health, run agent workflows and troubleshoot problems in production.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8;
+    --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff; --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38;
+    --navy:#0c3c38; --navy-soft:#f4f8f5; --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38;
+    --teal:#0c3c38; --teal-soft:#e6f2eb; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
+    --shadow:0 1px 2px rgba(16,47,41,.05), 0 12px 28px -14px rgba(16,47,41,.2);
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
+  }
+
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,sans-serif; font-size:16px; line-height:1.6; overflow-x:hidden; }
+  code,.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;}
+  kbd{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; font-size:.85em; background:var(--panel-2); border:1px solid var(--rule-strong); border-radius:4px; padding:1px 6px;}
+  h1,h2,h3{font-family:var(--display); font-weight:600; margin:0; text-wrap:balance;}
+  p{margin:0 0 1em;}
+  a{color:var(--accent);}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+  section{padding:64px 0;}
+  .rule-top{border-top:1px solid var(--rule);}
+
+  /* ---------------- nav ---------------- */
+  nav.top{ position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--rule); }
+  nav.top .inner{ max-width:1080px; margin:0 auto; padding:14px 28px; display:flex; align-items:center; justify-content:space-between; }
+  .brand{ display:flex; align-items:center; gap:9px; font-weight:750; font-size:15px; }
+  .navlinks{ display:flex; gap:22px; font-size:13.5px; font-weight:600; color:var(--ink-dim); }
+  .navlinks a{ color:var(--ink-dim); text-decoration:none; white-space:nowrap; }
+  .navlinks a:hover{ color:var(--accent); }
+  .navdrop{ position:relative; flex:none; }
+  .navdrop-trigger{ display:flex; align-items:center; gap:5px; font:inherit; color:inherit; background:none; border:none; padding:0; cursor:pointer; white-space:nowrap; }
+  .navdrop-trigger:hover{ color:var(--accent); }
+  .navdrop-trigger .caret{ font-size:9px; transition:transform .15s; }
+  .navdrop:hover .navdrop-trigger .caret, .navdrop:focus-within .navdrop-trigger .caret{ transform:rotate(180deg); }
+  .navdrop-menu{ display:none; position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:14px; padding:6px; background:var(--panel); border:1px solid var(--rule); border-radius:10px; box-shadow:var(--shadow); min-width:168px; z-index:30; }
+  .navdrop-menu::before{ content:""; position:absolute; top:-14px; left:0; right:0; height:14px; }
+  .navdrop:hover .navdrop-menu, .navdrop:focus-within .navdrop-menu{ display:block; }
+  .navdrop-menu a{ display:block; padding:8px 10px; border-radius:6px; font-weight:600; white-space:nowrap; }
+  .navdrop-menu a:hover{ background:var(--panel-2); }
+  .brandwrap{ display:flex; align-items:center; gap:10px; flex:none; }
+  .brand-docs{ font-size:12px; font-weight:650; color:var(--ink-dim); text-decoration:none; border:1px solid var(--rule-strong); border-radius:6px; padding:2px 8px; }
+  .brand-docs:hover{ color:var(--accent); border-color:var(--accent); }
+  .navcta{ display:flex; gap:10px; flex:none; }
+  @media (max-width:860px){
+    .navlinks{ display:none; }
+    nav.top .inner{ gap:12px; }
+  }
+  @media (max-width:520px){
+    .navcta .btn:not(.primary){ display:none; }
+  }
+
+  .btn{ display:inline-flex; align-items:center; gap:7px; font-size:13.5px; font-weight:650; padding:9px 16px; border-radius:9px; border:1px solid var(--rule-strong); background:var(--panel); color:var(--ink); text-decoration:none; }
+  .btn:hover{ border-color:var(--accent); color:var(--accent); }
+  .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+  .btn.primary:hover{ opacity:.92; color:#fff; }
+  .btn.small{ padding:6px 12px; font-size:12px; }
+
+  /* ---------------- hero ---------------- */
+  .hero{ padding:88px 0 56px; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--accent); background:var(--accent-soft); padding:5px 12px; border-radius:999px; margin-bottom:22px; }
+  .hero h1{ font-size:52px; line-height:1.08; max-width:760px; margin-bottom:20px; }
+  .hero h1 em{ font-style:normal; color:var(--accent); }
+  .hero p.lede{ color:var(--ink-dim); font-size:18.5px; max-width:640px; margin-bottom:32px; }
+  .hero-ctas{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:44px; }
+  .hero-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:14px; overflow:hidden; }
+  @media (max-width:760px){ .hero-stats{ grid-template-columns:repeat(2,1fr);} .hero h1{font-size:38px;} }
+  .hero-stat{ background:var(--panel); padding:18px 20px; }
+  .hero-stat .v{ font-size:22px; font-weight:750; font-variant-numeric:tabular-nums; }
+  .hero-stat .l{ font-size:11.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.04em; margin-top:2px; }
+
+  /* ---------------- section chrome ---------------- */
+  .section-head{ margin-bottom:8px; }
+  .kicker{ font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--accent); margin-bottom:10px; }
+  .section-head h2{ font-size:32px; margin-bottom:14px; }
+  .section-sub{ color:var(--ink-dim); font-size:16px; max-width:680px; margin-bottom:36px; }
+  .capjump{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:34px; }
+  .capjump a{ font-size:12.4px; font-weight:650; padding:6px 13px; border-radius:999px; border:1px solid var(--rule-strong); color:var(--ink-dim); text-decoration:none; }
+  .capjump a:hover{ border-color:var(--accent); color:var(--accent); }
+  .capgroup{ margin-top:40px; scroll-margin-top:90px; }
+  .capgroup:first-of-type{ margin-top:0; }
+  .capgroup-head{ display:flex; align-items:baseline; gap:8px; width:100%; font:inherit; font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-dim); margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid var(--rule); background:none; border-left:none; border-right:none; border-top:none; cursor:pointer; text-align:left; }
+  .capgroup-head:hover{ color:var(--accent); }
+  .capgroup-head .n{ font-variant-numeric:tabular-nums; color:var(--ink-faint); font-weight:600; text-transform:none; letter-spacing:normal; }
+  .capgroup-head .chev{ margin-left:auto; font-size:13px; transition:transform .15s ease; color:var(--ink-faint); }
+  .capgroup.open .capgroup-head .chev{ transform:rotate(90deg); }
+  .capgroup .grid4{ display:none; }
+  .capgroup.open .grid4{ display:grid; }
+
+  .model-strip{ display:flex; align-items:stretch; gap:0; margin-bottom:16px; }
+  .model-step{ flex:1; background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:18px 16px; box-shadow:var(--shadow); }
+  .model-step .model-num{ font-family:var(--display); font-size:12px; font-weight:650; color:var(--accent); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
+  .model-step h4{ font-size:16.5px; font-weight:750; margin-bottom:6px; }
+  .model-step p{ font-size:12.6px; color:var(--ink-dim); margin:0; }
+  .model-arrow{ display:flex; align-items:center; justify-content:center; width:34px; flex:none; color:var(--ink-faint); font-size:20px; }
+  @media (max-width:820px){ .model-strip{ flex-direction:column; gap:10px; } .model-arrow{ width:auto; height:20px; transform:rotate(90deg); } }
+  .model-governed{ border:1.5px dashed var(--rule-strong); border-radius:12px; padding:12px 18px; text-align:center; font-size:12.8px; font-weight:650; color:var(--ink-dim); margin-bottom:32px; }
+  .model-governed b{ color:var(--ink); }
+
+  /* ---------------- feature grid ---------------- */
+  .grid4{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .grid4 > *, .grid2 > *, .footer-grid > *{ min-width:0; }
+  .conn-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(108px,1fr)); gap:10px; }
+  .conn-tile{ display:flex; flex-direction:column; align-items:center; gap:7px; padding:12px 6px; border-radius:12px; background:var(--panel); border:1px solid var(--rule); text-align:center; }
+  .conn-badge{ width:34px; height:34px; border-radius:9px; display:grid; place-items:center; color:#fff; font-size:11.5px; font-weight:800; letter-spacing:-0.02em; flex:none; }
+  .conn-tile .conn-label{ font-size:11px; font-weight:600; color:var(--ink-dim); line-height:1.25; }
+  .conn-tile.ghost{ background:var(--panel-2); border-style:dashed; }
+  .conn-tile.ghost .conn-label{ color:var(--ink-faint); }
+  @media (max-width:900px){ .grid4{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .grid4{grid-template-columns:1fr;} }
+  .feature{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:22px 20px; box-shadow:var(--shadow); }
+  .feature .num{ font-family:var(--display); font-size:13px; font-weight:650; color:var(--ink-faint); margin-bottom:10px; }
+  .feature h3{ font-family:'Inter'; font-size:15.5px; font-weight:700; margin-bottom:8px; }
+  .feature p{ font-size:13.6px; color:var(--ink-dim); margin:0; }
+
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .grid3 > *{ min-width:0; }
+  .usecase{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:22px 20px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:14px; }
+  .usecase-label{ font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); }
+  .usecase-q{ font-family:var(--display); font-size:17px; font-weight:650; line-height:1.35; color:var(--ink); }
+  .usecase-sys{ display:flex; flex-wrap:wrap; gap:6px; }
+  .sys-pill{ font-size:11.5px; font-weight:650; padding:4px 10px; border-radius:999px; border:1px solid var(--rule-strong); color:var(--ink-dim); }
+  .usecase-out{ font-size:13.6px; color:var(--ink-dim); margin-top:auto; padding-top:10px; border-top:1px solid var(--rule); }
+  .problem-callout{ background:var(--panel-2); border:1px solid var(--rule-strong); border-radius:14px; padding:22px 24px; margin-top:24px; }
+  .problem-callout .pc-label{ font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; color:var(--amber); margin-bottom:10px; }
+  .problem-callout p{ font-size:13.8px; color:var(--ink-dim); margin:0; line-height:1.6; max-width:820px; }
+  .problem-callout p + p{ margin-top:12px; }
+
+  /* ---------------- diagrams ---------------- */
+  figure.diagram{ margin:0 0 40px; background:var(--panel); border:1px solid var(--rule); border-radius:16px; padding:26px 22px 20px; box-shadow:var(--shadow); }
+  figure.diagram.flywheel-diagram{ border:1.5px solid var(--teal); box-shadow:0 0 0 1px var(--teal-soft), var(--shadow); }
+  .flywheel-badges{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px; }
+  .flywheel-badge{ background:var(--teal-soft); border:1px solid var(--teal); border-radius:999px; padding:7px 14px; font-size:12.5px; font-weight:650; color:var(--teal); }
+  figure.diagram svg{ width:100%; height:auto; display:block; }
+  figure.diagram figcaption{ font-size:13px; color:var(--ink-faint); margin-top:14px; text-align:center; }
+  .diagram text{ font-family:'Inter',sans-serif; }
+
+  /* ---------------- docs / code ---------------- */
+  .docs-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
+  .docs-grid > div{ min-width:0; }
+  @media (max-width:820px){ .docs-grid{grid-template-columns:1fr;} }
+  .table-scroll{ overflow-x:auto; border-radius:12px; }
+  .step{ display:flex; gap:12px; margin-bottom:22px; }
+  .step .num{ flex:none; width:26px; height:26px; border-radius:8px; background:var(--accent-soft); color:var(--accent); font-size:12px; font-weight:750; display:grid; place-items:center; margin-top:2px; }
+  .step .t{ font-size:14.5px; font-weight:650; margin-bottom:4px; }
+  .step .d{ font-size:13.5px; color:var(--ink-dim); }
+  pre.code{ background:var(--code-bg); color:var(--code-ink); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:13px; line-height:1.65; margin:8px 0 0; box-shadow:var(--shadow); }
+  pre.code .c{color:var(--code-comment);} pre.code .k{color:var(--code-accent);} pre.code .s{color:var(--code-string);}
+  .cfg-table{ width:100%; border-collapse:collapse; font-size:13px; background:var(--panel); border:1px solid var(--rule); border-radius:12px; overflow:hidden; box-shadow:var(--shadow); }
+  .cfg-table th{ text-align:left; background:var(--panel-2); font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-faint); padding:10px 14px; font-weight:700; }
+  .cfg-table td{ padding:10px 14px; border-top:1px solid var(--rule); vertical-align:top; }
+  .cfg-table td:first-child{ font-family:'JetBrains Mono',monospace; font-size:12px; white-space:nowrap; color:var(--accent-strong); }
+  .callout{ border:1px solid var(--rule); border-left:3px solid var(--accent); border-radius:10px; background:var(--panel); padding:16px 18px; font-size:13.8px; color:var(--ink-dim); box-shadow:var(--shadow); }
+  .callout b{ color:var(--ink); }
+
+  /* ---------------- editions ---------------- */
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:700px){ .grid2{grid-template-columns:1fr;} }
+  .edition{ background:var(--panel); border:1px solid var(--rule); border-radius:16px; padding:26px 24px; box-shadow:var(--shadow); }
+  .edition.commercial{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent), var(--shadow); }
+  .edition h3{ font-family:'Inter'; font-size:18px; font-weight:750; margin-bottom:4px; }
+  .edition .price{ font-size:13px; color:var(--ink-faint); margin-bottom:16px; }
+  .edition ul{ margin:0; padding:0 0 0 18px; font-size:13.8px; color:var(--ink-dim); }
+  .edition li{ margin-bottom:7px; }
+
+  /* ---------------- demo ---------------- */
+  .demo-frame-wrap{ border:1px solid var(--rule); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); background:var(--panel-2); }
+  .demo-frame-bar{ display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--rule); font-size:12px; color:var(--ink-faint); }
+  .demo-frame-bar .dots{ display:flex; gap:6px; }
+  .demo-frame-bar .dots span{ width:9px; height:9px; border-radius:50%; background:var(--rule-strong); }
+  iframe.demo{ width:100%; height:640px; border:none; display:block; background:var(--panel); }
+
+  /* ---------------- footer ---------------- */
+  footer{ padding:50px 0 70px; border-top:1px solid var(--rule); }
+  .footer-grid{ display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:24px; margin-bottom:36px; }
+  @media (max-width:760px){ .footer-grid{grid-template-columns:1fr 1fr;} }
+  .footer-grid h4{ font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-faint); font-weight:700; margin-bottom:12px; }
+  .footer-grid ul{ list-style:none; margin:0; padding:0; }
+  .footer-grid li{ margin-bottom:8px; }
+  .footer-grid a{ color:var(--ink-dim); text-decoration:none; font-size:13.5px; }
+  .footer-grid a:hover{ color:var(--accent); }
+  .footer-bottom{ font-size:12.5px; color:var(--ink-faint); border-top:1px solid var(--rule); padding-top:20px; }
+
+  .g-fig{margin:18px 0 8px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow)}
+  .g-fig img{display:block;width:100%;height:auto}
+  .g-fig figcaption{padding:10px 16px;font-size:13px;color:var(--ink-dim);border-top:1px solid var(--rule)}
+  .g-sec h3{font-size:20px;margin:30px 0 8px}
+  .g-sec p,.g-sec li{color:var(--ink-dim);max-width:720px}
+  .g-sec code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:13px;background:var(--panel-2);border:1px solid var(--rule);padding:1px 6px;border-radius:5px}
+  .g-table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0}
+  .g-table th,.g-table td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  .g-table th{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-faint)}
+
+  /* nav fit */
+  nav.top .inner{ max-width:1240px; gap:14px; }
+  .navlinks{ gap:16px; font-size:13px; }
+  .mobilenav{ display:none; position:relative; margin-left:auto; }
+  .mobilenav summary{ list-style:none; cursor:pointer; font-size:13px; font-weight:650; padding:7px 12px; border:1px solid var(--rule-strong); border-radius:9px; background:var(--panel); color:var(--ink); }
+  .mobilenav summary::-webkit-details-marker{ display:none; }
+  .mobilenav-panel{ position:absolute; right:0; top:calc(100% + 8px); z-index:40; min-width:220px; display:grid; padding:6px; background:var(--panel); border:1px solid var(--rule); border-radius:10px; box-shadow:var(--shadow); }
+  .mobilenav-panel a{ padding:9px 10px; border-radius:6px; font-size:14px; font-weight:600; color:var(--ink); text-decoration:none; }
+  .mobilenav-panel a:hover{ background:var(--panel-2); }
+  @media (max-width:1180px){ .brand-docs{ display:none; } }
+  @media (max-width:980px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
+
+  /* ===== thinkingsense.ai skin ===== */
+  :root{ --radius:18px; }
+  html{ scroll-behavior:auto; }
+  body{ font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  code,.mono,kbd{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; }
+  h1,h2,h3,.model-step .model-num{ font-family:var(--display); }
+  h1,h2{ font-weight:500; letter-spacing:-.04em; line-height:1.06; }
+  h3{ font-weight:600; letter-spacing:-.01em; }
+  .wrap, nav.top .inner{ max-width:1160px; }
+  nav.top{ background:var(--bg); backdrop-filter:none; }
+  .brand{ font-size:1.18rem; font-weight:760; letter-spacing:-.06em; color:var(--ink); }
+  .brand-docs{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.06em; text-transform:uppercase; font-size:10.5px; border-radius:5px; color:var(--accent); border-color:var(--accent); }
+  .navlinks a, .navlinks .navdrop-trigger{ font-weight:660; }
+  .btn{ border-radius:8px; border-color:var(--rule-strong); background:transparent; min-height:41px; }
+  .btn:hover{ background:var(--mist); color:var(--ink); border-color:var(--rule-strong); }
+  .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+  .btn.primary:hover{ background:var(--accent-strong); border-color:var(--accent-strong); color:var(--on-accent); opacity:1; }
+  :focus-visible{ outline:3px solid #087969; outline-offset:4px; }
+  .eyebrow, .kicker{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.085em; font-weight:680; }
+  .eyebrow{ background:var(--accent-soft); border:1px solid var(--rule); border-radius:6px; font-size:11px; }
+  .kicker{ font-size:12px; }
+  .hero{ padding:clamp(56px,8vw,104px) 0 clamp(36px,5vw,56px); }
+  .hero h1{ font-size:clamp(2rem,3.9vw,3.2rem); max-width:22ch; letter-spacing:-.045em; line-height:1.03; }
+  .hero h1 em{ color:var(--accent); }
+  .hero-ctas{ margin-bottom:40px; }
+  .hero-stats{ border-radius:var(--radius); }
+  .hero-stat .v{ font-family:var(--display); font-weight:500; font-size:1.55rem; letter-spacing:-.02em; }
+  .hero-stat .l{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.05em; font-size:10.5px; }
+  .section-head h2{ font-size:clamp(1.5rem,2.5vw,2.15rem); }
+  section{ padding:clamp(48px,7vw,88px) 0; }
+  section.rule-top:nth-of-type(even){ background:var(--mist); }
+  .rule-top{ border-top:1px solid var(--rule); }
+  .outcome, .role, .start-card, .stack-card, .hero-stat, .card, .panel, figure.diagram, .layer-wrap, .wf, .pack, .model-step, .conn-tile{ border-radius:var(--radius); }
+  :root{ --hero-glow:#e6f2eb; }
+
+
+  nav.top + .wrap{ background:radial-gradient(ellipse at 78% 20%, var(--hero-glow) 0, transparent 60%); max-width:none; padding:0; }
+  nav.top + .wrap > .hero{ max-width:1160px; margin:0 auto; padding-left:28px; padding-right:28px; }
+  pre.code{ background:var(--code-bg); border-radius:12px; }
+  footer{ background:var(--bg); }
+  /* diagram: data = slate, logic = amber, action = green */
+  .ly-chip-d{ fill:var(--purple-soft); stroke:var(--purple); }
+  .ls-d span{ background:var(--purple-soft); border-color:var(--purple); }
+  .ly-chip-l{ fill:var(--amber-soft); stroke:var(--amber); }
+  .ls-l span{ background:var(--amber-soft); border-color:var(--amber); }
+  .ly-flow-p{ stroke:var(--amber); }
+
+    /* logo */
+  .brand .logo{ width:34px; height:auto; flex:none; }
+  .logo .lg-hex{ stroke:var(--logo-hex); }
+  .logo .lg-spoke{ stroke:var(--logo-node); }
+  .logo .lg-node{ fill:var(--logo-node); }
+  .logo .lg-hub{ fill:var(--logo-hub); }
+  /* ===== mobile fit ===== */
+  .stepcard > *, .grid2 > *, .grid3 > *, .split > *, .proof-grid > *, .footer-grid > *, .hero-stats > *{ min-width:0; }
+  pre, pre.code{ max-width:100%; overflow-x:auto; }
+  @media (max-width:760px){
+    p, li, h1, h2, h3, h4, td, th, dd, code{ overflow-wrap:anywhere; }
+    table{ display:block; max-width:100%; overflow-x:auto; }
+    .navcta .btn.small{ padding:6px 10px; }
+    nav.top .inner{ padding-left:16px; padding-right:16px; gap:8px; }
+    .brand{ font-size:1.05rem; }
+    .wrap{ padding-left:20px; padding-right:20px; }
+  }
+
+  /* PAGE:start */
+  .g-sec{ scroll-margin-top:70px; }
+  .g-sec h2{ font-size:clamp(1.5rem,2.4vw,2.05rem); margin-bottom:12px; }
+  .g-sec h3{ scroll-margin-top:80px; }
+  .g-sec h4{ scroll-margin-top:80px; }
+  .task-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  @media (max-width:980px){ .task-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .task-grid{ grid-template-columns:1fr; } }
+  .task{ display:flex; flex-direction:column; gap:4px; padding:16px; border:1px solid var(--rule); border-radius:var(--radius); background:var(--panel); box-shadow:var(--shadow); text-decoration:none; color:var(--ink); }
+  .task:hover{ border-color:var(--accent); }
+  .task b{ font-size:14.5px; }
+  .task:hover b{ color:var(--accent); }
+  .task span{ font-size:12.8px; color:var(--ink-dim); }
+  .ops-links{ margin:0 0 18px; padding:0 0 0 18px; display:grid; gap:8px; max-width:760px; }
+  .g-table.ts td:first-child{ width:34%; color:var(--ink); font-weight:600; }
+  .g-table.ts td{ color:var(--ink-dim); }
+  /* PAGE:end */
+
+  /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
+  /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
+  :root{ color-scheme:light;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8; --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff;
+    --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38; --navy:#0c3c38; --navy-soft:#f4f8f5;
+    --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38; --teal:#0c3c38; --teal-soft:#e6f2eb;
+    --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#adc4ba;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
+    --hero-dark:#0c3c38; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a7e8cc; --foot-text:#c9ddd5;
+    --hero-glow:transparent; --radius:10px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    --display:var(--sans); }
+  body{ font-family:var(--sans); }
+  h1, h2, h3{ font-family:var(--display); font-weight:700; }
+  h1{ letter-spacing:-.03em; }
+  h2{ letter-spacing:-.02em; }
+  .eyebrow, .kicker{ font-family:var(--sans); font-weight:600; letter-spacing:.1em; color:var(--accent); }
+  .eyebrow{ background:none; border:0; border-radius:0; padding:0; font-size:12.5px; }
+  .btn{ font-weight:600; }
+  #main .btn, #main .btn.large{ border-radius:8px; }
+  nav.top .btn{ border-radius:8px; }
+  nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  #main > section:nth-of-type(even){ background:var(--mist); }
+  #main > section.rule-top{ border-top:0; }
+  footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
+  footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
+  .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
+  .footer-grid.site-footer a:hover, .footer-blurb a{ color:var(--accent); }
+  .footer-blurb{ font-size:13.5px; max-width:300px; }
+  footer .footer-bottom{ color:var(--ink-dim); border-top-color:var(--rule); }
+  .btn.primary{ background:var(--forest); color:var(--on-accent); }
+  .btn.primary:hover{ background:var(--accent); }
+  .navlinks{ display:flex; align-items:center; gap:2px; font-size:13.5px; }
+  .navdrop-trigger{ padding:8px 9px; border-radius:8px; font-weight:560; color:var(--ink); }
+  .navdrop-trigger:hover, .navdrop.open > .navdrop-trigger{ color:var(--accent); background:var(--mist); }
+  .navdrop.current > .navdrop-trigger{ color:var(--accent); }
+  .navdrop-menu{ margin-top:8px; min-width:292px; padding:6px; text-align:left; }
+  .navdrop-menu::before{ top:-10px; height:10px; }
+  .navdrop:last-child .navdrop-menu{ left:auto; right:0; transform:none; }
+  .navdrop-menu a{ display:block; padding:8px 10px; border-radius:7px; white-space:normal; text-decoration:none; color:var(--ink); }
+  .navdrop-menu a b{ display:block; font-size:13.5px; font-weight:680; }
+  .navdrop-menu a span{ display:block; font-size:12px; font-weight:500; color:var(--ink-faint); line-height:1.35; margin-top:1px; }
+  .navdrop-menu a:hover{ background:var(--panel-2); }
+  .navdrop-menu a:hover b{ color:var(--accent); }
+  .navdrop-menu a[aria-current="page"] b{ color:var(--accent); }
+  .navdrop.open .navdrop-menu{ display:block; }
+  .mobilenav-panel{ min-width:250px; max-height:calc(100vh - 90px); overflow-y:auto; padding:8px; }
+  .mobilenav-panel .mn-group summary{ display:flex; justify-content:space-between; align-items:center; padding:10px; border:0; color:var(--ink); font-size:15px; }
+  .mn-group summary::after{ content:"+"; color:var(--accent); }
+  .mn-group[open] summary::after{ content:"−"; }
+  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); }
+  .mobilenav-panel a{ display:block; padding:7px 10px; }
+  .mobilenav-panel a[aria-current="page"]{ color:var(--accent); }
+  .mobilenav{ display:none; position:relative; margin-left:auto; }
+  @media (max-width:1060px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
+  @media(max-width:520px){
+    nav.top .inner{ position:relative; }
+    .mobilenav{ position:static; }
+    .mobilenav-panel{ left:12px; right:12px; top:100%; min-width:0; }
+  }
+  @media(max-width:360px){
+    nav.top .inner{ gap:4px; padding-inline:8px; }
+    nav.top .brand{ font-size:1rem; gap:5px; }
+    nav.top .brand .logo{ width:26px; }
+    .mobilenav > details > summary{ padding-inline:8px; }
+  }
+  .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
+  .skip-link:focus{ left:12px; }
+  .section-head h1{ font-size:clamp(1.5rem,2.5vw,2.15rem); margin-bottom:14px; }
+  .toc{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin-top:26px; padding:14px 16px; border:1px solid var(--rule); border-radius:12px; background:var(--panel); font-size:13.5px; }
+  .toc .toc-h{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-right:4px; }
+  .toc a{ text-decoration:none; }
+  .toc a:hover{ text-decoration:underline; }
+  .tablewrap{ max-width:100%; overflow-x:auto; }
+  .cfg-table code{ font-size:12px; }
+  .cfg-table.plain td:first-child{ font-family:inherit; font-size:13px; white-space:normal; color:var(--ink); font-weight:650; }
+  .sub-h{ font-family:var(--display); font-size:17px; font-weight:700; letter-spacing:-.01em; margin:30px 0 12px; }
+  .tech-steps{ margin:6px 0 20px; padding-left:22px; display:grid; gap:10px; font-size:14.5px; color:var(--ink-dim); max-width:960px; }
+  .tech-steps b{ color:var(--ink); }
+  .tech-steps pre.code{ margin-top:10px; font-size:12.5px; }
+  .tech-list{ margin:6px 0 18px; padding-left:20px; display:grid; gap:9px; font-size:14.5px; color:var(--ink-dim); max-width:960px; }
+  .tech-list b{ color:var(--ink); }
+  .tech-steps, .tech-list{ grid-template-columns:minmax(0,1fr); }
+  .tech-steps li, .tech-list li{ min-width:0; overflow-wrap:anywhere; }
+  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(5,1fr); gap:20px; }
+  .footer-grid.site-footer h4{ margin-bottom:10px; }
+  .footer-grid.site-footer li{ margin-bottom:6px; line-height:1.35; }
+  .footer-grid.site-footer a{ font-size:13px; }
+  @media (max-width:1060px){ .footer-grid.site-footer{ grid-template-columns:repeat(3,1fr); } .footer-grid.site-footer > div:first-child{ grid-column:1 / -1; } }
+  @media (max-width:560px){ .footer-grid.site-footer{ grid-template-columns:1fr 1fr; } }
+  /* SITE-NAV:end */
+</style>
+<link rel="stylesheet" href="admin-guide.css">
+</head>
+<body>
+
+<nav class="top" aria-label="Documentation">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="inner">
+    <div class="brandwrap">
+      <a class="brand" href="https://www.thinkingsense.ai/" title="ThinkingSense product site" style="text-decoration:none; color:var(--ink);">
+        <svg class="logo" viewBox="150 124 724 740" aria-hidden="true" focusable="false"><polygon class="lg-hex" points="512,190 805,350 805,672 512,830 218,672 218,350" fill="none" stroke-width="36" stroke-linejoin="round"/><g class="lg-spoke" stroke-width="34"><line x1="512" y1="190" x2="512" y2="512"/><line x1="218" y1="672" x2="512" y2="512"/><line x1="805" y1="672" x2="512" y2="512"/></g><circle class="lg-node" cx="512" cy="192" r="53"/><circle class="lg-node" cx="218" cy="672" r="53"/><circle class="lg-node" cx="805" cy="672" r="53"/><circle class="lg-hub" cx="512" cy="512" r="93"/></svg><span>thinking sense</span>
+      </a>
+      <a class="brand-docs" href="index.html">Docs</a>
+    </div>
+    <div class="navlinks">
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-start">Get started <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-start">
+          <a href="deploy-docker.html"><b>Quick start with Docker</b><span>The free edition on your machine, then a first question</span></a>
+          <a href="deploy.html"><b>Choose a deployment</b><span>Local Docker, AWS, Azure, Google Cloud or Oracle Cloud</span></a>
+          <a href="demo-data.html"><b>Sample data</b><span>Data sets with approved questions, and what to ask them</span></a>
+          <a href="demo.html"><b>Product tour</b><span>45 screens from a running server, no setup</span></a>
+        </div>
+      </div>
+      <div class="navdrop current">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-guides">
+          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
+          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Source setup</b><span>Connect sources and define the semantic model</span></a>
+          <a href="admin-access.html"><b>Identity and access</b><span>Sign-in, single sign-on and permissions</span></a>
+          <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
+          <a href="admin-operations.html" aria-current="page"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
+          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-usecases">
+          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
+          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
+          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
+          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Platform &amp; security <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-how">
+          <a href="platform.html"><b>Architecture overview</b><span>Components, the query path, and where permissions apply</span></a>
+          <a href="ontology.html"><b>Ontology &amp; knowledge graph</b><span>Entities, metrics and terms, and how they are reviewed</span></a>
+          <a href="agents.html"><b>Governed agents</b><span>Triggers, tools, rules and approvals</span></a>
+          <a href="models.html"><b>Model tuning</b><span>Train a small model for a task you repeat</span></a>
+          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
+          <a href="evidence.html"><b>Benchmarks and evidence</b><span>Benchmark results and how they were measured</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-reference">Reference <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-reference">
+          <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
+          <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
+          <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
+          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="mobilenav">
+      <details>
+        <summary>Menu</summary>
+        <div class="mobilenav-panel"><a href="index.html">Docs home</a>
+          <details class="mn-group"><summary>Get started</summary>
+            <a href="deploy-docker.html">Quick start with Docker</a>
+            <a href="deploy.html">Choose a deployment</a>
+            <a href="demo-data.html">Sample data</a>
+            <a href="demo.html">Product tour</a>
+          </details>
+          <details class="mn-group" open><summary>Guides</summary>
+            <a href="ask-guide.html">Use the Ask app</a>
+            <a href="guide.html">Administer ThinkingSense</a>
+            <a href="admin-sources.html">Source setup</a>
+            <a href="admin-access.html">Identity and access</a>
+            <a href="admin-quality.html">Answer quality</a>
+            <a href="admin-operations.html" aria-current="page">Deployment operations</a>
+            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+          </details>
+          <details class="mn-group"><summary>Use cases</summary>
+            <a href="solutions.html">All use cases</a>
+            <a href="it-risk.html">IT and operational risk</a>
+            <a href="code-risk.html">Code risk</a>
+            <a href="vendor-risk.html">Vendor risk</a>
+          </details>
+          <details class="mn-group"><summary>Platform &amp; security</summary>
+            <a href="platform.html">Architecture overview</a>
+            <a href="ontology.html">Ontology &amp; knowledge graph</a>
+            <a href="agents.html">Governed agents</a>
+            <a href="models.html">Model tuning</a>
+            <a href="security.html">Security</a>
+            <a href="evidence.html">Benchmarks and evidence</a>
+          </details>
+          <details class="mn-group"><summary>Reference</summary>
+            <a href="api.html">APIs and protocols</a>
+            <a href="configuration.html">Configuration</a>
+            <a href="connectors.html">Connectors</a>
+            <a href="releases.html">Release notes</a>
+          </details>
+        </div>
+      </details>
+    </div>
+    <div class="navcta">
+      <a class="btn small primary" href="deploy-docker.html">Quick start</a>
+    </div>
+  </div>
+</nav>
+<main id="main">
+<div class="wrap">
+  <header class="hero">
+    <a class="guide-back" href="guide.html">← Admin guide</a>
+    <h1>Deployment operations</h1>
+    <p class="lede">Check deployment health, run agent workflows and troubleshoot problems in production.</p>
+    <nav class="toc" aria-label="On this page"><span class="toc-h">On this page</span>
+      <a href="#operate">Deployment operations</a>
+      <a href="#agents">Agents and risk workflows</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+    </nav>
+  </header>
+</div>
+
+<section class="rule-top g-sec" id="operate"><div class="wrap">
+ <div class="kicker">Operations</div>
+ <h2>Deployment operations</h2>
+ <p class="section-sub">The <b>Infrastructure</b> page is the first stop when something is slow or down. For the rest:</p>
+ <ul class="ops-links">
+  <li><a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md">Upgrading guide</a>: moving a running deployment to a new version, and what to watch while it happens.</li>
+  <li><a href="https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md">Backup and restore</a>: what to keep, and how to bring it back.</li>
+  <li>Each cloud guide's last sections cover checking on a stack, upgrading it and taking it down: <a href="deploy-aws.html#examine">AWS</a>, <a href="deploy-azure.html#manage">Azure</a>, <a href="deploy-gcp.html#manage">Google Cloud</a>, <a href="deploy-oci.html#manage">Oracle Cloud</a>.</li>
+  <li><a href="releases.html">Release notes</a>: what changed in each version.</li>
+ </ul>
+ <p class="section-sub">The sections below cover the deployment's health page and how questions that join several sources use memory and disk.</p>
+
+ <h3 id="infrastructure">Infrastructure: is this deployment healthy?</h3>
+ <p><strong>Operations → Infrastructure</strong> (app v0.10.10 and later) answers one question on one page: is this deployment healthy, and if not, why? It refreshes every five seconds, is read-only and is for admins only. At the top, a status line reads <em>Healthy</em>, <em>Needs attention</em> or <em>Problem</em> and lists the reasons in plain words, for example &ldquo;1 of 2 replicas have joined the cluster&rdquo;, &ldquo;Pod omnigate-1 is not ready: ErrImagePull (image tag v9.9.9)&rdquo;, &ldquo;AI model: key rejected (HTTP 401)&rdquo;, a licence in its grace period, a certificate close to expiry or a data source that does not answer.</p>
+ <figure class="g-fig"><img src="img/admin-infrastructure.jpg" alt="Infrastructure page showing a healthy status, the deployment's version, licence and certificate, and the replica"><figcaption>Operations → Infrastructure on a healthy deployment: status, version and uptime, licence, certificate, the replica with its last five minutes.</figcaption></figure>
+ <table class="g-table"><thead><tr><th>Section</th><th>What it shows</th></tr></thead><tbody>
+  <tr><td>Deployment</td><td>App version and uptime, edition and licence (with days left), the HTTPS certificate (self-signed or your own, and when it expires), where settings are stored, and replicas joined out of replicas expected.</td></tr>
+  <tr><td>Replicas</td><td>One row per replica: version, uptime, memory, CPU, questions in flight, statements per second, free space on its data volume and the last five minutes as a small line. A replica that has joined the cluster but cannot answer is listed with the reason.</td></tr>
+  <tr><td>Data sources</td><td>Whether each source is reachable, how fast it answers and how full its connection pool is, from every replica.</td></tr>
+  <tr><td>Query engine</td><td>Statements and errors per second, average latency and requests turned away for capacity.</td></tr>
+  <tr><td>AI model</td><td>When the model last answered and when and why it last failed, so a rejected API key shows up as exactly that instead of an Ask app that just fails.</td></tr>
+  <tr><td>Recent events</td><td>What changed, newest first and merged across replicas: a replica started, joined or left; the licence changed state; the AI model's key was rejected or recovered; the certificate is close to expiry; a data source became unreachable or came back.</td></tr>
+  <tr><td>Kubernetes</td><td>What the cluster says about this deployment's own pods: the rollout, each pod with the cluster's own reason when it is not running (an image that cannot be pulled and the tag it tried, an init step, no node with room, a memory kill), which nodes and zones the replicas run on, what a node drain may do (the disruption budget), the data volume, the load balancer address and the warnings of the last hour.</td></tr>
+ </tbody></table>
+ <figure class="g-fig"><img src="img/admin-infrastructure-attention.jpg" alt="Infrastructure page with a Needs attention status listing two warnings"><figcaption>The same page when something is off: the status turns to <em>Needs attention</em> and lists each reason in plain words (here a pod that restarted and two replicas on one node).</figcaption></figure>
+ <figure class="g-fig"><img src="img/admin-infrastructure-kubernetes.jpg" alt="Kubernetes section with the workload, load balancer, volume and a table of pods"><figcaption>The Kubernetes section: the workload and its rollout, the load balancer address, the data volume, and each pod with its node, zone, image tag and restarts.</figcaption></figure>
+ <ul>
+  <li><strong>During an upgrade.</strong> It is served by a replica that is up, so it can say what is wrong with the others: the second replica starting, a bad image tag on one replica while the other keeps serving, a node being drained. The measured walk-through is in the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md#watching-it-happen-the-infrastructure-page-app-v01010-and-later" target="_blank" rel="noopener">upgrading guide</a>. If every replica is down there is no page to open: use your cloud console or <code>kubectl get pods</code>.</li>
+  <li><strong>Kubernetes access.</strong> The cloud stacks give the app a read-only role for its own namespace (pods, events, volume claims, services, workloads and disruption budgets) and a read of node state. No secrets, logs, exec or write access of any kind. Turn the whole view off with <code>observability.kubernetes.enabled=false</code>, or only the node read with <code>observability.kubernetes.nodes=false</code>, in the Helm values. Stack releases before <code>oke-stack-v1.1.16</code>, <code>eks-stack-v1.0.19</code>, <code>aks-stack-v1.0.14</code> and <code>gke-stack-v1.0.2</code> do not set this up; the page then works without the Kubernetes section.</li>
+  <li><strong>What it is not.</strong> It shows the current state and the last few minutes, kept in memory; they start again when a replica restarts. It is not saved history, an alerting system or a replacement for your cloud's own monitoring. Prometheus metrics at <code>/metrics</code> remain the way to feed those.</li>
+ </ul>
+
+<h3 id="cross-source">Joins across sources</h3>
+<p>The planner sizes joins from stored statistics, which are now collected by default: every 6 hours it reads each source's own catalog counts, without scanning tables (<code>OMNIGATE_STATS_REFRESH_INTERVAL_MINUTES</code> changes the interval). Filters and column lists reach S3, REST and Iceberg tables. Tables of one source that join each other are joined inside that source when one join column is known to be unique (from 0.10.29; before, a join on a shared non-unique column such as a nation key could send tens of millions of rows). The first time a query needs it, the planner measures each source's link, reading up to 200,000 rows of two columns. It then groups a side of a cross-source aggregate inside its source only when sending the rows would be slower. Signed-in users get the parallel engines with their database session policy applied, so each of their reads opens a fresh database session: plan connection limits for that. Changed in 0.10.24.</p>
+
+<h3 id="duckdb-engine">The DuckDB engine (from 0.10.29)</h3>
+<p>A question that joins tables from two or more sources has its join and aggregate step run in an embedded DuckDB, after each source returns only the rows that can join. This covers REST, S3/Parquet and MCP-artifact tables as well as databases, and clusters as well as single servers: each statement runs on the replica that received it. Anything DuckDB does not take (a sub-query, integer division, a failure) runs on the previous engines, so a question that worked keeps working. Set <code>OMNIGATE_FEDERATION_ENGINE=standard</code> on every replica to use the previous engines only.</p>
+<ul>
+ <li><strong>Memory.</strong> DuckDB's memory is outside the Java heap. Each statement gets half of the memory the heap leaves free, divided by <code>OMNIGATE_MAX_CONCURRENT_HEAVY_QUERIES</code> (default 10), between 256MB and 4GB; <code>OMNIGATE_DUCKDB_MEMORY_LIMIT</code> sets it.</li>
+ <li><strong>Spill.</strong> Past that limit DuckDB writes to <code>OMNIGATE_DUCKDB_TEMP_DIRECTORY</code> (<code>/tmp/omnigate-duckdb</code> in the images), up to <code>OMNIGATE_DUCKDB_MAX_TEMP_SIZE</code> per statement (default: half of that disk's free space, divided by the heavy-query slots, at least 1GB). A statement that needs more runs on the previous engines. On Kubernetes, mount an <code>emptyDir</code> with a <code>sizeLimit</code> at the spill directory and set the pod's <code>ephemeral-storage</code> limit.</li>
+ <li><strong>Split reads.</strong> <code>OMNIGATE_DUCKDB_SCAN_SPLITS</code> reads each large database table in that many slices. It is off by default because on one machine it was slower; measure it where each connection to a remote source is the limit. Slices of PostgreSQL and Oracle tables share one point in time (Oracle needs <code>GRANT EXECUTE ON DBMS_FLASHBACK</code>); MySQL and MariaDB split only with <code>OMNIGATE_DISTRIBUTED_SCAN_MYSQL_SPLITS=true</code>.</li>
+</ul>
+<p>The server log says which engine ran each statement ("executed via the DuckDB engine", or the previous engine's name). Averages of decimal columns now keep at least six decimals on every path. Changed in 0.10.29.</p>
+
+<h3 id="large-joins">Large joins and memory</h3>
+<p>Aggregates over a join are folded in as rows stream past, in memory and in disk-spill mode, so a join of millions of rows no longer holds the joined rows. A plain join stops reading once it has the rows that can be returned. The disk-spill threshold scales with the heap, and the heap guard now also stops a runaway <code>/api/query</code> statement. Set <code>OMNIGATE_PARALLEL_JOIN_STREAM_AGGREGATE=false</code> to restore the previous behaviour. Changed in 0.10.5.</p>
+
+<h3 id="resume">Resuming a federated question</h3>
+<p>A question that joins MCP tools and databases can pick up after a source fails. Set <code>OMNIGATE_FEDERATION_CHECKPOINT_DIR</code> to a private, persistent directory and <code>OMNIGATE_FEDERATION_CHECKPOINT_POLICY_VERSION</code> to your current permissions revision (change it whenever upstream permissions change). Sending the <code>federationRunId</code> from the trace with the same question reuses the inputs that completed. A run that has expired (after one hour by default), belongs to someone else or chose different sources starts afresh. Ask says which input was incomplete rather than answering from part of the data. Changed in 0.10.24.</p>
+
+<h3 id="timestamps">Timestamps in results</h3>
+<p>In the JSON of <code>/api/query</code>, Ask answers, conversations and embeds, a time-zone-aware value (PostgreSQL <code>timestamptz</code>) read from a single source is written in UTC with its offset, for example <code>2026-11-20T08:15:00Z</code>. A zone-less <code>timestamp</code> is written as stored, so read it in the zone the data was recorded in. Results across several sources do not carry the offset yet, and the PostgreSQL, MySQL and JDBC wire protocols are unchanged. Changed in 0.10.25.</p>
+</div></section>
+
+<section class="rule-top g-sec" id="agents"><div class="wrap">
+ <div class="kicker">Agents</div>
+ <h2>Agents and risk workflows</h2>
+ <p class="section-sub">Agents that wake on business events, and the Code risk and Vendor risk workflows that analysts use in the Ask app.</p>
+
+ <h3 id="abba-agents">ABBA agents: setting them up</h3>
+<p>From 0.10.26, agents wake on business events, read your systems as their owner, and notify people or propose actions that a person approves. How they work is on the <a href="agents.html#abba">agents page</a>. To set them up:</p>
+<ol>
+ <li><strong>Grant it.</strong> In Settings → Users &amp; access, tick <em>may create agents</em> for each person who should have agents, and change their agent limit if 5 is not right. Nobody has the grant until you give it.</li>
+ <li><strong>Connect the sources the agents will read.</strong> On Ship › Agents, connect your company's Slack app (the page shows the request URL, <code>https://&lt;host&gt;/agents/slack/events</code>, and the bot events and scopes to set) and add business mailboxes (IMAP). A mailbox is added with the name of the person who agreed that agents may read it, and the page records your confirmation. Secrets are kept only when settings are encrypted at rest (<code>OMNIGATE_CONFIG_ENCRYPTION_KEY</code>) or as <code>vault://</code> references, and are never shown back. Webhooks from SaaS tools go to <code>https://&lt;host&gt;/agents/webhook</code>.</li>
+ <li><strong>Set the limits.</strong> On the same page, set the ceiling for each kind of action, the approval rules, and the write targets an agent may propose writes to. In this release every write-back is a dry run.</li>
+ <li><strong>Let people make agents.</strong> In the Ask app, the Agents page drafts an agent from a description. It runs in shadow first, and its owner makes it live. Proposals wait in the Ask app's inbox; each case shows the timeline of what the agents found and did.</li>
+</ol>
+<p>The pause switch on Ship › Agents stops every agent at once, on every replica, and <code>OMNIGATE_AGENTS=off</code> switches the feature off. Event payloads and finished runs' text are kept for <code>OMNIGATE_AGENTS_RETENTION_DAYS</code> (default 30), with secrets and personal data redacted. The free edition holds one agent per installation running on its own, plus swarms (from 0.10.28), all in shadow only.</p>
+<h4 id="abba-swarms">Swarms (from 0.10.27)</h4>
+<p>On the Agents page, a person groups their agents into a swarm and gives each a role; Ship › Agents lets an administrator make a swarm of several people's agents. A template (IT risk, cash risk, supply chain) makes four draft agents and their swarm in one step and lists what is left to give them: a trigger, a write target or destination. Each swarm's limits (hand-offs per run and per case, a cooldown, runs and tokens per day) and today's use are on its panel, and pausing it stops its hand-offs and the runs they started.</p>
+<h4 id="abba-controls">Rules checks, auditors and the scorecard (from 0.10.28)</h4>
+<ul>
+ <li><strong>A rules check.</strong> On Ship › Agents, register your rules service: an https URL on the allowed-hosts list, the kinds of action it judges, optionally the swarms, a timeout and a bearer token (kept, never shown again). It receives each proposal with its case and what the agents read, in the <code>thinkingsense.rules-check.v1</code> format, and answers <code>pass</code> or <code>block</code> with reasons, a rating and, if it wants more, a number of approvals. It is asked when the proposal is made, after an edit and at the last approval; a block is final, and a service that cannot be reached blocks.</li>
+ <li><strong>Auditors.</strong> In Settings → Users &amp; access, tick <em>Audit agents (read only)</em>. An auditor reads every case and downloads its decision record signed; the public key is at <code>/app/agents/audit/key</code>. The record is signed with an installation key kept in the config store, or with the key in <code>OMNIGATE_EXPORT_SIGNING_KEY_FILE</code>, which anyone who must not be able to sign should not be able to read.</li>
+ <li><strong>The scorecard and tests.</strong> On an agent's page, review its runs (right, right but changed, should not have acted, missed something); approval decisions count too. Keep a run as a test to replay it, in shadow with nothing sent; tests also run with the answer tests on the Tests page and its schedule.</li>
+ <li><strong>Cost and limits.</strong> The Agents page shows runs, tokens and cost by agent and swarm, in dollars where <code>OMNIGATE_LLM_PRICING</code> prices the model. Owners are told at 80% and 100% of a daily budget. An agent whose last <code>OMNIGATE_AGENT_BREAKER_RUNS</code> runs (default 5) all failed, or were all stopped by policy, is paused and its owner told. <code>OMNIGATE_AGENT_LEASE_SECONDS</code> (250 to 600, default 300) sets how soon another replica takes over a crashed replica's events.</li>
+</ul>
+<h4 id="agent-models">Which model runs an agent (from 0.10.33)</h4>
+<p>An agent's turns need replies held to a JSON schema. These connections give them:</p>
+<ul>
+ <li><strong>A local model</strong> through llama.cpp, vLLM or another OpenAI-compatible server on your own machines (the schema becomes a grammar or guided decoding).</li>
+ <li><strong>Anthropic's API</strong> (<code>OMNIGATE_LLM_API_KEY</code> with <code>OMNIGATE_LLM_MODE=cloud-first</code>, or <code>local-first</code> with escalation). The schema is sent as a structured output. The default model is <code>claude-opus-5-5</code>; set <code>OMNIGATE_LLM_MODEL</code> to choose another, for example <code>claude-sonnet-5-5</code> to halve the cost. A model name the API does not know fails with a message naming it.</li>
+ <li><strong>An OpenAI-compatible hosted endpoint.</strong> A reply wrapped in a code fence or a sentence is still read, and a reply that cannot be read is quoted on the failed run.</li>
+</ul>
+<p>From 0.10.32, a run whose model fails can be handed once to a stronger one (<a href="#code-risk-agents">hand-over</a>).</p>
+
+<h3 id="code-risk">Code risk: from published vulnerabilities to approved changes (from 0.10.31)</h3>
+<p><strong>Code risk</strong> in the Ask sidebar is for IT risk analysts, code owners and second-line risk. It lists the published vulnerabilities that affect the software you run and how your code uses each affected package. It then plans the week's changes into each team's change windows and takes each change through a build check and approvals into the decision record.</p>
+<ul>
+ <li><strong>Who sees it.</strong> It uses the grants on <em>Users &amp; access</em> and adds none. <em>Audit agents</em> reads it. <em>Create agents</em> also adds software and raises changes. <em>Approve workflows</em> also approves changes and accepts risk. Without one of the three, there is no menu item and the API is refused.</li>
+ <li><strong>What you run.</strong> Software can come from Git repositories on any host (GitHub, GitLab, Bitbucket, Azure DevOps, self-hosted), server folders, CycloneDX or SPDX SBOMs, a CMDB table, access and API logs (server headers and outside traffic), and documents such as Confluence pages. Versions found in documents count only once a person confirms them.</li>
+ <li><strong>Private repositories.</strong> An administrator gives the server a read-only token for each host, or for each organisation on a host: from 0.10.35 on the admin console (Ship &rarr; Code risk, Git sign-ins), or in <code>OMNIGATE_CODERISK_GIT_CREDENTIALS</code> (or <code>..._FILE</code>), for example <code>github.com/acme-bank=TOKEN</code>. The form shows which hosts the server can sign in to, never the tokens. An address with a token typed into it is refused. Use https addresses: ssh is not supported yet.</li>
+ <li><strong>Where the facts come from.</strong> OSV, NVD, CISA's known-exploited list and FIRST EPSS. Whether a version is affected is decided by comparing version ranges, never by a model. Nothing is called until software has been added. <code>OMNIGATE_NVD_API_KEY</code> speeds up the first check.</li>
+ <li><strong>Fewer, ranked changes.</strong> Each package version gets one change, however many advisories it fixes. An exploited vulnerability that your code uses in tier-1 software is an emergency and skips the change windows. A team whose recent changes failed gets one slot fewer per window. Everything deferred says why.</li>
+ <li><strong>Approvals.</strong> The person who raises a change cannot approve it. Tier-1 software and emergencies need a code owner and second-line risk. An approval is bound to the exact change. The pull request and the ServiceNow change request are drafted in full but not sent. Build checks run only commands an administrator lists in <code>OMNIGATE_CODERISK_BUILD_COMMANDS</code>.</li>
+ <li><strong>Agents.</strong> <code>check_exposure</code> and <code>suggest_code_change</code> act as the agent's owner, and the <code>code-risk</code> team template reads security news, checks exposure and drafts the change for a person to send.</li>
+</ul>
+<p>The full guide is <code>docs/CODE_RISK_GUIDE.md</code> in the server repository. Not yet built: code fixes written by a model, sending the pull request and ticket, and Gradle, Go, Cargo and NuGet manifests (upload an SBOM for these meanwhile). New in 0.10.31.</p>
+<h4 id="code-risk-start">Start here: an administrator sets it up, analysts ask (from 0.10.35)</h4>
+<p>Step by step with screenshots: <a href="code-risk.html">Code risk: start here</a>, or the <a href="code-risk-demo.html">click-through demo</a>.</p>
+<p>Two people are enough to use all of it: an analyst and an approver. One analyst alone can see the threats, ask about them, make agents and raise changes; a second person is needed only to approve a change, because nobody approves a change they raised.</p>
+<ul>
+ <li><strong>Administrator: Ship &rarr; Code risk on the admin console.</strong> Add the repositories you run (https addresses, or a GitHub organisation for all its public ones), a read-only token for each private Git host or organisation (kept encrypted or as a vault reference, used at once, never shown again), and a role for each person: analyst, approver, or auditor. The administrator never approves a change.</li>
+ <li><strong>Analyst: ask in Ask.</strong> "Are we exposed to CVE-2021-44228?", "what should we patch this week?", "which repositories does code risk watch?", "which code risk changes are waiting for approval?" The answer comes from Code risk's own facts, with no model, and opens the Code risk page in one click.</li>
+ <li><strong>Analyst: make the agent.</strong> One click on the Code risk page makes a vulnerability watch agent that wakes when new threats appear, checks them and drafts the fixes. It starts in shadow.</li>
+ <li><strong>Approvals.</strong> Each change lists who can approve it, and says when nobody can yet.</li>
+</ul>
+<h4 id="code-risk-agents">An agent that runs Code risk on its own (from 0.10.32)</h4>
+<p>An agent can keep the repositories you depend on under watch, wake when a new threat lands in them, and draft the fix, with no person starting it. A drafted change still waits for a person to send it for approval.</p>
+<ul>
+ <li><strong><code>watch_repositories</code>.</strong> Makes Code risk watch https repositories, or every public repository of a GitHub user or organisation (at most 20, no forks or archived ones). Repositories already watched are scanned again. It needs an owner with <em>Create agents</em> or <em>Approve workflows</em>.</li>
+ <li><strong>When Code risk finds new threats.</strong> A new trigger: each scan or advisory check that finds new threats wakes listening agents once per piece of software, with the threats as facts and no advisory text. Choose the least severity to wake for, exploited only, or software named. An exploited threat always wakes the agent.</li>
+ <li><strong>Hand-over to a stronger model.</strong> When a run's model gives unusable replies, gets nowhere, finishes without support or does not answer, the run is handed once to a stronger model, such as a 14B beside a 4B on the same machine (<code>OMNIGATE_AGENT_ESCALATION_PORT</code> or <code>_ENDPOINT</code>). The activity names both models and why.</li>
+ <li><strong>Run now.</strong> An agent's owner can run it at once from its page.</li>
+</ul>
+<p>Section 6 of <code>docs/CODE_RISK_GUIDE.md</code> has a worked example. New in 0.10.32.</p>
+
+<h3 id="vendor-risk">Vendor risk: vendors, their evidence and what is still open (from 0.10.45)</h3>
+<p>Vendor risk gives a third-party risk team one place for the companies they rely on. It reads what vendors send, what your own data says about them, and which of your services depend on them. <a href="vendor-risk.html">Start here</a> has the setup and screenshots.</p>
+<ul>
+ <li><strong>Admin console, Ship &rarr; Vendor risk.</strong> Holds:
+  <ul>
+   <li>a checklist and status;</li>
+   <li>people&rsquo;s roles: analyst, approver, auditor;</li>
+   <li>API keys for a security ratings service, kept encrypted and never shown;</li>
+   <li>the rules: concentration thresholds, review interval per tier, link lifetime;</li>
+   <li>questionnaire templates, such as a licensed SIG;</li>
+   <li>the vendor lists read from data;</li>
+   <li>running the daily check.</li>
+  </ul></li>
+ <li><strong>Ask app, Vendor risk.</strong> Has tabs for the Overview (findings by severity, vendors by risk band, the score trend, what waits on you), Vendors, each vendor&rsquo;s page, Findings, Remediation, Questionnaires and Suppliers.</li>
+ <li><strong>Evidence.</strong> SOC 2 reports are read by rules for the opinion, period, exceptions, your own controls and carved-out suppliers. A model may add only what it quotes word for word.</li>
+ <li><strong>Questionnaires and remediation.</strong> Vendors answer through a link with no account. Waivers are decided by a second person and reopen on their end date.</li>
+ <li><strong>Agents.</strong> The read-only <code>check_vendor</code> tool answers &ldquo;which of our vendors and services depend on this supplier?&rdquo;.</li>
+</ul>
+<p>The full guide is <code>docs/VENDOR_RISK_GUIDE.md</code>. New in 0.10.45.</p>
+</div></section>
+
+<section class="rule-top g-sec" id="troubleshooting"><div class="wrap">
+ <div class="kicker">Troubleshooting</div>
+ <h2>Common problems, and what to do</h2>
+ <div class="table-scroll"><table class="g-table ts">
+  <thead><tr><th>What you see</th><th>Why, and what to do</th></tr></thead>
+  <tbody>
+   <tr><td>No password for <code>/admin</code> on a new install</td><td>With no sign-in configured, the first start creates an <code>admin</code> account and prints its random password once in the log (<code>docker logs</code> or <code>kubectl logs</code>). Only a hash is kept, so it is not shown again. <a href="admin-access.html#first-signin">Signing in for the first time</a>.</td></tr>
+   <tr><td>Single sign-on returns to the login page with an error</td><td>Check that the issuer matches the provider's <code>issuer</code> value exactly, that both redirect URIs are registered and that the client secret is current. <a href="admin-access.html#sso-providers">Provider recipes</a>.</td></tr>
+   <tr><td>Single sign-on works on one replica but fails on a cluster</td><td>Set the same <code>OMNIGATE_OIDC_STATE_SECRET</code> on every replica. <a href="admin-access.html#sso-replicas">Running several replicas</a>.</td></tr>
+   <tr><td>A business user signs in through single sign-on and is turned away</td><td>Add them on Users &amp; access as a <em>Single sign-on</em> user whose username is the email the provider sends. <a href="admin-access.html#sso">Sign in with your identity provider</a>.</td></tr>
+   <tr><td>Ask or the Tests page says the model could not be reached</td><td>The model server is down, or its key was rejected. The Infrastructure page's AI model row shows when it last answered, and when and why it last failed. <a href="#infrastructure">Infrastructure</a>.</td></tr>
+   <tr><td>The Infrastructure page says <em>Needs attention</em> or <em>Problem</em></td><td>It lists each reason in plain words, such as a replica that has not joined, an image tag that cannot be pulled or a data source that does not answer. <a href="#infrastructure">Infrastructure</a>.</td></tr>
+   <tr><td><b>Test connection</b> fails on a database source that is already saved</td><td>Fixed in 1.1.0: the page sends the saved source&rsquo;s name, and its saved login is used. On 0.10.55, type the credentials again first.</td></tr>
+   <tr><td>A question that joins sources is slow or runs short of memory</td><td>The server log says which engine ran each statement. Memory and spill limits for the DuckDB engine are set per statement. <a href="#duckdb-engine">The DuckDB engine</a> and <a href="#large-joins">Large joins and memory</a>.</td></tr>
+   <tr><td>A question over MCP tools stops partway</td><td>Ask names the input that was incomplete. With a checkpoint directory set, the same question can resume from the inputs that completed. <a href="#resume">Resuming a federated question</a>.</td></tr>
+   <tr><td>Power BI or an older client cannot sign in to the PostgreSQL endpoint</td><td>Clients sign in with SCRAM-SHA-256. <code>OMNIGATE_PGWIRE_PASSWORD_AUTH=password</code> restores cleartext for an old client. <a href="admin-sources.html#semantic-interop">Definitions from your other tools</a>.</td></tr>
+   <tr><td>A scanned PDF or an image is not read</td><td>Scans and images are read by OCR only when <code>OMNIGATE_OCR_TESSERACT_PATH</code> points at <code>tesseract</code>.</td></tr>
+   <tr><td>A person does not see Code risk or Vendor risk in Ask</td><td>They have no role yet. Give them one on <b>Ship → More → Code risk</b> or <b>Vendor risk</b>, under People. <a href="code-risk.html">Code risk</a> · <a href="vendor-risk.html">Vendor risk</a>.</td></tr>
+   <tr><td>Code risk: a private repository fails with "could not sign in"</td><td>Add a Git sign-in for its host or organisation on <b>Ship → More → Code risk</b>. <a href="#code-risk">Code risk</a>.</td></tr>
+   <tr><td>Code risk: "Nobody can approve this change yet"</td><td>Only the person who raised it holds the approver role. Make someone else an approver.</td></tr>
+   <tr><td>Local Docker: a port is already in use</td><td>Stop what is using it, or change the left-hand number of that port in <code>docker-compose.yml</code>. <a href="deploy-docker.html#prereqs">What you need</a>.</td></tr>
+  </tbody>
+ </table></div>
+ <p class="section-sub" style="margin:22px 0 0">Still stuck? Write to <a href="mailto:info@thinkingsense.ai">info@thinkingsense.ai</a>. To report a security problem, see <a href="security.html#report">Security</a>.</p>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid site-footer">
+      <div>
+        <div class="brand" style="margin-bottom:12px">
+          <svg class="logo" viewBox="150 124 724 740" aria-hidden="true" focusable="false"><polygon class="lg-hex" points="512,190 805,350 805,672 512,830 218,672 218,350" fill="none" stroke-width="36" stroke-linejoin="round"/><g class="lg-spoke" stroke-width="34"><line x1="512" y1="190" x2="512" y2="512"/><line x1="218" y1="672" x2="512" y2="512"/><line x1="805" y1="672" x2="512" y2="512"/></g><circle class="lg-node" cx="512" cy="192" r="53"/><circle class="lg-node" cx="218" cy="672" r="53"/><circle class="lg-node" cx="805" cy="672" r="53"/><circle class="lg-hub" cx="512" cy="512" r="93"/></svg><span>thinking sense</span>
+        </div>
+        <p class="footer-blurb">Technical documentation for ThinkingSense: architecture, APIs, configuration, deployment and operations. Product information is on <a href="https://www.thinkingsense.ai/">thinkingsense.ai</a>.</p>
+      </div>
+      <div>
+        <h4>Get started</h4>
+        <ul>
+          <li><a href="deploy-docker.html">Quick start with Docker</a></li>
+          <li><a href="deploy.html">Choose a deployment</a></li>
+          <li><a href="demo-data.html">Sample data</a></li>
+          <li><a href="demo.html">Product tour</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="ask-guide.html">Use the Ask app</a></li>
+          <li><a href="guide.html">Administer ThinkingSense</a></li>
+          <li><a href="admin-sources.html">Source setup</a></li>
+          <li><a href="admin-access.html">Identity and access</a></li>
+          <li><a href="admin-quality.html">Answer quality</a></li>
+          <li><a href="admin-operations.html" aria-current="page">Deployment operations</a></li>
+          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Use cases</h4>
+        <ul>
+          <li><a href="solutions.html">All use cases</a></li>
+          <li><a href="it-risk.html">IT and operational risk</a></li>
+          <li><a href="code-risk.html">Code risk</a></li>
+          <li><a href="vendor-risk.html">Vendor risk</a></li>
+          <li><a href="https://thinkingsense-ai.github.io/Docker/video-demo/">Recorded demos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Platform &amp; security</h4>
+        <ul>
+          <li><a href="platform.html">Architecture overview</a></li>
+          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
+          <li><a href="agents.html">Governed agents</a></li>
+          <li><a href="models.html">Model tuning</a></li>
+          <li><a href="security.html">Security</a></li>
+          <li><a href="evidence.html">Benchmarks and evidence</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="api.html">APIs and protocols</a></li>
+          <li><a href="configuration.html">Configuration</a></li>
+          <li><a href="connectors.html">Connectors</a></li>
+          <li><a href="releases.html">Release notes</a></li>
+          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
+          <li><a href="llms.txt">llms.txt for AI tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 ThinkingSense. ThinkingSense is proprietary software; the free-edition Docker image is publicly available — see the Docker repo for its terms.</div>
+  </div>
+</footer>
+
+<!-- SITE-NAV:js:start (written by tools/site_nav.py) -->
+<script>
+(function(){
+  var drops = document.querySelectorAll('nav.top .navdrop');
+  function closeAll(except){
+    drops.forEach(function(d){ if(d!==except){ d.classList.remove('open'); var b=d.querySelector('.navdrop-trigger'); if(b) b.setAttribute('aria-expanded','false'); } });
+  }
+  drops.forEach(function(d){
+    var b = d.querySelector('.navdrop-trigger');
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = !d.classList.contains('open');
+      closeAll(d);
+      d.classList.toggle('open', open);
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  document.addEventListener('click', function(e){ if(!e.target.closest('nav.top .navdrop')) closeAll(null); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeAll(null); });
+})();
+</script>
+<!-- SITE-NAV:js:end -->
+</body>
+</html>

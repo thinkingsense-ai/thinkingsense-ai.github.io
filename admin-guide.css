@@ -1,0 +1,20 @@
+.admin-intro.hero { padding-bottom: 1.5rem; }
+.admin-intro.hero .lede { margin-bottom: 0; }
+.admin-tasks { padding-block: 1rem 3.5rem; }
+.admin-tasks h2 { margin: 0 0 1rem; font-size: 1.35rem; }
+.admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.admin-card { padding: 1.25rem 1.5rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--panel); }
+.admin-card h3 { margin: 0; font-size: 1.15rem; }
+.admin-card p, .guide-related { color: var(--ink-dim); }
+.admin-card p { margin: .4rem 0 .75rem; }
+.admin-card summary { color: var(--accent); cursor: pointer; padding-block: .35rem; }
+.admin-card ul { margin: .5rem 0; padding-inline-start: 1.25rem; }
+.admin-card li + li { margin-top: .4rem; }
+.admin-card a[id], .g-sec h4[id] { scroll-margin-top: 5rem; }
+.guide-related { margin: 1.5rem 0 0; }
+.guide-back { display: inline-block; margin-bottom: 1rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 650px) {
+  .admin-grid { grid-template-columns: 1fr; }
+  .admin-card { padding: 1rem; }
+}

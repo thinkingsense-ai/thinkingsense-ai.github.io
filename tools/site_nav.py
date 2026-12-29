@@ -60,9 +60,11 @@ NAV = [
     ("guides", "Guides", [
         ("Use the Ask app", "ask-guide.html", "Ask, check, save and share answers"),
         ("Administer ThinkingSense", "guide.html", "Connect sources, set access, check answers"),
+        ("Source setup", "admin-sources.html", "Connect sources and define the semantic model"),
+        ("Identity and access", "admin-access.html", "Sign-in, single sign-on and permissions"),
+        ("Answer quality", "admin-quality.html", "Review, test and improve answers"),
+        ("Deployment operations", "admin-operations.html", "Health, agent workflows and troubleshooting"),
         ("Admin cheat sheet", "admin-cheatsheet.html", "Every page of the admin console"),
-        ("Deployment operations", "guide.html#operate", "Health, replicas, upgrades and backups"),
-        ("Troubleshooting", "guide.html#troubleshooting", "Common problems and what to do"),
     ]),
     ("usecases", "Use cases", [
         ("All use cases", "solutions.html", "What each one reads, runs and needs"),
@@ -96,6 +98,8 @@ PAGE_GROUP = {
     "api.html": "reference", "configuration.html": "reference", "connectors.html": "reference",
     "releases.html": "reference",
     "guide.html": "guides", "admin-cheatsheet.html": "guides", "ask-guide.html": "guides",
+    "admin-sources.html": "guides", "admin-access.html": "guides",
+    "admin-quality.html": "guides", "admin-operations.html": "guides",
     "solutions.html": "usecases", "it-risk.html": "usecases", "code-risk.html": "usecases",
     "vendor-risk.html": "usecases", "code-risk-demo.html": "usecases",
     "security.html": "how", "evidence.html": "how",

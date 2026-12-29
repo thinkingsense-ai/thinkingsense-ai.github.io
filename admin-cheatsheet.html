@@ -481,9 +481,11 @@
         <div class="navdrop-menu" id="sitenav-guides">
           <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
           <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Source setup</b><span>Connect sources and define the semantic model</span></a>
+          <a href="admin-access.html"><b>Identity and access</b><span>Sign-in, single sign-on and permissions</span></a>
+          <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
+          <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
           <a href="admin-cheatsheet.html" aria-current="page"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
-          <a href="guide.html#operate"><b>Deployment operations</b><span>Health, replicas, upgrades and backups</span></a>
-          <a href="guide.html#troubleshooting"><b>Troubleshooting</b><span>Common problems and what to do</span></a>
         </div>
       </div>
       <div class="navdrop">
@@ -529,9 +531,11 @@
           <details class="mn-group" open><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
             <a href="guide.html">Administer ThinkingSense</a>
+            <a href="admin-sources.html">Source setup</a>
+            <a href="admin-access.html">Identity and access</a>
+            <a href="admin-quality.html">Answer quality</a>
+            <a href="admin-operations.html">Deployment operations</a>
             <a href="admin-cheatsheet.html" aria-current="page">Admin cheat sheet</a>
-            <a href="guide.html#operate">Deployment operations</a>
-            <a href="guide.html#troubleshooting">Troubleshooting</a>
           </details>
           <details class="mn-group"><summary>Use cases</summary>
             <a href="solutions.html">All use cases</a>
@@ -565,7 +569,7 @@
 <section class="rule-top g-sec cs"><div class="wrap">
  <div class="section-head"><span class="eyebrow">Reference</span><h1>Admin console cheat sheet</h1></div>
  <p class="section-sub">Every page of the admin console (<code>/admin</code>) on one page: where it is, what it is for, and the one thing to know. Press <kbd>⌘K</kbd> (<kbd>Ctrl K</kbd>) anywhere in the console to jump to any page, data source, trusted question, term, group, skill or dashboard by name.</p>
- <div class="callout"><b>Which release?</b> This is the console from <b>0.10.23</b>. In 0.10.22 and earlier the same pages are grouped as Data Sources, Business Catalog, Answer Quality, Automation, Operations and Settings: see <a href="guide.html#console-areas">Admin console areas</a> in the administrator's guide. Upgrading? Edits made in the console now go to a draft and reach users when you <b>Publish</b>; the <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.23">0.10.23 upgrade notes</a> list every change.</div>
+ <div class="callout"><b>Which release?</b> This is the console from <b>0.10.23</b>. In 0.10.22 and earlier the same pages are grouped as Data Sources, Business Catalog, Answer Quality, Automation, Operations and Settings: see <a href="admin-access.html#console-areas">Admin console areas</a> in the administrator's guide. Upgrading? Edits made in the console now go to a draft and reach users when you <b>Publish</b>; the <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.23">0.10.23 upgrade notes</a> list every change.</div>
 
  <nav class="cs-toc" aria-label="On this page">
   <a href="#everywhere">On every page</a><a href="#context">Context</a><a href="#develop">Develop</a><a href="#monitor">Monitor</a><a href="#ship">Ship</a><a href="#org">Org settings</a><a href="#tasks">I want to…</a>
@@ -620,7 +624,7 @@
   <thead><tr><th>Page</th><th>What it is for</th><th>Know this</th></tr></thead><tbody>
   <tr><td><b>📊 Dashboards</b><br><code>/admin/dashboards</code></td><td>Saved collections of approved questions, re-run live each time they open.</td><td>Users add answers with <em>Save</em> on the answer card.</td></tr>
   <tr><td><b>🧩 Skills</b><br><code>/admin/skills</code></td><td>Named shortcuts to a saved question that business users type as <code>/name</code> in Ask.</td><td>Indexed by <kbd>⌘K</kbd> as <code>/name</code>.</td></tr>
-  <tr><td><b>🔌 Embed, API &amp; MCP</b><br><code>/admin/developers</code></td><td>The MCP endpoints and embedding SDK this deployment exposes, with copy-paste client config.</td><td>See <a href="guide.html#agent-mcp">Securing /mcp/agent</a>.</td></tr>
+  <tr><td><b>🔌 Embed, API &amp; MCP</b><br><code>/admin/developers</code></td><td>The MCP endpoints and embedding SDK this deployment exposes, with copy-paste client config.</td><td>See <a href="admin-access.html#agent-mcp">Securing /mcp/agent</a>.</td></tr>
   <tr class="more"><td><b>📮 Destinations</b> <span class="cs-tag">More</span><br><code>/admin/destinations</code></td><td>Where answers are sent (Slack, webhooks and APIs, email), the hosts they may reach, and a log of every send.</td><td>Alerts and <em>Send to…</em> deliver through these.</td></tr>
   <tr class="more"><td><b>🚀 Deploy</b> <span class="cs-tag">More</span><br><code>/admin/deploy</code></td><td>Publish a trusted question as an API endpoint or embeddable card, computed as the person you choose.</td><td>The endpoint runs with that person's access rules.</td></tr>
   <tr class="more"><td><b>📡 Change watch</b> <span class="cs-tag">More</span><br><code>/admin/insights</code></td><td>Approved questions watched on a schedule, flagging material changes and broken queries.</td><td>Shown when insights are enabled.</td></tr>
@@ -640,11 +644,11 @@
   <tr><td><b>🧠 Models</b><br><code>/admin/llm-settings</code></td><td>Which models answer questions, their live status and today's traffic split.</td><td>Local first with escalation to a stronger model when unsure is one of the modes.</td></tr>
   <tr class="grp"><td colspan="3">People &amp; access</td></tr>
   <tr><td><b>🔑 Users &amp; access</b><br><code>/admin/users</code></td><td>Admin and business-user accounts and their roles; whether a user may see SQL, see source names, upload files.</td><td>A user who may not see sources gets “Sources hidden” in Ask.</td></tr>
-  <tr><td><b>👥 Groups</b><br><code>/admin/groups</code></td><td>Which data sources and members each group can see and query.</td><td>With single sign-on, workspaces can follow your provider's groups; see <a href="guide.html#sso-workspaces">Workspaces from provider groups</a>.</td></tr>
-  <tr><td><b>🛡️ Security</b><br><code>/admin/security</code></td><td>What is switched on, column classification (tags), and review of access-policy changes.</td><td>See <a href="guide.html#security-page">column tags and policy history</a>.</td></tr>
+  <tr><td><b>👥 Groups</b><br><code>/admin/groups</code></td><td>Which data sources and members each group can see and query.</td><td>With single sign-on, workspaces can follow your provider's groups; see <a href="admin-access.html#sso-workspaces">Workspaces from provider groups</a>.</td></tr>
+  <tr><td><b>🛡️ Security</b><br><code>/admin/security</code></td><td>What is switched on, column classification (tags), and review of access-policy changes.</td><td>See <a href="admin-access.html#security-page">column tags and policy history</a>.</td></tr>
   <tr class="grp"><td colspan="3">System</td></tr>
   <tr><td><b>⚡ Rollups</b><br><code>/admin/rollups</code></td><td>Pre-aggregated tables that speed up common queries.</td><td></td></tr>
-  <tr><td><b>🏗️ Infrastructure</b><br><code>/admin/infrastructure</code></td><td>Version, uptime, licence, certificate, source connectivity, query engine and model health.</td><td>First stop when something is slow or down. See <a href="guide.html#infrastructure">Infrastructure</a>.</td></tr>
+  <tr><td><b>🏗️ Infrastructure</b><br><code>/admin/infrastructure</code></td><td>Version, uptime, licence, certificate, source connectivity, query engine and model health.</td><td>First stop when something is slow or down. See <a href="admin-operations.html#infrastructure">Infrastructure</a>.</td></tr>
   <tr><td><b>🔎 Audit log</b><br><code>/admin/audit</code></td><td>Every query and admin action taken on this deployment.</td><td></td></tr>
  </tbody></table></div>
 
@@ -698,9 +702,11 @@
         <ul>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
           <li><a href="guide.html">Administer ThinkingSense</a></li>
+          <li><a href="admin-sources.html">Source setup</a></li>
+          <li><a href="admin-access.html">Identity and access</a></li>
+          <li><a href="admin-quality.html">Answer quality</a></li>
+          <li><a href="admin-operations.html">Deployment operations</a></li>
           <li><a href="admin-cheatsheet.html" aria-current="page">Admin cheat sheet</a></li>
-          <li><a href="guide.html#operate">Deployment operations</a></li>
-          <li><a href="guide.html#troubleshooting">Troubleshooting</a></li>
         </ul>
       </div>
       <div>
