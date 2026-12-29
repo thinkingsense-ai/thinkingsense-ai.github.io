@@ -2584,15 +2584,23 @@ Who owns the examples, what use is permitted, how they are redacted and how long
 Page: https://thinkingsense-ai.github.io/security.html
 Title: Security — ThinkingSense
 
-Security
+# Security and access
 
-# Security for questions, analytics and agents
+Alice and Bob ask the same question about three sample employees.
 
-The same access rules follow the caller through Ask, SQL tools, APIs and agents.
+“List each employee’s name and salary.”
 
-How it worksSee it work
+| Employee | Alice sees (Engineering) | Bob sees (Finance) |
+|---|---|---|
+| Ann Lee | 90,000 | 98,000 |
+| Ben Ortiz | 120,000 | 120,500 |
+| Cara Wu | 80,000 | 87,250 |
 
-How it worksSign-inRow and column rulesChanging rules safelyAI and your dataYour databasesEncryptionAuditHardeningSee it workSettingsReporting
+Both people can read the same rows. The salary policy gives Finance exact amounts. For Engineering, the gateway rounds each salary down to the nearest 10,000 before returning it.
+
+See the policy and recorded results
+
+## Technical reference
 
 How it works
 

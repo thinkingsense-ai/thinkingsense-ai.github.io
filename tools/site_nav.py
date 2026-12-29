@@ -534,7 +534,7 @@ class ToMarkdown(HTMLParser):
         elif tag == "tr":
             self.row = []
         elif tag in ("td", "th") and self.row is not None:
-            self.head_row = self.head_row or tag == "th"
+            self.head_row = self.head_row or (tag == "th" and a.get("scope") != "row")
             self.row.append([])
         elif tag == "br":
             self.emit("\n" if self.pre else " ")
