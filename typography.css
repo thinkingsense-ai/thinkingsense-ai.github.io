@@ -1,0 +1,51 @@
+/* The product homepage uses a display title. Guides use the platform page's chapter scale. */
+:root {
+  --type-body: 17px;
+  --type-menu: .95rem;
+  --type-menu-group: .8rem;
+  --type-menu-detail: .82rem;
+  --type-title: clamp(2.6rem, 4.5vw, 4.3rem);
+  --type-section: clamp(1.5rem, 2.3vw, 2.2rem);
+  --type-subheading: 1.13rem;
+  --type-lead: 1.14rem;
+  --type-home-title: clamp(3.4rem, 5.6vw, 5.55rem);
+  --type-home-intro: clamp(1.1rem, 1.47vw, 1.34rem);
+  --type-home-section: clamp(1.8rem, 2.9vw, 2.7rem);
+  --type-footer: .9rem;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --type-body: 16px;
+    --type-home-title: clamp(2.8rem, 12vw, 3.6rem);
+  }
+}
+
+body { font-size: var(--type-body); line-height: 1.6; }
+nav.top :is(.navdrop-trigger, .navdrop-menu a b, .mobilenav > details > summary, .navcta .btn, .compact-action .btn),
+.top :is(.seg button, .ghost), .notes .nav button { font-size: var(--type-menu); }
+nav.top .navdrop-menu a span { font-size: var(--type-menu-detail); }
+nav.top .mobilenav-panel a { font-size: var(--type-body); }
+nav.top .mobilenav-panel .mn-group summary { font-size: var(--type-menu-group); }
+
+main#main h1, #finalwrap h1 { font-size: var(--type-title); line-height: 1.04; }
+main#main h2, #main .notes h2 { font-size: var(--type-section); line-height: 1.11; }
+main#main h3, #finalwrap h3, #main .step .t { font-size: var(--type-subheading); line-height: 1.35; }
+main#main h4 { font-size: var(--type-body); line-height: 1.35; }
+
+main#main :is(p, li, dd, td), #main .notes p,
+#main :is(.callout, .step .d, .dep-d, .dep-need, .part-d, .usecase-out),
+#finalwrap :is(p, li) { font-size: var(--type-body); }
+#main .hero p.lede, #main .platform-intro, #main .security-intro { font-size: var(--type-lead); }
+#main .home-start h1 { font-size: var(--type-home-title); line-height: 1.02; overflow-wrap: anywhere; }
+#main .home-start > div > p { font-size: var(--type-home-intro); line-height: 1.55; }
+main#main:has(.home-start) section h2 { font-size: var(--type-home-section); }
+#main .home-routes h2 { font-size: var(--type-subheading); }
+
+/* Supporting labels and code keep their own roles in diagrams and reference tables. */
+#main :is(p, li, dd, td) code { overflow-wrap: anywhere; }
+#main p.tag, #main .kicker { font-size: var(--type-menu-group); }
+#main p.hero-note { font-size: .92rem; }
+#main :is(.toc a, .capjump a, .cs-toc a) { font-size: var(--type-menu); }
+footer .footer-blurb, footer .footer-grid.site-footer a { font-size: var(--type-footer); }
+footer .footer-grid.site-footer h4 { font-size: .76rem; }

@@ -423,6 +423,7 @@
   /* SITE-NAV:end */
 </style>
 <link rel="stylesheet" href="wordmark.css">
+<link rel="stylesheet" href="typography.css">
 </head>
 <body>
 <nav class="top" aria-label="Documentation">
@@ -600,7 +601,7 @@
       <tr><td><b>SQL and BI tools</b></td><td>Each person logs in to the PostgreSQL, MySQL, Oracle or gRPC listener with their own name and password (<code>OMNIGATE_WIRE_USERS</code>), and their statements run with the roles and attributes provisioned for them.</td></tr>
       <tr><td><b>Embedded apps and agents</b></td><td>Signed embed tokens for apps; allow-listed, approval-gated tools for AI agents over MCP.</td></tr>
     </tbody></table>
-    <p style="margin-top:14px; color:var(--ink-dim); font-size:14.5px"><b>First sign-in.</b> Without configured sign-in, the server creates an <code>admin</code> password, logs it once and stores only its salted hash. For a local trial, <code>OMNIGATE_INSECURE=true</code> allows access without sign-in. A console banner marks that mode.</p>
+    <p style="margin-top:14px; color:var(--ink-dim);"><b>First sign-in.</b> Without configured sign-in, the server creates an <code>admin</code> password, logs it once and stores only its salted hash. For a local trial, <code>OMNIGATE_INSECURE=true</code> allows access without sign-in. A console banner marks that mode.</p>
   </div>
 </section>
 
@@ -628,7 +629,7 @@ column_grants:
     allowed_values: [finance]
     on_violation: mask
     mask: bucket:10000</pre>
-    <p style="margin-top:14px; color:var(--ink-dim); font-size:14.5px">For a stricter default, <code>unlisted_tables: deny</code> refuses any table no rule covers, and <code>verify_columns: strict</code> refuses a reference to a column the catalog does not know. Both come on together with the <a href="#hardening">strict profile</a>.</p>
+    <p style="margin-top:14px; color:var(--ink-dim);">For a stricter default, <code>unlisted_tables: deny</code> refuses any table no rule covers, and <code>verify_columns: strict</code> refuses a reference to a column the catalog does not know. Both come on together with the <a href="#hardening">strict profile</a>.</p>
   </div>
 </section>
 
@@ -676,7 +677,7 @@ column_grants:
       <tr><td><b>Files, lakehouse, storage, SaaS and REST</b></td><td>Yes, on the SQL the gateway runs over them</td><td>Not applicable: a shared service account reaches them</td></tr>
       <tr><td><b>MCP tools</b></td><td>Tool-level governance: allow-list and approval per tool, every call logged</td><td>The tool is told who is asking in a signed assertion, but whether it limits what it returns to that person is up to the tool. A shared upstream account cannot be assumed to respect each person's permissions, so treat an MCP connector as governed at the tool, not filtered by user, until it proves otherwise.</td></tr>
     </tbody></table>
-    <p style="margin-top:14px; color:var(--ink-dim); font-size:14.5px">The database's rules run <em>in addition to</em> the gateway's, never instead. Give the account ThinkingSense uses <code>SELECT</code> only: at start-up, ThinkingSense warns when a PostgreSQL or MySQL service account can do more than read.</p>
+    <p style="margin-top:14px; color:var(--ink-dim);">The database's rules run <em>in addition to</em> the gateway's, never instead. Give the account ThinkingSense uses <code>SELECT</code> only: at start-up, ThinkingSense warns when a PostgreSQL or MySQL service account can do more than read.</p>
   </div>
 </section>
 
@@ -854,7 +855,7 @@ $ curl -o /dev/null -w '%{http_code}' http://gateway:8080/api/config
 <span class="good">401</span>
 $ ls -l data/bootstrap-admin
 <span class="good">-rw-------  bootstrap-admin</span>        <span class="c"># a salted hash, not the password</span></pre>
-    <p style="margin-top:14px; color:var(--ink-dim); font-size:14px">The model here is a small local one, so its phrasing is plain; the controls shown do not depend on it, because the gateway checks the SQL, not the model.</p>
+    <p style="margin-top:14px; color:var(--ink-dim);">The model here is a small local one, so its phrasing is plain; the controls shown do not depend on it, because the gateway checks the SQL, not the model.</p>
   </div>
 </section>
 
