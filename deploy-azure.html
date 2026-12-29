@@ -628,9 +628,9 @@
     <div class="docs-foot-cols">
       <div>
         <a class="product-wordmark" href="https://www.thinkingsense.ai/"><svg class="logo" viewBox="150 124 724 740" aria-hidden="true" focusable="false"><polygon class="lg-hex" points="512,190 805,350 805,672 512,830 218,672 218,350" fill="none" stroke-width="36" stroke-linejoin="round"/><g class="lg-spoke" stroke-width="34"><line x1="512" y1="190" x2="512" y2="512"/><line x1="218" y1="672" x2="512" y2="512"/><line x1="805" y1="672" x2="512" y2="512"/></g><circle class="lg-node" cx="512" cy="192" r="53"/><circle class="lg-node" cx="218" cy="672" r="53"/><circle class="lg-node" cx="805" cy="672" r="53"/><circle class="lg-hub" cx="512" cy="512" r="93"/></svg> <span>thinking sense</span></a>
-        <p>Guides and technical reference for running Thinking Sense.</p>
+        <p>Guides and technical reference.</p>
       </div>
-        <div class="foot-group"><h4>Guides</h4>
+        <details class="foot-group"><summary>Guides</summary>
         <ul>
           <li><a href="deploy-docker.html">Quick start with Docker</a></li>
           <li><a href="deploy.html">Choose a deployment</a></li>
@@ -643,8 +643,8 @@
           <li><a href="admin-quality.html">Answer quality</a></li>
           <li><a href="admin-operations.html">Deployment operations</a></li>
           <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
-        </ul></div>
-        <div class="foot-group"><h4>Platform &amp; use cases</h4>
+        </ul></details>
+        <details class="foot-group"><summary>Platform &amp; use cases</summary>
         <ul>
           <li><a href="platform.html">Architecture overview</a></li>
           <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
@@ -657,8 +657,8 @@
           <li><a href="code-risk.html">Code risk</a></li>
           <li><a href="vendor-risk.html">Vendor risk</a></li>
           <li><a href="https://thinkingsense-ai.github.io/Docker/video-demo/">Recorded demos</a></li>
-        </ul></div>
-        <div class="foot-group"><h4>Resources</h4>
+        </ul></details>
+        <details class="foot-group"><summary>Resources</summary>
         <ul>
           <li><a href="api.html">APIs and protocols</a></li>
           <li><a href="configuration.html">Configuration</a></li>
@@ -668,10 +668,19 @@
           <li><a href="llms.txt">llms.txt for AI tools</a></li>
           <li><a href="llms-full.txt">Full docs in Markdown</a></li>
           <li><a href="sitemap.xml">Sitemap</a></li>
-        </ul></div>
+        </ul></details>
     </div>
     <div class="foot-fine">© 2026 Thinking Sense. Thinking Sense is proprietary software. The free-edition Docker image is publicly available. See the Docker repository for its terms.</div>
   </div>
+  <script>
+    (() => {
+      const wide = matchMedia("(min-width: 961px)");
+      const groups = document.querySelectorAll("footer .foot-group");
+      function setLayout() { groups.forEach(group => { group.open = wide.matches; }); }
+      setLayout();
+      wide.addEventListener("change", setLayout);
+    })();
+  </script>
 </footer>
 
 <!-- SITE-NAV:js:start (written by tools/site_nav.py) -->

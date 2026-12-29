@@ -290,8 +290,8 @@ def build_footer(page):
         for text, href in links:
             current = ' aria-current="page"' if is_current(href, page) else ""
             rows.append(f'          <li><a href="{esc(href)}"{current}>{esc(text)}</a></li>')
-        return (f'        <div class="foot-group"><h4>{esc(label)}</h4>\n'
-                '        <ul>\n' + "\n".join(rows) + '\n        </ul></div>')
+        return (f'        <details class="foot-group"><summary>{esc(label)}</summary>\n'
+                '        <ul>\n' + "\n".join(rows) + '\n        </ul></details>')
 
     links_by_group = {key: [(text, href) for text, href, _ in items] + FOOTER_EXTRA.get(key, [])
                       for key, _, items in NAV}
@@ -310,11 +310,20 @@ def build_footer(page):
         '    <div class="docs-foot-cols">\n'
         '      <div>\n'
         f'        <a class="product-wordmark" href="{PRODUCT_SITE}">{LOGO} <span>thinking sense</span></a>\n'
-        '        <p>Guides and technical reference for running Thinking Sense.</p>\n'
+        '        <p>Guides and technical reference.</p>\n'
         '      </div>\n' + "\n".join(cols) + "\n    </div>\n"
         '    <div class="foot-fine">© 2026 Thinking Sense. Thinking Sense is proprietary software. '
         'The free-edition Docker image is publicly available. See the Docker repository for its terms.</div>\n'
         '  </div>\n'
+        '  <script>\n'
+        '    (() => {\n'
+        '      const wide = matchMedia("(min-width: 961px)");\n'
+        '      const groups = document.querySelectorAll("footer .foot-group");\n'
+        '      function setLayout() { groups.forEach(group => { group.open = wide.matches; }); }\n'
+        '      setLayout();\n'
+        '      wide.addEventListener("change", setLayout);\n'
+        '    })();\n'
+        '  </script>\n'
         '</footer>')
 
 
