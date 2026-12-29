@@ -46,5 +46,3 @@ main#main:has(.home-start) section h2 { font-size: var(--type-home-section); }
 #main p.tag, #main .kicker { font-size: var(--type-menu-group); }
 #main p.hero-note { font-size: .92rem; }
 #main :is(.toc a, .capjump a, .cs-toc a) { font-size: var(--type-menu); }
-footer .footer-blurb, footer .footer-grid.site-footer a { font-size: var(--type-footer); }
-footer .footer-grid.site-footer h4 { font-size: .76rem; }

@@ -25,8 +25,6 @@ main#main :is(p, li, dd, td) a:not(.btn, .var, .act):hover,
 #main :is(.toc, .capjump, .cs-toc) a:hover, #main a.act:hover,
 #main a:is(.dep, .part):hover { border-color: var(--control-link); color: var(--control-ink); }
 #main :is(.toc, .capjump, .cs-toc) { flex-wrap: wrap; }
-footer .site-footer a:not(.brand) { text-decoration: none; }
-footer .site-footer a:not(.brand):hover { color: var(--control-link); text-decoration: underline; text-underline-offset: 4px; }
 
 #main a.btn, .tour-toolbar button, .notes .nav button, .final .ghost {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
