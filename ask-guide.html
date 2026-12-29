@@ -535,7 +535,7 @@
           <a href="deploy-docker.html"><b>Quick start with Docker</b><span>The free edition on your machine, then a first question</span></a>
           <a href="deploy.html"><b>Choose a deployment</b><span>Local Docker, AWS, Azure, Google Cloud or Oracle Cloud</span></a>
           <a href="demo-data.html"><b>Sample data</b><span>Data sets with approved questions, and what to ask them</span></a>
-          <a href="demo.html"><b>Product tour</b><span>45 screens from a running server, no setup</span></a>
+          <a href="demo.html"><b>Product tour</b><span>45 screens of Ask and the admin console</span></a>
         </div>
       </details>
       <details class="navdrop current" name="docs-navigation">
@@ -650,7 +650,7 @@
       <p>Sign in at the address your administrator gave you. For the <a href="deploy-docker.html">local Docker run</a>, open <code>http://localhost:8080/</code> and enter <code>demo</code> for both username and password.</p>
       <p>Choose your Workspace. It sets which data and approved questions you can use.</p>
     </div>
-    <figure class="g-fig"><img src="img/ask-login.jpg" alt="Ask sign-in page with a single sign-on button" loading="lazy"><figcaption>The sign-in page, with the single sign-on button above the local form.</figcaption></figure>
+    <figure class="g-fig"><img src="img/ask-login.jpg" alt="Ask sign-in page with a username and password form" loading="lazy"><figcaption>Ask sign-in with a local account. Sites with single sign-on also offer their configured provider.</figcaption></figure>
   </div>
 </section>
 
@@ -662,7 +662,7 @@
       <p>Pick a starter question to run SQL your administrator has checked. Or type your own, such as “What was revenue last month?” Ask generates SQL for that question.</p>
       <p>Choose <b>Quick answer</b> for a single question or <b>Deep analysis</b> for several steps. Use <b>Attach file</b> to add data. Try a follow-up like “Break that down by region.”</p>
     </div>
-    <figure class="g-fig"><img src="img/tour/as-home.jpg" alt="The Ask app's first screen with approved questions offered by topic" loading="lazy"><figcaption>Approved questions by topic, and the composer with Quick answer, Deep analysis and Attach file.</figcaption></figure>
+    <figure class="g-fig"><img src="img/tour/as-home.jpg" alt="Ask home with suggested questions and Quick answer, Deep analysis and Attach file controls" loading="lazy"><figcaption>Choose a suggested question or enter one in the composer.</figcaption></figure>
   </div>
 </section>
 
@@ -674,7 +674,7 @@
       <p>Check the label below the answer. It identifies a governed metric, a trusted question or “Not from a certified metric.” Nearby labels show the source, confidence and checks passed.</p>
       <p>Open <b>How this was answered</b> to see the tables, checks, timing and cost. With the SQL grant, you can also see the query.</p>
     </div>
-    <figure class="g-fig"><img src="img/tour/as-answer.jpg" alt="An answer with its steps line and chips for the metric, the source, confidence and checks" loading="lazy"><figcaption>"Revenue by territory last quarter": built from the governed revenue metric, from the shop database, with all checks passed.</figcaption></figure>
+    <figure class="g-fig"><img src="img/tour/as-answer.jpg" alt="Sample revenue answer with a chart and results by territory" loading="lazy"><figcaption>Illustrated answer. North has the highest revenue in this sample. Open <b>How this was answered</b> to inspect the steps and SQL.</figcaption></figure>
   </div>
 </section>
 
@@ -690,7 +690,7 @@
         <li>The <b>⋯</b> menu under an answer lists what else you can do with it.</li>
       </ul>
     </div>
-    <figure class="g-fig"><img src="img/tour/as-dashboard.jpg" alt="A dashboard built from one request, with a region filter" loading="lazy"><figcaption>A dashboard built from one request, from governed metrics, with a region filter and a drill-down to country.</figcaption></figure>
+    <figure class="g-fig"><img src="img/tour/as-dashboard.jpg" alt="Illustrated dashboard for sample revenue by region and orders by month" loading="lazy"><figcaption>Illustrated dashboard with two tiles from one request.</figcaption></figure>
   </div>
 </section>
 
@@ -702,7 +702,7 @@
       <p>With upload access, attach a budget spreadsheet and ask “Which regions went over budget last quarter?” Ask can join CSV, Excel, Parquet or JSON data to Workspace tables. For PDFs, Word files, slides, text or images, it cites the page, slide or heading.</p>
       <p>Only you can use the file, in this conversation. It stays encrypted until you remove it or Workspace retention expires (default 7 days).</p>
     </div>
-    <figure class="g-fig"><img src="img/tour/as-attach-answer.jpg" alt="An answer from an attached deliveries file" loading="lazy"><figcaption>Answered from an attached <code>deliveries.csv</code>. The chips say the answer came from the file, not from a certified metric.</figcaption></figure>
+    <figure class="g-fig"><img src="img/tour/as-attach-answer.jpg" alt="Illustrated Ask answer about late deliveries from a CSV file" loading="lazy"><figcaption>Illustrated file answer. Harbor Plastics accounts for five late deliveries in the sample.</figcaption></figure>
   </div>
 </section>
 
@@ -714,7 +714,7 @@
       <p>In <b>Deep analysis</b>, review the plan before any step runs. Approve, revise or dismiss it. The results can show which measures move together. Establishing a cause takes more evidence.</p>
       <p>If a detail is missing, Ask may clarify it first, for example “Which quarter?” If enabled, <b>Include the web</b> sends only the search terms and cites its sources. Python analysis runs forecasts and statistics in an isolated container using data you can access.</p>
     </div>
-    <figure class="g-fig"><img src="img/tour/as-deep-plan.jpg" alt="A Deep analysis plan waiting for approval" loading="lazy"><figcaption>A Deep analysis plan: nothing runs until you approve it.</figcaption></figure>
+    <figure class="g-fig"><img src="img/tour/as-deep-plan.jpg" alt="Illustrated Deep analysis plan awaiting a decision" loading="lazy"><figcaption>Illustrated plan. Review the proposed steps before running the analysis.</figcaption></figure>
   </div>
 </section>
 

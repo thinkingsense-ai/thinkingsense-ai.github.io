@@ -425,7 +425,7 @@
           <a href="deploy-docker.html"><b>Quick start with Docker</b><span>The free edition on your machine, then a first question</span></a>
           <a href="deploy.html"><b>Choose a deployment</b><span>Local Docker, AWS, Azure, Google Cloud or Oracle Cloud</span></a>
           <a href="demo-data.html"><b>Sample data</b><span>Data sets with approved questions, and what to ask them</span></a>
-          <a href="demo.html"><b>Product tour</b><span>45 screens from a running server, no setup</span></a>
+          <a href="demo.html"><b>Product tour</b><span>45 screens of Ask and the admin console</span></a>
         </div>
       </details>
       <details class="navdrop" name="docs-navigation">
@@ -537,7 +537,7 @@
   <li><strong>Give people a role.</strong> Under People, pick a role for each business user: <em>Analyst</em>, <em>Approver</em>, <em>Analyst and approver</em>, or <em>Auditor</em> (read only). If someone is missing, add them first on <em>Users &amp; access</em>.</li>
  </ol>
  <figure class="g-fig"><img src="img/coderisk-admin-start.jpg" alt="Admin console Code risk page with a three-step getting-started checklist and the form to add repositories"><figcaption>Ship &rarr; More &rarr; Code risk: the checklist, and the form to add repositories or a whole GitHub organisation.</figcaption></figure>
- <figure class="g-fig"><img src="img/coderisk-admin-signins-people.jpg" alt="Repositories with their vulnerability counts, the Git sign-ins form, and the People list with a role for each person"><figcaption>The repositories being watched, a Git sign-in for private ones (the token is never shown), and one role per person.</figcaption></figure>
+ <figure class="g-fig"><img src="img/coderisk-admin-signins-people.jpg" alt="Git sign-in settings and the list of people with access"><figcaption>Configure read-only Git access for private repositories and assign a role to each person.</figcaption></figure>
  <p>The administrator can add and change software but can never approve a change. Approvals stay with the business users you made approvers.</p>
 
 </div></section>
@@ -552,13 +552,13 @@
   <tr><td>Which repositories does code risk watch?</td><td>Each repository with its tier and how many vulnerabilities affect it.</td></tr>
   <tr><td>Which code risk changes are waiting for approval?</td><td>Each waiting change and which approval it still needs.</td></tr>
  </tbody></table>
- <figure class="g-fig"><img src="img/coderisk-ask-answer.jpg" alt="An Ask answer listing the most urgent upgrades, with an Open Code risk button"><figcaption>"What should we patch this week?" answered in Ask, with the button that opens Code risk.</figcaption></figure>
+ <figure class="g-fig"><img src="img/coderisk-ask-answer.jpg" alt="Illustrated Ask answer recommending a review of a sample dependency upgrade"><figcaption>Illustrated answer to “What should we patch this week?” Open Code risk to review the proposed change.</figcaption></figure>
 
  <p><strong>2. Make the agent.</strong> Choose a minimum severity (critical, high or medium) and select <strong>Make the agent</strong>. <em>Vulnerability watch</em> needs a model. Each run can draft up to three fixes for exploited threats or critical threats in packages your code uses. Shadow mode previews drafts. After review, an admin can enable live drafts on the Agents page (commercial edition).</p>
- <figure class="g-fig"><img src="img/coderisk-ask-page.jpg" alt="The Code risk page in the Ask app with tips for asking and a Make the agent button"><figcaption>The Code risk page: what to ask, the one-click agent, and this week's plan.</figcaption></figure>
+ <figure class="g-fig"><img src="img/coderisk-ask-page.jpg" alt="Code risk overview with a fictional payment service and its proposed changes"><figcaption>Illustrated weekly plan. Review urgent changes first or create a watch agent for future findings.</figcaption></figure>
 
  <p><strong>3. Send a change for approval.</strong> Review the draft from you or your agent, then send it to a listed approver. If the list is empty, ask an administrator to assign one.</p>
- <figure class="g-fig"><img src="img/coderisk-ask-approvers.jpg" alt="A drafted change showing the file edit, the draft pull request and change ticket, and who can approve it"><figcaption>A change waiting for approval: the exact edit, the drafted pull request and ticket, and who can approve it.</figcaption></figure>
+ <figure class="g-fig"><img src="img/coderisk-ask-approvers.jpg" alt="Approval panel for a fictional dependency upgrade"><figcaption>Illustrated decision. The reviewer can inspect the proposed edit and see which approvals are still needed.</figcaption></figure>
  <p>Nothing is sent to GitHub or ServiceNow: the pull request and change ticket are drafted in full for your teams to use.</p>
 
 </div></section>

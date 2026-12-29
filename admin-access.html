@@ -461,7 +461,7 @@
           <a href="deploy-docker.html"><b>Quick start with Docker</b><span>The free edition on your machine, then a first question</span></a>
           <a href="deploy.html"><b>Choose a deployment</b><span>Local Docker, AWS, Azure, Google Cloud or Oracle Cloud</span></a>
           <a href="demo-data.html"><b>Sample data</b><span>Data sets with approved questions, and what to ask them</span></a>
-          <a href="demo.html"><b>Product tour</b><span>45 screens from a running server, no setup</span></a>
+          <a href="demo.html"><b>Product tour</b><span>45 screens of Ask and the admin console</span></a>
         </div>
       </details>
       <details class="navdrop current" name="docs-navigation">
@@ -606,8 +606,8 @@
     <li><strong>Business users.</strong> In <b>Users &amp; access</b>, add the person and choose <b>Single sign-on</b>. Set the username to the provider’s email. Only provisioned users can sign in to Ask, and no local password is stored for SSO.</li>
   </ol>
   <details class="provider"><summary>Sign-in and user settings screens</summary>
-<figure class="g-fig"><img src="img/admin-login.jpg" alt="Admin sign-in page with a single sign-on button above the local form"><figcaption>The provider and local sign-in options at <code>/admin/login</code>.</figcaption></figure>
-<figure class="g-fig"><img src="img/admin-users.jpg" alt="Users and access page with a business user set to single sign-on"><figcaption>Settings → Users &amp; access → Business users.</figcaption></figure>
+<figure class="g-fig"><img src="img/admin-login.jpg" alt="Administrator sign-in form"><figcaption>Sign in at <code>/admin/login</code>. This demo uses a local account.</figcaption></figure>
+<figure class="g-fig"><img src="img/admin-users.jpg" alt="Users and access in the admin console"><figcaption>Org settings → Users &amp; access. Manage administrator accounts and business-user sign-ins here.</figcaption></figure>
   </details>
 <h3 id="sso-providers">Set up an OIDC provider</h3>
 <p>Register both callback URLs from the <a href="#sso">SSO settings</a>. These recipes were checked with a test provider. Confirm current menu names in your provider’s documentation.</p>
@@ -661,8 +661,8 @@ OMNIGATE_AUTH_OIDC_ADMIN_USERS=alice@example.com</code></pre>
 
   <h3 id="console-areas">Find a console setting</h3>
   <p>The console groups tasks under Context, Develop, Monitor and Ship. Organization settings have a separate page. Every page has a version bar. The <a href="admin-cheatsheet.html">admin cheat sheet</a> maps each task to its page.</p>
+  <figure class="g-fig"><img src="img/admin-overview.jpg" alt="Admin home showing where answers stand and what needs attention"><figcaption>Home shows recent questions and items that need review.</figcaption></figure>
   <details class="provider"><summary>Earlier console layout</summary>
-<figure class="g-fig"><img src="img/admin-overview.jpg" alt="Admin overview with a getting-started checklist and deployment checks"><figcaption>Overview — a five-step checklist to your first trusted answer, plus any deployment checks that need attention.</figcaption></figure>
 <table class="g-table"><thead><tr><th>Area</th><th>What it is for</th></tr></thead><tbody>
   <tr><td>Data Sources</td><td>Databases, uploads, SaaS apps, MCP servers and documents — what the gateway can reach, and which external tools a question may call.</td></tr>
   <tr><td>Business Catalog</td><td>Terms &amp; ontology, context builder, metrics, rules, column search — what your data means.</td></tr>

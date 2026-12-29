@@ -54,7 +54,7 @@ NAV = [
         ("Quick start with Docker", "deploy-docker.html", "The free edition on your machine, then a first question"),
         ("Choose a deployment", "deploy.html", "Local Docker, AWS, Azure, Google Cloud or Oracle Cloud"),
         ("Sample data", "demo-data.html", "Data sets with approved questions, and what to ask them"),
-        ("Product tour", "demo.html", "45 screens from a running server, no setup"),
+        ("Product tour", "demo.html", "45 screens of Ask and the admin console"),
     ]),
     ("guides", "Guides", [
         ("Use the Ask app", "ask-guide.html", "Ask, check, save and share answers"),
@@ -607,7 +607,7 @@ def build_index_files(texts):
             listed.add(p)
         llms.append("")
     llms += ["## Optional", ""]
-    llms.append(f"- [Product tour]({BASE}demo.html): 45 screens captured from a running server, the Ask app and the admin console.")
+    llms.append(f"- [Product tour]({BASE}demo.html): 45 screens of the Ask app and admin console, with illustrated answers and a sample deployment.")
     llms.append(f"- [Code risk click-through]({BASE}code-risk-demo.html): 13 screens of the code risk workflow.")
     llms.append(f"- [Recorded demos]({VIDEO_DEMOS}): narrated videos of the use cases.")
     llms.append(f"- [Docker repository]({DOCKER_REPO}): compose files, upgrade and backup guides for the free edition.")
