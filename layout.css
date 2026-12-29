@@ -1,0 +1,66 @@
+/* Shared page frame and vertical spacing from the product site's home and platform layouts. */
+:root {
+  --page-width: 1280px;
+  --page-gutter: 24px;
+  --header-row: 76px;
+  --chapter-pad: 34px;
+  --home-hero-pad: clamp(44px, 4.6vw, 72px);
+  --home-example-pad: 48px;
+}
+@media (max-width: 900px) {
+  :root { --chapter-pad: 25px; --home-hero-pad: 36px; }
+}
+@media (max-width: 600px) {
+  :root { --page-gutter: 16px; --home-example-pad: 44px; }
+}
+
+nav.top > .inner,
+main#main > .wrap:first-child,
+main#main > .wrap,
+main#main > section > .wrap,
+body > footer > .wrap,
+.tour-header > .brand,
+.tour-toolbar, .main#main, #finalwrap.final {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+nav.top > .inner, .tour-header > .brand {
+  height: var(--header-row);
+  padding-block: 0;
+  align-items: center;
+}
+
+/* The first block introduces the page. Each subsequent section is a chapter. */
+main#main { padding-bottom: 48px; }
+main#main > .wrap:first-child > :is(.hero, header) {
+  max-width: none;
+  padding: 44px 0 32px;
+}
+main#main > section:is([id], [class]) { padding-block: var(--chapter-pad); }
+main#main > section:first-child { padding-block: 44px 32px; }
+main#main > :first-child + section { margin-top: 12px; }
+main#main > section > .wrap > h2:first-child { margin-top: 0; }
+body > footer { padding-block: 44px 28px; }
+
+/* On the homepage the directory follows the hero, then the worked examples. */
+main#main:has(> .home-start) { padding-bottom: 0; }
+main#main > .home-start:first-child {
+  gap: clamp(38px, 5vw, 85px);
+  padding-block: var(--home-hero-pad);
+}
+@media (max-width: 900px) {
+  main#main > .home-start:first-child { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+main#main > .home-start + #find { border-top: 0; margin-top: 0; padding-block: 0 40px; }
+main#main:has(> .home-start) > :is(#quickstart, #example) { padding-block: var(--home-example-pad); }
+
+/* Tour controls have their own row so switching personas never changes the header height. */
+.tour-header.top { display: block; padding: 0; }
+.tour-header > .brand { display: flex; align-content: center; }
+.tour-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1rem; padding-block: var(--chapter-pad); }
+.main#main { padding-block: 0 var(--chapter-pad); }
+#finalwrap.final { padding-block: var(--chapter-pad) 48px; }

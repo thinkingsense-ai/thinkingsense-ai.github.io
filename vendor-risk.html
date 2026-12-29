@@ -419,7 +419,7 @@
     .mobilenav-panel{ left:12px; right:12px; top:100%; min-width:0; }
   }
   .compact-action{ display:none; }
-  @media(max-width:380px){
+  @media(max-width:400px){
     nav.top .navcta{ display:none; }
     .mobilenav-panel .compact-action{ display:block; padding:6px 10px; }
   }
@@ -455,6 +455,7 @@
 </style>
 <link rel="stylesheet" href="wordmark.css">
 <link rel="stylesheet" href="typography.css">
+<link rel="stylesheet" href="layout.css">
 </head>
 <body>
 
@@ -574,6 +575,9 @@
 
  <div class="callout" style="margin:0 0 16px;max-width:760px"><b>Who you need.</b> An <b>analyst</b> investigates the finding. A separate <b>approver</b> decides whether to accept the risk.</div>
 
+</div></section>
+
+<section class="rule-top g-sec"><div class="wrap">
  <h2 id="admin">Set up vendor risk</h2>
  <p>Open <strong>Ship → More → Vendor risk</strong> in the admin console. The checklist shows what still needs setup.</p>
  <ol>
@@ -592,6 +596,9 @@
  <figure class="g-fig"><img src="img/vendorrisk-admin-rules.jpg" alt="The rules: concentration thresholds, review intervals per tier and how long a vendor's link lasts, and the questionnaire templates"><figcaption>The rules: when a shared supplier is flagged, how often each tier is reviewed, how long a vendor&rsquo;s link lasts; and the questionnaire templates.</figcaption></figure>
  <p>The same page loads licensed questionnaire templates such as SIG, as CSV or JSON, and lists the vendor lists the team reads from data. An administrator never takes a vendor decision: adding vendors, deciding findings and waivers stay with the team.</p>
 
+</div></section>
+
+<section class="rule-top g-sec"><div class="wrap">
  <h2 id="team">Review vendors in Ask</h2>
  <p><strong>1. Add vendors.</strong> In Ask, open <b>Vendor risk → Vendors</b>. Enter a vendor or select <em>Read from data</em> and paste a SELECT over your GRC or procurement list. The query uses your access. Rerun it when the list changes. Set each vendor’s tier and supported services.</p>
  <figure class="g-fig"><img src="img/vendorrisk-overview.jpg" alt="The Vendor risk overview: open findings by severity, vendors by risk band, the average score and a waiting-on-us queue"><figcaption>The Overview: open findings by severity, vendors by risk band, the average score, and what waits on you.</figcaption></figure>
@@ -617,6 +624,9 @@
  <p><strong>5. Watch the suppliers behind your vendors.</strong> <em>Suppliers</em> lists your vendors&rsquo; own suppliers and flags the ones that many of your critical vendors, or many tier-1 services, depend on. One outage there would hit you several ways at once.</p>
  <figure class="g-fig"><img src="img/vendorrisk-suppliers.jpg" alt="Suppliers behind the vendors with how many critical vendors and tier-1 services depend on each, and why one is flagged"><figcaption>Suppliers: Amazon Web Services is shared by two critical vendors and reaches three tier-1 services.</figcaption></figure>
 
+</div></section>
+
+<section class="rule-top g-sec"><div class="wrap">
  <h2 id="score">The vendor score</h2>
  <p>Each vendor gets a score from 0 to 100; higher is better. It is made of four parts, and each part is shown with its reason:</p>
  <ul>
@@ -627,6 +637,9 @@
  </ul>
  <p>A part with nothing to go on is left out. When the score falls 10 points or more, the vendor&rsquo;s owner and the approvers are told.</p>
 
+</div></section>
+
+<section class="rule-top g-sec"><div class="wrap">
  <h2 id="faq">Common questions</h2>
  <ul>
   <li><strong>I don&rsquo;t see Vendor risk in the Ask app.</strong> You have no role yet. Ask your administrator (Ship &rarr; Vendor risk &rarr; People).</li>

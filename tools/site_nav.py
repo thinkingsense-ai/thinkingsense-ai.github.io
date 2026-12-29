@@ -209,7 +209,7 @@ CSS = """/* SITE-NAV:start (written by tools/site_nav.py; edit there) */
     .mobilenav-panel{ left:12px; right:12px; top:100%; min-width:0; }
   }
   .compact-action{ display:none; }
-  @media(max-width:380px){
+  @media(max-width:400px){
     nav.top .navcta{ display:none; }
     .mobilenav-panel .compact-action{ display:block; padding:6px 10px; }
   }
