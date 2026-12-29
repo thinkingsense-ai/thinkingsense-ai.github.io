@@ -9,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ThinkingSense documentation">
 <meta property="og:title" content="Ontology &amp; knowledge graph — ThinkingSense docs">
-<meta property="og:description" content="How ThinkingSense builds, reviews and uses business meaning: definitions, relationships, records and policy.">
+<meta property="og:description" content="See how an invoice links to its issuing vendor, then explore how ThinkingSense discovers, reviews and uses relationships in a query.">
 <meta property="og:url" content="https://thinkingsense-ai.github.io/ontology.html">
 <meta name="twitter:card" content="summary">
 <link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
@@ -20,9 +20,9 @@
   {
    "@type": "TechArticle",
    "@id": "https://thinkingsense-ai.github.io/ontology.html#article",
-   "headline": "How business meaning is built, reviewed and used",
+   "headline": "Ontology and knowledge graph",
    "name": "Ontology & knowledge graph — ThinkingSense docs",
-   "description": "How ThinkingSense builds, reviews and uses business meaning: definitions, relationships, records and policy.",
+   "description": "See how an invoice links to its issuing vendor, then explore how ThinkingSense discovers, reviews and uses relationships in a query.",
    "url": "https://thinkingsense-ai.github.io/ontology.html",
    "inLanguage": "en",
    "isPartOf": {
@@ -50,13 +50,13 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Architecture",
+     "name": "Platform & security",
      "item": "https://thinkingsense-ai.github.io/platform.html"
     },
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "How business meaning is built, reviewed and used",
+     "name": "Ontology and knowledge graph",
      "item": "https://thinkingsense-ai.github.io/ontology.html"
     }
    ]
@@ -64,23 +64,20 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <!-- SITE-META:end -->
-<meta name="description" content="How ThinkingSense builds, reviews and uses business meaning: definitions, relationships, records and policy.">
+<meta name="description" content="See how an invoice links to its issuing vendor, then explore how ThinkingSense discovers, reviews and uses relationships in a query.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
     color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0;
-    --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff; --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f;
-    --navy:#102f29; --navy-soft:#edf5ef; --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34;
-    --teal:#205b51; --teal-soft:#e6f0ec; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
-    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8;
+    --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff; --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38;
+    --navy:#0c3c38; --navy-soft:#f4f8f5; --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38;
+    --teal:#0c3c38; --teal-soft:#e6f2eb; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
     --shadow:0 1px 2px rgba(16,47,41,.05), 0 12px 28px -14px rgba(16,47,41,.2);
-    --diagram-ink:#102f29; --diagram-line:#78988d;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
   }
 
 
@@ -383,7 +380,7 @@
   .btn:hover{ background:var(--mist); color:var(--ink); border-color:var(--rule-strong); }
   .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
   .btn.primary:hover{ background:var(--accent-strong); border-color:var(--accent-strong); color:var(--on-accent); opacity:1; }
-  :focus-visible{ outline:3px solid #185c4b; outline-offset:4px; }
+  :focus-visible{ outline:3px solid #087969; outline-offset:4px; }
   .eyebrow, .kicker{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.085em; font-weight:680; }
   .eyebrow{ background:var(--accent-soft); border:1px solid var(--rule); border-radius:6px; font-size:11px; }
   .kicker{ font-size:12px; }
@@ -399,7 +396,7 @@
   section.rule-top:nth-of-type(even){ background:var(--mist); }
   .rule-top{ border-top:1px solid var(--rule); }
   .outcome, .role, .start-card, .stack-card, .hero-stat, .card, .panel, figure.diagram, .layer-wrap, .wf, .pack, .model-step, .conn-tile{ border-radius:var(--radius); }
-  :root{ --hero-glow:#e3f1e8; }
+  :root{ --hero-glow:#e6f2eb; }
 
 
   nav.top + .wrap{ background:radial-gradient(ellipse at 78% 20%, var(--hero-glow) 0, transparent 60%); max-width:none; padding:0; }
@@ -431,20 +428,48 @@
     .wrap{ padding-left:20px; padding-right:20px; }
   }
 
+  main#main > section[id]{ background:var(--bg); scroll-margin-top:5rem; }
+  #main > section.rule-top[id]{ border-top:1px solid var(--rule); }
+  #example{ padding-block:clamp(1.5rem,4vw,3rem); }
+  #ontology-title{ margin:0 0 1.25rem; font-size:clamp(2rem,3.8vw,3rem); line-height:1.1; letter-spacing:-.035em; }
+  .invoice-example{ margin:0; max-width:48rem; }
+  .invoice-relationship{ display:grid; grid-template-columns:minmax(0,1fr) minmax(5rem,.45fr) minmax(0,1fr); align-items:center; }
+  .invoice-record{ padding:1rem 1.25rem; border:1px solid var(--rule-strong); border-radius:var(--radius); background:var(--mist); }
+  .invoice-record > span, .invoice-record strong{ display:block; }
+  .invoice-record .record-type{ font-weight:650; color:var(--accent); }
+  .invoice-record strong{ margin:.2rem 0; color:var(--ink); font-size:1.2rem; }
+  .invoice-record > span:last-child, .invoice-example figcaption{ color:var(--ink-dim); font-size:.92rem; }
+  .invoice-edge{ display:grid; gap:.25rem; text-align:center; color:var(--accent); font-size:.875rem; }
+  .invoice-arrow{ position:relative; display:block; border-top:2px solid currentColor; }
+  .invoice-arrow::after{ content:""; position:absolute; right:2px; top:-5px; width:7px; height:7px; border-top:2px solid currentColor; border-right:2px solid currentColor; transform:rotate(45deg); }
+  .invoice-example figcaption{ margin:.7rem 0 0; max-width:72ch; }
+  .invoice-answer{ margin:1.5rem 0 1rem; max-width:72ch; scroll-margin-top:5rem; }
+  .invoice-answer h2{ font-size:clamp(1.2rem,2vw,1.5rem); }
+  .invoice-answer p, .invoice-other p{ margin:.45rem 0; }
+  .invoice-other{ max-width:72ch; }
+  .invoice-other summary{ color:var(--accent); cursor:pointer; }
+  @media(max-width:600px){
+    .invoice-relationship{ grid-template-columns:minmax(0,1fr); }
+    .invoice-record{ padding:.7rem 1rem; }
+    .invoice-edge{ position:relative; display:flex; align-items:center; padding:.45rem 0 .45rem calc(1.1rem + 1em); }
+    .invoice-arrow{ position:absolute; inset:0 auto 0 1.1rem; border-top:0; border-left:2px solid currentColor; }
+    .invoice-arrow::after{ top:auto; bottom:2px; right:-3px; transform:rotate(135deg); }
+  }
+
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
   :root{ color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0; --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff;
-    --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f; --navy:#102f29; --navy-soft:#edf5ef;
-    --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34; --teal:#205b51; --teal-soft:#e6f0ec;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8; --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff;
+    --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38; --navy:#0c3c38; --navy-soft:#f4f8f5;
+    --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38; --teal:#0c3c38; --teal-soft:#e6f2eb;
     --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
-    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
-    --diagram-ink:#102f29; --diagram-line:#78988d;
-    --hero-dark:#102e34; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a5f3d5; --foot-text:#c9ddd5;
-    --hero-glow:transparent; --radius:14px;
-    --sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    --display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#adc4ba;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
+    --hero-dark:#0c3c38; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a7e8cc; --foot-text:#c9ddd5;
+    --hero-glow:transparent; --radius:10px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    --display:var(--sans); }
   body{ font-family:var(--sans); }
   h1, h2, h3{ font-family:var(--display); font-weight:700; }
   h1{ letter-spacing:-.03em; }
@@ -452,19 +477,35 @@
   .eyebrow, .kicker{ font-family:var(--sans); font-weight:600; letter-spacing:.1em; color:var(--accent); }
   .eyebrow{ background:none; border:0; border-radius:0; padding:0; font-size:12.5px; }
   .btn{ font-weight:600; }
-  #main .btn, #main .btn.large{ border-radius:999px; }
+  #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
-  nav.top{ background:rgba(251,252,248,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
-  footer{ background:var(--forest); color:var(--foot-text); border-top:0; }
-  footer .brand span{ color:#fff; }
-  .footer-grid.site-footer h4{ color:#fff; letter-spacing:.1em; }
-  .footer-grid.site-footer a{ color:var(--foot-text); }
-  .footer-grid.site-footer a:hover{ color:#fff; }
-  .footer-blurb{ font-size:13.5px; color:var(--foot-text); max-width:300px; }
-  .footer-blurb a{ color:var(--hero-mint); }
-  footer .footer-bottom{ color:var(--foot-text); border-top-color:rgba(255,255,255,.14); }
+  nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+  footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
+  footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
+  .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
+  .footer-grid.site-footer a:hover, .footer-blurb a{ color:var(--accent); }
+  .footer-blurb{ font-size:13.5px; max-width:300px; }
+  footer .footer-bottom{ color:var(--ink-dim); border-top-color:var(--rule); }
+  .btn.primary{ background:var(--forest); color:var(--on-accent); }
+  .btn.primary:hover{ background:var(--accent); }
   .navlinks{ display:flex; align-items:center; gap:2px; font-size:13.5px; }
   .navdrop-trigger{ padding:8px 9px; border-radius:8px; font-weight:560; color:var(--ink); }
   .navdrop-trigger:hover, .navdrop.open > .navdrop-trigger{ color:var(--accent); background:var(--mist); }
@@ -480,12 +521,25 @@
   .navdrop-menu a[aria-current="page"] b{ color:var(--accent); }
   .navdrop.open .navdrop-menu{ display:block; }
   .mobilenav-panel{ min-width:250px; max-height:calc(100vh - 90px); overflow-y:auto; padding:8px; }
-  .mobilenav-panel .mn-head{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); padding:10px 10px 4px; }
-  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); margin-top:4px; }
+  .mobilenav-panel .mn-group summary{ display:flex; justify-content:space-between; align-items:center; padding:10px; border:0; color:var(--ink); font-size:15px; }
+  .mn-group summary::after{ content:"+"; color:var(--accent); }
+  .mn-group[open] summary::after{ content:"−"; }
+  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); }
   .mobilenav-panel a{ display:block; padding:7px 10px; }
   .mobilenav-panel a[aria-current="page"]{ color:var(--accent); }
   .mobilenav{ display:none; position:relative; margin-left:auto; }
   @media (max-width:1060px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
+  @media(max-width:520px){
+    nav.top .inner{ position:relative; }
+    .mobilenav{ position:static; }
+    .mobilenav-panel{ left:12px; right:12px; top:100%; min-width:0; }
+  }
+  @media(max-width:360px){
+    nav.top .inner{ gap:4px; padding-inline:8px; }
+    nav.top .brand{ font-size:1rem; gap:5px; }
+    nav.top .brand .logo{ width:26px; }
+    .mobilenav > details > summary{ padding-inline:8px; }
+  }
   .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
   .skip-link:focus{ left:12px; }
   .section-head h1{ font-size:clamp(1.5rem,2.5vw,2.15rem); margin-bottom:14px; }
@@ -504,7 +558,7 @@
   .tech-list b{ color:var(--ink); }
   .tech-steps, .tech-list{ grid-template-columns:minmax(0,1fr); }
   .tech-steps li, .tech-list li{ min-width:0; overflow-wrap:anywhere; }
-  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(6,1fr); gap:20px; }
+  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(5,1fr); gap:20px; }
   .footer-grid.site-footer h4{ margin-bottom:10px; }
   .footer-grid.site-footer li{ margin-bottom:6px; line-height:1.35; }
   .footer-grid.site-footer a{ font-size:13px; }
@@ -534,13 +588,36 @@
           <a href="demo.html"><b>Product tour</b><span>45 screens from a running server, no setup</span></a>
         </div>
       </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-guides">
+          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
+          <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
+          <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
+          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-usecases">
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
+          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
+          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
+          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
+        </div>
+      </div>
       <div class="navdrop current">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Architecture <span class="caret" aria-hidden="true">▾</span></button>
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Platform &amp; security <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-how">
           <a href="platform.html"><b>Architecture overview</b><span>Components, the query path, and where permissions apply</span></a>
           <a href="ontology.html" aria-current="page"><b>Ontology &amp; knowledge graph</b><span>Entities, metrics and terms, and how they are reviewed</span></a>
           <a href="agents.html"><b>Governed agents</b><span>Triggers, tools, rules and approvals</span></a>
           <a href="models.html"><b>Model tuning</b><span>Train a small model for a task you repeat</span></a>
+          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
+          <a href="evidence.html"><b>Benchmarks and evidence</b><span>Benchmark results and how they were measured</span></a>
         </div>
       </div>
       <div class="navdrop">
@@ -549,75 +626,49 @@
           <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
           <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
-          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-guides">
-          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
-          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html#operate"><b>Deployment operations</b><span>Health, replicas, upgrades and backups</span></a>
-          <a href="guide.html#troubleshooting"><b>Troubleshooting</b><span>Common problems and what to do</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
-          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
-          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
-          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-trust">Security <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-trust">
-          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
-          <a href="evidence.html"><b>Evidence</b><span>Benchmark results and how they were measured</span></a>
+          <a href="releases.html"><b>What’s new</b><span>What changed in each version</span></a>
         </div>
       </div>
     </div>
     <div class="mobilenav">
       <details>
         <summary>Menu</summary>
-        <div class="mobilenav-panel">
-          <div class="mn-group"><div class="mn-head">Get started</div>
+        <div class="mobilenav-panel"><a href="index.html">Docs home</a>
+          <details class="mn-group"><summary>Get started</summary>
             <a href="deploy-docker.html">Quick start with Docker</a>
             <a href="deploy.html">Choose a deployment</a>
             <a href="demo-data.html">Sample data</a>
             <a href="demo.html">Product tour</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Architecture</div>
-            <a href="platform.html">Architecture overview</a>
-            <a href="ontology.html" aria-current="page">Ontology &amp; knowledge graph</a>
-            <a href="agents.html">Governed agents</a>
-            <a href="models.html">Model tuning</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Reference</div>
-            <a href="api.html">APIs and protocols</a>
-            <a href="configuration.html">Configuration</a>
-            <a href="connectors.html">Connectors</a>
-            <a href="releases.html">Release notes</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Guides</div>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+          </details>
+          <details class="mn-group"><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
-            <a href="guide.html#operate">Deployment operations</a>
-            <a href="guide.html#troubleshooting">Troubleshooting</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Use cases</div>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
+            <a href="admin-quality.html">Answer quality</a>
+            <a href="admin-operations.html">Deployment operations</a>
+            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+          </details>
+          <details class="mn-group"><summary>Use cases</summary>
             <a href="solutions.html">All use cases</a>
             <a href="it-risk.html">IT and operational risk</a>
             <a href="code-risk.html">Code risk</a>
             <a href="vendor-risk.html">Vendor risk</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Security</div>
+          </details>
+          <details class="mn-group" open><summary>Platform &amp; security</summary>
+            <a href="platform.html">Architecture overview</a>
+            <a href="ontology.html" aria-current="page">Ontology &amp; knowledge graph</a>
+            <a href="agents.html">Governed agents</a>
+            <a href="models.html">Model tuning</a>
             <a href="security.html">Security</a>
-            <a href="evidence.html">Evidence</a>
-          </div>
+            <a href="evidence.html">Benchmarks and evidence</a>
+          </details>
+          <details class="mn-group"><summary>Reference</summary>
+            <a href="api.html">APIs and protocols</a>
+            <a href="configuration.html">Configuration</a>
+            <a href="connectors.html">Connectors</a>
+            <a href="releases.html">What’s new</a>
+          </details>
         </div>
       </details>
     </div>
@@ -627,37 +678,58 @@
   </div>
 </nav>
 <main id="main">
-<div class="wrap">
-  <div class="hero">
-    <span class="eyebrow">● Ontology &amp; knowledge graph · technical guide</span>
-    <h1>How business meaning is built, reviewed and <em>used</em></h1>
-    <p class="lede">The ontology defines business terms, metrics and valid relationships. The knowledge graph links the specific records behind them, and those records stay in your systems. This page shows how both are learned, who reviews them, and what a question does with them.</p>
-    <div class="hero-ctas"><a class="btn primary" href="#use">See how a question uses it</a><a class="btn" href="platform.html#architecture">Architecture reference</a></div>
-    <p class="up-link">This is the technical guide. The overview for your team is at <a href="https://thinkingsense.ai">thinkingsense.ai</a>.</p>
+<section id="example" aria-labelledby="ontology-title">
+  <div class="wrap">
+    <h1 id="ontology-title">Ontology and knowledge graph</h1>
+    <figure class="invoice-example" aria-label="An invoice and its issuing vendor">
+      <div class="invoice-relationship">
+        <div class="invoice-record">
+          <span class="record-type">Invoice</span>
+          <strong>90017</strong>
+          <span>Vendor ID <code>V-142</code></span>
+        </div>
+        <div class="invoice-edge">issued by<span class="invoice-arrow" aria-hidden="true"></span></div>
+        <div class="invoice-record">
+          <span class="record-type">Vendor</span>
+          <strong>Northstar Components</strong>
+          <span>Vendor ID <code>V-142</code></span>
+        </div>
+      </div>
+      <figcaption>The ontology defines “issued by” as the link from an invoice to its vendor. The knowledge graph links these two sample records. Both stay in their source systems.</figcaption>
+    </figure>
+    <div class="invoice-answer" id="invoice-question">
+      <h2>“Who issued invoice 90017?”</h2>
+      <p><strong>Northstar Components.</strong> ThinkingSense reads vendor ID <code>V-142</code> from the invoice header and matches it to the name in the vendor master, using the caller’s permissions.</p>
+      <a href="#use">See how the query runs</a>
+    </div>
+    <details class="invoice-other">
+      <summary>Other relationships for this invoice</summary>
+      <p>The invoice references a purchase order. A payment settles the invoice, and an approval rule governs its review. The workflow confirms the vendor’s identity before comparing payment records.</p>
+    </details>
   </div>
-</div>
+</section>
 
 <section id="holds" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">What it holds</div><h2>Four kinds of knowledge, kept apart on purpose</h2></div>
-    <p class="section-sub">Keeping them apart is what lets you review a definition without touching an access rule, or change a policy without re-learning a join.</p>
+    <div class="section-head"><h2>What the ontology and graph hold</h2></div>
+    <p class="section-sub">You can review a term, join or access rule independently.</p>
     <div class="grid4"><div class="feature"><div class="num">01</div><h3>Definitions</h3><p>Entities, metrics and computed terms a schema cannot express: “revenue” means quantity × price, a credit policy’s threshold becomes a queryable term.</p></div><div class="feature"><div class="num">02</div><h3>Relationships</h3><p>Every foreign key becomes a relationship. A detected junction table becomes a many-to-many edge. Joins no key declares are proposed from value overlap and query history.</p></div><div class="feature"><div class="num">03</div><h3>Records</h3><p>The knowledge graph points at specific records in your sources and reads them at question time. Nothing is copied into a new store.</p></div><div class="feature"><div class="num">04</div><h3>Policy</h3><p>Sources are classified L0 (public) to L4 (confidential). Row and column rules are written against user attributes, and apply to people and AI alike.</p></div></div>
   </div>
 </section>
 
 <section id="learned" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">How it is learned</div><h2>Registering a backend starts the learning</h2></div>
-    <p class="section-sub">No data-dictionary project first. Four independent signals build candidates from what is actually there.</p>
+    <div class="section-head"><h2>How ThinkingSense finds relationships</h2></div>
+    <p class="section-sub">Four signals suggest terms and relationships for review.</p>
     <div class="grid4"><div class="feature"><div class="num">01 · immediate</div><h3>Schema metadata</h3><p>Mechanical, with no model call. Foreign keys and junction tables become relationships the moment the backend is registered.</p></div><div class="feature"><div class="num">02 · async</div><h3>Row data</h3><p>Samples real column values to find joins no key declares, and flags PII-typed columns for access policy.</p></div><div class="feature"><div class="num">03 · continuous</div><h3>Query logs</h3><p>Mines the audit log of executed statements. A join analysts use repeatedly is stronger evidence than a schema guess.</p></div><div class="feature"><div class="num">04 · on upload</div><h3>Policy and reference documents</h3><p>Extracts business terms and threshold clauses from documents you upload.</p></div></div>
   </div>
 </section>
 
 <section id="review" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">Review</div><h2>Inference proposes. A person decides.</h2></div>
+    <div class="section-head"><div class="kicker">Review</div><h2>Which relationships need review</h2></div>
     
-    <div class="callout"><b>Every inferred candidate lands in a review queue.</b> Declared foreign keys are written to the ontology when a source is registered. Everything inferred, whether a value-overlap join, a mined query pattern or a document-derived term, waits for a human decision in ontology review, unless an administrator turns on the auto-accept threshold for high-confidence value-overlap joins (off by default). Grants on PII columns are never applied automatically. A bad join degrades one answer. A bad access grant is a security decision, and no inference is allowed to make that on its own.</div><p style="margin-top:18px">What reviewers see, and how usage feeds the queue, is described in the <a href="platform.html#flywheel">feedback loop</a>.</p>
+    <div class="callout"><b>Declared foreign keys are added when a source is registered.</b> Reviewers check joins suggested by matching values or query history, and terms extracted from documents. An administrator can enable automatic acceptance for high-confidence value-overlap joins. It is off by default. Access grants for personally identifiable information always require approval.</div><p style="margin-top:18px">What reviewers see, and how usage feeds the queue, is described in the <a href="platform.html#flywheel">feedback loop</a>.</p>
   </div>
 </section>
 
@@ -665,33 +737,15 @@
   <div class="wrap">
     <div class="section-head"><div class="kicker">In use</div><h2>What a question does with it</h2></div>
     
-    <div class="wf"><ol class="wf-steps"><li><div class="wf-n">1</div><div><h4>Resolve the terms</h4><p>Map the words in the question to defined entities and metrics, so “paid amount” means the same thing in every source.</p></div></li><li><div class="wf-n">2</div><div><h4>Apply the asker’s access</h4><p>The requesting identity, with its roles and attributes, travels with the statement. Columns the person may not read are left out of what the model is shown.</p></div></li><li><div class="wf-n">3</div><div><h4>Plan across sources</h4><p>Choose where each part runs using real statistics and measured per-backend timing, and join the results at the time of the question.</p></div></li><li><div class="wf-n">4</div><div><h4>Check and answer</h4><p>Whatever the model writes is checked again before it runs. The answer names its sources and the checks it passed.</p></div></li></ol></div>
-  </div>
-</section>
-
-<section id="example" class="rule-top">
-  <div class="wrap">
-    <div class="section-head"><div class="kicker">Worked example · illustrative</div><h2>One invoice across systems</h2></div>
-    <p class="section-sub">The same illustrative example as on thinkingsense.ai. The data is invented.</p>
-    <div class="grid2">
-      <div class="callout"><b>Relationships</b><ul style="margin:8px 0 0;padding-left:18px">
-        <li>Vendor <b>issues</b> Invoice</li><li>Invoice <b>references</b> Purchase order</li>
-        <li>Payment <b>settles</b> Invoice</li><li>Approval rule <b>governs</b> Invoice review</li></ul></div>
-      <div class="callout"><b>Selected: Vendor issues invoice</b>
-        <table class="cfg-table" style="margin-top:10px"><tr><th>Layer</th><th>Content</th></tr>
-        <tr><td>Definition</td><td>Every invoice has an issuing vendor.</td></tr>
-        <tr><td>Record</td><td>Northstar Components issued invoice 90017.</td></tr>
-        <tr><td>Evidence</td><td>Vendor master ID V-142 and the invoice header.</td></tr>
-        <tr><td>Workflow use</td><td>Confirm vendor identity before comparing payment records.</td></tr></table></div>
-    </div>
+    <div class="wf"><ol class="wf-steps"><li><div class="wf-n">1</div><div><h4>Resolve the terms</h4><p>Use the same definition of “paid amount” in both sources.</p></div></li><li><div class="wf-n">2</div><div><h4>Apply the asker’s access</h4><p>Carry the caller’s roles and attributes with the query. Show the model only the columns that person may read.</p></div></li><li><div class="wf-n">3</div><div><h4>Plan across sources</h4><p>Use source statistics and measured timings to decide where each part runs. Join the results when the question is asked.</p></div></li><li><div class="wf-n">4</div><div><h4>Check and answer</h4><p>Whatever the model writes is checked again before it runs. The answer names its sources and the checks it passed.</p></div></li></ol></div>
   </div>
 </section>
 
 <section id="next" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">Go deeper</div><h2>Reference</h2></div>
+    <div class="section-head"><h2>Reference</h2></div>
     
-    <ul class="linklist"><li><a href="platform.html#ontology-generation">Ontology generation, in detail</a></li><li><a href="platform.html#architecture">How every request flows through one pipeline</a></li><li><a href="connectors.html">Connectors</a></li><li><a href="guide.html#meaning">Administer ThinkingSense: the semantic model and definitions</a></li><li><a href="agents.html">Next: what an agent does with the graph →</a></li></ul>
+    <ul class="linklist"><li><a href="platform.html#ontology-generation">Ontology generation, in detail</a></li><li><a href="platform.html#architecture">How every request flows through one pipeline</a></li><li><a href="connectors.html">Connectors</a></li><li><a href="admin-sources.html#meaning">Administer ThinkingSense: the semantic model and definitions</a></li><li><a href="agents.html">How agents use the graph</a></li><li><a href="https://thinkingsense.ai">Thinking Sense product overview</a></li></ul>
   </div>
 </section>
 </main>
@@ -715,33 +769,15 @@
         </ul>
       </div>
       <div>
-        <h4>Architecture</h4>
-        <ul>
-          <li><a href="platform.html">Architecture overview</a></li>
-          <li><a href="ontology.html" aria-current="page">Ontology &amp; knowledge graph</a></li>
-          <li><a href="agents.html">Governed agents</a></li>
-          <li><a href="models.html">Model tuning</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Reference</h4>
-        <ul>
-          <li><a href="api.html">APIs and protocols</a></li>
-          <li><a href="configuration.html">Configuration</a></li>
-          <li><a href="connectors.html">Connectors</a></li>
-          <li><a href="releases.html">Release notes</a></li>
-          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
-          <li><a href="llms.txt">llms.txt for AI tools</a></li>
-        </ul>
-      </div>
-      <div>
         <h4>Guides</h4>
         <ul>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
-          <li><a href="guide.html#operate">Deployment operations</a></li>
-          <li><a href="guide.html#troubleshooting">Troubleshooting</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
+          <li><a href="admin-quality.html">Answer quality</a></li>
+          <li><a href="admin-operations.html">Deployment operations</a></li>
+          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
         </ul>
       </div>
       <div>
@@ -755,10 +791,25 @@
         </ul>
       </div>
       <div>
-        <h4>Security</h4>
+        <h4>Platform &amp; security</h4>
         <ul>
+          <li><a href="platform.html">Architecture overview</a></li>
+          <li><a href="ontology.html" aria-current="page">Ontology &amp; knowledge graph</a></li>
+          <li><a href="agents.html">Governed agents</a></li>
+          <li><a href="models.html">Model tuning</a></li>
           <li><a href="security.html">Security</a></li>
-          <li><a href="evidence.html">Evidence</a></li>
+          <li><a href="evidence.html">Benchmarks and evidence</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="api.html">APIs and protocols</a></li>
+          <li><a href="configuration.html">Configuration</a></li>
+          <li><a href="connectors.html">Connectors</a></li>
+          <li><a href="releases.html">What’s new</a></li>
+          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
+          <li><a href="llms.txt">llms.txt for AI tools</a></li>
         </ul>
       </div>
     </div>

@@ -1,0 +1,56 @@
+:root {
+  color-scheme: light;
+  --ink: #112e30;
+  --dim: #506665;
+  --accent: #087969;
+  --forest: #0c3c38;
+  --mist: #f4f8f5;
+  --rule: #d8e5df;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: white; color: var(--ink); font: 1rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+button { font: inherit; cursor: pointer; }
+a, summary { color: var(--accent); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.top { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1rem; padding: .8rem 1rem; border-bottom: 1px solid var(--rule); }
+.brand { font-weight: 700; font-size: 1.05rem; }
+.lab, .scene, .src, .nav .n { color: var(--dim); font-size: .85rem; }
+.seg, .right, .nav { display: flex; gap: .4rem; align-items: center; }
+.seg { max-width: 100%; flex-wrap: wrap; }
+.seg button, .ghost, .nav button { color: var(--ink); border: 1px solid var(--rule); background: white; border-radius: 8px; font-weight: 600; padding: .45rem .75rem; }
+.seg button { font-size: .86rem; }
+.seg button small { display: block; font-weight: 400; }
+.seg button[aria-pressed=true], .nav button.primary { background: var(--forest); color: white; border-color: var(--forest); }
+.right, .nav .n { margin-left: auto; }
+.main { display: grid; grid-template-columns: minmax(0,1fr) minmax(18rem,22rem); align-items: start; gap: 1rem; padding: 1rem; }
+.stagewrap { min-width: 0; display: flex; justify-content: center; }
+.stage { position: relative; max-width: 100%; line-height: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--rule); }
+.stage img { display: block; max-width: 100%; width: auto; height: auto; max-height: calc(100vh - 7rem); }
+.hot { position: absolute; cursor: pointer; border: 2px solid var(--accent); border-radius: 6px; background: rgb(8 121 105 / 7%); padding: 0; }
+.tip { position: absolute; top: 0; left: 0; padding: .15rem .45rem; background: var(--forest); color: white; white-space: nowrap; font: 600 .75rem/1.3 system-ui,sans-serif; }
+.notes, .card { border: 1px solid var(--rule); border-radius: 10px; padding: 1rem 1.2rem; }
+.notes { display: grid; gap: .65rem; }
+.notes h2, .notes p, .card h3, .final h1 { margin: 0; }
+.notes h2 { line-height: 1.2; font-size: 1.35rem; }
+.notes p, .card li { color: var(--dim); }
+.src summary { cursor: pointer; }
+.nav { border-top: 1px solid var(--rule); padding-top: .75rem; }
+.nav button:disabled { opacity: .55; cursor: default; }
+.main.nonotes { grid-template-columns: 1fr; }
+.main.nonotes .notes { display: none; }
+.final { max-width: 60rem; margin: auto; padding: 1.5rem; display: grid; gap: 1rem; }
+.final .cols { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.card ul { margin: .5rem 0 0; padding-left: 1.25rem; }
+@media(max-width: 900px) {
+  .main { grid-template-columns: minmax(0,1fr); }
+  .stage img { max-height: none; }
+}
+@media(max-width: 600px) {
+  .top { gap: .5rem; }
+  .lab { display: none; }
+  .seg { order: 1; width: 100%; }
+  .seg button { flex: 1; padding: .4rem .25rem; }
+  .right { margin-left: 0; }
+  .main, .final { padding: .75rem; }
+  .final .cols { grid-template-columns: minmax(0,1fr); }
+}

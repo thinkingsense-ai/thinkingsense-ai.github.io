@@ -64,23 +64,20 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <!-- SITE-META:end -->
 <meta name="description" content="A short guide for business users: sign in, ask in plain words, check how an answer was built, save it, attach a file, and what to do when something looks wrong.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
     color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0;
-    --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff; --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f;
-    --navy:#102f29; --navy-soft:#edf5ef; --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34;
-    --teal:#205b51; --teal-soft:#e6f0ec; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
-    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8;
+    --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff; --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38;
+    --navy:#0c3c38; --navy-soft:#f4f8f5; --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38;
+    --teal:#0c3c38; --teal-soft:#e6f2eb; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
     --shadow:0 1px 2px rgba(16,47,41,.05), 0 12px 28px -14px rgba(16,47,41,.2);
-    --diagram-ink:#102f29; --diagram-line:#78988d;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
   }
 
 
@@ -383,7 +380,7 @@
   .btn:hover{ background:var(--mist); color:var(--ink); border-color:var(--rule-strong); }
   .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
   .btn.primary:hover{ background:var(--accent-strong); border-color:var(--accent-strong); color:var(--on-accent); opacity:1; }
-  :focus-visible{ outline:3px solid #185c4b; outline-offset:4px; }
+  :focus-visible{ outline:3px solid #087969; outline-offset:4px; }
   .eyebrow, .kicker{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.085em; font-weight:680; }
   .eyebrow{ background:var(--accent-soft); border:1px solid var(--rule); border-radius:6px; font-size:11px; }
   .kicker{ font-size:12px; }
@@ -399,7 +396,7 @@
   section.rule-top:nth-of-type(even){ background:var(--mist); }
   .rule-top{ border-top:1px solid var(--rule); }
   .outcome, .role, .start-card, .stack-card, .hero-stat, .card, .panel, figure.diagram, .layer-wrap, .wf, .pack, .model-step, .conn-tile{ border-radius:var(--radius); }
-  :root{ --hero-glow:#e3f1e8; }
+  :root{ --hero-glow:#e6f2eb; }
 
 
   nav.top + .wrap{ background:radial-gradient(ellipse at 78% 20%, var(--hero-glow) 0, transparent 60%); max-width:none; padding:0; }
@@ -456,17 +453,17 @@
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
   :root{ color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0; --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff;
-    --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f; --navy:#102f29; --navy-soft:#edf5ef;
-    --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34; --teal:#205b51; --teal-soft:#e6f0ec;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8; --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff;
+    --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38; --navy:#0c3c38; --navy-soft:#f4f8f5;
+    --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38; --teal:#0c3c38; --teal-soft:#e6f2eb;
     --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
-    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
-    --diagram-ink:#102f29; --diagram-line:#78988d;
-    --hero-dark:#102e34; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a5f3d5; --foot-text:#c9ddd5;
-    --hero-glow:transparent; --radius:14px;
-    --sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    --display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#adc4ba;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
+    --hero-dark:#0c3c38; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a7e8cc; --foot-text:#c9ddd5;
+    --hero-glow:transparent; --radius:10px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    --display:var(--sans); }
   body{ font-family:var(--sans); }
   h1, h2, h3{ font-family:var(--display); font-weight:700; }
   h1{ letter-spacing:-.03em; }
@@ -474,19 +471,35 @@
   .eyebrow, .kicker{ font-family:var(--sans); font-weight:600; letter-spacing:.1em; color:var(--accent); }
   .eyebrow{ background:none; border:0; border-radius:0; padding:0; font-size:12.5px; }
   .btn{ font-weight:600; }
-  #main .btn, #main .btn.large{ border-radius:999px; }
+  #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
-  nav.top{ background:rgba(251,252,248,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
-  footer{ background:var(--forest); color:var(--foot-text); border-top:0; }
-  footer .brand span{ color:#fff; }
-  .footer-grid.site-footer h4{ color:#fff; letter-spacing:.1em; }
-  .footer-grid.site-footer a{ color:var(--foot-text); }
-  .footer-grid.site-footer a:hover{ color:#fff; }
-  .footer-blurb{ font-size:13.5px; color:var(--foot-text); max-width:300px; }
-  .footer-blurb a{ color:var(--hero-mint); }
-  footer .footer-bottom{ color:var(--foot-text); border-top-color:rgba(255,255,255,.14); }
+  nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+  footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
+  footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
+  .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
+  .footer-grid.site-footer a:hover, .footer-blurb a{ color:var(--accent); }
+  .footer-blurb{ font-size:13.5px; max-width:300px; }
+  footer .footer-bottom{ color:var(--ink-dim); border-top-color:var(--rule); }
+  .btn.primary{ background:var(--forest); color:var(--on-accent); }
+  .btn.primary:hover{ background:var(--accent); }
   .navlinks{ display:flex; align-items:center; gap:2px; font-size:13.5px; }
   .navdrop-trigger{ padding:8px 9px; border-radius:8px; font-weight:560; color:var(--ink); }
   .navdrop-trigger:hover, .navdrop.open > .navdrop-trigger{ color:var(--accent); background:var(--mist); }
@@ -502,12 +515,25 @@
   .navdrop-menu a[aria-current="page"] b{ color:var(--accent); }
   .navdrop.open .navdrop-menu{ display:block; }
   .mobilenav-panel{ min-width:250px; max-height:calc(100vh - 90px); overflow-y:auto; padding:8px; }
-  .mobilenav-panel .mn-head{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); padding:10px 10px 4px; }
-  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); margin-top:4px; }
+  .mobilenav-panel .mn-group summary{ display:flex; justify-content:space-between; align-items:center; padding:10px; border:0; color:var(--ink); font-size:15px; }
+  .mn-group summary::after{ content:"+"; color:var(--accent); }
+  .mn-group[open] summary::after{ content:"−"; }
+  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); }
   .mobilenav-panel a{ display:block; padding:7px 10px; }
   .mobilenav-panel a[aria-current="page"]{ color:var(--accent); }
   .mobilenav{ display:none; position:relative; margin-left:auto; }
   @media (max-width:1060px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
+  @media(max-width:520px){
+    nav.top .inner{ position:relative; }
+    .mobilenav{ position:static; }
+    .mobilenav-panel{ left:12px; right:12px; top:100%; min-width:0; }
+  }
+  @media(max-width:360px){
+    nav.top .inner{ gap:4px; padding-inline:8px; }
+    nav.top .brand{ font-size:1rem; gap:5px; }
+    nav.top .brand .logo{ width:26px; }
+    .mobilenav > details > summary{ padding-inline:8px; }
+  }
   .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
   .skip-link:focus{ left:12px; }
   .section-head h1{ font-size:clamp(1.5rem,2.5vw,2.15rem); margin-bottom:14px; }
@@ -526,7 +552,7 @@
   .tech-list b{ color:var(--ink); }
   .tech-steps, .tech-list{ grid-template-columns:minmax(0,1fr); }
   .tech-steps li, .tech-list li{ min-width:0; overflow-wrap:anywhere; }
-  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(6,1fr); gap:20px; }
+  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(5,1fr); gap:20px; }
   .footer-grid.site-footer h4{ margin-bottom:10px; }
   .footer-grid.site-footer li{ margin-bottom:6px; line-height:1.35; }
   .footer-grid.site-footer a{ font-size:13px; }
@@ -556,13 +582,36 @@
           <a href="demo.html"><b>Product tour</b><span>45 screens from a running server, no setup</span></a>
         </div>
       </div>
+      <div class="navdrop current">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-guides">
+          <a href="ask-guide.html" aria-current="page"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
+          <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
+          <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
+          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
+        </div>
+      </div>
       <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Architecture <span class="caret" aria-hidden="true">▾</span></button>
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-usecases">
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
+          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
+          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
+          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Platform &amp; security <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-how">
           <a href="platform.html"><b>Architecture overview</b><span>Components, the query path, and where permissions apply</span></a>
           <a href="ontology.html"><b>Ontology &amp; knowledge graph</b><span>Entities, metrics and terms, and how they are reviewed</span></a>
           <a href="agents.html"><b>Governed agents</b><span>Triggers, tools, rules and approvals</span></a>
           <a href="models.html"><b>Model tuning</b><span>Train a small model for a task you repeat</span></a>
+          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
+          <a href="evidence.html"><b>Benchmarks and evidence</b><span>Benchmark results and how they were measured</span></a>
         </div>
       </div>
       <div class="navdrop">
@@ -571,75 +620,49 @@
           <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
           <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
-          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
-        </div>
-      </div>
-      <div class="navdrop current">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-guides">
-          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
-          <a href="ask-guide.html" aria-current="page"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html#operate"><b>Deployment operations</b><span>Health, replicas, upgrades and backups</span></a>
-          <a href="guide.html#troubleshooting"><b>Troubleshooting</b><span>Common problems and what to do</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
-          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
-          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
-          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-trust">Security <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-trust">
-          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
-          <a href="evidence.html"><b>Evidence</b><span>Benchmark results and how they were measured</span></a>
+          <a href="releases.html"><b>What’s new</b><span>What changed in each version</span></a>
         </div>
       </div>
     </div>
     <div class="mobilenav">
       <details>
         <summary>Menu</summary>
-        <div class="mobilenav-panel">
-          <div class="mn-group"><div class="mn-head">Get started</div>
+        <div class="mobilenav-panel"><a href="index.html">Docs home</a>
+          <details class="mn-group"><summary>Get started</summary>
             <a href="deploy-docker.html">Quick start with Docker</a>
             <a href="deploy.html">Choose a deployment</a>
             <a href="demo-data.html">Sample data</a>
             <a href="demo.html">Product tour</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Architecture</div>
-            <a href="platform.html">Architecture overview</a>
-            <a href="ontology.html">Ontology &amp; knowledge graph</a>
-            <a href="agents.html">Governed agents</a>
-            <a href="models.html">Model tuning</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Reference</div>
-            <a href="api.html">APIs and protocols</a>
-            <a href="configuration.html">Configuration</a>
-            <a href="connectors.html">Connectors</a>
-            <a href="releases.html">Release notes</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Guides</div>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+          </details>
+          <details class="mn-group" open><summary>Guides</summary>
             <a href="ask-guide.html" aria-current="page">Use the Ask app</a>
-            <a href="guide.html#operate">Deployment operations</a>
-            <a href="guide.html#troubleshooting">Troubleshooting</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Use cases</div>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
+            <a href="admin-quality.html">Answer quality</a>
+            <a href="admin-operations.html">Deployment operations</a>
+            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+          </details>
+          <details class="mn-group"><summary>Use cases</summary>
             <a href="solutions.html">All use cases</a>
             <a href="it-risk.html">IT and operational risk</a>
             <a href="code-risk.html">Code risk</a>
             <a href="vendor-risk.html">Vendor risk</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Security</div>
+          </details>
+          <details class="mn-group"><summary>Platform &amp; security</summary>
+            <a href="platform.html">Architecture overview</a>
+            <a href="ontology.html">Ontology &amp; knowledge graph</a>
+            <a href="agents.html">Governed agents</a>
+            <a href="models.html">Model tuning</a>
             <a href="security.html">Security</a>
-            <a href="evidence.html">Evidence</a>
-          </div>
+            <a href="evidence.html">Benchmarks and evidence</a>
+          </details>
+          <details class="mn-group"><summary>Reference</summary>
+            <a href="api.html">APIs and protocols</a>
+            <a href="configuration.html">Configuration</a>
+            <a href="connectors.html">Connectors</a>
+            <a href="releases.html">What’s new</a>
+          </details>
         </div>
       </details>
     </div>
@@ -651,10 +674,8 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <span class="eyebrow">● Guides · For business users</span>
     <h1>Use the Ask app</h1>
-    <p class="lede">Ask a question in plain words, check how the answer was built, and keep what you find. You only ever see what your
-      access allows: a column you may not read is left out, and a masked one shows as <code>***</code>, part of the value or a band.</p>
+    <p class="lede">Choose a workspace and ask “What was revenue last month?” Open the answer’s source details, then try “Break that down by region.” Your access rules hide restricted columns and can mask values as <code>***</code>.</p>
     <nav class="capjump" aria-label="On this page">
       <a href="#sign-in">Sign in</a><a href="#ask">Ask</a><a href="#check">Check the answer</a><a href="#keep">Keep it</a>
       <a href="#files">Your own files</a><a href="#bigger">Bigger questions</a><a href="#shortcuts">Shortcuts</a>
@@ -668,11 +689,9 @@
   <div class="wrap ag-row">
     <div>
       <div class="kicker">1 · Sign in</div>
-      <h2>Sign in, and pick a Workspace</h2>
-      <p>Open the Ask app at the address your administrator gives you, and sign in with single sign-on or your own account. On a
-        <a href="deploy-docker.html">local Docker run</a> it is <code>http://localhost:8080/</code>, user <code>demo</code>, password <code>demo</code>.</p>
-      <p>If you can use more than one Workspace, choose one. The Workspace decides which data a question can use and which
-        approved questions you are offered.</p>
+      <h2>Sign in and choose a workspace</h2>
+      <p>Sign in at the address your administrator gave you. For the <a href="deploy-docker.html">local Docker run</a>, open <code>http://localhost:8080/</code> and enter <code>demo</code> for both username and password.</p>
+      <p>Choose your Workspace. It sets which data and approved questions you can use.</p>
     </div>
     <figure class="g-fig"><img src="img/ask-login.jpg" alt="Ask sign-in page with a single sign-on button" loading="lazy"><figcaption>The sign-in page, with the single sign-on button above the local form.</figcaption></figure>
   </div>
@@ -683,11 +702,8 @@
     <div>
       <div class="kicker">2 · Ask</div>
       <h2>Ask in plain words</h2>
-      <p>The first screen offers questions an administrator approved for your Workspace, by topic. Click one, or type your own the
-        way you would ask a colleague. An approved question runs SQL that was written once and checked against the data, so it is
-        the dependable choice; a question in your own words is written by the model each time.</p>
-      <p>The composer offers <b>Quick answer</b> for a direct question, <b>Deep analysis</b> for a bigger one, and <b>Attach file</b>.
-        Follow-ups such as "now break that down by month" build on the question before.</p>
+      <p>Pick a starter question to run SQL your administrator has checked. Or type your own, such as “What was revenue last month?” Ask generates SQL for that question.</p>
+      <p>Choose <b>Quick answer</b> for a single question or <b>Deep analysis</b> for several steps. Use <b>Attach file</b> to add data. Try a follow-up like “Break that down by region.”</p>
     </div>
     <figure class="g-fig"><img src="img/tour/as-home.jpg" alt="The Ask app's first screen with approved questions offered by topic" loading="lazy"><figcaption>Approved questions by topic, and the composer with Quick answer, Deep analysis and Attach file.</figcaption></figure>
   </div>
@@ -697,12 +713,9 @@
   <div class="wrap ag-row">
     <div>
       <div class="kicker">3 · Check the answer</div>
-      <h2>Every answer says how it was built</h2>
-      <p>The steps line shows what happened. The chips under the answer say where it came from: a governed metric as it is defined,
-        a trusted question an administrator approved, or neither ("Not from a certified metric"), plus the data source, how confident
-        it is and how many checks passed.</p>
-      <p><b>How this was answered</b> opens the record of the answer: the steps with their times, the checks and their results, the
-        sources and tables it read, and what it cost. The SQL that ran is there too if you have the SQL grant.</p>
+      <h2>Check how the answer was built</h2>
+      <p>Check the label below the answer. It identifies a governed metric, a trusted question or “Not from a certified metric.” Nearby labels show the source, confidence and checks passed.</p>
+      <p>Open <b>How this was answered</b> to see the tables, checks, timing and cost. With the SQL grant, you can also see the query.</p>
     </div>
     <figure class="g-fig"><img src="img/tour/as-answer.jpg" alt="An answer with its steps line and chips for the metric, the source, confidence and checks" loading="lazy"><figcaption>"Revenue by territory last quarter": built from the governed revenue metric, from the shop database, with all checks passed.</figcaption></figure>
   </div>
@@ -712,7 +725,7 @@
   <div class="wrap ag-row">
     <div>
       <div class="kicker">4 · Keep it</div>
-      <h2>Save it, watch it, or build a dashboard</h2>
+      <h2>Save or monitor an answer</h2>
       <ul class="ag-list">
         <li><b>Save</b> adds the answer to one of your dashboards, or to a new one.</li>
         <li><b>Alert me when</b> sets a condition on the answer's figures. The server re-checks it and tells you under Alerts.</li>
@@ -729,11 +742,8 @@
     <div>
       <div class="kicker">5 · Your own files</div>
       <h2>Ask about a file you attach</h2>
-      <p>If your administrator allows uploads, attach a CSV, Excel, Parquet or JSON file and ask about it. It becomes tables the
-        answer can join to your Workspace's data ("budget vs actual revenue by region last quarter"). A PDF, Word, PowerPoint, text
-        or image file is answered from its own text, with each statement citing the page, slide or heading it came from.</p>
-      <p>The file is yours, in that conversation only: nobody else can use or see it. It is kept, encrypted, until the Workspace's
-        retention runs out (7 days unless your administrator sets otherwise), or until you remove it.</p>
+      <p>With upload access, attach a budget spreadsheet and ask “Which regions went over budget last quarter?” Ask can join CSV, Excel, Parquet or JSON data to Workspace tables. For PDFs, Word files, slides, text or images, it cites the page, slide or heading.</p>
+      <p>Only you can use the file, in this conversation. It stays encrypted until you remove it or Workspace retention expires (default 7 days).</p>
     </div>
     <figure class="g-fig"><img src="img/tour/as-attach-answer.jpg" alt="An answer from an attached deliveries file" loading="lazy"><figcaption>Answered from an attached <code>deliveries.csv</code>. The chips say the answer came from the file, not from a certified metric.</figcaption></figure>
   </div>
@@ -743,13 +753,9 @@
   <div class="wrap ag-row">
     <div>
       <div class="kicker">6 · Bigger questions</div>
-      <h2>A plan first, then the run</h2>
-      <p>In <b>Deep analysis</b>, Ask proposes a plan of steps, each calculated from live data, and runs nothing until you approve
-        it, ask for a change or dismiss it. The plan says plainly that its steps can show what moved together, not prove a cause.</p>
-      <p>If your question leaves out something it needs, such as which period, Ask may ask one short question first and then
-        answers your original question. Two more options appear only when an administrator turns them on for you:
-        <b>Include the web</b>, which answers beside your data with numbered sources and sends out only the search words, and
-        Python analysis for forecasts and statistics, which runs in a locked-down container on data you may already see.</p>
+      <h2>Review a deep analysis plan</h2>
+      <p>In <b>Deep analysis</b>, review the plan before any step runs. Approve, revise or dismiss it. The results can show which measures move together. Establishing a cause takes more evidence.</p>
+      <p>If a detail is missing, Ask may clarify it first, for example “Which quarter?” If enabled, <b>Include the web</b> sends only the search terms and cites its sources. Python analysis runs forecasts and statistics in an isolated container using data you can access.</p>
     </div>
     <figure class="g-fig"><img src="img/tour/as-deep-plan.jpg" alt="A Deep analysis plan waiting for approval" loading="lazy"><figcaption>A Deep analysis plan: nothing runs until you approve it.</figcaption></figure>
   </div>
@@ -775,7 +781,7 @@
     <div class="kicker">8 · More in the sidebar</div>
     <h2>Agents, Code risk and Vendor risk</h2>
     <div class="grid3" style="margin-top:18px">
-      <div class="start-card"><h3>Agents</h3><p>Describe an agent in plain words. It reads data with your own access, runs in shadow first so you can see what it would do, and goes live only when you say so. Its proposals wait in your inbox for a person to approve.</p><ul class="start-links"><li><a href="agents.html">How agents work →</a></li></ul></div>
+      <div class="start-card"><h3>Agents</h3><p>Describe what your agent should watch. It uses your access and previews its actions in shadow mode. You decide when it goes live. A person reviews its proposals in the inbox.</p><ul class="start-links"><li><a href="agents.html">How agents work →</a></li></ul></div>
       <div class="start-card"><h3>Code risk</h3><p>For IT risk analysts and approvers: the threats that touch your software, and the changes worth making this week. It appears once your administrator gives you a role.</p><ul class="start-links"><li><a href="code-risk.html">Code risk: start here →</a></li></ul></div>
       <div class="start-card"><h3>Vendor risk</h3><p>For third-party risk teams: vendors, what their evidence says, and what is still open. Your administrator gives each person a role: analyst, approver or auditor.</p><ul class="start-links"><li><a href="vendor-risk.html">Vendor risk: start here →</a></li></ul></div>
     </div>
@@ -824,33 +830,15 @@
         </ul>
       </div>
       <div>
-        <h4>Architecture</h4>
-        <ul>
-          <li><a href="platform.html">Architecture overview</a></li>
-          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
-          <li><a href="agents.html">Governed agents</a></li>
-          <li><a href="models.html">Model tuning</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Reference</h4>
-        <ul>
-          <li><a href="api.html">APIs and protocols</a></li>
-          <li><a href="configuration.html">Configuration</a></li>
-          <li><a href="connectors.html">Connectors</a></li>
-          <li><a href="releases.html">Release notes</a></li>
-          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
-          <li><a href="llms.txt">llms.txt for AI tools</a></li>
-        </ul>
-      </div>
-      <div>
         <h4>Guides</h4>
         <ul>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
           <li><a href="ask-guide.html" aria-current="page">Use the Ask app</a></li>
-          <li><a href="guide.html#operate">Deployment operations</a></li>
-          <li><a href="guide.html#troubleshooting">Troubleshooting</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
+          <li><a href="admin-quality.html">Answer quality</a></li>
+          <li><a href="admin-operations.html">Deployment operations</a></li>
+          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
         </ul>
       </div>
       <div>
@@ -864,10 +852,25 @@
         </ul>
       </div>
       <div>
-        <h4>Security</h4>
+        <h4>Platform &amp; security</h4>
         <ul>
+          <li><a href="platform.html">Architecture overview</a></li>
+          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
+          <li><a href="agents.html">Governed agents</a></li>
+          <li><a href="models.html">Model tuning</a></li>
           <li><a href="security.html">Security</a></li>
-          <li><a href="evidence.html">Evidence</a></li>
+          <li><a href="evidence.html">Benchmarks and evidence</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="api.html">APIs and protocols</a></li>
+          <li><a href="configuration.html">Configuration</a></li>
+          <li><a href="connectors.html">Connectors</a></li>
+          <li><a href="releases.html">What’s new</a></li>
+          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
+          <li><a href="llms.txt">llms.txt for AI tools</a></li>
         </ul>
       </div>
     </div>

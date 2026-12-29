@@ -64,23 +64,20 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <!-- SITE-META:end -->
 <meta name="description" content="Run the free edition of ThinkingSense on your own machine with Docker Compose: clone, docker compose up, and ask your first question in minutes.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
     color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0;
-    --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff; --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f;
-    --navy:#102f29; --navy-soft:#edf5ef; --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34;
-    --teal:#205b51; --teal-soft:#e6f0ec; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
-    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8;
+    --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff; --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38;
+    --navy:#0c3c38; --navy-soft:#f4f8f5; --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38;
+    --teal:#0c3c38; --teal-soft:#e6f2eb; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
     --shadow:0 1px 2px rgba(16,47,41,.05), 0 12px 28px -14px rgba(16,47,41,.2);
-    --diagram-ink:#102f29; --diagram-line:#78988d;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
   }
 
 
@@ -203,7 +200,7 @@
   .btn:hover{ background:var(--mist); color:var(--ink); border-color:var(--rule-strong); }
   .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
   .btn.primary:hover{ background:var(--accent-strong); border-color:var(--accent-strong); color:var(--on-accent); opacity:1; }
-  :focus-visible{ outline:3px solid #185c4b; outline-offset:4px; }
+  :focus-visible{ outline:3px solid #087969; outline-offset:4px; }
   .eyebrow, .kicker{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.085em; font-weight:680; }
   .eyebrow{ background:var(--accent-soft); border:1px solid var(--rule); border-radius:6px; font-size:11px; }
   .kicker{ font-size:12px; }
@@ -219,7 +216,7 @@
   section.rule-top:nth-of-type(even){ background:var(--mist); }
   .rule-top{ border-top:1px solid var(--rule); }
   .outcome, .role, .start-card, .stack-card, .hero-stat, .card, .panel, figure.diagram, .layer-wrap, .wf, .pack, .model-step, .conn-tile{ border-radius:var(--radius); }
-  :root{ --hero-glow:#e3f1e8; }
+  :root{ --hero-glow:#e6f2eb; }
 
 
   nav.top + .wrap{ background:radial-gradient(ellipse at 78% 20%, var(--hero-glow) 0, transparent 60%); max-width:none; padding:0; }
@@ -265,17 +262,17 @@
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
   :root{ color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0; --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff;
-    --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f; --navy:#102f29; --navy-soft:#edf5ef;
-    --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34; --teal:#205b51; --teal-soft:#e6f0ec;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8; --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff;
+    --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38; --navy:#0c3c38; --navy-soft:#f4f8f5;
+    --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38; --teal:#0c3c38; --teal-soft:#e6f2eb;
     --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
-    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
-    --diagram-ink:#102f29; --diagram-line:#78988d;
-    --hero-dark:#102e34; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a5f3d5; --foot-text:#c9ddd5;
-    --hero-glow:transparent; --radius:14px;
-    --sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    --display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#adc4ba;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
+    --hero-dark:#0c3c38; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a7e8cc; --foot-text:#c9ddd5;
+    --hero-glow:transparent; --radius:10px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    --display:var(--sans); }
   body{ font-family:var(--sans); }
   h1, h2, h3{ font-family:var(--display); font-weight:700; }
   h1{ letter-spacing:-.03em; }
@@ -283,19 +280,35 @@
   .eyebrow, .kicker{ font-family:var(--sans); font-weight:600; letter-spacing:.1em; color:var(--accent); }
   .eyebrow{ background:none; border:0; border-radius:0; padding:0; font-size:12.5px; }
   .btn{ font-weight:600; }
-  #main .btn, #main .btn.large{ border-radius:999px; }
+  #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
-  nav.top{ background:rgba(251,252,248,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
-  footer{ background:var(--forest); color:var(--foot-text); border-top:0; }
-  footer .brand span{ color:#fff; }
-  .footer-grid.site-footer h4{ color:#fff; letter-spacing:.1em; }
-  .footer-grid.site-footer a{ color:var(--foot-text); }
-  .footer-grid.site-footer a:hover{ color:#fff; }
-  .footer-blurb{ font-size:13.5px; color:var(--foot-text); max-width:300px; }
-  .footer-blurb a{ color:var(--hero-mint); }
-  footer .footer-bottom{ color:var(--foot-text); border-top-color:rgba(255,255,255,.14); }
+  nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+  footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
+  footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
+  .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
+  .footer-grid.site-footer a:hover, .footer-blurb a{ color:var(--accent); }
+  .footer-blurb{ font-size:13.5px; max-width:300px; }
+  footer .footer-bottom{ color:var(--ink-dim); border-top-color:var(--rule); }
+  .btn.primary{ background:var(--forest); color:var(--on-accent); }
+  .btn.primary:hover{ background:var(--accent); }
   .navlinks{ display:flex; align-items:center; gap:2px; font-size:13.5px; }
   .navdrop-trigger{ padding:8px 9px; border-radius:8px; font-weight:560; color:var(--ink); }
   .navdrop-trigger:hover, .navdrop.open > .navdrop-trigger{ color:var(--accent); background:var(--mist); }
@@ -311,12 +324,25 @@
   .navdrop-menu a[aria-current="page"] b{ color:var(--accent); }
   .navdrop.open .navdrop-menu{ display:block; }
   .mobilenav-panel{ min-width:250px; max-height:calc(100vh - 90px); overflow-y:auto; padding:8px; }
-  .mobilenav-panel .mn-head{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); padding:10px 10px 4px; }
-  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); margin-top:4px; }
+  .mobilenav-panel .mn-group summary{ display:flex; justify-content:space-between; align-items:center; padding:10px; border:0; color:var(--ink); font-size:15px; }
+  .mn-group summary::after{ content:"+"; color:var(--accent); }
+  .mn-group[open] summary::after{ content:"−"; }
+  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); }
   .mobilenav-panel a{ display:block; padding:7px 10px; }
   .mobilenav-panel a[aria-current="page"]{ color:var(--accent); }
   .mobilenav{ display:none; position:relative; margin-left:auto; }
   @media (max-width:1060px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
+  @media(max-width:520px){
+    nav.top .inner{ position:relative; }
+    .mobilenav{ position:static; }
+    .mobilenav-panel{ left:12px; right:12px; top:100%; min-width:0; }
+  }
+  @media(max-width:360px){
+    nav.top .inner{ gap:4px; padding-inline:8px; }
+    nav.top .brand{ font-size:1rem; gap:5px; }
+    nav.top .brand .logo{ width:26px; }
+    .mobilenav > details > summary{ padding-inline:8px; }
+  }
   .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
   .skip-link:focus{ left:12px; }
   .section-head h1{ font-size:clamp(1.5rem,2.5vw,2.15rem); margin-bottom:14px; }
@@ -335,7 +361,7 @@
   .tech-list b{ color:var(--ink); }
   .tech-steps, .tech-list{ grid-template-columns:minmax(0,1fr); }
   .tech-steps li, .tech-list li{ min-width:0; overflow-wrap:anywhere; }
-  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(6,1fr); gap:20px; }
+  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(5,1fr); gap:20px; }
   .footer-grid.site-footer h4{ margin-bottom:10px; }
   .footer-grid.site-footer li{ margin-bottom:6px; line-height:1.35; }
   .footer-grid.site-footer a{ font-size:13px; }
@@ -366,12 +392,35 @@
         </div>
       </div>
       <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Architecture <span class="caret" aria-hidden="true">▾</span></button>
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-guides">
+          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
+          <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
+          <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
+          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-usecases">
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
+          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
+          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
+          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Platform &amp; security <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-how">
           <a href="platform.html"><b>Architecture overview</b><span>Components, the query path, and where permissions apply</span></a>
           <a href="ontology.html"><b>Ontology &amp; knowledge graph</b><span>Entities, metrics and terms, and how they are reviewed</span></a>
           <a href="agents.html"><b>Governed agents</b><span>Triggers, tools, rules and approvals</span></a>
           <a href="models.html"><b>Model tuning</b><span>Train a small model for a task you repeat</span></a>
+          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
+          <a href="evidence.html"><b>Benchmarks and evidence</b><span>Benchmark results and how they were measured</span></a>
         </div>
       </div>
       <div class="navdrop">
@@ -380,75 +429,49 @@
           <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
           <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
-          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-guides">
-          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
-          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html#operate"><b>Deployment operations</b><span>Health, replicas, upgrades and backups</span></a>
-          <a href="guide.html#troubleshooting"><b>Troubleshooting</b><span>Common problems and what to do</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
-          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
-          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
-          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-trust">Security <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-trust">
-          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
-          <a href="evidence.html"><b>Evidence</b><span>Benchmark results and how they were measured</span></a>
+          <a href="releases.html"><b>What’s new</b><span>What changed in each version</span></a>
         </div>
       </div>
     </div>
     <div class="mobilenav">
       <details>
         <summary>Menu</summary>
-        <div class="mobilenav-panel">
-          <div class="mn-group"><div class="mn-head">Get started</div>
+        <div class="mobilenav-panel"><a href="index.html">Docs home</a>
+          <details class="mn-group" open><summary>Get started</summary>
             <a href="deploy-docker.html" aria-current="page">Quick start with Docker</a>
             <a href="deploy.html">Choose a deployment</a>
             <a href="demo-data.html">Sample data</a>
             <a href="demo.html">Product tour</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Architecture</div>
-            <a href="platform.html">Architecture overview</a>
-            <a href="ontology.html">Ontology &amp; knowledge graph</a>
-            <a href="agents.html">Governed agents</a>
-            <a href="models.html">Model tuning</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Reference</div>
-            <a href="api.html">APIs and protocols</a>
-            <a href="configuration.html">Configuration</a>
-            <a href="connectors.html">Connectors</a>
-            <a href="releases.html">Release notes</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Guides</div>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+          </details>
+          <details class="mn-group"><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
-            <a href="guide.html#operate">Deployment operations</a>
-            <a href="guide.html#troubleshooting">Troubleshooting</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Use cases</div>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
+            <a href="admin-quality.html">Answer quality</a>
+            <a href="admin-operations.html">Deployment operations</a>
+            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+          </details>
+          <details class="mn-group"><summary>Use cases</summary>
             <a href="solutions.html">All use cases</a>
             <a href="it-risk.html">IT and operational risk</a>
             <a href="code-risk.html">Code risk</a>
             <a href="vendor-risk.html">Vendor risk</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Security</div>
+          </details>
+          <details class="mn-group"><summary>Platform &amp; security</summary>
+            <a href="platform.html">Architecture overview</a>
+            <a href="ontology.html">Ontology &amp; knowledge graph</a>
+            <a href="agents.html">Governed agents</a>
+            <a href="models.html">Model tuning</a>
             <a href="security.html">Security</a>
-            <a href="evidence.html">Evidence</a>
-          </div>
+            <a href="evidence.html">Benchmarks and evidence</a>
+          </details>
+          <details class="mn-group"><summary>Reference</summary>
+            <a href="api.html">APIs and protocols</a>
+            <a href="configuration.html">Configuration</a>
+            <a href="connectors.html">Connectors</a>
+            <a href="releases.html">What’s new</a>
+          </details>
         </div>
       </details>
     </div>
@@ -460,15 +483,13 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <span class="eyebrow">● Runs on your own machine</span>
     <h1>Run ThinkingSense with <span style="color:var(--accent)">Docker</span></h1>
-    <p class="lede">The fastest way to try the free edition: clone the public recipe, run one command, and Docker Compose
-      brings up ThinkingSense, a demo Postgres and the small local models together. No cloud account needed.</p>
+    <p class="lede">Run ThinkingSense, a sample Postgres database and small local models on your laptop with Docker Compose.</p>
     <div class="hero-ctas" id="deploy">
       <a class="btn large primary" href="#steps">Start in five steps ↓</a>
       <a class="btn large" href="https://github.com/thinkingsense-ai/Docker" target="_blank" rel="noopener">View the repo on GitHub ↗</a>
     </div>
-    <p class="hero-note">Want it on a cloud with a public address instead? See the one-click guides for
+    <p class="hero-note">For a shared cloud deployment, see
       <a href="deploy-oci.html">Oracle Cloud</a>, <a href="deploy-aws.html">AWS</a>, <a href="deploy-gcp.html">Google Cloud</a> and <a href="deploy-azure.html">Azure</a>.</p>
   </div>
 </div>
@@ -476,7 +497,6 @@
 <section class="rule-top" id="prereqs">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Before you start</div>
       <h2>What you need</h2>
     </div>
     <div class="table-scroll">
@@ -497,23 +517,17 @@
 <section class="rule-top" id="steps">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">What actually happens</div>
-      <h2>Five steps, ending with a first question</h2>
+      <h2>Start Docker and ask a question</h2>
     </div>
 
     <div class="callout" style="margin:0 0 22px">
-      <b>What's new in 1.1.0.</b> ThinkingSense now reads what your warehouses, databases, BI tools and Git repositories already record (who runs which statements, what each table is built from, the metrics each tool defines) and turns it into proposals a steward approves; the readers that touch your platforms are off until you switch them on.
-      A trust layer adds stewards and owners, search and asset pages, a lineage explorer, table health, data contracts, change notices, access requests, SAML sign-in and SCIM.
-      Fixes include: an account or token with an unknown role word is now a reader, never an admin; every secret setting takes a file, an encrypted value or a vault reference; the audit log is kept on disk by default.
-      <b>Upgrading a running deployment:</b> it keeps its image tag until you change it, and a data source whose URL you change needs its password typed again.
-      We checked the deployment itself on all four clouds; the new readers need your own platforms to try.
-      <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0" target="_blank" rel="noopener">Read the 1.1.0 release notes.</a>
+      <b>Upgrading?</b> A running deployment keeps its image tag until you change it. If you change a saved source URL, enter its password again. See <a href="releases.html">what’s new</a> or read the <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0" target="_blank" rel="noopener">full release notes on GitHub</a>.
     </div>
 
     <div class="steplist">
       <div class="stepcard">
         <div class="n">1</div>
-        <div><h3>Get the recipe</h3><p>The Docker repository holds the Compose file and the build recipe. It is public; no source access is needed.</p>
+        <div><h3>Clone the repository</h3><p>The Docker repository holds the Compose file and the build recipe. It is public; no source access is needed.</p>
         <pre class="code"><span class="k">git clone</span> https://github.com/thinkingsense-ai/Docker.git
 <span class="k">cd</span> Docker</pre></div>
       </div>
@@ -524,7 +538,7 @@
       </div>
       <div class="stepcard">
         <div class="n">3</div>
-        <div><h3>Start everything</h3><p>This builds the images and starts ThinkingSense, a demo Postgres and the local model services. The first run is the slow one.</p>
+        <div><h3>Start the services</h3><p>This builds the images and starts ThinkingSense, a demo Postgres and the local model services. The first run is the slow one.</p>
         <pre class="code">docker compose up --build</pre></div>
       </div>
       <div class="stepcard">
@@ -551,10 +565,9 @@ open http://localhost:8080/admin</pre>
 <section class="rule-top" id="own-database">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Next</div>
       <h2>Connect your own database</h2>
     </div>
-    <p class="section-sub">Add a source on the admin console's <b>Data sources</b> page (see <a href="guide.html#connect">Connect a source</a>), or set it in the Compose file before you start.</p>
+    <p class="section-sub">Add a source on the admin console's <b>Data sources</b> page (see <a href="admin-sources.html#connect">Connect a source</a>), or set it in the Compose file before you start.</p>
     <div class="docs-grid">
       <div>
         <div class="step">
@@ -605,22 +618,16 @@ open http://localhost:8080/admin</pre>
 <section class="rule-top" id="secure">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Before you share it</div>
-      <h2>This quick start has no admin login, on purpose</h2>
+      <h2>Enable sign-in before sharing</h2>
     </div>
-    <p class="section-sub">The Compose file is a try-it-on-your-laptop configuration: it sets <code>OMNIGATE_INSECURE=true</code>, so the admin console at <code>/admin</code> opens without a login.
-      That is fine on your own machine. <b>Do not expose the port to a network or the internet</b> until you set admin logins with
-      <code>OMNIGATE_AUTH_USERS</code> (see the repository README) and remove that line. Without it, ThinkingSense does not run open: on first start it creates an <code>admin</code> account
-      with a random password and shows it once in the container log (<code>docker compose logs</code>). The one-click cloud stacks are secure by default and can also limit which addresses can reach them,
-      so they are the better choice for anything shared. See <a href="security.html">Security</a> for everything that can be switched on.</p>
+    <p class="section-sub">The local Compose file sets <code>OMNIGATE_INSECURE=true</code>. Anyone who can reach <code>/admin</code> can open the console. <b>Before sharing the port</b>, remove that setting and configure <code>OMNIGATE_AUTH_USERS</code> as described in the repository README. Without configured sign-in, first boot logs a one-time <code>admin</code> password in <code>docker compose logs</code>. Cloud stacks require sign-in and support address restrictions. See <a href="security.html">Security</a>.</p>
   </div>
 </section>
 
 <section class="rule-top" id="limits">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">The free edition</div>
-      <h2>What the free edition includes</h2>
+      <h2>Free edition limits</h2>
     </div>
     <p class="section-sub">Up to 100 connections, 3 data sources, one question in flight at a time, 8 join threads and a single node.
       That is plenty for evaluating on your own data. For more, <a href="mailto:info@thinkingsense.ai">contact us</a> about a commercial license, which
@@ -631,12 +638,11 @@ open http://localhost:8080/admin</pre>
 <section class="rule-top" id="arm">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Alternative</div>
-      <h2>A ready-made image for ARM machines</h2>
+      <h2>Run on ARM</h2>
     </div>
     <p class="section-sub">If you only want the application itself (for example on an ARM server or an Apple-silicon Mac) and will bring your own database,
       a pre-built <b>arm64-only</b> image is published in our public Oracle registry. It does not include the demo database or the local models, and it is not built for Intel/AMD machines.</p>
-    <pre class="code">docker pull ocir.us-phoenix-1.oci.oraclecloud.com/ax8tpjdxhykk/omnigate:v1.1.0</pre>
+    <p><a href="releases.html#docker-deployment">Pull the application image using the release notes</a>.</p>
     <p style="font-size:13px; color:var(--ink-faint); margin-top:10px">Most people should use the Compose route above, which works on both architectures and wires everything together for you.</p>
   </div>
 </section>
@@ -661,33 +667,15 @@ open http://localhost:8080/admin</pre>
         </ul>
       </div>
       <div>
-        <h4>Architecture</h4>
-        <ul>
-          <li><a href="platform.html">Architecture overview</a></li>
-          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
-          <li><a href="agents.html">Governed agents</a></li>
-          <li><a href="models.html">Model tuning</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Reference</h4>
-        <ul>
-          <li><a href="api.html">APIs and protocols</a></li>
-          <li><a href="configuration.html">Configuration</a></li>
-          <li><a href="connectors.html">Connectors</a></li>
-          <li><a href="releases.html">Release notes</a></li>
-          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
-          <li><a href="llms.txt">llms.txt for AI tools</a></li>
-        </ul>
-      </div>
-      <div>
         <h4>Guides</h4>
         <ul>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
-          <li><a href="guide.html#operate">Deployment operations</a></li>
-          <li><a href="guide.html#troubleshooting">Troubleshooting</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
+          <li><a href="admin-quality.html">Answer quality</a></li>
+          <li><a href="admin-operations.html">Deployment operations</a></li>
+          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
         </ul>
       </div>
       <div>
@@ -701,10 +689,25 @@ open http://localhost:8080/admin</pre>
         </ul>
       </div>
       <div>
-        <h4>Security</h4>
+        <h4>Platform &amp; security</h4>
         <ul>
+          <li><a href="platform.html">Architecture overview</a></li>
+          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
+          <li><a href="agents.html">Governed agents</a></li>
+          <li><a href="models.html">Model tuning</a></li>
           <li><a href="security.html">Security</a></li>
-          <li><a href="evidence.html">Evidence</a></li>
+          <li><a href="evidence.html">Benchmarks and evidence</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="api.html">APIs and protocols</a></li>
+          <li><a href="configuration.html">Configuration</a></li>
+          <li><a href="connectors.html">Connectors</a></li>
+          <li><a href="releases.html">What’s new</a></li>
+          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
+          <li><a href="llms.txt">llms.txt for AI tools</a></li>
         </ul>
       </div>
     </div>

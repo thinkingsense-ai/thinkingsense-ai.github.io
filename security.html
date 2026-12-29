@@ -9,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ThinkingSense documentation">
 <meta property="og:title" content="Security — ThinkingSense">
-<meta property="og:description" content="How ThinkingSense keeps data safe: sign-in, row and column rules that follow the person, what AI models may see, encryption, audit, and how to set each one up.">
+<meta property="og:description" content="See how the same salary question gives two people different results. Explore the policies behind sign-in, data access, AI, encryption and audit.">
 <meta property="og:url" content="https://thinkingsense-ai.github.io/security.html">
 <meta name="twitter:card" content="summary">
 <link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
@@ -20,9 +20,9 @@
   {
    "@type": "TechArticle",
    "@id": "https://thinkingsense-ai.github.io/security.html#article",
-   "headline": "Security for questions, analytics and agents",
+   "headline": "Security and access",
    "name": "Security — ThinkingSense",
-   "description": "How ThinkingSense keeps data safe: sign-in, row and column rules that follow the person, what AI models may see, encryption, audit, and how to set each one up.",
+   "description": "See how the same salary question gives two people different results. Explore the policies behind sign-in, data access, AI, encryption and audit.",
    "url": "https://thinkingsense-ai.github.io/security.html",
    "inLanguage": "en",
    "isPartOf": {
@@ -50,7 +50,13 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Security for questions, analytics and agents",
+     "name": "Platform & security",
+     "item": "https://thinkingsense-ai.github.io/platform.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Security and access",
      "item": "https://thinkingsense-ai.github.io/security.html"
     }
    ]
@@ -58,23 +64,20 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <!-- SITE-META:end -->
-<meta name="description" content="How ThinkingSense keeps data safe: sign-in, row and column rules that follow the person, what AI models may see, encryption, audit, and how to set each one up.">
+<meta name="description" content="See how the same salary question gives two people different results. Explore the policies behind sign-in, data access, AI, encryption and audit.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
     color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0;
-    --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff; --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f;
-    --navy:#102f29; --navy-soft:#edf5ef; --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34;
-    --teal:#205b51; --teal-soft:#e6f0ec; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
-    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8;
+    --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff; --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38;
+    --navy:#0c3c38; --navy-soft:#f4f8f5; --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38;
+    --teal:#0c3c38; --teal-soft:#e6f2eb; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
     --shadow:0 1px 2px rgba(16,47,41,.05), 0 12px 28px -14px rgba(16,47,41,.2);
-    --diagram-ink:#102f29; --diagram-line:#78988d;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
   }
 
 
@@ -236,7 +239,7 @@
   .btn:hover{ background:var(--mist); color:var(--ink); border-color:var(--rule-strong); }
   .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
   .btn.primary:hover{ background:var(--accent-strong); border-color:var(--accent-strong); color:var(--on-accent); opacity:1; }
-  :focus-visible{ outline:3px solid #185c4b; outline-offset:4px; }
+  :focus-visible{ outline:3px solid #087969; outline-offset:4px; }
   .eyebrow, .kicker{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.085em; font-weight:680; }
   .eyebrow{ background:var(--accent-soft); border:1px solid var(--rule); border-radius:6px; font-size:11px; }
   .kicker{ font-size:12px; }
@@ -252,7 +255,7 @@
   section.rule-top:nth-of-type(even){ background:var(--mist); }
   .rule-top{ border-top:1px solid var(--rule); }
   .outcome, .role, .start-card, .stack-card, .hero-stat, .card, .panel, figure.diagram, .layer-wrap, .wf, .pack, .model-step, .conn-tile{ border-radius:var(--radius); }
-  :root{ --hero-glow:#e3f1e8; }
+  :root{ --hero-glow:#e6f2eb; }
 
 
   nav.top + .wrap{ background:radial-gradient(ellipse at 78% 20%, var(--hero-glow) 0, transparent 60%); max-width:none; padding:0; }
@@ -284,20 +287,42 @@
     .wrap{ padding-left:20px; padding-right:20px; }
   }
 
+  main#main > section[id]{ background:var(--bg); scroll-margin-top:5rem; }
+  #main > section.rule-top[id], #technical-reference{ border-top:1px solid var(--rule); }
+  #same-question, #technical-reference{ padding-block:clamp(1.5rem,4vw,3rem); }
+  #security-title{ font-size:clamp(2rem,3.8vw,3rem); line-height:1.1; letter-spacing:-.035em; }
+  .security-intro{ margin:.5rem 0 1rem; color:var(--ink-dim); }
+  .salary-question{ margin:0 0 1rem; padding-left:.85rem; border-left:3px solid var(--accent); font-size:clamp(1.1rem,2vw,1.4rem); }
+  .salary-results{ display:table; width:100%; max-width:42rem; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  .salary-results th, .salary-results td{ padding:.55rem .85rem; border-bottom:1px solid var(--rule); text-align:right; }
+  .salary-results thead th{ background:var(--mist); color:var(--ink); }
+  .salary-results th:first-child{ text-align:left; }
+  .salary-results tbody th{ font-weight:500; }
+  .salary-results thead span{ display:block; font-size:.82rem; font-weight:500; color:var(--ink-dim); }
+  .salary-rule{ max-width:70ch; margin:1rem 0 .5rem; }
+  .security-topics{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem 2rem; margin-top:1rem; }
+  .security-topics h3{ font-size:1rem; }
+  .security-topics ul{ list-style:none; margin:.35rem 0 0; padding:0; }
+  .security-topics a{ display:inline-block; padding-block:.2rem; }
+  @media (max-width:650px){
+    .security-topics{ grid-template-columns:1fr; }
+    .salary-results th, .salary-results td{ padding:.5rem .35rem; }
+  }
+
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
   :root{ color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0; --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff;
-    --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f; --navy:#102f29; --navy-soft:#edf5ef;
-    --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34; --teal:#205b51; --teal-soft:#e6f0ec;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8; --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff;
+    --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38; --navy:#0c3c38; --navy-soft:#f4f8f5;
+    --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38; --teal:#0c3c38; --teal-soft:#e6f2eb;
     --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
-    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
-    --diagram-ink:#102f29; --diagram-line:#78988d;
-    --hero-dark:#102e34; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a5f3d5; --foot-text:#c9ddd5;
-    --hero-glow:transparent; --radius:14px;
-    --sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    --display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#adc4ba;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
+    --hero-dark:#0c3c38; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a7e8cc; --foot-text:#c9ddd5;
+    --hero-glow:transparent; --radius:10px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    --display:var(--sans); }
   body{ font-family:var(--sans); }
   h1, h2, h3{ font-family:var(--display); font-weight:700; }
   h1{ letter-spacing:-.03em; }
@@ -305,19 +330,35 @@
   .eyebrow, .kicker{ font-family:var(--sans); font-weight:600; letter-spacing:.1em; color:var(--accent); }
   .eyebrow{ background:none; border:0; border-radius:0; padding:0; font-size:12.5px; }
   .btn{ font-weight:600; }
-  #main .btn, #main .btn.large{ border-radius:999px; }
+  #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
-  nav.top{ background:rgba(251,252,248,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
-  footer{ background:var(--forest); color:var(--foot-text); border-top:0; }
-  footer .brand span{ color:#fff; }
-  .footer-grid.site-footer h4{ color:#fff; letter-spacing:.1em; }
-  .footer-grid.site-footer a{ color:var(--foot-text); }
-  .footer-grid.site-footer a:hover{ color:#fff; }
-  .footer-blurb{ font-size:13.5px; color:var(--foot-text); max-width:300px; }
-  .footer-blurb a{ color:var(--hero-mint); }
-  footer .footer-bottom{ color:var(--foot-text); border-top-color:rgba(255,255,255,.14); }
+  nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+  footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
+  footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
+  .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
+  .footer-grid.site-footer a:hover, .footer-blurb a{ color:var(--accent); }
+  .footer-blurb{ font-size:13.5px; max-width:300px; }
+  footer .footer-bottom{ color:var(--ink-dim); border-top-color:var(--rule); }
+  .btn.primary{ background:var(--forest); color:var(--on-accent); }
+  .btn.primary:hover{ background:var(--accent); }
   .navlinks{ display:flex; align-items:center; gap:2px; font-size:13.5px; }
   .navdrop-trigger{ padding:8px 9px; border-radius:8px; font-weight:560; color:var(--ink); }
   .navdrop-trigger:hover, .navdrop.open > .navdrop-trigger{ color:var(--accent); background:var(--mist); }
@@ -333,12 +374,25 @@
   .navdrop-menu a[aria-current="page"] b{ color:var(--accent); }
   .navdrop.open .navdrop-menu{ display:block; }
   .mobilenav-panel{ min-width:250px; max-height:calc(100vh - 90px); overflow-y:auto; padding:8px; }
-  .mobilenav-panel .mn-head{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); padding:10px 10px 4px; }
-  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); margin-top:4px; }
+  .mobilenav-panel .mn-group summary{ display:flex; justify-content:space-between; align-items:center; padding:10px; border:0; color:var(--ink); font-size:15px; }
+  .mn-group summary::after{ content:"+"; color:var(--accent); }
+  .mn-group[open] summary::after{ content:"−"; }
+  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); }
   .mobilenav-panel a{ display:block; padding:7px 10px; }
   .mobilenav-panel a[aria-current="page"]{ color:var(--accent); }
   .mobilenav{ display:none; position:relative; margin-left:auto; }
   @media (max-width:1060px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
+  @media(max-width:520px){
+    nav.top .inner{ position:relative; }
+    .mobilenav{ position:static; }
+    .mobilenav-panel{ left:12px; right:12px; top:100%; min-width:0; }
+  }
+  @media(max-width:360px){
+    nav.top .inner{ gap:4px; padding-inline:8px; }
+    nav.top .brand{ font-size:1rem; gap:5px; }
+    nav.top .brand .logo{ width:26px; }
+    .mobilenav > details > summary{ padding-inline:8px; }
+  }
   .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
   .skip-link:focus{ left:12px; }
   .section-head h1{ font-size:clamp(1.5rem,2.5vw,2.15rem); margin-bottom:14px; }
@@ -357,7 +411,7 @@
   .tech-list b{ color:var(--ink); }
   .tech-steps, .tech-list{ grid-template-columns:minmax(0,1fr); }
   .tech-steps li, .tech-list li{ min-width:0; overflow-wrap:anywhere; }
-  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(6,1fr); gap:20px; }
+  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(5,1fr); gap:20px; }
   .footer-grid.site-footer h4{ margin-bottom:10px; }
   .footer-grid.site-footer li{ margin-bottom:6px; line-height:1.35; }
   .footer-grid.site-footer a{ font-size:13px; }
@@ -387,12 +441,35 @@
         </div>
       </div>
       <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Architecture <span class="caret" aria-hidden="true">▾</span></button>
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-guides">
+          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
+          <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
+          <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
+          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-usecases">
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
+          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
+          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
+          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
+        </div>
+      </div>
+      <div class="navdrop current">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Platform &amp; security <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-how">
           <a href="platform.html"><b>Architecture overview</b><span>Components, the query path, and where permissions apply</span></a>
           <a href="ontology.html"><b>Ontology &amp; knowledge graph</b><span>Entities, metrics and terms, and how they are reviewed</span></a>
           <a href="agents.html"><b>Governed agents</b><span>Triggers, tools, rules and approvals</span></a>
           <a href="models.html"><b>Model tuning</b><span>Train a small model for a task you repeat</span></a>
+          <a href="security.html" aria-current="page"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
+          <a href="evidence.html"><b>Benchmarks and evidence</b><span>Benchmark results and how they were measured</span></a>
         </div>
       </div>
       <div class="navdrop">
@@ -401,75 +478,49 @@
           <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
           <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
-          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-guides">
-          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
-          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html#operate"><b>Deployment operations</b><span>Health, replicas, upgrades and backups</span></a>
-          <a href="guide.html#troubleshooting"><b>Troubleshooting</b><span>Common problems and what to do</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
-          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
-          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
-          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
-        </div>
-      </div>
-      <div class="navdrop current">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-trust">Security <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-trust">
-          <a href="security.html" aria-current="page"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
-          <a href="evidence.html"><b>Evidence</b><span>Benchmark results and how they were measured</span></a>
+          <a href="releases.html"><b>What’s new</b><span>What changed in each version</span></a>
         </div>
       </div>
     </div>
     <div class="mobilenav">
       <details>
         <summary>Menu</summary>
-        <div class="mobilenav-panel">
-          <div class="mn-group"><div class="mn-head">Get started</div>
+        <div class="mobilenav-panel"><a href="index.html">Docs home</a>
+          <details class="mn-group"><summary>Get started</summary>
             <a href="deploy-docker.html">Quick start with Docker</a>
             <a href="deploy.html">Choose a deployment</a>
             <a href="demo-data.html">Sample data</a>
             <a href="demo.html">Product tour</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Architecture</div>
-            <a href="platform.html">Architecture overview</a>
-            <a href="ontology.html">Ontology &amp; knowledge graph</a>
-            <a href="agents.html">Governed agents</a>
-            <a href="models.html">Model tuning</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Reference</div>
-            <a href="api.html">APIs and protocols</a>
-            <a href="configuration.html">Configuration</a>
-            <a href="connectors.html">Connectors</a>
-            <a href="releases.html">Release notes</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Guides</div>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+          </details>
+          <details class="mn-group"><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
-            <a href="guide.html#operate">Deployment operations</a>
-            <a href="guide.html#troubleshooting">Troubleshooting</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Use cases</div>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
+            <a href="admin-quality.html">Answer quality</a>
+            <a href="admin-operations.html">Deployment operations</a>
+            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+          </details>
+          <details class="mn-group"><summary>Use cases</summary>
             <a href="solutions.html">All use cases</a>
             <a href="it-risk.html">IT and operational risk</a>
             <a href="code-risk.html">Code risk</a>
             <a href="vendor-risk.html">Vendor risk</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Security</div>
+          </details>
+          <details class="mn-group" open><summary>Platform &amp; security</summary>
+            <a href="platform.html">Architecture overview</a>
+            <a href="ontology.html">Ontology &amp; knowledge graph</a>
+            <a href="agents.html">Governed agents</a>
+            <a href="models.html">Model tuning</a>
             <a href="security.html" aria-current="page">Security</a>
-            <a href="evidence.html">Evidence</a>
-          </div>
+            <a href="evidence.html">Benchmarks and evidence</a>
+          </details>
+          <details class="mn-group"><summary>Reference</summary>
+            <a href="api.html">APIs and protocols</a>
+            <a href="configuration.html">Configuration</a>
+            <a href="connectors.html">Connectors</a>
+            <a href="releases.html">What’s new</a>
+          </details>
         </div>
       </details>
     </div>
@@ -479,20 +530,47 @@
   </div>
 </nav>
 <main id="main">
-<section class="hero">
+<section id="same-question" aria-labelledby="security-title">
   <div class="wrap">
-    <div class="eyebrow">Security</div>
-    <h1>Security for questions, analytics and agents</h1>
-    <p class="lede">Every question, API call, SQL tool and AI agent goes through one gateway. The same rules apply to all of them, whichever data source they reach, and they follow the person who is asking.</p>
-    <div class="hero-ctas"><a class="btn primary large" href="#how">How it works</a><a class="btn large" href="#demo">See it work</a></div>
-    <div class="toc"><a href="#how">How it works</a><a href="#identity">Sign-in</a><a href="#policy">Row and column rules</a><a href="#governance">Changing rules safely</a><a href="#ai">AI and your data</a><a href="#sources">Your databases</a><a href="#encryption">Encryption</a><a href="#audit">Audit</a><a href="#hardening">Hardening</a><a href="#demo">See it work</a><a href="#settings">Settings</a><a href="#report">Reporting</a></div>
+    <h1 id="security-title">Security and access</h1>
+    <p class="security-intro">Alice and Bob ask the same question about three sample employees.</p>
+    <blockquote class="salary-question">“List each employee’s name and salary.”</blockquote>
+    <table class="salary-results" aria-label="Salary returned to Alice and Bob for each employee">
+      <thead>
+        <tr><th scope="col">Employee</th><th scope="col">Alice sees <span>(Engineering)</span></th><th scope="col">Bob sees <span>(Finance)</span></th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Ann Lee</th><td>90,000</td><td>98,000</td></tr>
+        <tr><th scope="row">Ben Ortiz</th><td>120,000</td><td>120,500</td></tr>
+        <tr><th scope="row">Cara Wu</th><td>80,000</td><td>87,250</td></tr>
+      </tbody>
+    </table>
+    <p class="salary-rule">Both people can read the same rows. The salary policy gives Finance exact amounts. For Engineering, the gateway rounds each salary down to the nearest 10,000 before returning it.</p>
+    <a href="#demo">See the policy and recorded results</a>
+  </div>
+</section>
+
+<section id="technical-reference" aria-labelledby="reference-heading">
+  <div class="wrap">
+    <h2 id="reference-heading">Technical reference</h2>
+    <nav class="security-topics" aria-labelledby="reference-heading">
+      <div><h3>Identity and data access</h3>
+        <ul><li><a href="#how">How a query is checked</a></li><li><a href="#identity">Sign-in</a></li><li><a href="#policy">Row and column rules</a></li><li><a href="#sources">Database permissions</a></li></ul>
+      </div>
+      <div><h3>Controls and oversight</h3>
+        <ul><li><a href="#ai">What AI can see</a></li><li><a href="#governance">Review policy changes</a></li><li><a href="#encryption">Encryption</a></li><li><a href="#audit">Audit logs</a></li></ul>
+      </div>
+      <div><h3>Setup and review</h3>
+        <ul><li><a href="#hardening">Harden a deployment</a></li><li><a href="#settings">Security settings</a></li><li><a href="#demo">Recorded walkthrough</a></li><li><a href="#report">Reporting and assurance</a></li></ul>
+      </div>
+    </nav>
   </div>
 </section>
 
 <section class="rule-top" id="how">
   <div class="wrap">
     <div class="section-head"><div class="kicker">How it works</div><h2>One pipeline in front of every source</h2></div>
-    <p class="section-sub">A statement is checked as it passes through, not after the fact. Rules are written once and apply to people using the Ask app, SQL and BI tools, embedded apps and agents alike. Databases that can enforce security themselves also receive the end user, so the protection is in two places.</p>
+    <p class="section-sub">The gateway checks each query before execution. Where native row security is configured, the database also checks the caller.</p>
     <figure class="diagram">
       <img src="security-posture.svg" alt="How a question is protected: from the people and agents who ask, through the gateway pipeline that authenticates, scopes, guards and applies row and column policy, to six kinds of data source. Every statement passes the same checks whatever the source, and databases that can enforce security themselves also receive the end user.">
       <figcaption>A question or statement passes sign-in, scoping, a read-only guard, row rules and column rules before it runs, and is logged afterwards.</figcaption>
@@ -517,7 +595,7 @@
       <tr><td><b>SQL and BI tools</b></td><td>Each person logs in to the PostgreSQL, MySQL, Oracle or gRPC listener with their own name and password (<code>OMNIGATE_WIRE_USERS</code>), and their statements run with the roles and attributes provisioned for them.</td></tr>
       <tr><td><b>Embedded apps and agents</b></td><td>Signed embed tokens for apps; allow-listed, approval-gated tools for AI agents over MCP.</td></tr>
     </tbody></table>
-    <p style="margin-top:14px; color:var(--ink-dim); font-size:14.5px"><b style="color:var(--ink)">Secure from the first start.</b> If no sign-in is configured, ThinkingSense does not run open: it creates an <code>admin</code> account with a random password, shows it once in the log, and keeps only a salted hash. The console shows a banner for as long as anyone is allowed in without signing in, which you can choose for a local trial with <code>OMNIGATE_INSECURE=true</code>.</p>
+    <p style="margin-top:14px; color:var(--ink-dim); font-size:14.5px"><b>First sign-in.</b> Without configured sign-in, the server creates an <code>admin</code> password, logs it once and stores only its salted hash. For a local trial, <code>OMNIGATE_INSECURE=true</code> allows access without sign-in. A console banner marks that mode.</p>
   </div>
 </section>
 
@@ -531,7 +609,7 @@
       <div class="phase"><h3>Masks</h3><div class="when">Choose how a value is hidden</div><ul><li><code>null</code>, <code>redact</code> (<code>***</code>), <code>partial:N</code> (<code>***6789</code>), <code>bucket:N</code> (a salary shown as a band).</li><li>A masked column keeps its name, so charts and exports still work.</li></ul></div>
     </div>
     <h3 style="margin:28px 0 8px">Rules by tag, not by column name</h3>
-    <p class="section-sub">Tag a column once (<code>pii.email</code>, <code>financial</code>, <code>secret</code>) and write the rule against the tag. ThinkingSense suggests tags from column names and sample values; nothing is enforced until an administrator approves it. A new column that is tagged is covered without editing the policy, and a rule on <code>pii</code> covers <code>pii.email</code> and everything else below it. Review and approve tags in the console under <b>Settings &gt; Security</b>.</p>
+    <p class="section-sub">In <b>Settings → Security</b>, review suggested tags or add your own. Approve <code>pii.email</code> on a new column and an existing <code>pii</code> rule covers it. Suggestions alone do not enforce a rule. Other tags include <code>financial</code> and <code>secret</code>.</p>
 <pre class="code"><span class="c"># deny anything tagged pii unless the caller's clearance is finance</span>
 column_grants:
   - tag: pii
@@ -564,7 +642,7 @@ column_grants:
 <section class="rule-top" id="ai">
   <div class="wrap">
     <div class="section-head"><div class="kicker">AI and your data</div><h2>What a language model is shown, and what it is not</h2></div>
-    <p class="section-sub">A model can be a local one that never leaves your network, or a cloud service. In both cases the model is not trusted to follow the rules: the gateway checks every statement it writes.</p>
+    <p class="section-sub">The gateway checks SQL from local and cloud models before it runs.</p>
     <table class="sum"><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody>
       <tr><td><b>Columns a user cannot read are not shown</b></td><td>The schema sent to the model leaves out denied columns, their comments and their sample values, so it writes SQL without them instead of SQL that is refused. Masked columns stay visible, because the user sees them masked.</td></tr>
       <tr><td><b>Local, cloud, or local first</b></td><td><code>OMNIGATE_LLM_MODE=local-only</code> keeps every prompt and result inside your network; <code>local-first</code> goes to a cloud model only when the local one cannot ground a question.</td></tr>
@@ -582,7 +660,7 @@ column_grants:
 <section class="rule-top" id="sources">
   <div class="wrap">
     <div class="section-head"><div class="kicker">Your databases</div><h2>The gateway's rules, and the database's own</h2></div>
-    <p class="section-sub">Row and column rules are applied to the SQL the gateway runs, so they cover every source it can query. For databases that have their own row-level security, ThinkingSense can also pass the end user in, so a policy owned by your DBA applies as well. Turn it on with <code>OMNIGATE_ACCESS_NATIVE_RLS_DIALECT=auto</code> (or a list such as <code>postgres,sqlserver</code>); the database type is read from each connection.</p>
+    <p class="section-sub">Gateway row and column rules cover every source. To apply database policies too, pass the user to supported databases with <code>OMNIGATE_ACCESS_NATIVE_RLS_DIALECT=auto</code>. To limit this to specific dialects, use a list such as <code>postgres,sqlserver</code>.</p>
     <table class="sum"><thead><tr><th>Source</th><th>Gateway rules</th><th>The user inside the database</th></tr></thead><tbody>
       <tr><td><b>PostgreSQL</b></td><td>Yes</td><td>Session settings <code>omnigate.*</code>, read by <code>CREATE POLICY</code> row-level security</td></tr>
       <tr><td><b>Oracle</b></td><td>Yes</td><td>Application context for Virtual Private Database</td></tr>
@@ -626,7 +704,7 @@ column_grants:
   <div class="wrap">
     <div class="section-head"><div class="kicker">Hardening</div><h2>Safe settings, together</h2></div>
     <p class="section-sub">Set <code>OMNIGATE_SECURITY_PROFILE=strict</code> to turn on the stricter choices at once. The Docker and Kubernetes stacks set it for you.</p>
-    <p class="section-sub" style="margin-top:10px"><b style="color:var(--ink)">See what is actually on.</b> Several protections are settings, not defaults, so a feature list does not say what your installation has. <b>Settings &gt; Security</b> in the console shows each control as On, Partly or Off, how to turn on what is not, and for every data source its classification, whether the database receives the end user, and what a model may be sent from it. The deployment check will not call an installation production ready while a critical control is missing: no sign-in (or only the generated administrator), the shared development login for SQL tools, or stored settings that are not encrypted.</p>
+    <p class="section-sub" style="margin-top:10px">Open <b>Settings → Security</b> to see each control’s status, how to enable it, and each source’s classification, identity forwarding and model access. The production check flags missing sign-in, a generated-only admin, a shared development SQL login or unencrypted stored settings.</p>
     <table class="sum"><thead><tr><th>In the strict profile</th><th>Effect</th></tr></thead><tbody>
       <tr><td><b>Deny unlisted tables</b></td><td>A table no policy rule covers is refused.</td></tr>
       <tr><td><b>Strict column check</b></td><td>A reference to a column the catalog does not know is refused.</td></tr>
@@ -651,7 +729,7 @@ column_grants:
 <section class="rule-top" id="demo">
   <div class="wrap">
     <div class="section-head"><div class="kicker">See it work</div><h2>A restricted user and a cleared user, same question</h2></div>
-    <p class="section-sub">Recorded against a running gateway in front of a PostgreSQL database with three employees, a SELECT-only service account, and a 1.5-billion-parameter local model answering natural-language questions. Two people are provisioned: <b>alice</b> (<code>clearance=engineering</code>) and <b>bob</b> (<code>clearance=finance</code>). Nothing here is mocked.</p>
+    <p class="section-sub">This recorded example uses three PostgreSQL employee records, a read-only account and a local 1.5B model. Compare what <b>alice</b> (<code>clearance=engineering</code>) and <b>bob</b> (<code>clearance=finance</code>) can see.</p>
 
     <h3 style="margin:26px 0 8px">The policy that produced everything below</h3>
 <pre class="code"><span class="c"># strict profile: a table no row filter covers is refused, so say that employees needs none</span>
@@ -827,33 +905,15 @@ $ ls -l data/bootstrap-admin
         </ul>
       </div>
       <div>
-        <h4>Architecture</h4>
-        <ul>
-          <li><a href="platform.html">Architecture overview</a></li>
-          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
-          <li><a href="agents.html">Governed agents</a></li>
-          <li><a href="models.html">Model tuning</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Reference</h4>
-        <ul>
-          <li><a href="api.html">APIs and protocols</a></li>
-          <li><a href="configuration.html">Configuration</a></li>
-          <li><a href="connectors.html">Connectors</a></li>
-          <li><a href="releases.html">Release notes</a></li>
-          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
-          <li><a href="llms.txt">llms.txt for AI tools</a></li>
-        </ul>
-      </div>
-      <div>
         <h4>Guides</h4>
         <ul>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
-          <li><a href="guide.html#operate">Deployment operations</a></li>
-          <li><a href="guide.html#troubleshooting">Troubleshooting</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
+          <li><a href="admin-quality.html">Answer quality</a></li>
+          <li><a href="admin-operations.html">Deployment operations</a></li>
+          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
         </ul>
       </div>
       <div>
@@ -867,10 +927,25 @@ $ ls -l data/bootstrap-admin
         </ul>
       </div>
       <div>
-        <h4>Security</h4>
+        <h4>Platform &amp; security</h4>
         <ul>
+          <li><a href="platform.html">Architecture overview</a></li>
+          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
+          <li><a href="agents.html">Governed agents</a></li>
+          <li><a href="models.html">Model tuning</a></li>
           <li><a href="security.html" aria-current="page">Security</a></li>
-          <li><a href="evidence.html">Evidence</a></li>
+          <li><a href="evidence.html">Benchmarks and evidence</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="api.html">APIs and protocols</a></li>
+          <li><a href="configuration.html">Configuration</a></li>
+          <li><a href="connectors.html">Connectors</a></li>
+          <li><a href="releases.html">What’s new</a></li>
+          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
+          <li><a href="llms.txt">llms.txt for AI tools</a></li>
         </ul>
       </div>
     </div>

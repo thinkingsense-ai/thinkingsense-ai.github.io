@@ -64,23 +64,20 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <!-- SITE-META:end -->
 <meta name="description" content="Every page of the ThinkingSense admin console on one page: where it is, what it is for, and the one thing to know.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
     color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0;
-    --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff; --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f;
-    --navy:#102f29; --navy-soft:#edf5ef; --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34;
-    --teal:#205b51; --teal-soft:#e6f0ec; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
-    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8;
+    --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff; --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38;
+    --navy:#0c3c38; --navy-soft:#f4f8f5; --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38;
+    --teal:#0c3c38; --teal-soft:#e6f2eb; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
     --shadow:0 1px 2px rgba(16,47,41,.05), 0 12px 28px -14px rgba(16,47,41,.2);
-    --diagram-ink:#102f29; --diagram-line:#78988d;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
   }
 
 
@@ -295,7 +292,7 @@
   .btn:hover{ background:var(--mist); color:var(--ink); border-color:var(--rule-strong); }
   .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
   .btn.primary:hover{ background:var(--accent-strong); border-color:var(--accent-strong); color:var(--on-accent); opacity:1; }
-  :focus-visible{ outline:3px solid #185c4b; outline-offset:4px; }
+  :focus-visible{ outline:3px solid #087969; outline-offset:4px; }
   .eyebrow, .kicker{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.085em; font-weight:680; }
   .eyebrow{ background:var(--accent-soft); border:1px solid var(--rule); border-radius:6px; font-size:11px; }
   .kicker{ font-size:12px; }
@@ -311,7 +308,7 @@
   section.rule-top:nth-of-type(even){ background:var(--mist); }
   .rule-top{ border-top:1px solid var(--rule); }
   .outcome, .role, .start-card, .stack-card, .hero-stat, .card, .panel, figure.diagram, .layer-wrap, .wf, .pack, .model-step, .conn-tile{ border-radius:var(--radius); }
-  :root{ --hero-glow:#e3f1e8; }
+  :root{ --hero-glow:#e6f2eb; }
 
 
   #main > .wrap:first-child{ background:radial-gradient(ellipse at 78% 20%, var(--hero-glow) 0, transparent 60%); max-width:none; padding:0; }
@@ -366,17 +363,17 @@
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
   :root{ color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0; --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff;
-    --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f; --navy:#102f29; --navy-soft:#edf5ef;
-    --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34; --teal:#205b51; --teal-soft:#e6f0ec;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8; --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff;
+    --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38; --navy:#0c3c38; --navy-soft:#f4f8f5;
+    --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38; --teal:#0c3c38; --teal-soft:#e6f2eb;
     --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
-    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
-    --diagram-ink:#102f29; --diagram-line:#78988d;
-    --hero-dark:#102e34; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a5f3d5; --foot-text:#c9ddd5;
-    --hero-glow:transparent; --radius:14px;
-    --sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    --display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#adc4ba;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
+    --hero-dark:#0c3c38; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a7e8cc; --foot-text:#c9ddd5;
+    --hero-glow:transparent; --radius:10px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    --display:var(--sans); }
   body{ font-family:var(--sans); }
   h1, h2, h3{ font-family:var(--display); font-weight:700; }
   h1{ letter-spacing:-.03em; }
@@ -384,19 +381,35 @@
   .eyebrow, .kicker{ font-family:var(--sans); font-weight:600; letter-spacing:.1em; color:var(--accent); }
   .eyebrow{ background:none; border:0; border-radius:0; padding:0; font-size:12.5px; }
   .btn{ font-weight:600; }
-  #main .btn, #main .btn.large{ border-radius:999px; }
+  #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
-  nav.top{ background:rgba(251,252,248,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
-  footer{ background:var(--forest); color:var(--foot-text); border-top:0; }
-  footer .brand span{ color:#fff; }
-  .footer-grid.site-footer h4{ color:#fff; letter-spacing:.1em; }
-  .footer-grid.site-footer a{ color:var(--foot-text); }
-  .footer-grid.site-footer a:hover{ color:#fff; }
-  .footer-blurb{ font-size:13.5px; color:var(--foot-text); max-width:300px; }
-  .footer-blurb a{ color:var(--hero-mint); }
-  footer .footer-bottom{ color:var(--foot-text); border-top-color:rgba(255,255,255,.14); }
+  nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+  footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
+  footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
+  .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
+  .footer-grid.site-footer a:hover, .footer-blurb a{ color:var(--accent); }
+  .footer-blurb{ font-size:13.5px; max-width:300px; }
+  footer .footer-bottom{ color:var(--ink-dim); border-top-color:var(--rule); }
+  .btn.primary{ background:var(--forest); color:var(--on-accent); }
+  .btn.primary:hover{ background:var(--accent); }
   .navlinks{ display:flex; align-items:center; gap:2px; font-size:13.5px; }
   .navdrop-trigger{ padding:8px 9px; border-radius:8px; font-weight:560; color:var(--ink); }
   .navdrop-trigger:hover, .navdrop.open > .navdrop-trigger{ color:var(--accent); background:var(--mist); }
@@ -412,12 +425,25 @@
   .navdrop-menu a[aria-current="page"] b{ color:var(--accent); }
   .navdrop.open .navdrop-menu{ display:block; }
   .mobilenav-panel{ min-width:250px; max-height:calc(100vh - 90px); overflow-y:auto; padding:8px; }
-  .mobilenav-panel .mn-head{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); padding:10px 10px 4px; }
-  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); margin-top:4px; }
+  .mobilenav-panel .mn-group summary{ display:flex; justify-content:space-between; align-items:center; padding:10px; border:0; color:var(--ink); font-size:15px; }
+  .mn-group summary::after{ content:"+"; color:var(--accent); }
+  .mn-group[open] summary::after{ content:"−"; }
+  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); }
   .mobilenav-panel a{ display:block; padding:7px 10px; }
   .mobilenav-panel a[aria-current="page"]{ color:var(--accent); }
   .mobilenav{ display:none; position:relative; margin-left:auto; }
   @media (max-width:1060px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
+  @media(max-width:520px){
+    nav.top .inner{ position:relative; }
+    .mobilenav{ position:static; }
+    .mobilenav-panel{ left:12px; right:12px; top:100%; min-width:0; }
+  }
+  @media(max-width:360px){
+    nav.top .inner{ gap:4px; padding-inline:8px; }
+    nav.top .brand{ font-size:1rem; gap:5px; }
+    nav.top .brand .logo{ width:26px; }
+    .mobilenav > details > summary{ padding-inline:8px; }
+  }
   .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
   .skip-link:focus{ left:12px; }
   .section-head h1{ font-size:clamp(1.5rem,2.5vw,2.15rem); margin-bottom:14px; }
@@ -436,7 +462,7 @@
   .tech-list b{ color:var(--ink); }
   .tech-steps, .tech-list{ grid-template-columns:minmax(0,1fr); }
   .tech-steps li, .tech-list li{ min-width:0; overflow-wrap:anywhere; }
-  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(6,1fr); gap:20px; }
+  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(5,1fr); gap:20px; }
   .footer-grid.site-footer h4{ margin-bottom:10px; }
   .footer-grid.site-footer li{ margin-bottom:6px; line-height:1.35; }
   .footer-grid.site-footer a{ font-size:13px; }
@@ -466,13 +492,36 @@
           <a href="demo.html"><b>Product tour</b><span>45 screens from a running server, no setup</span></a>
         </div>
       </div>
+      <div class="navdrop current">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-guides">
+          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
+          <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
+          <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
+          <a href="admin-cheatsheet.html" aria-current="page"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
+        </div>
+      </div>
       <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Architecture <span class="caret" aria-hidden="true">▾</span></button>
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-usecases">
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
+          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
+          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
+          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Platform &amp; security <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-how">
           <a href="platform.html"><b>Architecture overview</b><span>Components, the query path, and where permissions apply</span></a>
           <a href="ontology.html"><b>Ontology &amp; knowledge graph</b><span>Entities, metrics and terms, and how they are reviewed</span></a>
           <a href="agents.html"><b>Governed agents</b><span>Triggers, tools, rules and approvals</span></a>
           <a href="models.html"><b>Model tuning</b><span>Train a small model for a task you repeat</span></a>
+          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
+          <a href="evidence.html"><b>Benchmarks and evidence</b><span>Benchmark results and how they were measured</span></a>
         </div>
       </div>
       <div class="navdrop">
@@ -481,75 +530,49 @@
           <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
           <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
-          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
-        </div>
-      </div>
-      <div class="navdrop current">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-guides">
-          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-cheatsheet.html" aria-current="page"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
-          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html#operate"><b>Deployment operations</b><span>Health, replicas, upgrades and backups</span></a>
-          <a href="guide.html#troubleshooting"><b>Troubleshooting</b><span>Common problems and what to do</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
-          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
-          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
-          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-trust">Security <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-trust">
-          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
-          <a href="evidence.html"><b>Evidence</b><span>Benchmark results and how they were measured</span></a>
+          <a href="releases.html"><b>What’s new</b><span>What changed in each version</span></a>
         </div>
       </div>
     </div>
     <div class="mobilenav">
       <details>
         <summary>Menu</summary>
-        <div class="mobilenav-panel">
-          <div class="mn-group"><div class="mn-head">Get started</div>
+        <div class="mobilenav-panel"><a href="index.html">Docs home</a>
+          <details class="mn-group"><summary>Get started</summary>
             <a href="deploy-docker.html">Quick start with Docker</a>
             <a href="deploy.html">Choose a deployment</a>
             <a href="demo-data.html">Sample data</a>
             <a href="demo.html">Product tour</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Architecture</div>
-            <a href="platform.html">Architecture overview</a>
-            <a href="ontology.html">Ontology &amp; knowledge graph</a>
-            <a href="agents.html">Governed agents</a>
-            <a href="models.html">Model tuning</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Reference</div>
-            <a href="api.html">APIs and protocols</a>
-            <a href="configuration.html">Configuration</a>
-            <a href="connectors.html">Connectors</a>
-            <a href="releases.html">Release notes</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Guides</div>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-cheatsheet.html" aria-current="page">Admin cheat sheet</a>
+          </details>
+          <details class="mn-group" open><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
-            <a href="guide.html#operate">Deployment operations</a>
-            <a href="guide.html#troubleshooting">Troubleshooting</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Use cases</div>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
+            <a href="admin-quality.html">Answer quality</a>
+            <a href="admin-operations.html">Deployment operations</a>
+            <a href="admin-cheatsheet.html" aria-current="page">Admin cheat sheet</a>
+          </details>
+          <details class="mn-group"><summary>Use cases</summary>
             <a href="solutions.html">All use cases</a>
             <a href="it-risk.html">IT and operational risk</a>
             <a href="code-risk.html">Code risk</a>
             <a href="vendor-risk.html">Vendor risk</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Security</div>
+          </details>
+          <details class="mn-group"><summary>Platform &amp; security</summary>
+            <a href="platform.html">Architecture overview</a>
+            <a href="ontology.html">Ontology &amp; knowledge graph</a>
+            <a href="agents.html">Governed agents</a>
+            <a href="models.html">Model tuning</a>
             <a href="security.html">Security</a>
-            <a href="evidence.html">Evidence</a>
-          </div>
+            <a href="evidence.html">Benchmarks and evidence</a>
+          </details>
+          <details class="mn-group"><summary>Reference</summary>
+            <a href="api.html">APIs and protocols</a>
+            <a href="configuration.html">Configuration</a>
+            <a href="connectors.html">Connectors</a>
+            <a href="releases.html">What’s new</a>
+          </details>
         </div>
       </details>
     </div>
@@ -560,94 +583,17 @@
 </nav>
 <main id="main">
 <section class="rule-top g-sec cs"><div class="wrap">
- <div class="section-head"><span class="eyebrow">Reference</span><h1>Admin console cheat sheet</h1></div>
- <p class="section-sub">Every page of the admin console (<code>/admin</code>) on one page: where it is, what it is for, and the one thing to know. Press <kbd>⌘K</kbd> (<kbd>Ctrl K</kbd>) anywhere in the console to jump to any page, data source, trusted question, term, group, skill or dashboard by name.</p>
- <div class="callout"><b>Which release?</b> This is the console from <b>0.10.23</b>. In 0.10.22 and earlier the same pages are grouped as Data Sources, Business Catalog, Answer Quality, Automation, Operations and Settings: see <a href="guide.html#console-areas">Admin console areas</a> in the administrator's guide. Upgrading? Edits made in the console now go to a draft and reach users when you <b>Publish</b>; the <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.23">0.10.23 upgrade notes</a> list every change.</div>
+ <div class="section-head"><h1>Admin console cheat sheet</h1></div>
+ <p class="section-sub">In <code>/admin</code>, press <kbd>⌘K</kbd> or <kbd>Ctrl K</kbd> and type a name. Try “Data sources” to open that page. You can also find saved questions, terms, groups, skills and dashboards.</p>
+ <p>Edits reach users after you <b>Publish</b>. For earlier layouts, see <a href="admin-access.html#console-areas">admin console areas</a> and the <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.23">console upgrade notes</a>.</p>
 
  <nav class="cs-toc" aria-label="On this page">
-  <a href="#everywhere">On every page</a><a href="#context">Context</a><a href="#develop">Develop</a><a href="#monitor">Monitor</a><a href="#ship">Ship</a><a href="#org">Org settings</a><a href="#tasks">I want to…</a>
+  <a href="#tasks">Common tasks</a><a href="#everywhere">On every page</a><a href="#context">Context</a><a href="#develop">Develop</a><a href="#monitor">Monitor</a><a href="#ship">Ship</a><a href="#org">Org settings</a>
  </nav>
 
- <h3 id="everywhere">On every page</h3>
- <div class="tablewrap"><table class="g-table cs-table">
-  <thead><tr><th>Part</th><th>What it does</th><th>Know this</th></tr></thead><tbody>
-  <tr><td><b>🏠 Home</b><br><code>/admin</code></td><td>What needs you now (suggested fixes, failed questions) and four status cards: trusted questions, tests passing, questions in the last 7 days, dashboards. Then data sources and models.</td><td>Home and Conversations count the same way: questions asked by people in the last 7 days, test runs and alerts left out, a deep analysis counted once.</td></tr>
-  <tr><td><b>Workspace switcher</b></td><td>The breadcrumb's first step (<code>Org / Default</code>) picks the workspace every page edits.</td><td>Each workspace has its own context, tests and versions.</td></tr>
-  <tr><td><b>Version bar</b></td><td>Under the top bar: the draft (<em>Draft · N changes</em> or <em>No unpublished changes</em>), the live version and its tests (<em>v4 live · 12/12 tests</em>), <b>Save version</b> and <b>Publish</b>.</td><td>Edits land in the draft; business users keep getting the live version until you publish. Save version runs the tests first. Click the live pill for the full history and roll-back. Read-only admins see the state without the buttons.</td></tr>
-  <tr><td><b>🔔 Bell</b></td><td>Everything waiting on an admin: failed questions, thumbs-down votes, open help requests, data-model decisions, MCP tools awaiting a decision, and data sources with a failed step.</td><td>Click it for the list; each item opens its page.</td></tr>
-  <tr><td><b>More</b> (in each group)</td><td>Less-used pages of that group, with a badge summing theirs.</td><td>Everything is also in <kbd>⌘K</kbd>.</td></tr>
-  <tr><td><b>⚙️ Org settings</b></td><td>The foot of the sidebar: settings shared by every workspace.</td><td>Badge sums the settings pages' badges. See <a href="#org">Org settings</a>.</td></tr>
-  <tr><td><b>💬 Open Ask</b></td><td>Opens the business users' Ask app.</td><td>To see what a particular person would get, use <a href="#develop">Playground</a> instead.</td></tr>
- </tbody></table></div>
-
- <h3 id="context">Context <span class="cs-sub">what your data means</span></h3>
- <div class="tablewrap"><table class="g-table cs-table">
-  <thead><tr><th>Page</th><th>What it is for</th><th>Know this</th></tr></thead><tbody>
-  <tr><td><b>🗺️ Data model</b><br><code>/admin/ontology</code></td><td>Which tables and columns the agent may use, what they mean, how tables relate, and which inferred relationships you approved. Tabs: Tables, Entities &amp; terms, Relationships, Review.</td><td><em>Test access as</em> shows the model as a given user sees it. Undescribed tables? Let <b>Builder</b> draft the descriptions.</td></tr>
-  <tr><td><b>📖 Business terms</b><br><code>/admin/context-builder</code></td><td>The glossary every answer uses: what “revenue at risk” means in your data, with its formula and definition.</td><td>A term is applied only when a question uses it; Playground's <em>What it used</em> shows which terms an answer used.</td></tr>
-  <tr><td><b>📐 Metrics</b><br><code>/admin/metrics</code></td><td>Named, governed measures; dbt import; an ad-hoc metric query runner.</td><td>Metrics can be watched by Alerts.</td></tr>
-  <tr><td><b>⭐ Trusted questions</b><br><code>/admin/question-bank</code></td><td>Approved question-to-SQL pairs. A matching question is answered directly from its approved SQL.</td><td>Every trusted question is also a test (see Tests). Answers that matched one show “Matches a trusted question” in Ask.</td></tr>
-  <tr><td><b>📜 Instructions</b><br><code>/admin/instructions</code></td><td>Plain-language rules every answer in the workspace follows, such as “Fiscal year starts in April”.</td><td>Apply to every answer in the workspace.</td></tr>
-  <tr class="more"><td><b>📚 Knowledge</b> <span class="cs-tag">More</span><br><code>/admin/knowledge</code></td><td>Documents answers can cite (policies, runbooks, contracts, notes), who may read each one, and the facts and preferences the system remembers.</td><td>Cited documents show as a chip under the answer in Ask.</td></tr>
-  <tr class="more"><td><b>📏 Rules</b> <span class="cs-tag">More</span><br><code>/admin/domain-rules</code></td><td>Mechanically verified facts about your data: NOT NULL, UNIQUE, allowed values, ranges.</td><td>Verified against the data, not typed in by hand.</td></tr>
-  <tr class="more"><td><b>🗂️ Versions</b><br><code>/admin/versions</code></td><td>The draft, every saved version with its test results, and which one is live.</td><td>Reached from the version bar's live pill (not in the sidebar). Publish or roll back from here.</td></tr>
- </tbody></table></div>
-
- <h3 id="develop">Develop <span class="cs-sub">make answers right before people rely on them</span></h3>
- <div class="tablewrap"><table class="g-table cs-table">
-  <thead><tr><th>Page</th><th>What it is for</th><th>Know this</th></tr></thead><tbody>
-  <tr><td><b>🧪 Tests</b><br><code>/admin/tests</code></td><td>Trusted questions asked through Ask the way a business user asks them, and checked against their known right answer, row by row.</td><td>Shows the score of the latest run and the run history; open a test to see expected rows next to the answer.</td></tr>
-  <tr><td><b>🛠️ Improvements</b><br><code>/admin/improvements</code></td><td>Wrong, corrected and failed answers turned into suggested fixes.</td><td>Accept a fix to apply it to the draft, add a test, and see the answer before and after.</td></tr>
-  <tr><td><b>🛝 Playground</b><br><code>/admin/explore</code></td><td>Ask a question and see exactly how it is answered: business meaning, data used, SQL and execution plan.</td><td><em>Asking as</em> a user applies their access rules; <em>What it used</em> lists the tables, terms, filters and model.</td></tr>
-  <tr><td><b>🧱 Builder</b><br><code>/admin/builder</code></td><td>An agent that reads your tables and proposes business terms, metrics, descriptions, join keys and trusted questions.</td><td>Nothing is saved until you accept each proposal.</td></tr>
- </tbody></table></div>
-
- <h3 id="monitor">Monitor <span class="cs-sub">what people asked and how it went</span></h3>
- <div class="tablewrap"><table class="g-table cs-table">
-  <thead><tr><th>Page</th><th>What it is for</th><th>Know this</th></tr></thead><tbody>
-  <tr><td><b>💬 Conversations</b><br><code>/admin/query-intelligence</code></td><td>Every question asked. <b>Sessions</b> shows one row per conversation; <b>Answers</b> one row per question. Each row: outcome, feedback (with the “Not right” reason), where it was asked, the version, time and cost.</td><td>A deep analysis is one session (“🔬 Deep analysis · N steps”); open it for its steps. <em>Where</em> defaults to <em>Asked by people</em>: choose <em>Anywhere, with tests and alerts</em> to include test runs. Columns and CSV export in the toolbar.</td></tr>
-  <tr><td><b>📝 Review queue</b><br><code>/admin/review</code></td><td>Answers people marked “Not right” and requests for help, each with a drafted correction.</td><td>The reason the person picked (wrong data, wrong numbers, misread question, wrong period, presentation) shows on the case.</td></tr>
-  <tr><td><b>📈 Usage</b><br><code>/admin/usage</code></td><td>Who asks what; answer and no-answer rates; thumbs; latency; model cost by tier, workspace and entry point.</td><td>Counts each deep-analysis step as its own question.</td></tr>
-  <tr class="more"><td><b>🚨 Failing questions</b> <span class="cs-tag">More</span><br><code>/admin/needs-attention</code></td><td>Questions that failed, each classified as fixable here or a backend problem.</td><td>Its badge counts all time; Home's failed count is the last 7 days.</td></tr>
-  <tr class="more"><td><b>🔔 Alerts</b> <span class="cs-tag">More</span><br><code>/admin/alerts</code></td><td>Trusted questions, metrics and questions checked on a schedule, as a chosen person, telling people when a condition is met.</td><td>Business users can also set one from an answer's <em>⋯ → Alert me when…</em>.</td></tr>
- </tbody></table></div>
-
- <h3 id="ship">Ship <span class="cs-sub">get answers to people and systems</span></h3>
- <div class="tablewrap"><table class="g-table cs-table">
-  <thead><tr><th>Page</th><th>What it is for</th><th>Know this</th></tr></thead><tbody>
-  <tr><td><b>📊 Dashboards</b><br><code>/admin/dashboards</code></td><td>Saved collections of approved questions, re-run live each time they open.</td><td>Users add answers with <em>Save</em> on the answer card.</td></tr>
-  <tr><td><b>🧩 Skills</b><br><code>/admin/skills</code></td><td>Named shortcuts to a saved question that business users type as <code>/name</code> in Ask.</td><td>Indexed by <kbd>⌘K</kbd> as <code>/name</code>.</td></tr>
-  <tr><td><b>🔌 Embed, API &amp; MCP</b><br><code>/admin/developers</code></td><td>The MCP endpoints and embedding SDK this deployment exposes, with copy-paste client config.</td><td>See <a href="guide.html#agent-mcp">Securing /mcp/agent</a>.</td></tr>
-  <tr class="more"><td><b>📮 Destinations</b> <span class="cs-tag">More</span><br><code>/admin/destinations</code></td><td>Where answers are sent (Slack, webhooks and APIs, email), the hosts they may reach, and a log of every send.</td><td>Alerts and <em>Send to…</em> deliver through these.</td></tr>
-  <tr class="more"><td><b>🚀 Deploy</b> <span class="cs-tag">More</span><br><code>/admin/deploy</code></td><td>Publish a trusted question as an API endpoint or embeddable card, computed as the person you choose.</td><td>The endpoint runs with that person's access rules.</td></tr>
-  <tr class="more"><td><b>📡 Change watch</b> <span class="cs-tag">More</span><br><code>/admin/insights</code></td><td>Approved questions watched on a schedule, flagging material changes and broken queries.</td><td>Shown when insights are enabled.</td></tr>
-  <tr class="more"><td><b>🔀 Workflows</b> <span class="cs-tag">More</span><br><code>/admin/workflows</code></td><td>AI decision workflows started from Ask: definitions, recent runs and the tamper-evident decision record (read-only).</td><td>Shown when the workflow engine is on (commercial licence). Runs are started and approved in Ask.</td></tr>
- </tbody></table></div>
-
- <h3 id="org">Org settings <span class="cs-sub">shared by every workspace · <code>/admin/settings</code></span></h3>
- <div class="tablewrap"><table class="g-table cs-table">
-  <thead><tr><th>Page</th><th>What it is for</th><th>Know this</th></tr></thead><tbody>
-  <tr class="grp"><td colspan="3">Data</td></tr>
-  <tr><td><b>🗄️ Data sources</b><br><code>/admin/sources</code></td><td>Register and manage the databases, APIs and files questions are answered from.</td><td>Connection health is also on Infrastructure.</td></tr>
-  <tr><td><b>📤 Uploads</b><br><code>/admin/csv-uploads</code></td><td>Upload a CSV and query it like any other source.</td><td>Business users can also drop a file into Ask if allowed to.</td></tr>
-  <tr><td><b>🧾 Documents</b><br><code>/admin/pdf-extract</code></td><td>Pull structured fields out of a PDF with the configured model.</td><td></td></tr>
-  <tr><td><b>☁️ SaaS apps</b><br><code>/admin/oauth-connectors</code></td><td>Connect SaaS sources with one click instead of pasting a token.</td><td>Shown when OAuth connectors are enabled.</td></tr>
-  <tr><td><b>🔗 MCP servers</b><br><code>/admin/mcp-servers</code></td><td>External MCP tools a question may call, discovered from each server and approved by you.</td><td>Configure with <code>OMNIGATE_MCP_SERVERS</code>; only approved or read-only tools run.</td></tr>
-  <tr class="grp"><td colspan="3">Models</td></tr>
-  <tr><td><b>🧠 Models</b><br><code>/admin/llm-settings</code></td><td>Which models answer questions, their live status and today's traffic split.</td><td>Local first with escalation to a stronger model when unsure is one of the modes.</td></tr>
-  <tr class="grp"><td colspan="3">People &amp; access</td></tr>
-  <tr><td><b>🔑 Users &amp; access</b><br><code>/admin/users</code></td><td>Admin and business-user accounts and their roles; whether a user may see SQL, see source names, upload files.</td><td>A user who may not see sources gets “Sources hidden” in Ask.</td></tr>
-  <tr><td><b>👥 Groups</b><br><code>/admin/groups</code></td><td>Which data sources and members each group can see and query.</td><td>With single sign-on, workspaces can follow your provider's groups; see <a href="guide.html#sso-workspaces">Workspaces from provider groups</a>.</td></tr>
-  <tr><td><b>🛡️ Security</b><br><code>/admin/security</code></td><td>What is switched on, column classification (tags), and review of access-policy changes.</td><td>See <a href="guide.html#security-page">column tags and policy history</a>.</td></tr>
-  <tr class="grp"><td colspan="3">System</td></tr>
-  <tr><td><b>⚡ Rollups</b><br><code>/admin/rollups</code></td><td>Pre-aggregated tables that speed up common queries.</td><td></td></tr>
-  <tr><td><b>🏗️ Infrastructure</b><br><code>/admin/infrastructure</code></td><td>Version, uptime, licence, certificate, source connectivity, query engine and model health.</td><td>First stop when something is slow or down. See <a href="guide.html#infrastructure">Infrastructure</a>.</td></tr>
-  <tr><td><b>🔎 Audit log</b><br><code>/admin/audit</code></td><td>Every query and admin action taken on this deployment.</td><td></td></tr>
- </tbody></table></div>
-
- <h3 id="tasks">I want to…</h3>
+ <h2 id="tasks">Common tasks</h2>
  <div class="tablewrap"><table class="g-table cs-table cs-tasks">
-  <thead><tr><th>I want to…</th><th>Go to</th></tr></thead><tbody>
+  <thead><tr><th>Common tasks</th><th>Go to</th></tr></thead><tbody>
   <tr><td>Connect a database, API or file</td><td>Org settings → Data sources (or Uploads)</td></tr>
   <tr><td>Hide a table or column from the agent, or describe it</td><td>Context → Data model</td></tr>
   <tr><td>Define what a business word means</td><td>Context → Business terms</td></tr>
@@ -669,6 +615,85 @@
   <tr><td>Check the deployment is healthy</td><td>Org settings → Infrastructure</td></tr>
   <tr><td>See who did what</td><td>Org settings → Audit log</td></tr>
  </tbody></table></div>
+
+ <h2 id="everywhere">On every page</h2>
+ <div class="tablewrap"><table class="g-table cs-table">
+  <thead><tr><th>Part</th><th>What it does</th><th>Know this</th></tr></thead><tbody>
+  <tr><td><b>🏠 Home</b><br><code>/admin</code></td><td>What needs you now (suggested fixes, failed questions) and four status cards: trusted questions, tests passing, questions in the last 7 days, dashboards. Then data sources and models.</td><td>Home and Conversations count the same way: questions asked by people in the last 7 days, test runs and alerts left out, a deep analysis counted once.</td></tr>
+  <tr><td><b>Workspace switcher</b></td><td>The breadcrumb's first step (<code>Org / Default</code>) picks the workspace every page edits.</td><td>Each workspace has its own context, tests and versions.</td></tr>
+  <tr><td><b>Version bar</b></td><td>Under the top bar: the draft (<em>Draft · N changes</em> or <em>No unpublished changes</em>), the live version and its tests (<em>v4 live · 12/12 tests</em>), <b>Save version</b> and <b>Publish</b>.</td><td>Edits land in the draft; business users keep getting the live version until you publish. Save version runs the tests first. Click the live pill for the full history and roll-back. Read-only admins see the state without the buttons.</td></tr>
+  <tr><td><b>🔔 Bell</b></td><td>Everything waiting on an admin: failed questions, thumbs-down votes, open help requests, data-model decisions, MCP tools awaiting a decision, and data sources with a failed step.</td><td>Click it for the list; each item opens its page.</td></tr>
+  <tr><td><b>More</b> (in each group)</td><td>Less-used pages of that group, with a badge summing theirs.</td><td>Everything is also in <kbd>⌘K</kbd>.</td></tr>
+  <tr><td><b>⚙️ Org settings</b></td><td>The foot of the sidebar: settings shared by every workspace.</td><td>Badge sums the settings pages' badges. See <a href="#org">Org settings</a>.</td></tr>
+  <tr><td><b>💬 Open Ask</b></td><td>Opens the business users' Ask app.</td><td>To see what a particular person would get, use <a href="#develop">Playground</a> instead.</td></tr>
+ </tbody></table></div>
+
+ <h2 id="context">Context <span class="cs-sub">what your data means</span></h2>
+ <div class="tablewrap"><table class="g-table cs-table">
+  <thead><tr><th>Page</th><th>Use it to</th><th>Know this</th></tr></thead><tbody>
+  <tr><td><b>🗺️ Data model</b><br><code>/admin/ontology</code></td><td>Which tables and columns the agent may use, what they mean, how tables relate, and which inferred relationships you approved. Tabs: Tables, Entities &amp; terms, Relationships, Review.</td><td><em>Test access as</em> shows the model as a given user sees it. Undescribed tables? Let <b>Builder</b> draft the descriptions.</td></tr>
+  <tr><td><b>📖 Business terms</b><br><code>/admin/context-builder</code></td><td>The glossary every answer uses: what “revenue at risk” means in your data, with its formula and definition.</td><td>A term is applied only when a question uses it; Playground's <em>What it used</em> shows which terms an answer used.</td></tr>
+  <tr><td><b>📐 Metrics</b><br><code>/admin/metrics</code></td><td>Named, governed measures; dbt import; an ad-hoc metric query runner.</td><td>Metrics can be watched by Alerts.</td></tr>
+  <tr><td><b>⭐ Trusted questions</b><br><code>/admin/question-bank</code></td><td>Approved question-to-SQL pairs. A matching question is answered directly from its approved SQL.</td><td>Every trusted question is also a test (see Tests). Answers that matched one show “Matches a trusted question” in Ask.</td></tr>
+  <tr><td><b>📜 Instructions</b><br><code>/admin/instructions</code></td><td>Plain-language rules every answer in the workspace follows, such as “Fiscal year starts in April”.</td><td>Apply to every answer in the workspace.</td></tr>
+  <tr class="more"><td><b>📚 Knowledge</b> <span class="cs-tag">More</span><br><code>/admin/knowledge</code></td><td>Documents answers can cite (policies, runbooks, contracts, notes), who may read each one, and the facts and preferences the system remembers.</td><td>Cited documents show as a chip under the answer in Ask.</td></tr>
+  <tr class="more"><td><b>📏 Rules</b> <span class="cs-tag">More</span><br><code>/admin/domain-rules</code></td><td>Mechanically verified facts about your data: NOT NULL, UNIQUE, allowed values, ranges.</td><td>Verified against the data, not typed in by hand.</td></tr>
+  <tr class="more"><td><b>🗂️ Versions</b><br><code>/admin/versions</code></td><td>The draft, every saved version with its test results, and which one is live.</td><td>Reached from the version bar's live pill (not in the sidebar). Publish or roll back from here.</td></tr>
+ </tbody></table></div>
+
+ <h2 id="develop">Develop <span class="cs-sub">make answers right before people rely on them</span></h2>
+ <div class="tablewrap"><table class="g-table cs-table">
+  <thead><tr><th>Page</th><th>Use it to</th><th>Know this</th></tr></thead><tbody>
+  <tr><td><b>🧪 Tests</b><br><code>/admin/tests</code></td><td>Trusted questions asked through Ask the way a business user asks them, and checked against their known right answer, row by row.</td><td>Shows the score of the latest run and the run history; open a test to see expected rows next to the answer.</td></tr>
+  <tr><td><b>🛠️ Improvements</b><br><code>/admin/improvements</code></td><td>Wrong, corrected and failed answers turned into suggested fixes.</td><td>Accept a fix to apply it to the draft, add a test, and see the answer before and after.</td></tr>
+  <tr><td><b>🛝 Playground</b><br><code>/admin/explore</code></td><td>Ask a question and see exactly how it is answered: business meaning, data used, SQL and execution plan.</td><td><em>Asking as</em> a user applies their access rules; <em>What it used</em> lists the tables, terms, filters and model.</td></tr>
+  <tr><td><b>🧱 Builder</b><br><code>/admin/builder</code></td><td>An agent that reads your tables and proposes business terms, metrics, descriptions, join keys and trusted questions.</td><td>Nothing is saved until you accept each proposal.</td></tr>
+ </tbody></table></div>
+
+ <h2 id="monitor">Monitor <span class="cs-sub">what people asked and how it went</span></h2>
+ <div class="tablewrap"><table class="g-table cs-table">
+  <thead><tr><th>Page</th><th>Use it to</th><th>Know this</th></tr></thead><tbody>
+  <tr><td><b>💬 Conversations</b><br><code>/admin/query-intelligence</code></td><td>Every question asked. <b>Sessions</b> shows one row per conversation; <b>Answers</b> one row per question. Each row: outcome, feedback (with the “Not right” reason), where it was asked, the version, time and cost.</td><td>A deep analysis is one session (“🔬 Deep analysis · N steps”); open it for its steps. <em>Where</em> defaults to <em>Asked by people</em>: choose <em>Anywhere, with tests and alerts</em> to include test runs. Columns and CSV export in the toolbar.</td></tr>
+  <tr><td><b>📝 Review queue</b><br><code>/admin/review</code></td><td>Answers people marked “Not right” and requests for help, each with a drafted correction.</td><td>The reason the person picked (wrong data, wrong numbers, misread question, wrong period, presentation) shows on the case.</td></tr>
+  <tr><td><b>📈 Usage</b><br><code>/admin/usage</code></td><td>Who asks what; answer and no-answer rates; thumbs; latency; model cost by tier, workspace and entry point.</td><td>Counts each deep-analysis step as its own question.</td></tr>
+  <tr class="more"><td><b>🚨 Failing questions</b> <span class="cs-tag">More</span><br><code>/admin/needs-attention</code></td><td>Questions that failed, each classified as fixable here or a backend problem.</td><td>Its badge counts all time; Home's failed count is the last 7 days.</td></tr>
+  <tr class="more"><td><b>🔔 Alerts</b> <span class="cs-tag">More</span><br><code>/admin/alerts</code></td><td>Trusted questions, metrics and questions checked on a schedule, as a chosen person, telling people when a condition is met.</td><td>Business users can also set one from an answer's <em>⋯ → Alert me when…</em>.</td></tr>
+ </tbody></table></div>
+
+ <h2 id="ship">Ship <span class="cs-sub">get answers to people and systems</span></h2>
+ <div class="tablewrap"><table class="g-table cs-table">
+  <thead><tr><th>Page</th><th>Use it to</th><th>Know this</th></tr></thead><tbody>
+  <tr><td><b>📊 Dashboards</b><br><code>/admin/dashboards</code></td><td>Saved collections of approved questions, re-run live each time they open.</td><td>Users add answers with <em>Save</em> on the answer card.</td></tr>
+  <tr><td><b>🧩 Skills</b><br><code>/admin/skills</code></td><td>Named shortcuts to a saved question that business users type as <code>/name</code> in Ask.</td><td>Indexed by <kbd>⌘K</kbd> as <code>/name</code>.</td></tr>
+  <tr><td><b>🔌 Embed, API &amp; MCP</b><br><code>/admin/developers</code></td><td>The MCP endpoints and embedding SDK this deployment exposes, with copy-paste client config.</td><td>See <a href="admin-access.html#agent-mcp">Securing /mcp/agent</a>.</td></tr>
+  <tr class="more"><td><b>📮 Destinations</b> <span class="cs-tag">More</span><br><code>/admin/destinations</code></td><td>Where answers are sent (Slack, webhooks and APIs, email), the hosts they may reach, and a log of every send.</td><td>Alerts and <em>Send to…</em> deliver through these.</td></tr>
+  <tr class="more"><td><b>🚀 Deploy</b> <span class="cs-tag">More</span><br><code>/admin/deploy</code></td><td>Publish a trusted question as an API endpoint or embeddable card, computed as the person you choose.</td><td>The endpoint runs with that person's access rules.</td></tr>
+  <tr class="more"><td><b>📡 Change watch</b> <span class="cs-tag">More</span><br><code>/admin/insights</code></td><td>Approved questions watched on a schedule, flagging material changes and broken queries.</td><td>Shown when insights are enabled.</td></tr>
+  <tr class="more"><td><b>🔀 Workflows</b> <span class="cs-tag">More</span><br><code>/admin/workflows</code></td><td>AI decision workflows started from Ask: definitions, recent runs and the tamper-evident decision record (read-only).</td><td>Shown when the workflow engine is on (commercial licence). Runs are started and approved in Ask.</td></tr>
+ </tbody></table></div>
+
+ <h2 id="org">Org settings <span class="cs-sub">shared by every workspace · <code>/admin/settings</code></span></h2>
+ <div class="tablewrap"><table class="g-table cs-table">
+  <thead><tr><th>Page</th><th>Use it to</th><th>Know this</th></tr></thead><tbody>
+  <tr class="grp"><td colspan="3">Data</td></tr>
+  <tr><td><b>🗄️ Data sources</b><br><code>/admin/sources</code></td><td>Register and manage the databases, APIs and files questions are answered from.</td><td>Connection health is also on Infrastructure.</td></tr>
+  <tr><td><b>📤 Uploads</b><br><code>/admin/csv-uploads</code></td><td>Upload a CSV and query it like any other source.</td><td>Business users can also drop a file into Ask if allowed to.</td></tr>
+  <tr><td><b>🧾 Documents</b><br><code>/admin/pdf-extract</code></td><td>Pull structured fields out of a PDF with the configured model.</td><td></td></tr>
+  <tr><td><b>☁️ SaaS apps</b><br><code>/admin/oauth-connectors</code></td><td>Connect SaaS sources with one click instead of pasting a token.</td><td>Shown when OAuth connectors are enabled.</td></tr>
+  <tr><td><b>🔗 MCP servers</b><br><code>/admin/mcp-servers</code></td><td>External MCP tools a question may call, discovered from each server and approved by you.</td><td>Configure with <code>OMNIGATE_MCP_SERVERS</code>; only approved or read-only tools run.</td></tr>
+  <tr class="grp"><td colspan="3">Models</td></tr>
+  <tr><td><b>🧠 Models</b><br><code>/admin/llm-settings</code></td><td>Which models answer questions, their live status and today's traffic split.</td><td>Local first with escalation to a stronger model when unsure is one of the modes.</td></tr>
+  <tr class="grp"><td colspan="3">People &amp; access</td></tr>
+  <tr><td><b>🔑 Users &amp; access</b><br><code>/admin/users</code></td><td>Admin and business-user accounts and their roles; whether a user may see SQL, see source names, upload files.</td><td>A user who may not see sources gets “Sources hidden” in Ask.</td></tr>
+  <tr><td><b>👥 Groups</b><br><code>/admin/groups</code></td><td>Which data sources and members each group can see and query.</td><td>With single sign-on, workspaces can follow your provider's groups; see <a href="admin-access.html#sso-workspaces">Workspaces from provider groups</a>.</td></tr>
+  <tr><td><b>🛡️ Security</b><br><code>/admin/security</code></td><td>What is switched on, column classification (tags), and review of access-policy changes.</td><td>See <a href="admin-access.html#security-page">column tags and policy history</a>.</td></tr>
+  <tr class="grp"><td colspan="3">System</td></tr>
+  <tr><td><b>⚡ Rollups</b><br><code>/admin/rollups</code></td><td>Pre-aggregated tables that speed up common queries.</td><td></td></tr>
+  <tr><td><b>🏗️ Infrastructure</b><br><code>/admin/infrastructure</code></td><td>Version, uptime, licence, certificate, source connectivity, query engine and model health.</td><td>First stop when something is slow or down. See <a href="admin-operations.html#infrastructure">Infrastructure</a>.</td></tr>
+  <tr><td><b>🔎 Audit log</b><br><code>/admin/audit</code></td><td>Every query and admin action taken on this deployment.</td><td></td></tr>
+ </tbody></table></div>
+
+
 </div></section>
 </main>
 
@@ -691,33 +716,15 @@
         </ul>
       </div>
       <div>
-        <h4>Architecture</h4>
-        <ul>
-          <li><a href="platform.html">Architecture overview</a></li>
-          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
-          <li><a href="agents.html">Governed agents</a></li>
-          <li><a href="models.html">Model tuning</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Reference</h4>
-        <ul>
-          <li><a href="api.html">APIs and protocols</a></li>
-          <li><a href="configuration.html">Configuration</a></li>
-          <li><a href="connectors.html">Connectors</a></li>
-          <li><a href="releases.html">Release notes</a></li>
-          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
-          <li><a href="llms.txt">llms.txt for AI tools</a></li>
-        </ul>
-      </div>
-      <div>
         <h4>Guides</h4>
         <ul>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-cheatsheet.html" aria-current="page">Admin cheat sheet</a></li>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
-          <li><a href="guide.html#operate">Deployment operations</a></li>
-          <li><a href="guide.html#troubleshooting">Troubleshooting</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
+          <li><a href="admin-quality.html">Answer quality</a></li>
+          <li><a href="admin-operations.html">Deployment operations</a></li>
+          <li><a href="admin-cheatsheet.html" aria-current="page">Admin cheat sheet</a></li>
         </ul>
       </div>
       <div>
@@ -731,10 +738,25 @@
         </ul>
       </div>
       <div>
-        <h4>Security</h4>
+        <h4>Platform &amp; security</h4>
         <ul>
+          <li><a href="platform.html">Architecture overview</a></li>
+          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
+          <li><a href="agents.html">Governed agents</a></li>
+          <li><a href="models.html">Model tuning</a></li>
           <li><a href="security.html">Security</a></li>
-          <li><a href="evidence.html">Evidence</a></li>
+          <li><a href="evidence.html">Benchmarks and evidence</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="api.html">APIs and protocols</a></li>
+          <li><a href="configuration.html">Configuration</a></li>
+          <li><a href="connectors.html">Connectors</a></li>
+          <li><a href="releases.html">What’s new</a></li>
+          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
+          <li><a href="llms.txt">llms.txt for AI tools</a></li>
         </ul>
       </div>
     </div>

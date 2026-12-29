@@ -9,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ThinkingSense documentation">
 <meta property="og:title" content="Architecture overview — ThinkingSense">
-<meta property="og:description" content="ThinkingSense architecture: the components and ports, the ordered statement pipeline, how cross-source queries are planned and run in DuckDB, where access is enforced, how Ask answers, the ontology, the semantic model, agents and extension points.">
+<meta property="og:description" content="See the ThinkingSense architecture, follow a risk question from live data to an approved action, and explore the query pipeline, permissions and technical reference.">
 <meta property="og:url" content="https://thinkingsense-ai.github.io/platform.html">
 <meta name="twitter:card" content="summary">
 <link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
@@ -20,9 +20,9 @@
   {
    "@type": "TechArticle",
    "@id": "https://thinkingsense-ai.github.io/platform.html#article",
-   "headline": "Architecture overview",
+   "headline": "Platform architecture",
    "name": "Architecture overview — ThinkingSense",
-   "description": "ThinkingSense architecture: the components and ports, the ordered statement pipeline, how cross-source queries are planned and run in DuckDB, where access is enforced, how Ask answers, the ontology, the semantic model, agents and extension points.",
+   "description": "See the ThinkingSense architecture, follow a risk question from live data to an approved action, and explore the query pipeline, permissions and technical reference.",
    "url": "https://thinkingsense-ai.github.io/platform.html",
    "inLanguage": "en",
    "isPartOf": {
@@ -50,7 +50,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Architecture overview",
+     "name": "Platform architecture",
      "item": "https://thinkingsense-ai.github.io/platform.html"
     }
    ]
@@ -58,23 +58,20 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <!-- SITE-META:end -->
-<meta name="description" content="ThinkingSense architecture: the components and ports, the ordered statement pipeline, how cross-source queries are planned and run in DuckDB, where access is enforced, how Ask answers, the ontology, the semantic model, agents and extension points.">
+<meta name="description" content="See the ThinkingSense architecture, follow a risk question from live data to an approved action, and explore the query pipeline, permissions and technical reference.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
     color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0;
-    --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff; --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f;
-    --navy:#102f29; --navy-soft:#edf5ef; --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34;
-    --teal:#205b51; --teal-soft:#e6f0ec; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
-    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8;
+    --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff; --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38;
+    --navy:#0c3c38; --navy-soft:#f4f8f5; --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38;
+    --teal:#0c3c38; --teal-soft:#e6f2eb; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
     --shadow:0 1px 2px rgba(16,47,41,.05), 0 12px 28px -14px rgba(16,47,41,.2);
-    --diagram-ink:#102f29; --diagram-line:#78988d;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
   }
 
 
@@ -296,7 +293,7 @@
   .btn:hover{ background:var(--mist); color:var(--ink); border-color:var(--rule-strong); }
   .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
   .btn.primary:hover{ background:var(--accent-strong); border-color:var(--accent-strong); color:var(--on-accent); opacity:1; }
-  :focus-visible{ outline:3px solid #185c4b; outline-offset:4px; }
+  :focus-visible{ outline:3px solid #087969; outline-offset:4px; }
   .eyebrow, .kicker{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.085em; font-weight:680; }
   .eyebrow{ background:var(--accent-soft); border:1px solid var(--rule); border-radius:6px; font-size:11px; }
   .kicker{ font-size:12px; }
@@ -312,7 +309,7 @@
   section.rule-top:nth-of-type(even){ background:var(--mist); }
   .rule-top{ border-top:1px solid var(--rule); }
   .outcome, .role, .start-card, .stack-card, .hero-stat, .card, .panel, figure.diagram, .layer-wrap, .wf, .pack, .model-step, .conn-tile{ border-radius:var(--radius); }
-  :root{ --hero-glow:#e3f1e8; }
+  :root{ --hero-glow:#e6f2eb; }
 
 
   nav.top + .wrap{ background:radial-gradient(ellipse at 78% 20%, var(--hero-glow) 0, transparent 60%); max-width:none; padding:0; }
@@ -419,22 +416,46 @@
   .onb-grid .feature p{ font-size:13.2px; }
   @media (max-width:1060px){ .onb-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (max-width:600px){ .onb-grid{ grid-template-columns:1fr; } .cfg-table.stages td:nth-child(2){ white-space:normal; } }
+  #overview{ padding-block:clamp(1.5rem,3vw,2.75rem) 1.5rem; }
+  #platform-title{ margin:0 0 .4rem; font-size:clamp(2rem,3.8vw,3rem); line-height:1.1; letter-spacing:-.035em; }
+  .platform-feedback{ margin:1rem 0 0; padding:.65rem .8rem; border-radius:var(--radius); background:var(--mist); font-size:.875rem; }
+  .platform-feedback span{ color:var(--accent); font-weight:700; }
+  .platform-intro{ max-width:76ch; margin:0 0 1rem; color:var(--ink-dim); }
+  #overview .layer-wrap{ margin:0; }
+  #overview .layer-svg{ max-width:900px; margin-inline:auto; }
+  .layer-stack .ls-tier p{ margin:.2rem 0 0; font-size:.875rem; color:var(--ink-dim); }
+  #question-to-action, #technical-reference{ padding-block:clamp(1.75rem,4vw,3.5rem); }
+  #main section[id], #main h3[id]{ scroll-margin-top:5rem; }
+  .platform-question{ margin:1rem 0; padding:0 0 0 1rem; border-left:3px solid var(--accent); max-width:64ch; font-size:clamp(1.1rem,2vw,1.4rem); color:var(--ink); }
+  .action-path{ max-width:76ch; padding-left:1.6rem; margin:1rem 0; }
+  .action-path li{ margin:.6rem 0; padding-left:.3rem; color:var(--ink-dim); }
+  .action-path li::marker{ color:var(--accent); font-weight:700; }
+  .action-path strong{ color:var(--ink); }
+  .action-result{ max-width:76ch; }
+  .platform-links{ display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; margin:.8rem 0 0; }
+  .platform-guides{ margin-top:1rem; }
+  .platform-guides summary{ cursor:pointer; color:var(--accent); }
+  .platform-guides .parts-grid{ margin-top:.75rem; }
+  @media (max-width:900px){
+    #overview .layer-svg{ display:none; }
+    .layer-stack{ display:grid; }
+  }
   /* PAGE:end */
 
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
   :root{ color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0; --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff;
-    --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f; --navy:#102f29; --navy-soft:#edf5ef;
-    --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34; --teal:#205b51; --teal-soft:#e6f0ec;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8; --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff;
+    --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38; --navy:#0c3c38; --navy-soft:#f4f8f5;
+    --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38; --teal:#0c3c38; --teal-soft:#e6f2eb;
     --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
-    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
-    --diagram-ink:#102f29; --diagram-line:#78988d;
-    --hero-dark:#102e34; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a5f3d5; --foot-text:#c9ddd5;
-    --hero-glow:transparent; --radius:14px;
-    --sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    --display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#adc4ba;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
+    --hero-dark:#0c3c38; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a7e8cc; --foot-text:#c9ddd5;
+    --hero-glow:transparent; --radius:10px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    --display:var(--sans); }
   body{ font-family:var(--sans); }
   h1, h2, h3{ font-family:var(--display); font-weight:700; }
   h1{ letter-spacing:-.03em; }
@@ -442,19 +463,35 @@
   .eyebrow, .kicker{ font-family:var(--sans); font-weight:600; letter-spacing:.1em; color:var(--accent); }
   .eyebrow{ background:none; border:0; border-radius:0; padding:0; font-size:12.5px; }
   .btn{ font-weight:600; }
-  #main .btn, #main .btn.large{ border-radius:999px; }
+  #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
-  nav.top{ background:rgba(251,252,248,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
-  footer{ background:var(--forest); color:var(--foot-text); border-top:0; }
-  footer .brand span{ color:#fff; }
-  .footer-grid.site-footer h4{ color:#fff; letter-spacing:.1em; }
-  .footer-grid.site-footer a{ color:var(--foot-text); }
-  .footer-grid.site-footer a:hover{ color:#fff; }
-  .footer-blurb{ font-size:13.5px; color:var(--foot-text); max-width:300px; }
-  .footer-blurb a{ color:var(--hero-mint); }
-  footer .footer-bottom{ color:var(--foot-text); border-top-color:rgba(255,255,255,.14); }
+  nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+  footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
+  footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
+  .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
+  .footer-grid.site-footer a:hover, .footer-blurb a{ color:var(--accent); }
+  .footer-blurb{ font-size:13.5px; max-width:300px; }
+  footer .footer-bottom{ color:var(--ink-dim); border-top-color:var(--rule); }
+  .btn.primary{ background:var(--forest); color:var(--on-accent); }
+  .btn.primary:hover{ background:var(--accent); }
   .navlinks{ display:flex; align-items:center; gap:2px; font-size:13.5px; }
   .navdrop-trigger{ padding:8px 9px; border-radius:8px; font-weight:560; color:var(--ink); }
   .navdrop-trigger:hover, .navdrop.open > .navdrop-trigger{ color:var(--accent); background:var(--mist); }
@@ -470,12 +507,25 @@
   .navdrop-menu a[aria-current="page"] b{ color:var(--accent); }
   .navdrop.open .navdrop-menu{ display:block; }
   .mobilenav-panel{ min-width:250px; max-height:calc(100vh - 90px); overflow-y:auto; padding:8px; }
-  .mobilenav-panel .mn-head{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); padding:10px 10px 4px; }
-  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); margin-top:4px; }
+  .mobilenav-panel .mn-group summary{ display:flex; justify-content:space-between; align-items:center; padding:10px; border:0; color:var(--ink); font-size:15px; }
+  .mn-group summary::after{ content:"+"; color:var(--accent); }
+  .mn-group[open] summary::after{ content:"−"; }
+  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); }
   .mobilenav-panel a{ display:block; padding:7px 10px; }
   .mobilenav-panel a[aria-current="page"]{ color:var(--accent); }
   .mobilenav{ display:none; position:relative; margin-left:auto; }
   @media (max-width:1060px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
+  @media(max-width:520px){
+    nav.top .inner{ position:relative; }
+    .mobilenav{ position:static; }
+    .mobilenav-panel{ left:12px; right:12px; top:100%; min-width:0; }
+  }
+  @media(max-width:360px){
+    nav.top .inner{ gap:4px; padding-inline:8px; }
+    nav.top .brand{ font-size:1rem; gap:5px; }
+    nav.top .brand .logo{ width:26px; }
+    .mobilenav > details > summary{ padding-inline:8px; }
+  }
   .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
   .skip-link:focus{ left:12px; }
   .section-head h1{ font-size:clamp(1.5rem,2.5vw,2.15rem); margin-bottom:14px; }
@@ -494,7 +544,7 @@
   .tech-list b{ color:var(--ink); }
   .tech-steps, .tech-list{ grid-template-columns:minmax(0,1fr); }
   .tech-steps li, .tech-list li{ min-width:0; overflow-wrap:anywhere; }
-  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(6,1fr); gap:20px; }
+  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(5,1fr); gap:20px; }
   .footer-grid.site-footer h4{ margin-bottom:10px; }
   .footer-grid.site-footer li{ margin-bottom:6px; line-height:1.35; }
   .footer-grid.site-footer a{ font-size:13px; }
@@ -524,13 +574,36 @@
           <a href="demo.html"><b>Product tour</b><span>45 screens from a running server, no setup</span></a>
         </div>
       </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-guides">
+          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
+          <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
+          <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
+          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-usecases">
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
+          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
+          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
+          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
+        </div>
+      </div>
       <div class="navdrop current">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Architecture <span class="caret" aria-hidden="true">▾</span></button>
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Platform &amp; security <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-how">
           <a href="platform.html" aria-current="page"><b>Architecture overview</b><span>Components, the query path, and where permissions apply</span></a>
           <a href="ontology.html"><b>Ontology &amp; knowledge graph</b><span>Entities, metrics and terms, and how they are reviewed</span></a>
           <a href="agents.html"><b>Governed agents</b><span>Triggers, tools, rules and approvals</span></a>
           <a href="models.html"><b>Model tuning</b><span>Train a small model for a task you repeat</span></a>
+          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
+          <a href="evidence.html"><b>Benchmarks and evidence</b><span>Benchmark results and how they were measured</span></a>
         </div>
       </div>
       <div class="navdrop">
@@ -539,75 +612,49 @@
           <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
           <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
-          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-guides">
-          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
-          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html#operate"><b>Deployment operations</b><span>Health, replicas, upgrades and backups</span></a>
-          <a href="guide.html#troubleshooting"><b>Troubleshooting</b><span>Common problems and what to do</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
-          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
-          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
-          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-trust">Security <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-trust">
-          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
-          <a href="evidence.html"><b>Evidence</b><span>Benchmark results and how they were measured</span></a>
+          <a href="releases.html"><b>What’s new</b><span>What changed in each version</span></a>
         </div>
       </div>
     </div>
     <div class="mobilenav">
       <details>
         <summary>Menu</summary>
-        <div class="mobilenav-panel">
-          <div class="mn-group"><div class="mn-head">Get started</div>
+        <div class="mobilenav-panel"><a href="index.html">Docs home</a>
+          <details class="mn-group"><summary>Get started</summary>
             <a href="deploy-docker.html">Quick start with Docker</a>
             <a href="deploy.html">Choose a deployment</a>
             <a href="demo-data.html">Sample data</a>
             <a href="demo.html">Product tour</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Architecture</div>
-            <a href="platform.html" aria-current="page">Architecture overview</a>
-            <a href="ontology.html">Ontology &amp; knowledge graph</a>
-            <a href="agents.html">Governed agents</a>
-            <a href="models.html">Model tuning</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Reference</div>
-            <a href="api.html">APIs and protocols</a>
-            <a href="configuration.html">Configuration</a>
-            <a href="connectors.html">Connectors</a>
-            <a href="releases.html">Release notes</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Guides</div>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+          </details>
+          <details class="mn-group"><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
-            <a href="guide.html#operate">Deployment operations</a>
-            <a href="guide.html#troubleshooting">Troubleshooting</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Use cases</div>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
+            <a href="admin-quality.html">Answer quality</a>
+            <a href="admin-operations.html">Deployment operations</a>
+            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+          </details>
+          <details class="mn-group"><summary>Use cases</summary>
             <a href="solutions.html">All use cases</a>
             <a href="it-risk.html">IT and operational risk</a>
             <a href="code-risk.html">Code risk</a>
             <a href="vendor-risk.html">Vendor risk</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Security</div>
+          </details>
+          <details class="mn-group" open><summary>Platform &amp; security</summary>
+            <a href="platform.html" aria-current="page">Architecture overview</a>
+            <a href="ontology.html">Ontology &amp; knowledge graph</a>
+            <a href="agents.html">Governed agents</a>
+            <a href="models.html">Model tuning</a>
             <a href="security.html">Security</a>
-            <a href="evidence.html">Evidence</a>
-          </div>
+            <a href="evidence.html">Benchmarks and evidence</a>
+          </details>
+          <details class="mn-group"><summary>Reference</summary>
+            <a href="api.html">APIs and protocols</a>
+            <a href="configuration.html">Configuration</a>
+            <a href="connectors.html">Connectors</a>
+            <a href="releases.html">What’s new</a>
+          </details>
         </div>
       </details>
     </div>
@@ -617,52 +664,14 @@
   </div>
 </nav>
 <main id="main">
-<div class="wrap">
-  <div class="hero">
-    <span class="eyebrow">● Architecture</span>
-    <h1>Architecture overview</h1>
-    <p class="lede">
-      One governed layer in front of every system. It resolves business meaning, enforces identity and
-      policy before anything executes, and speaks each backend's native protocol underneath, reaching
-      50+ data sources without moving your data. Below: the components and ports, the statement pipeline, how cross-source queries run, where permissions are enforced, and one question followed
-      from the Ask app to two databases.
-    </p>
-    <div class="hero-ctas">
-      <a class="btn primary" href="#overview">Start with the overview ↓</a>
-      <a class="btn" href="#it-risk-workflow">Follow one query</a>
-      <a class="btn" href="connectors.html">Connector catalog</a>
-    </div>
-    <div class="hero-stats">
-      <div class="hero-stat"><div class="v">4</div><div class="l">wire protocols</div></div>
-      <div class="hero-stat"><div class="v">50+</div><div class="l">connectors</div></div>
-      <div class="hero-stat"><div class="v">1</div><div class="l">shared pipeline</div></div>
-      <div class="hero-stat"><div class="v">2</div><div class="l">editions, same code</div></div>
-    </div>
-    <nav class="toc" aria-label="On this page">
-      <span class="toc-h">On this page</span>
-      <a href="#overview">Overview</a><a href="#components">Components and ports</a><a href="#architecture">Statement pipeline</a>
-      <a href="#federation">Cross-source queries</a><a href="#it-risk-workflow">One query, end to end</a><a href="#enforcement">Enforcement points</a>
-      <a href="#ask-pipeline">How Ask answers</a><a href="#ontology-generation">Ontology generation</a><a href="#semantic-model">Semantic model</a>
-      <a href="#flywheel">Feedback loop</a><a href="#agents-runtime">Agent runtime</a><a href="#extend">Extension points</a><a href="#connectors">Connectors</a>
-    </nav>
-  </div>
-</div>
-
-<!-- ================= OVERVIEW ================= -->
-<section id="overview" class="rule-top">
+<section id="overview" aria-labelledby="platform-title">
   <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Overview</div>
-      <h2>One governed layer between every question and every system</h2>
-    </div>
-    <p class="section-sub">
-      People and AI agents come in at the top. Your systems sit at the bottom. In the middle, ThinkingSense holds what the
-      business means and who may see what, and applies it before anything runs.
-    </p>
-    <div class="layer-wrap">
+    <h1 id="platform-title">Platform architecture</h1>
+    <p class="platform-intro">Teams, agents and apps ask questions. ThinkingSense reads live data with the caller’s permissions and routes proposed actions for approval.</p>
+    <figure class="layer-wrap">
       <svg class="layer-svg" viewBox="0 0 1000 680" role="img" aria-labelledby="ly-t ly-d" xmlns="http://www.w3.org/2000/svg">
 <title id="ly-t">One governed layer between every question and every system</title>
-<desc id="ly-d">People and AI agents use the Ask app, ABBA workflow agents, automations and APIs at the top. In the middle sits a layer of meaning and rules that applies access and policy. Underneath, one tier shows where the data lives, one shows how answers are made, and one shows where approved decisions land.</desc>
+<desc id="ly-d">People and AI agents use the Ask app, ABBA workflow agents, automations and APIs at the top. The shared ontology links business records, and access rules govern what each caller can read. Underneath, one tier shows where the data lives, one shows how answers are made, and one shows where approved decisions land.</desc>
 <defs><marker id="ly-ar-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="var(--accent)"/></marker><marker id="ly-ar-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="var(--teal)"/></marker></defs>
 <text class="ly-text ly-dim ly-cap" x="500" y="22" text-anchor="middle">PEOPLE AND AI AGENTS, SAME RULES</text>
 <rect class="ly-who" x="232" y="34" width="128" height="24" rx="12"/><text class="ly-text ly-chip-t" x="296" y="50" text-anchor="middle">Business users</text>
@@ -758,23 +767,23 @@
 <rect class="ly-node-s" x="468" y="391" width="64" height="22" rx="7"/><text class="ly-text ly-chip-t" x="500" y="406" text-anchor="middle" style="font-size:11px">Risk</text>
 <rect class="ly-act" x="284" y="393" width="92" height="18" rx="9"/><text class="ly-text ly-chip-t" x="330" y="406" text-anchor="middle" style="font-size:10px">Reassess vendor</text>
 <rect class="ly-act" x="624" y="393" width="92" height="18" rx="9"/><text class="ly-text ly-chip-t" x="670" y="406" text-anchor="middle" style="font-size:10px">Hold payment</text>
-<text class="ly-text ly-cap" x="500" y="429" text-anchor="middle" style="font-size:12px">MEANING AND RULES</text>
+<text class="ly-text ly-cap" x="500" y="429" text-anchor="middle" style="font-size:12px">SHARED ONTOLOGY AND RULES</text>
 <rect class="ly-shadow" x="55" y="525" width="260" height="104" rx="10"/>
 <rect class="ly-panel" x="50" y="520" width="260" height="104" rx="10"/>
 <rect class="ly-chip-d" x="58" y="530" width="114" height="22" rx="7"/>
-<circle cx="71" cy="541" r="4.5" fill="#0a8f8f"/>
+<circle cx="71" cy="541" r="4.5" fill="#0c3c38"/>
 <text class="ly-text ly-chip-t" x="82" y="545" text-anchor="start">Salesforce</text>
 <rect class="ly-chip-d" x="180" y="530" width="114" height="22" rx="7"/>
-<circle cx="193" cy="541" r="4.5" fill="#0a8f8f"/>
+<circle cx="193" cy="541" r="4.5" fill="#0c3c38"/>
 <text class="ly-text ly-chip-t" x="204" y="545" text-anchor="start">Oracle EBS</text>
 <rect class="ly-chip-d" x="58" y="557" width="114" height="22" rx="7"/>
-<circle cx="71" cy="568" r="4.5" fill="#0a8f8f"/>
+<circle cx="71" cy="568" r="4.5" fill="#0c3c38"/>
 <text class="ly-text ly-chip-t" x="82" y="572" text-anchor="start">Fusion Apps</text>
 <rect class="ly-chip-d" x="180" y="557" width="114" height="22" rx="7"/>
-<circle cx="193" cy="568" r="4.5" fill="#0a8f8f"/>
+<circle cx="193" cy="568" r="4.5" fill="#0c3c38"/>
 <text class="ly-text ly-chip-t" x="204" y="572" text-anchor="start">NetSuite</text>
 <rect class="ly-chip-d" x="58" y="584" width="114" height="22" rx="7"/>
-<circle cx="71" cy="595" r="4.5" fill="#0a8f8f"/>
+<circle cx="71" cy="595" r="4.5" fill="#0c3c38"/>
 <text class="ly-text ly-chip-t" x="82" y="599" text-anchor="start">SAP HANA</text>
 <rect class="ly-chip-d" x="180" y="584" width="114" height="22" rx="7"/>
 <text class="ly-text ly-chip-t" x="237" y="599" text-anchor="middle">50+ sources</text>
@@ -817,23 +826,51 @@
 <path class="ly-flow-g" d="M700 458 C700 486 890 490 890 516" marker-end="url(#ly-ar-g)"/>
 </svg>
       <div class="layer-stack">
-      <div class="ls-tier"><h4>People and AI agents, same rules</h4><div class="ls-chips"><span>Ask app</span><span>Slack</span><span>Dashboards</span><span>ABBA agents and workflows</span><span>MCP</span><span>API</span><span>JDBC</span><span>JS SDK</span></div></div>
-      <div class="ls-arrow" aria-hidden="true">↕</div>
-      <div class="ls-core"><b>Meaning and rules</b><span>What the business means, who may see what, and the rules that apply, enforced before anything runs</span></div>
-      <div class="ls-arrow" aria-hidden="true">↕</div>
-      <div class="ls-tier ls-d"><h4>Where data lives · read in place, never copied</h4><div class="ls-chips"><span>Salesforce</span><span>Oracle EBS</span><span>Fusion Apps</span><span>NetSuite</span><span>SAP HANA</span><span>50+ sources</span></div></div>
-      <div style="height:10px"></div>
-      <div class="ls-tier ls-l"><h4>How answers are made · written once, checked, reused</h4><div class="ls-chips"><span>Approved SQL</span><span>Metrics</span><span>Business rules</span><span>Rollups</span><span>Language model</span><span>Policies</span></div></div>
-      <div style="height:10px"></div>
-      <div class="ls-tier ls-a"><h4>Where decisions land · after a person approves</h4><div class="ls-chips"><span>ServiceNow</span><span>Jira</span><span>Slack</span><span>Email</span><span>NetSuite</span><span>Your APIs</span></div></div>
-    </div>
-      <p class="layer-note">Illustration. The object names come from the invented IT-risk and finance-risk sample sets, and the systems shown are examples of what can be connected. Actions run through the workflow API (commercial edition), and the systems shown at the bottom right are examples.</p>
-    </div>
+        <div class="ls-tier"><b>People, agents and apps</b><p>Ask in the app, send an API request or start a workflow.</p></div>
+        <div class="ls-arrow" aria-hidden="true">↓</div>
+        <div class="ls-core"><b>Shared ontology and rules</b><span>Connect terms like service, vendor and incident. Check what the caller may see.</span></div>
+        <div class="ls-arrow" aria-hidden="true">↓</div>
+        <div class="ls-tier"><b>Live systems → answer</b><p>Query the sources in place using approved SQL, metrics and business rules.</p></div>
+        <div class="ls-arrow" aria-hidden="true">↓</div>
+        <div class="ls-tier"><b>Approval → action</b><p>A reviewer checks the evidence before an action goes to a system such as ServiceNow.</p></div>
+      </div>
+      <p class="platform-feedback"><span aria-hidden="true">↺</span> Reviewed feedback informs <a href="#flywheel">ontology updates</a>, <a href="admin-quality.html#models-router">semantic routing</a> and <a href="models.html">LLM-to-SLM training</a>.</p>
+      <figcaption class="layer-note">Illustrative systems and risk data. Actions use the commercial workflow API.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="question-to-action" aria-labelledby="example-heading">
+  <div class="wrap">
+    <h2 id="example-heading">From question to approved action</h2>
+    <blockquote class="platform-question">“Which tier-1 services had an outage in the last 90 days and still have a critical vulnerability?”</blockquote>
+    <ol class="action-path">
+      <li><strong>Find the service.</strong> The analyst’s query joins incidents in Postgres with vulnerabilities in MariaDB. Treasury Management has both an outage and an open critical vulnerability.</li>
+      <li><strong>Check the evidence.</strong> One outage lasted 64 minutes against a 45-minute recovery target. The vendor was last assessed 520 days ago, beyond the annual review limit.</li>
+      <li><strong>Approve the action.</strong> The workflow proposes bringing the vendor review forward. A reviewer other than the requester checks the evidence and approves the proposal.</li>
+    </ol>
+    <p class="action-result">The decision record links the approval to the evidence. The sample previews the vendor owner’s ticket as a dry run.</p>
+    <p class="platform-links"><a href="it-risk.html#walkthrough">See the sample evidence and decision</a><a href="#it-risk-workflow">Trace the query across both databases</a></p>
+  </div>
+</section>
+
+<section id="technical-reference" aria-labelledby="reference-heading">
+  <div class="wrap">
+    <h2 id="reference-heading">Technical reference</h2>
+    <nav class="toc" aria-label="Technical topics">
+      <span class="toc-h">Technical topics</span>
+      <a href="#overview">Architecture diagram</a><a href="#components">Components and ports</a><a href="#architecture">Statement pipeline</a>
+      <a href="#federation">Cross-source queries</a><a href="#it-risk-workflow">One query, end to end</a><a href="#enforcement">Enforcement points</a>
+      <a href="#ask-pipeline">How Ask answers</a><a href="#ontology-generation">Ontology generation</a><a href="#semantic-model">Semantic model</a>
+      <a href="#flywheel">Feedback loop</a><a href="#agents-runtime">Agent runtime</a><a href="#extend">Extension points</a><a href="#connectors">Connectors</a>
+    </nav>
+    <details class="platform-guides">
+      <summary>Related platform guides</summary>
     <div class="parts-grid">
       <a class="part" href="ontology.html">
         <span class="part-label">Ontology &amp; knowledge graph</span>
         <span class="part-t">Define business meaning once, and link records across sources</span>
-        <span class="part-d">Definitions, relationships and policy are learned from schemas, sampled values, query logs and documents, and nothing inferred goes live without a person.</span>
+        <span class="part-d">Definitions, relationships and policy are learned from schemas, sampled values, query logs and documents, with inferred changes proposed for review.</span>
         <span class="part-go">Read the ontology guide →</span>
       </a>
       <a class="part" href="agents.html">
@@ -855,6 +892,7 @@
         <span class="part-go">Open the connector catalog →</span>
       </a>
     </div>
+    </details>
   </div>
 </section>
 
@@ -865,9 +903,7 @@
       <div class="kicker">What runs</div>
       <h2>One server process, with models and stores beside it</h2>
     </div>
-    <p class="section-sub">A single Java 17 server does the work: the wire-protocol frontends, HTTP (the Ask app, the admin console, the REST API and MCP),
-      the statement pipeline, cross-source planning and execution, the semantic layer, the ontology, agents and workflows.
-      Calcite, DuckDB and, on a cluster, Apache Ignite are libraries inside that process, not separate services. Language models run beside it.</p>
+    <p class="section-sub">One Java 17 process serves the apps, APIs and wire protocols. It checks permissions, plans queries and runs agents and workflows. Calcite, DuckDB and clustered Apache Ignite run inside that process. Language models run separately.</p>
     <div class="tablewrap"><table class="cfg-table plain">
       <thead><tr><th>Component</th><th>Runs as</th><th>What it does</th><th>Default</th></tr></thead>
       <tbody>
@@ -911,9 +947,7 @@
       <div class="kicker">Statement pipeline</div>
       <h2>Every request becomes one statement, run through one pipeline</h2>
     </div>
-    <p class="section-sub">Every frontend turns a request into one <code>Statement</code> record that carries the caller's identity: the PostgreSQL, MySQL and Oracle
-      wire protocols, gRPC, and the HTTP paths (Ask, <code>/api/query</code> and MCP's <code>run_query</code>). Each statement runs through the same ordered chain of stages.
-      A stage may rewrite the statement, wrap the call, or answer it without calling the next stage. This is the order the server builds:</p>
+    <p class="section-sub">Each frontend builds a <code>Statement</code> with the caller’s identity. SQL clients, gRPC, Ask, <code>/api/query</code> and MCP’s <code>run_query</code> follow the same stages. Each stage can rewrite, wrap or answer the request.</p>
     <div class="tablewrap"><table class="cfg-table plain stages">
       <thead><tr><th>#</th><th>Stage</th><th>What it does</th><th>Present when</th></tr></thead>
       <tbody>
@@ -965,7 +999,7 @@
         loaded (<code>col IN (…)</code>), so that source returns only rows that can join. The preserved side of a left join is never narrowed, and floating-point keys are never pushed.</li>
       <li><b>Finish in DuckDB.</b> Joins, aggregates, sorting and limits run as SQL in DuckDB, and the rows go back through the caller's protocol.</li>
     </ol>
-    <p class="section-sub">DuckDB has been the default engine since 0.10.29; <code>OMNIGATE_FEDERATION_ENGINE=standard</code> turns it off. It steps aside, all or nothing,
+    <p class="section-sub">DuckDB is the default engine. <code>OMNIGATE_FEDERATION_ENGINE=standard</code> turns it off. It steps aside, all or nothing,
       for statements it cannot run: unsupported column types, sub-queries, integer division, a plan it cannot render, a failure, or no free heavy-query slot.
       The statement then runs on the standard engines: the embedded Calcite planner and a native parallel join engine. Each statement has its own DuckDB memory limit
       and spill cap, and up to 10 heavy statements run at once (<code>OMNIGATE_MAX_CONCURRENT_HEAVY_QUERIES</code>). On a cluster, each statement runs on the replica that received it.</p>
@@ -1000,30 +1034,26 @@
       <div class="kicker">One query, end to end</div>
       <h2>How one question reaches Postgres and MariaDB</h2>
     </div>
-    <p class="section-sub">
-      The question from the <a href="it-risk.html">IT and operational risk walkthrough</a>, followed from the Ask app to both
-      databases and back. Services, applications and incidents are in Postgres; vendors and vulnerabilities are in MariaDB.
-      The steps marked <span class="perm">Permissions</span> are where each person's access is enforced.
-    </p>
+    <p class="section-sub">In the <a href="it-risk.html">IT and operational risk walkthrough</a>, Postgres holds services and incidents. MariaDB holds vendors and vulnerabilities. Follow the query below. <span class="perm">Permissions</span> marks an access check.</p>
 
     <div class="qp">
       <p class="wf-q">"Which tier-1 services have both an open critical vulnerability and an outage in the last 90 days?"</p>
       <ol class="qp-steps">
         <li><span class="qp-n">1</span><div>
           <h4>Who is asking <span class="perm">Permissions</span></h4>
-          <p>The analyst signs in to the Ask app with single sign-on or a local account. Their user, roles and attributes (team, region, clearance) travel with every statement the question produces.</p>
+          <p>The analyst signs in with SSO or a local account. Every statement carries their user, roles and attributes, such as region.</p>
         </div></li>
         <li><span class="qp-n">2</span><div>
           <h4>From words to one SQL statement <span class="perm">Permissions</span></h4>
-          <p>Picked from the starters, the question runs its approved SQL, written once and checked against the data. Asked in other words, the model writes the SQL, and the schema it is shown leaves out every column this person may not read.</p>
+          <p>A starter question runs approved SQL. For a new question, the model writes SQL using only columns the analyst may see.</p>
         </div></li>
         <li><span class="qp-n">3</span><div>
           <h4>Checked before it runs <span class="perm">Permissions</span></h4>
-          <p>The statement must be a single read-only query. Row and column rules from the policy file are applied to every table it reads, including inside joins and subqueries. A rule that cannot be applied refuses the statement; it never lets it through unfiltered.</p>
+          <p>The gateway accepts one read-only query and applies row and column rules inside joins and subqueries. If a rule cannot be applied, it refuses the query.</p>
         </div></li>
         <li><span class="qp-n">4</span><div>
           <h4>Split by source</h4>
-          <p>The planner sends the services and incidents part to Postgres and the vendors and vulnerabilities part to MariaDB, each in its own SQL dialect, with the filters pushed down. Small reads load whole; a large read is narrowed with the join keys already loaded, so it returns only rows that can join.</p>
+          <p>Postgres filters services and incidents. MariaDB filters vendors and vulnerabilities. For a large read, the planner sends join keys from the smaller result so the source returns only matching rows.</p>
           <div class="qp-src"><span class="sys-pill">Postgres · services, applications, incidents</span><span class="sys-pill">MariaDB · vendors, vulnerabilities</span></div>
         </div></li>
         <li><span class="qp-n">5</span><div>
@@ -1032,7 +1062,7 @@
         </div></li>
         <li><span class="qp-n">6</span><div>
           <h4>Joined, then answered</h4>
-          <p>The two result sets are joined inside ThinkingSense, by default in an embedded DuckDB; nothing is copied into a new store. Masked columns come back masked, the answer names both sources, and the audit log records who asked.</p>
+          <p>DuckDB joins the results in ThinkingSense by default. The answer keeps the masks and names both sources. The audit log records who asked.</p>
         </div></li>
       </ol>
     </div>
@@ -1084,7 +1114,7 @@ SELECT o.id, o.total FROM (SELECT * FROM orders WHERE tenant_id = ?) AS o</pre><
     <ol class="tech-steps">
       <li><b>Route.</b> Register the question so Stop can cancel it, classify it (fast, agentic or predictive), scope the catalog to the asker's workspace, and answer small talk and questions about Ask without SQL. Predictive questions go to the prediction service when one is configured.</li>
       <li><b>Deterministic answers first.</b> Approved parameterised templates (the model only picks a template and extracts values), drill-downs on a governed answer, and typed SQL from the admin console.</li>
-      <li><b>Governed answers.</b> If the question names a metric of a view in the workspace, the model fills a small JSON semantic query whose member names are an enum. The semantic layer checks every name and compiles the SQL. This is the default since 0.10.37.</li>
+      <li><b>Governed answers.</b> If the question names a metric of a view in the workspace, the model fills a small JSON semantic query whose member names are an enum. The semantic layer checks every name and compiles the SQL. This is the default.</li>
       <li><b>Other sources.</b> External MCP tools when configured, glossary and catalog definitions, and policy documents the asker may read. Requests to change data are refused from their wording, before any model call.</li>
       <li><b>Write SQL.</b> The model plans one SQL step, several steps, or a document search. The schema in its prompt carries the semantic model's joins and the measures the question names, and leaves out columns the asker may not read.</li>
       <li><b>Check and repair before running.</b> Schema qualification and typo repair; a schema-fidelity check with one retry; a confidence score from 0 to 100 (schema fidelity, join grounding, column fidelity, ontology coverage); shape checks for grain, periods, segments, labels, row limits and ranks; and validation against the engine.</li>
@@ -1115,8 +1145,7 @@ SELECT o.id, o.total FROM (SELECT * FROM orders WHERE tenant_id = ?) AS o</pre><
       <div class="kicker">Ontology generation</div>
       <h2>What happens when you register a source</h2>
     </div>
-    <p class="section-sub">The ontology holds one entity per table, the relationships between them, and terms. Registering a source starts five independent,
-      asynchronous stages. The ontology is kept in memory (or in the cluster's caches); only its changes from the schema-built graph are saved to the configuration store.</p>
+    <p class="section-sub">Each table becomes an ontology entity. Registering a source starts five background tasks to find relationships and terms. The graph lives in memory or cluster caches. The configuration store saves changes to the schema-derived graph.</p>
     <div class="onb-grid">
       <div class="feature"><div class="num">01 · metadata</div><h3>Schema</h3><p>No model call. Every foreign key becomes a relationship, and a junction table becomes a many-to-many edge.</p></div>
       <div class="feature"><div class="num">02 · opt-in</div><h3>Row samples</h3><p>Value-overlap joins and PII candidates for review. Needs a profiling service and <code>OMNIGATE_ONTOLOGY_PROFILE_JOINS</code> or <code>_PII</code>.</p></div>
@@ -1193,7 +1222,7 @@ SELECT o.id, o.total FROM (SELECT * FROM orders WHERE tenant_id = ?) AS o</pre><
       <li><b>Triggers.</b> Schedules, new rows in a source, HMAC-signed webhooks, RSS and Atom feeds, Slack events, IMAP mailboxes, and code-risk and vendor-risk triggers. Events go to a durable ledger and are claimed under a lease, so replicas never run one event twice and a crashed run resumes.</li>
       <li><b>Loop.</b> A bounded loop of model turns and tool calls, each step written before the next. Budget, kill switch and status are checked before every turn and tool call. Outside text is read by a model call with no tools into typed fields; after reading outside text, an action goes one tier less far unless its values came from trusted reads.</li>
       <li><b>Policy gate</b>, outside the model: each side-effecting call is allowed, needs approval, or is blocked. Approvals come from a person, never an agent, and are bound to the exact request.</li>
-      <li><b>Write-back.</b> Since 0.10.37, an operation an admin keeps from an OpenAPI description is sent once after approval, to allowed hosts only. <code>OMNIGATE_AGENT_WRITES=dry-run</code> keeps every write a dry run. The problem-record and payment-hold tools are still dry runs.</li>
+      <li><b>Write-back.</b> An operation an admin keeps from an OpenAPI description is sent once after approval, to allowed hosts only. <code>OMNIGATE_AGENT_WRITES=dry-run</code> keeps every write a dry run. The problem-record and payment-hold tools are still dry runs.</li>
       <li><b>Budgets and breakers.</b> Daily run and token budgets per agent or team, with alerts at 80% and 100%. A breaker pauses an agent after 5 failed or blocked runs in a row.</li>
     </ul>
     <p class="section-sub">More: <a href="agents.html">Governed agents</a>.</p>
@@ -1237,11 +1266,7 @@ SELECT o.id, o.total FROM (SELECT * FROM orders WHERE tenant_id = ?) AS o</pre><
       <div class="kicker">Connectors</div>
       <h2>Every source read where it lives</h2>
     </div>
-    <p class="section-sub">
-      Named JDBC presets for the major databases, lakehouse table formats (Iceberg, Delta Lake, Hudi, Delta Sharing), MongoDB,
-      Cassandra and DynamoDB, a bounded-snapshot Kafka connector, a generic REST connector for any authenticated JSON API,
-      object storage, and a <code>ConnectorProvider</code> SDK for anything else, loaded with no core rebuild.
-    </p>
+    <p class="section-sub">For example, join incident records in PostgreSQL to an inventory exposed by a REST API. The catalog lists supported sources and explains how to add one with <code>ConnectorProvider</code>.</p>
     <p><a class="btn primary" href="connectors.html">Open the connector catalog →</a></p>
   </div>
 </section>
@@ -1282,33 +1307,15 @@ SELECT o.id, o.total FROM (SELECT * FROM orders WHERE tenant_id = ?) AS o</pre><
         </ul>
       </div>
       <div>
-        <h4>Architecture</h4>
-        <ul>
-          <li><a href="platform.html" aria-current="page">Architecture overview</a></li>
-          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
-          <li><a href="agents.html">Governed agents</a></li>
-          <li><a href="models.html">Model tuning</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Reference</h4>
-        <ul>
-          <li><a href="api.html">APIs and protocols</a></li>
-          <li><a href="configuration.html">Configuration</a></li>
-          <li><a href="connectors.html">Connectors</a></li>
-          <li><a href="releases.html">Release notes</a></li>
-          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
-          <li><a href="llms.txt">llms.txt for AI tools</a></li>
-        </ul>
-      </div>
-      <div>
         <h4>Guides</h4>
         <ul>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
-          <li><a href="guide.html#operate">Deployment operations</a></li>
-          <li><a href="guide.html#troubleshooting">Troubleshooting</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
+          <li><a href="admin-quality.html">Answer quality</a></li>
+          <li><a href="admin-operations.html">Deployment operations</a></li>
+          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
         </ul>
       </div>
       <div>
@@ -1322,10 +1329,25 @@ SELECT o.id, o.total FROM (SELECT * FROM orders WHERE tenant_id = ?) AS o</pre><
         </ul>
       </div>
       <div>
-        <h4>Security</h4>
+        <h4>Platform &amp; security</h4>
         <ul>
+          <li><a href="platform.html" aria-current="page">Architecture overview</a></li>
+          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
+          <li><a href="agents.html">Governed agents</a></li>
+          <li><a href="models.html">Model tuning</a></li>
           <li><a href="security.html">Security</a></li>
-          <li><a href="evidence.html">Evidence</a></li>
+          <li><a href="evidence.html">Benchmarks and evidence</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="api.html">APIs and protocols</a></li>
+          <li><a href="configuration.html">Configuration</a></li>
+          <li><a href="connectors.html">Connectors</a></li>
+          <li><a href="releases.html">What’s new</a></li>
+          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
+          <li><a href="llms.txt">llms.txt for AI tools</a></li>
         </ul>
       </div>
     </div>

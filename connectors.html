@@ -9,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ThinkingSense documentation">
 <meta property="og:title" content="Connectors — ThinkingSense">
-<meta property="og:description" content="The data sources ThinkingSense reads in place: databases, lakehouse tables, NoSQL, Kafka, SaaS through the REST connector, object storage, and custom sources through the connector SDK.">
+<meta property="og:description" content="See how ThinkingSense matches an invoice to its vendor across two systems. Browse supported data sources and learn how to add a connector.">
 <meta property="og:url" content="https://thinkingsense-ai.github.io/connectors.html">
 <meta name="twitter:card" content="summary">
 <link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
@@ -22,7 +22,7 @@
    "@id": "https://thinkingsense-ai.github.io/connectors.html#article",
    "headline": "Connectors",
    "name": "Connectors — ThinkingSense",
-   "description": "The data sources ThinkingSense reads in place: databases, lakehouse tables, NoSQL, Kafka, SaaS through the REST connector, object storage, and custom sources through the connector SDK.",
+   "description": "See how ThinkingSense matches an invoice to its vendor across two systems. Browse supported data sources and learn how to add a connector.",
    "url": "https://thinkingsense-ai.github.io/connectors.html",
    "inLanguage": "en",
    "isPartOf": {
@@ -64,23 +64,20 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <!-- SITE-META:end -->
-<meta name="description" content="The data sources ThinkingSense reads in place: databases, lakehouse tables, NoSQL, Kafka, SaaS through the REST connector, object storage, and custom sources through the connector SDK.">
+<meta name="description" content="See how ThinkingSense matches an invoice to its vendor across two systems. Browse supported data sources and learn how to add a connector.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
     color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0;
-    --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff; --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f;
-    --navy:#102f29; --navy-soft:#edf5ef; --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34;
-    --teal:#205b51; --teal-soft:#e6f0ec; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
-    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8;
+    --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff; --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38;
+    --navy:#0c3c38; --navy-soft:#f4f8f5; --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38;
+    --teal:#0c3c38; --teal-soft:#e6f2eb; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
     --shadow:0 1px 2px rgba(16,47,41,.05), 0 12px 28px -14px rgba(16,47,41,.2);
-    --diagram-ink:#102f29; --diagram-line:#78988d;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
   }
 
 
@@ -383,7 +380,7 @@
   .btn:hover{ background:var(--mist); color:var(--ink); border-color:var(--rule-strong); }
   .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
   .btn.primary:hover{ background:var(--accent-strong); border-color:var(--accent-strong); color:var(--on-accent); opacity:1; }
-  :focus-visible{ outline:3px solid #185c4b; outline-offset:4px; }
+  :focus-visible{ outline:3px solid #087969; outline-offset:4px; }
   .eyebrow, .kicker{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.085em; font-weight:680; }
   .eyebrow{ background:var(--accent-soft); border:1px solid var(--rule); border-radius:6px; font-size:11px; }
   .kicker{ font-size:12px; }
@@ -399,7 +396,7 @@
   section.rule-top:nth-of-type(even){ background:var(--mist); }
   .rule-top{ border-top:1px solid var(--rule); }
   .outcome, .role, .start-card, .stack-card, .hero-stat, .card, .panel, figure.diagram, .layer-wrap, .wf, .pack, .model-step, .conn-tile{ border-radius:var(--radius); }
-  :root{ --hero-glow:#e3f1e8; }
+  :root{ --hero-glow:#e6f2eb; }
 
 
   nav.top + .wrap{ background:radial-gradient(ellipse at 78% 20%, var(--hero-glow) 0, transparent 60%); max-width:none; padding:0; }
@@ -470,20 +467,40 @@
   .wf .wf-steps h4{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; }
   /* PAGE:end */
 
+  main#main > section[id]{ background:var(--bg); scroll-margin-top:5rem; padding-block:clamp(1.75rem,4vw,3rem); }
+  #main > section.rule-top[id]{ border-top:1px solid var(--rule); }
+  #invoice-example h1{ font-size:clamp(2.25rem,5vw,3.25rem); margin:0 0 .6rem; }
+  #invoice-example h2{ font-size:clamp(1.25rem,2.4vw,1.6rem); margin:0 0 1rem; }
+  .source-pair{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:44rem; margin:0 0 1rem; border:1px solid var(--rule); border-radius:var(--radius); overflow:hidden; }
+  .source-pair > div{ padding:.8rem 1rem; }
+  .source-pair > div + div{ border-left:1px solid var(--rule); }
+  .source-pair dt{ font-size:.88rem; font-weight:600; color:var(--accent); }
+  .source-pair dd{ margin:.25rem 0 0; line-height:1.45; }
+  .source-pair dd span{ display:block; color:var(--ink-dim); }
+  .source-answer{ max-width:65ch; margin:0; }
+  #invoice-example .hero-ctas{ margin-top:1rem; flex-wrap:wrap; }
+  #catalog h3[id]{ font-size:1.12rem; margin:1.5rem 0 .25rem; scroll-margin-top:5rem; }
+  .connector-names{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(9rem,100%),1fr)); gap:.25rem 1rem; list-style:none; padding:.65rem 0 0; margin:0; }
+  .connector-names li{ margin:0; }
+  @media(max-width:480px){
+    .source-pair{ grid-template-columns:1fr; }
+    .source-pair > div + div{ border-left:0; border-top:1px solid var(--rule); }
+  }
+
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
   :root{ color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0; --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff;
-    --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f; --navy:#102f29; --navy-soft:#edf5ef;
-    --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34; --teal:#205b51; --teal-soft:#e6f0ec;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8; --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff;
+    --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38; --navy:#0c3c38; --navy-soft:#f4f8f5;
+    --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38; --teal:#0c3c38; --teal-soft:#e6f2eb;
     --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
-    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
-    --diagram-ink:#102f29; --diagram-line:#78988d;
-    --hero-dark:#102e34; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a5f3d5; --foot-text:#c9ddd5;
-    --hero-glow:transparent; --radius:14px;
-    --sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    --display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#adc4ba;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
+    --hero-dark:#0c3c38; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a7e8cc; --foot-text:#c9ddd5;
+    --hero-glow:transparent; --radius:10px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    --display:var(--sans); }
   body{ font-family:var(--sans); }
   h1, h2, h3{ font-family:var(--display); font-weight:700; }
   h1{ letter-spacing:-.03em; }
@@ -491,19 +508,35 @@
   .eyebrow, .kicker{ font-family:var(--sans); font-weight:600; letter-spacing:.1em; color:var(--accent); }
   .eyebrow{ background:none; border:0; border-radius:0; padding:0; font-size:12.5px; }
   .btn{ font-weight:600; }
-  #main .btn, #main .btn.large{ border-radius:999px; }
+  #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
-  nav.top{ background:rgba(251,252,248,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
-  footer{ background:var(--forest); color:var(--foot-text); border-top:0; }
-  footer .brand span{ color:#fff; }
-  .footer-grid.site-footer h4{ color:#fff; letter-spacing:.1em; }
-  .footer-grid.site-footer a{ color:var(--foot-text); }
-  .footer-grid.site-footer a:hover{ color:#fff; }
-  .footer-blurb{ font-size:13.5px; color:var(--foot-text); max-width:300px; }
-  .footer-blurb a{ color:var(--hero-mint); }
-  footer .footer-bottom{ color:var(--foot-text); border-top-color:rgba(255,255,255,.14); }
+  nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+  footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
+  footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
+  .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
+  .footer-grid.site-footer a:hover, .footer-blurb a{ color:var(--accent); }
+  .footer-blurb{ font-size:13.5px; max-width:300px; }
+  footer .footer-bottom{ color:var(--ink-dim); border-top-color:var(--rule); }
+  .btn.primary{ background:var(--forest); color:var(--on-accent); }
+  .btn.primary:hover{ background:var(--accent); }
   .navlinks{ display:flex; align-items:center; gap:2px; font-size:13.5px; }
   .navdrop-trigger{ padding:8px 9px; border-radius:8px; font-weight:560; color:var(--ink); }
   .navdrop-trigger:hover, .navdrop.open > .navdrop-trigger{ color:var(--accent); background:var(--mist); }
@@ -519,12 +552,25 @@
   .navdrop-menu a[aria-current="page"] b{ color:var(--accent); }
   .navdrop.open .navdrop-menu{ display:block; }
   .mobilenav-panel{ min-width:250px; max-height:calc(100vh - 90px); overflow-y:auto; padding:8px; }
-  .mobilenav-panel .mn-head{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); padding:10px 10px 4px; }
-  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); margin-top:4px; }
+  .mobilenav-panel .mn-group summary{ display:flex; justify-content:space-between; align-items:center; padding:10px; border:0; color:var(--ink); font-size:15px; }
+  .mn-group summary::after{ content:"+"; color:var(--accent); }
+  .mn-group[open] summary::after{ content:"−"; }
+  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); }
   .mobilenav-panel a{ display:block; padding:7px 10px; }
   .mobilenav-panel a[aria-current="page"]{ color:var(--accent); }
   .mobilenav{ display:none; position:relative; margin-left:auto; }
   @media (max-width:1060px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
+  @media(max-width:520px){
+    nav.top .inner{ position:relative; }
+    .mobilenav{ position:static; }
+    .mobilenav-panel{ left:12px; right:12px; top:100%; min-width:0; }
+  }
+  @media(max-width:360px){
+    nav.top .inner{ gap:4px; padding-inline:8px; }
+    nav.top .brand{ font-size:1rem; gap:5px; }
+    nav.top .brand .logo{ width:26px; }
+    .mobilenav > details > summary{ padding-inline:8px; }
+  }
   .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
   .skip-link:focus{ left:12px; }
   .section-head h1{ font-size:clamp(1.5rem,2.5vw,2.15rem); margin-bottom:14px; }
@@ -543,7 +589,7 @@
   .tech-list b{ color:var(--ink); }
   .tech-steps, .tech-list{ grid-template-columns:minmax(0,1fr); }
   .tech-steps li, .tech-list li{ min-width:0; overflow-wrap:anywhere; }
-  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(6,1fr); gap:20px; }
+  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(5,1fr); gap:20px; }
   .footer-grid.site-footer h4{ margin-bottom:10px; }
   .footer-grid.site-footer li{ margin-bottom:6px; line-height:1.35; }
   .footer-grid.site-footer a{ font-size:13px; }
@@ -574,12 +620,35 @@
         </div>
       </div>
       <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Architecture <span class="caret" aria-hidden="true">▾</span></button>
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-guides">
+          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
+          <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
+          <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
+          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-usecases">
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
+          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
+          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
+          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Platform &amp; security <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-how">
           <a href="platform.html"><b>Architecture overview</b><span>Components, the query path, and where permissions apply</span></a>
           <a href="ontology.html"><b>Ontology &amp; knowledge graph</b><span>Entities, metrics and terms, and how they are reviewed</span></a>
           <a href="agents.html"><b>Governed agents</b><span>Triggers, tools, rules and approvals</span></a>
           <a href="models.html"><b>Model tuning</b><span>Train a small model for a task you repeat</span></a>
+          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
+          <a href="evidence.html"><b>Benchmarks and evidence</b><span>Benchmark results and how they were measured</span></a>
         </div>
       </div>
       <div class="navdrop current">
@@ -588,75 +657,49 @@
           <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
           <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html" aria-current="page"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
-          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-guides">
-          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
-          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html#operate"><b>Deployment operations</b><span>Health, replicas, upgrades and backups</span></a>
-          <a href="guide.html#troubleshooting"><b>Troubleshooting</b><span>Common problems and what to do</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
-          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
-          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
-          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-trust">Security <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-trust">
-          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
-          <a href="evidence.html"><b>Evidence</b><span>Benchmark results and how they were measured</span></a>
+          <a href="releases.html"><b>What’s new</b><span>What changed in each version</span></a>
         </div>
       </div>
     </div>
     <div class="mobilenav">
       <details>
         <summary>Menu</summary>
-        <div class="mobilenav-panel">
-          <div class="mn-group"><div class="mn-head">Get started</div>
+        <div class="mobilenav-panel"><a href="index.html">Docs home</a>
+          <details class="mn-group"><summary>Get started</summary>
             <a href="deploy-docker.html">Quick start with Docker</a>
             <a href="deploy.html">Choose a deployment</a>
             <a href="demo-data.html">Sample data</a>
             <a href="demo.html">Product tour</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Architecture</div>
-            <a href="platform.html">Architecture overview</a>
-            <a href="ontology.html">Ontology &amp; knowledge graph</a>
-            <a href="agents.html">Governed agents</a>
-            <a href="models.html">Model tuning</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Reference</div>
-            <a href="api.html">APIs and protocols</a>
-            <a href="configuration.html">Configuration</a>
-            <a href="connectors.html" aria-current="page">Connectors</a>
-            <a href="releases.html">Release notes</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Guides</div>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+          </details>
+          <details class="mn-group"><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
-            <a href="guide.html#operate">Deployment operations</a>
-            <a href="guide.html#troubleshooting">Troubleshooting</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Use cases</div>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
+            <a href="admin-quality.html">Answer quality</a>
+            <a href="admin-operations.html">Deployment operations</a>
+            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+          </details>
+          <details class="mn-group"><summary>Use cases</summary>
             <a href="solutions.html">All use cases</a>
             <a href="it-risk.html">IT and operational risk</a>
             <a href="code-risk.html">Code risk</a>
             <a href="vendor-risk.html">Vendor risk</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Security</div>
+          </details>
+          <details class="mn-group"><summary>Platform &amp; security</summary>
+            <a href="platform.html">Architecture overview</a>
+            <a href="ontology.html">Ontology &amp; knowledge graph</a>
+            <a href="agents.html">Governed agents</a>
+            <a href="models.html">Model tuning</a>
             <a href="security.html">Security</a>
-            <a href="evidence.html">Evidence</a>
-          </div>
+            <a href="evidence.html">Benchmarks and evidence</a>
+          </details>
+          <details class="mn-group" open><summary>Reference</summary>
+            <a href="api.html">APIs and protocols</a>
+            <a href="configuration.html">Configuration</a>
+            <a href="connectors.html" aria-current="page">Connectors</a>
+            <a href="releases.html">What’s new</a>
+          </details>
         </div>
       </details>
     </div>
@@ -666,140 +709,130 @@
   </div>
 </nav>
 <main id="main">
-<div class="wrap">
-  <div class="hero">
-    <span class="eyebrow">● How it works · Connectors</span>
-    <h1>Connectors</h1>
-    <p class="lede">Every source below ships with the product and is read where it lives, in its own protocol: named JDBC presets for
-      the major databases, lakehouse table formats read with their real metadata, NoSQL stores, Kafka, a generic REST connector that
-      reaches any authenticated JSON API, and object storage. Anything else can be added through the connector SDK, with no core rebuild.</p>
+<section id="invoice-example" aria-labelledby="connectors-title">
+  <div class="wrap">
+    <h1 id="connectors-title">Connectors</h1>
+    <h2>Who issued invoice 90017?</h2>
+    <dl class="source-pair">
+      <div>
+        <dt>Billing · Postgres</dt>
+        <dd>Invoice 90017<span>Vendor ID <code>V-142</code></span></dd>
+      </div>
+      <div>
+        <dt>Vendor directory · MySQL</dt>
+        <dd>Northstar Components<span>Vendor ID <code>V-142</code></span></dd>
+      </div>
+    </dl>
+    <p class="source-answer"><strong>Northstar Components.</strong> In this example, each connector reads its record in place. ThinkingSense matches the vendor IDs to answer the question, using your permissions.</p>
     <div class="hero-ctas">
-      <a class="btn primary" href="guide.html#connect">Connect a source</a>
-      <a class="btn" href="platform.html#it-risk-workflow">How a query reaches two sources</a>
+      <a class="btn primary" href="admin-sources.html#connect">Connect a source</a>
+      <a class="btn" href="#catalog">Browse connectors</a>
     </div>
   </div>
-</div>
+</section>
 
 <section id="catalog" class="rule-top">
   <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Connectors</div>
-      <h2>50+ data sources, extensible without rebuilding the server</h2>
-    </div>
-    <p class="section-sub">
-      Named JDBC presets for every major database including SAP HANA, real lakehouse table-format
-      readers for Iceberg, Delta Lake, Apache Hudi, and Delta Sharing (the open protocol behind SAP
-      Business Data Cloud and Databricks Marketplace — schema evolution, partition pruning, and
-      snapshot metadata, not just flat files), NoSQL connectors for MongoDB/Cassandra/DynamoDB, a
-      real bounded-snapshot Kafka connector, a generic REST connector that reaches any authenticated
-      JSON API, object-storage connectors for S3/Azure Blob, and a dynamic
-      <code>ConnectorProvider</code> SPI — drop a connector JAR in a directory, no restart, no
-      rebuild, to register a new source.
-    </p>
+    <h2>Connector catalog</h2>
+    <p>ThinkingSense reads 50+ data sources using their native protocols.</p>
 
-    <h3 id="databases" style="font-family:'Inter'; font-size:14.5px; margin-bottom:12px">Databases — named JDBC presets, cost-based federated planning</h3>
-    <div class="conn-grid" style="margin-bottom:32px">
-      <div class="conn-tile"><div class="conn-badge">OR</div><div class="conn-label">Oracle</div></div>
-      <div class="conn-tile"><div class="conn-badge">PG</div><div class="conn-label">Postgres</div></div>
-      <div class="conn-tile"><div class="conn-badge">My</div><div class="conn-label">MySQL / MariaDB</div></div>
-      <div class="conn-tile"><div class="conn-badge">MS</div><div class="conn-label">SQL Server</div></div>
-      <div class="conn-tile"><div class="conn-badge">SF</div><div class="conn-label">Snowflake</div></div>
-      <div class="conn-tile"><div class="conn-badge">RS</div><div class="conn-label">Redshift</div></div>
-      <div class="conn-tile"><div class="conn-badge">BQ</div><div class="conn-label">BigQuery</div></div>
-      <div class="conn-tile"><div class="conn-badge">DB</div><div class="conn-label">Databricks</div></div>
-      <div class="conn-tile"><div class="conn-badge">AU</div><div class="conn-label">Aurora</div></div>
-      <div class="conn-tile"><div class="conn-badge">AD</div><div class="conn-label">AlloyDB</div></div>
-      <div class="conn-tile"><div class="conn-badge">SB</div><div class="conn-label">Supabase</div></div>
-      <div class="conn-tile"><div class="conn-badge">CH</div><div class="conn-label">ClickHouse</div></div>
-      <div class="conn-tile"><div class="conn-badge">CR</div><div class="conn-label">CockroachDB</div></div>
-      <div class="conn-tile"><div class="conn-badge">Sq</div><div class="conn-label">SQLite</div></div>
-      <div class="conn-tile"><div class="conn-badge">Dr</div><div class="conn-label">Druid</div></div>
-      <div class="conn-tile"><div class="conn-badge">Pn</div><div class="conn-label">Pinot</div></div>
-      <div class="conn-tile"><div class="conn-badge">Db</div><div class="conn-label">IBM Db2</div></div>
-      <div class="conn-tile"><div class="conn-badge">Vt</div><div class="conn-label">Vertica</div></div>
-      <div class="conn-tile"><div class="conn-badge">Ss</div><div class="conn-label">SingleStore</div></div>
-      <div class="conn-tile"><div class="conn-badge">HA</div><div class="conn-label">SAP HANA</div></div>
-    </div>
+    <h3 id="databases">Databases</h3>
+    <p>Use the named JDBC presets. The planner estimates costs for queries across sources.</p>
+    <ul class="connector-names">
+      <li>Oracle</li>
+      <li>Postgres</li>
+      <li>MySQL / MariaDB</li>
+      <li>SQL Server</li>
+      <li>Snowflake</li>
+      <li>Redshift</li>
+      <li>BigQuery</li>
+      <li>Databricks</li>
+      <li>Aurora</li>
+      <li>AlloyDB</li>
+      <li>Supabase</li>
+      <li>ClickHouse</li>
+      <li>CockroachDB</li>
+      <li>SQLite</li>
+      <li>Druid</li>
+      <li>Pinot</li>
+      <li>IBM Db2</li>
+      <li>Vertica</li>
+      <li>SingleStore</li>
+      <li>SAP HANA</li>
+    </ul>
 
-    <h3 id="lakehouse" style="font-family:'Inter'; font-size:14.5px; margin-bottom:6px">Lakehouse table formats — real schema evolution and partition pruning, not flat files</h3>
-    <p style="font-size:12.6px; color:var(--ink-faint); margin-bottom:12px">Beyond flat Parquet/CSV objects: real table metadata, snapshots, and schema evolution, read directly — no separate query engine required.</p>
-    <div class="conn-grid" style="margin-bottom:32px">
-      <div class="conn-tile"><div class="conn-badge">Ic</div><div class="conn-label">Apache Iceberg</div></div>
-      <div class="conn-tile"><div class="conn-badge">De</div><div class="conn-label">Delta Lake</div></div>
-      <div class="conn-tile"><div class="conn-badge">Hu</div><div class="conn-label">Apache Hudi</div></div>
-      <div class="conn-tile"><div class="conn-badge">DS</div><div class="conn-label">Delta Sharing</div></div>
-    </div>
+    <h3 id="lakehouse">Lakehouse table formats</h3>
+    <p>Readers follow schema changes and use table metadata to skip unneeded partitions and read snapshots.</p>
+    <ul class="connector-names">
+      <li>Apache Iceberg</li>
+      <li>Delta Lake</li>
+      <li>Apache Hudi</li>
+      <li>Delta Sharing</li>
+    </ul>
 
-    <h3 id="nosql" style="font-family:'Inter'; font-size:14.5px; margin-bottom:6px">NoSQL &amp; document stores</h3>
-    <div class="conn-grid" style="margin-bottom:32px">
-      <div class="conn-tile"><div class="conn-badge">Mo</div><div class="conn-label">MongoDB</div></div>
-      <div class="conn-tile"><div class="conn-badge">Ca</div><div class="conn-label">Cassandra</div></div>
-      <div class="conn-tile"><div class="conn-badge">Dy</div><div class="conn-label">DynamoDB</div></div>
-    </div>
+    <h3 id="nosql">NoSQL &amp; document stores</h3>
+    <ul class="connector-names">
+      <li>MongoDB</li>
+      <li>Cassandra</li>
+      <li>DynamoDB</li>
+    </ul>
 
-    <h3 id="streaming" style="font-family:'Inter'; font-size:14.5px; margin-bottom:6px">Streaming</h3>
-    <p style="font-size:12.6px; color:var(--ink-faint); margin-bottom:12px">A real bounded-snapshot scan per query — each partition's watermark captured once, same semantics Trino's own Kafka connector uses.</p>
-    <div class="conn-grid" style="margin-bottom:32px">
-      <div class="conn-tile"><div class="conn-badge">Ka</div><div class="conn-label">Apache Kafka</div></div>
-    </div>
+    <h3 id="streaming">Streaming</h3>
+    <p>Each query captures a watermark for each Kafka partition, so the scan has a fixed end.</p>
+    <ul class="connector-names">
+      <li>Apache Kafka</li>
+    </ul>
 
-    <h3 id="saas" style="font-family:'Inter'; font-size:14.5px; margin-bottom:6px">SaaS &amp; productivity — via the generic REST connector</h3>
-    <p style="font-size:12.6px; color:var(--ink-faint); margin-bottom:12px">One connector reaches any authenticated JSON API — these are real, working examples, not a fixed list.</p>
-    <div class="conn-grid" style="margin-bottom:32px">
-      <div class="conn-tile"><div class="conn-badge">SF</div><div class="conn-label">Salesforce</div></div>
-      <div class="conn-tile"><div class="conn-badge">Hu</div><div class="conn-label">HubSpot</div></div>
-      <div class="conn-tile"><div class="conn-badge">SN</div><div class="conn-label">ServiceNow</div></div>
-      <div class="conn-tile"><div class="conn-badge">Sl</div><div class="conn-label">Slack</div></div>
-      <div class="conn-tile"><div class="conn-badge">Gh</div><div class="conn-label">GitHub</div></div>
-      <div class="conn-tile"><div class="conn-badge">Sp</div><div class="conn-label">SharePoint</div></div>
-      <div class="conn-tile"><div class="conn-badge">No</div><div class="conn-label">Notion</div></div>
-      <div class="conn-tile"><div class="conn-badge">At</div><div class="conn-label">Airtable</div></div>
-      <div class="conn-tile"><div class="conn-badge">Tr</div><div class="conn-label">Trello</div></div>
-      <div class="conn-tile"><div class="conn-badge">As</div><div class="conn-label">Asana</div></div>
-      <div class="conn-tile"><div class="conn-badge">Ji</div><div class="conn-label">Jira</div></div>
-      <div class="conn-tile"><div class="conn-badge">Co</div><div class="conn-label">Confluence</div></div>
-      <div class="conn-tile"><div class="conn-badge">NS</div><div class="conn-label">NetSuite</div></div>
-      <div class="conn-tile"><div class="conn-badge">OF</div><div class="conn-label">Oracle Fusion Apps</div></div>
-      <div class="conn-tile"><div class="conn-badge">Ze</div><div class="conn-label">Zendesk</div></div>
-      <div class="conn-tile"><div class="conn-badge">Sh</div><div class="conn-label">Shopify</div></div>
-      <div class="conn-tile"><div class="conn-badge">St</div><div class="conn-label">Stripe</div></div>
-      <div class="conn-tile"><div class="conn-badge">Di</div><div class="conn-label">Discord</div></div>
-      <div class="conn-tile"><div class="conn-badge">Yt</div><div class="conn-label">YouTube</div></div>
-      <div class="conn-tile ghost"><div class="conn-badge" style="background:var(--rule-strong);color:var(--ink-dim)">+</div><div class="conn-label">any REST API</div></div>
-    </div>
+    <h3 id="saas">SaaS &amp; productivity</h3>
+    <p>These services are examples of authenticated JSON APIs you can query with the REST connector.</p>
+    <ul class="connector-names">
+      <li>Salesforce</li>
+      <li>HubSpot</li>
+      <li>ServiceNow</li>
+      <li>Slack</li>
+      <li>GitHub</li>
+      <li>SharePoint</li>
+      <li>Notion</li>
+      <li>Airtable</li>
+      <li>Trello</li>
+      <li>Asana</li>
+      <li>Jira</li>
+      <li>Confluence</li>
+      <li>NetSuite</li>
+      <li>Oracle Fusion Apps</li>
+      <li>Zendesk</li>
+      <li>Shopify</li>
+      <li>Stripe</li>
+      <li>Discord</li>
+      <li>YouTube</li>
+      <li>any REST API</li>
+    </ul>
 
-    <h3 id="storage" style="font-family:'Inter'; font-size:14.5px; margin-bottom:12px">Storage &amp; custom sources</h3>
-    <div class="conn-grid">
-      <div class="conn-tile"><div class="conn-badge">S3</div><div class="conn-label">Amazon S3</div></div>
-      <div class="conn-tile"><div class="conn-badge">S3</div><div class="conn-label">S3-compatible</div></div>
-      <div class="conn-tile"><div class="conn-badge">Az</div><div class="conn-label">Azure Blob</div></div>
-      <div class="conn-tile ghost"><div class="conn-badge" style="background:var(--purple);color:#fff">+</div><div class="conn-label">custom via SDK</div></div>
-    </div>
+    <h3 id="storage">Storage &amp; custom sources</h3>
+    <ul class="connector-names">
+      <li>Amazon S3</li>
+      <li>S3-compatible</li>
+      <li>Azure Blob</li>
+      <li>custom via SDK</li>
+    </ul>
 
     <div class="problem-callout" style="margin-top:32px">
-      <div class="pc-label">Don't see your source? Add it — no core rebuild</div>
-      <p>Every connector above ships with the product. When one genuinely doesn't exist yet, a
-        <code class="mono" style="font-size:12.6px">ConnectorProvider</code> implementation dropped
-        into a directory (<code class="mono" style="font-size:12.6px">OMNIGATE_CONNECTORS_DIR</code>)
-        is picked up at startup with no ThinkingSense rebuild and no core product change — the same
-        mechanism the built-in connectors themselves are written against, not a separate, lesser
-        extension API.</p>
-      <p>Honestly scoped: this is a real engineering task — implement a small interface, package it
-        as a jar — for your own team or a partner, not a no-code upload button in the admin console.
-        For most new sources, the generic REST connector already reaches them with zero code at all;
-        this path exists for the genuine exceptions.</p>
+      <div class="pc-label">Add a custom source</div>
+      <p>For a custom source, implement <code>ConnectorProvider</code>, package it as a JAR and place it in <code>OMNIGATE_CONNECTORS_DIR</code>. The server discovers it without a core rebuild.</p>
+      <p>For an authenticated JSON API, use the REST connector directly.</p>
     </div>
   </div>
 </section>
 
 <section id="next" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">Related</div><h2>Once a source is connected</h2></div>
-    <div class="grid3">
-      <div class="start-card"><h3>Add it</h3><p>Data sources, MCP servers and documents are added on the admin console.</p><ul class="start-links"><li><a href="guide.html#connect">Connect a source →</a></li></ul></div>
-      <div class="start-card"><h3>Who sees what</h3><p>Row and column rules apply to every source the gateway can query; some databases also enforce their own.</p><ul class="start-links"><li><a href="security.html#sources">The gateway's rules, and the database's own →</a></li></ul></div>
-      <div class="start-card"><h3>Joins across sources</h3><p>How the planner splits a question by source and joins the results.</p><ul class="start-links"><li><a href="guide.html#cross-source">Joins across sources →</a></li><li><a href="guide.html#duckdb-engine">The DuckDB engine →</a></li></ul></div>
-    </div>
+    <h2>Related guides</h2>
+    <ul class="start-links">
+      <li><a href="platform.html#it-risk-workflow">Follow a query across two sources</a></li>
+      <li><a href="security.html#sources">Check gateway and database permissions</a></li>
+      <li><a href="admin-operations.html#cross-source">Configure cross-source joins</a></li>
+      <li><a href="admin-operations.html#duckdb-engine">Read about the DuckDB engine</a></li>
+    </ul>
   </div>
 </section>
 </main>
@@ -823,33 +856,15 @@
         </ul>
       </div>
       <div>
-        <h4>Architecture</h4>
-        <ul>
-          <li><a href="platform.html">Architecture overview</a></li>
-          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
-          <li><a href="agents.html">Governed agents</a></li>
-          <li><a href="models.html">Model tuning</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Reference</h4>
-        <ul>
-          <li><a href="api.html">APIs and protocols</a></li>
-          <li><a href="configuration.html">Configuration</a></li>
-          <li><a href="connectors.html" aria-current="page">Connectors</a></li>
-          <li><a href="releases.html">Release notes</a></li>
-          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
-          <li><a href="llms.txt">llms.txt for AI tools</a></li>
-        </ul>
-      </div>
-      <div>
         <h4>Guides</h4>
         <ul>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
-          <li><a href="guide.html#operate">Deployment operations</a></li>
-          <li><a href="guide.html#troubleshooting">Troubleshooting</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
+          <li><a href="admin-quality.html">Answer quality</a></li>
+          <li><a href="admin-operations.html">Deployment operations</a></li>
+          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
         </ul>
       </div>
       <div>
@@ -863,10 +878,25 @@
         </ul>
       </div>
       <div>
-        <h4>Security</h4>
+        <h4>Platform &amp; security</h4>
         <ul>
+          <li><a href="platform.html">Architecture overview</a></li>
+          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
+          <li><a href="agents.html">Governed agents</a></li>
+          <li><a href="models.html">Model tuning</a></li>
           <li><a href="security.html">Security</a></li>
-          <li><a href="evidence.html">Evidence</a></li>
+          <li><a href="evidence.html">Benchmarks and evidence</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="api.html">APIs and protocols</a></li>
+          <li><a href="configuration.html">Configuration</a></li>
+          <li><a href="connectors.html" aria-current="page">Connectors</a></li>
+          <li><a href="releases.html">What’s new</a></li>
+          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
+          <li><a href="llms.txt">llms.txt for AI tools</a></li>
         </ul>
       </div>
     </div>

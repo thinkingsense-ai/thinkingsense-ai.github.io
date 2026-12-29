@@ -1,7 +1,7 @@
 <svg viewBox="0 0 1008 756" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How a question is protected: from the people and agents who ask, through the gateway pipeline that authenticates, scopes, guards and applies row and column policy, to six kinds of data source. Every statement passes the same checks whatever the source, and databases that can enforce security themselves also receive the end user.">
 <defs>
   <style>
-    :root { --bg:#ffffff; --panel:#fbfcf8; --panel2:#edf5ef; --ink:#172a26; --dim:#4e635c; --faint:#4e635c; --rule:#d6e1d8; --rule2:#a8bcb0; --accent:#185c4b; --accent-soft:#e3f1e8; --navy:#102f29; --navy-soft:#edf5ef; --ok:#185c4b; --ok-soft:#e3f1e8; --part:#8a4b14; --part-soft:#fbefe3; --gap:#9b2c1f; --gap-soft:#fbe3e0; --gap-ink:#ffffff; }
+    :root { --bg:#ffffff; --panel:#ffffff; --panel2:#f4f8f5; --ink:#112e30; --dim:#506665; --faint:#506665; --rule:#d8e5df; --rule2:#a8bfb8; --accent:#087969; --accent-soft:#e6f2eb; --navy:#0c3c38; --navy-soft:#f4f8f5; --ok:#087969; --ok-soft:#e6f2eb; --part:var(--dim); --part-soft:var(--panel2); --gap:var(--navy); --gap-soft:var(--panel); --gap-ink:var(--panel); }
     text { font-family: 'Inter', -apple-system, Helvetica, Arial, sans-serif; fill: var(--ink); }
     .title { font-size: 16px; font-weight: 700; }
     .band { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; fill: var(--faint); text-transform: uppercase; }
@@ -21,7 +21,7 @@
     .sok { fill: var(--ok); } .spartring { fill: none; stroke: var(--part); stroke-width: 1.6; } .spartfill { fill: var(--part); }
     .sgap { fill: none; stroke: var(--gap); stroke-width: 1.8; } .sna { stroke: var(--faint); stroke-width: 1.6; }
   </style>
-  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a8bcb0"/></marker>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a8bfb8"/></marker>
   <g id="s-ok"><circle cx="6" cy="6" r="5" class="sok"/></g>
   <g id="s-part"><circle cx="6" cy="6" r="4.6" class="spartring"/><path d="M6,1.4 A4.6,4.6 0 0 0 6,10.6 z" class="spartfill"/></g>
   <g id="s-gap"><circle cx="6" cy="6" r="4.6" class="sgap"/></g>

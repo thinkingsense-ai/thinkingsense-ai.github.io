@@ -20,7 +20,7 @@
   {
    "@type": "TechArticle",
    "@id": "https://thinkingsense-ai.github.io/deploy-gcp.html#article",
-   "headline": "Deploy ThinkingSense to Google Cloud, no local tools required",
+   "headline": "Deploy to Google Cloud",
    "name": "Deploy to Google Cloud — ThinkingSense",
    "description": "Deploy ThinkingSense onto a new Google Kubernetes Engine cluster in your own GCP project — one guided script in Cloud Shell, no local tools required.",
    "url": "https://thinkingsense-ai.github.io/deploy-gcp.html",
@@ -56,7 +56,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Deploy ThinkingSense to Google Cloud, no local tools required",
+     "name": "Deploy to Google Cloud",
      "item": "https://thinkingsense-ai.github.io/deploy-gcp.html"
     }
    ]
@@ -64,23 +64,20 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <!-- SITE-META:end -->
 <meta name="description" content="Deploy ThinkingSense onto a new Google Kubernetes Engine cluster in your own GCP project — one guided script in Cloud Shell, no local tools required.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
     color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0;
-    --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff; --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f;
-    --navy:#102f29; --navy-soft:#edf5ef; --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34;
-    --teal:#205b51; --teal-soft:#e6f0ec; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
-    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8;
+    --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff; --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38;
+    --navy:#0c3c38; --navy-soft:#f4f8f5; --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38;
+    --teal:#0c3c38; --teal-soft:#e6f2eb; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
     --shadow:0 1px 2px rgba(16,47,41,.05), 0 12px 28px -14px rgba(16,47,41,.2);
-    --diagram-ink:#102f29; --diagram-line:#78988d;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
   }
 
 
@@ -203,7 +200,7 @@
   .btn:hover{ background:var(--mist); color:var(--ink); border-color:var(--rule-strong); }
   .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
   .btn.primary:hover{ background:var(--accent-strong); border-color:var(--accent-strong); color:var(--on-accent); opacity:1; }
-  :focus-visible{ outline:3px solid #185c4b; outline-offset:4px; }
+  :focus-visible{ outline:3px solid #087969; outline-offset:4px; }
   .eyebrow, .kicker{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.085em; font-weight:680; }
   .eyebrow{ background:var(--accent-soft); border:1px solid var(--rule); border-radius:6px; font-size:11px; }
   .kicker{ font-size:12px; }
@@ -219,7 +216,7 @@
   section.rule-top:nth-of-type(even){ background:var(--mist); }
   .rule-top{ border-top:1px solid var(--rule); }
   .outcome, .role, .start-card, .stack-card, .hero-stat, .card, .panel, figure.diagram, .layer-wrap, .wf, .pack, .model-step, .conn-tile{ border-radius:var(--radius); }
-  :root{ --hero-glow:#e3f1e8; }
+  :root{ --hero-glow:#e6f2eb; }
 
 
   nav.top + .wrap{ background:radial-gradient(ellipse at 78% 20%, var(--hero-glow) 0, transparent 60%); max-width:none; padding:0; }
@@ -254,17 +251,17 @@
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
   :root{ color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0; --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff;
-    --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f; --navy:#102f29; --navy-soft:#edf5ef;
-    --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34; --teal:#205b51; --teal-soft:#e6f0ec;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8; --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff;
+    --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38; --navy:#0c3c38; --navy-soft:#f4f8f5;
+    --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38; --teal:#0c3c38; --teal-soft:#e6f2eb;
     --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
-    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
-    --diagram-ink:#102f29; --diagram-line:#78988d;
-    --hero-dark:#102e34; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a5f3d5; --foot-text:#c9ddd5;
-    --hero-glow:transparent; --radius:14px;
-    --sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    --display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#adc4ba;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
+    --hero-dark:#0c3c38; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a7e8cc; --foot-text:#c9ddd5;
+    --hero-glow:transparent; --radius:10px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    --display:var(--sans); }
   body{ font-family:var(--sans); }
   h1, h2, h3{ font-family:var(--display); font-weight:700; }
   h1{ letter-spacing:-.03em; }
@@ -272,19 +269,35 @@
   .eyebrow, .kicker{ font-family:var(--sans); font-weight:600; letter-spacing:.1em; color:var(--accent); }
   .eyebrow{ background:none; border:0; border-radius:0; padding:0; font-size:12.5px; }
   .btn{ font-weight:600; }
-  #main .btn, #main .btn.large{ border-radius:999px; }
+  #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
-  nav.top{ background:rgba(251,252,248,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
-  footer{ background:var(--forest); color:var(--foot-text); border-top:0; }
-  footer .brand span{ color:#fff; }
-  .footer-grid.site-footer h4{ color:#fff; letter-spacing:.1em; }
-  .footer-grid.site-footer a{ color:var(--foot-text); }
-  .footer-grid.site-footer a:hover{ color:#fff; }
-  .footer-blurb{ font-size:13.5px; color:var(--foot-text); max-width:300px; }
-  .footer-blurb a{ color:var(--hero-mint); }
-  footer .footer-bottom{ color:var(--foot-text); border-top-color:rgba(255,255,255,.14); }
+  nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+  footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
+  footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
+  .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
+  .footer-grid.site-footer a:hover, .footer-blurb a{ color:var(--accent); }
+  .footer-blurb{ font-size:13.5px; max-width:300px; }
+  footer .footer-bottom{ color:var(--ink-dim); border-top-color:var(--rule); }
+  .btn.primary{ background:var(--forest); color:var(--on-accent); }
+  .btn.primary:hover{ background:var(--accent); }
   .navlinks{ display:flex; align-items:center; gap:2px; font-size:13.5px; }
   .navdrop-trigger{ padding:8px 9px; border-radius:8px; font-weight:560; color:var(--ink); }
   .navdrop-trigger:hover, .navdrop.open > .navdrop-trigger{ color:var(--accent); background:var(--mist); }
@@ -300,12 +313,25 @@
   .navdrop-menu a[aria-current="page"] b{ color:var(--accent); }
   .navdrop.open .navdrop-menu{ display:block; }
   .mobilenav-panel{ min-width:250px; max-height:calc(100vh - 90px); overflow-y:auto; padding:8px; }
-  .mobilenav-panel .mn-head{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); padding:10px 10px 4px; }
-  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); margin-top:4px; }
+  .mobilenav-panel .mn-group summary{ display:flex; justify-content:space-between; align-items:center; padding:10px; border:0; color:var(--ink); font-size:15px; }
+  .mn-group summary::after{ content:"+"; color:var(--accent); }
+  .mn-group[open] summary::after{ content:"−"; }
+  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); }
   .mobilenav-panel a{ display:block; padding:7px 10px; }
   .mobilenav-panel a[aria-current="page"]{ color:var(--accent); }
   .mobilenav{ display:none; position:relative; margin-left:auto; }
   @media (max-width:1060px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
+  @media(max-width:520px){
+    nav.top .inner{ position:relative; }
+    .mobilenav{ position:static; }
+    .mobilenav-panel{ left:12px; right:12px; top:100%; min-width:0; }
+  }
+  @media(max-width:360px){
+    nav.top .inner{ gap:4px; padding-inline:8px; }
+    nav.top .brand{ font-size:1rem; gap:5px; }
+    nav.top .brand .logo{ width:26px; }
+    .mobilenav > details > summary{ padding-inline:8px; }
+  }
   .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
   .skip-link:focus{ left:12px; }
   .section-head h1{ font-size:clamp(1.5rem,2.5vw,2.15rem); margin-bottom:14px; }
@@ -324,7 +350,7 @@
   .tech-list b{ color:var(--ink); }
   .tech-steps, .tech-list{ grid-template-columns:minmax(0,1fr); }
   .tech-steps li, .tech-list li{ min-width:0; overflow-wrap:anywhere; }
-  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(6,1fr); gap:20px; }
+  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(5,1fr); gap:20px; }
   .footer-grid.site-footer h4{ margin-bottom:10px; }
   .footer-grid.site-footer li{ margin-bottom:6px; line-height:1.35; }
   .footer-grid.site-footer a{ font-size:13px; }
@@ -355,12 +381,35 @@
         </div>
       </div>
       <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Architecture <span class="caret" aria-hidden="true">▾</span></button>
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-guides">
+          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
+          <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
+          <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
+          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-usecases">
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
+          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
+          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
+          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Platform &amp; security <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-how">
           <a href="platform.html"><b>Architecture overview</b><span>Components, the query path, and where permissions apply</span></a>
           <a href="ontology.html"><b>Ontology &amp; knowledge graph</b><span>Entities, metrics and terms, and how they are reviewed</span></a>
           <a href="agents.html"><b>Governed agents</b><span>Triggers, tools, rules and approvals</span></a>
           <a href="models.html"><b>Model tuning</b><span>Train a small model for a task you repeat</span></a>
+          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
+          <a href="evidence.html"><b>Benchmarks and evidence</b><span>Benchmark results and how they were measured</span></a>
         </div>
       </div>
       <div class="navdrop">
@@ -369,75 +418,49 @@
           <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
           <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
-          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-guides">
-          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
-          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html#operate"><b>Deployment operations</b><span>Health, replicas, upgrades and backups</span></a>
-          <a href="guide.html#troubleshooting"><b>Troubleshooting</b><span>Common problems and what to do</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
-          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
-          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
-          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-trust">Security <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-trust">
-          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
-          <a href="evidence.html"><b>Evidence</b><span>Benchmark results and how they were measured</span></a>
+          <a href="releases.html"><b>What’s new</b><span>What changed in each version</span></a>
         </div>
       </div>
     </div>
     <div class="mobilenav">
       <details>
         <summary>Menu</summary>
-        <div class="mobilenav-panel">
-          <div class="mn-group"><div class="mn-head">Get started</div>
+        <div class="mobilenav-panel"><a href="index.html">Docs home</a>
+          <details class="mn-group" open><summary>Get started</summary>
             <a href="deploy-docker.html">Quick start with Docker</a>
             <a href="deploy.html">Choose a deployment</a>
             <a href="demo-data.html">Sample data</a>
             <a href="demo.html">Product tour</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Architecture</div>
-            <a href="platform.html">Architecture overview</a>
-            <a href="ontology.html">Ontology &amp; knowledge graph</a>
-            <a href="agents.html">Governed agents</a>
-            <a href="models.html">Model tuning</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Reference</div>
-            <a href="api.html">APIs and protocols</a>
-            <a href="configuration.html">Configuration</a>
-            <a href="connectors.html">Connectors</a>
-            <a href="releases.html">Release notes</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Guides</div>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+          </details>
+          <details class="mn-group"><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
-            <a href="guide.html#operate">Deployment operations</a>
-            <a href="guide.html#troubleshooting">Troubleshooting</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Use cases</div>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
+            <a href="admin-quality.html">Answer quality</a>
+            <a href="admin-operations.html">Deployment operations</a>
+            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+          </details>
+          <details class="mn-group"><summary>Use cases</summary>
             <a href="solutions.html">All use cases</a>
             <a href="it-risk.html">IT and operational risk</a>
             <a href="code-risk.html">Code risk</a>
             <a href="vendor-risk.html">Vendor risk</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Security</div>
+          </details>
+          <details class="mn-group"><summary>Platform &amp; security</summary>
+            <a href="platform.html">Architecture overview</a>
+            <a href="ontology.html">Ontology &amp; knowledge graph</a>
+            <a href="agents.html">Governed agents</a>
+            <a href="models.html">Model tuning</a>
             <a href="security.html">Security</a>
-            <a href="evidence.html">Evidence</a>
-          </div>
+            <a href="evidence.html">Benchmarks and evidence</a>
+          </details>
+          <details class="mn-group"><summary>Reference</summary>
+            <a href="api.html">APIs and protocols</a>
+            <a href="configuration.html">Configuration</a>
+            <a href="connectors.html">Connectors</a>
+            <a href="releases.html">What’s new</a>
+          </details>
         </div>
       </details>
     </div>
@@ -449,47 +472,41 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <span class="eyebrow">● Runs in your own GCP project</span>
-    <h1>Deploy ThinkingSense to <span style="color:var(--accent)">Google Cloud</span>, no local tools required</h1>
-    <p class="lede">One guided script in Cloud Shell brings up a right-sized Google Kubernetes
-      Engine cluster (Ampere/arm64 nodes, matching the published image), a seeded Postgres demo
-      backend, and ThinkingSense itself. Nothing to build, nothing to push: the stack pulls a pre-built
-      image from our own public registry.</p>
+    <h1>Deploy to Google Cloud</h1>
+    <p class="lede">Run the Cloud Shell script to deploy ThinkingSense and a sample Postgres database on GKE. The cluster uses Ampere arm64 nodes for the published image.</p>
     <div class="hero-ctas" id="deploy">
-      <a href="https://ssh.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2Fthinkingsense-ai%2FDocker&cloudshell_git_branch=main&cloudshell_working_dir=resource-manager%2Fomnigategkestack&cloudshell_tutorial=tutorial.md" target="_blank" rel="noopener">
-        <img src="https://gstatic.com/cloudssh/images/open-btn.svg" alt="Open in Google Cloud Shell">
-      </a>
+      <a class="btn large primary" href="https://ssh.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2Fthinkingsense-ai%2FDocker&cloudshell_git_branch=main&cloudshell_working_dir=resource-manager%2Fomnigategkestack&cloudshell_tutorial=tutorial.md" target="_blank" rel="noopener">Open in Google Cloud Shell</a>
       <a class="btn large" href="https://github.com/thinkingsense-ai/Docker/tree/main/resource-manager/omnigategkestack" target="_blank" rel="noopener">View the stack ↓</a>
     </div>
-    <p class="hero-note">Opens Cloud Shell with the repo pre-cloned and the deploy tutorial already
-      queued up. You'll need your own GCP project with billing enabled —
-      <a href="https://console.cloud.google.com/freetrial" target="_blank" rel="noopener">start a free trial</a>
-      if you don't have one yet.</p>
+    <p class="hero-note">Use a project with billing enabled. Cloud Shell opens the repository and tutorial. You can also <a href="https://console.cloud.google.com/freetrial" target="_blank" rel="noopener">start a free trial</a>.</p>
   </div>
 </div>
 
-<section class="rule-top" id="architecture">
+<section class="rule-top" id="prereqs">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">What gets deployed</div>
-      <h2>One request, three hops</h2>
+      <h2>Project prerequisites</h2>
     </div>
-    <p class="section-sub">An Ask App request hits a public GCP Network Load Balancer, which
-      routes into the GKE cluster to the <code>omnigate</code> pod. <code>omnigate</code> in turn
-      queries the seeded <code>postgres</code> pod over JDBC — that's the whole federated-query
-      path.</p>
-    <figure class="diagram">
-      <img src="gcp-architecture.svg" alt="An Ask App user sends an HTTPS request to a GCP external passthrough Network Load Balancer, which routes into the GKE cluster to the omnigate Deployment pod. The omnigate pod queries the postgres StatefulSet pod over JDBC on port 5432 across the suppliers, inventory, and procurement schemas. Both pods have their own persistent volume claim on the standard-rwo StorageClass.">
-      <figcaption>Both pods run in the same GKE node pool (Ampere/arm64, matching the arm64-only omnigate image) and each mount their own PVC on the standard-rwo StorageClass (GCP Persistent Disk).</figcaption>
-    </figure>
+
+
+    <div class="table-scroll">
+      <table class="cfg-table requirements" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Resource</th><th scope="col" role="columnheader">Needed</th><th scope="col" role="columnheader">Where to check</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Billing</td><td role="cell"><span class="req-label" aria-hidden="true">Needed</span>A billing account linked to the project</td><td role="cell"><span class="req-label" aria-hidden="true">Where to check</span><code>gcloud billing projects describe &lt;project&gt;</code></td></tr>
+          <tr role="row"><td role="cell">APIs</td><td role="cell"><span class="req-label" aria-hidden="true">Needed</span>Kubernetes Engine, Compute Engine, Artifact Registry</td><td role="cell"><span class="req-label" aria-hidden="true">Where to check</span><code>setup.sh</code> enables these for you automatically</td></tr>
+          <tr role="row"><td role="cell">Compute</td><td role="cell"><span class="req-label" aria-hidden="true">Needed</span>T2A (Ampere/arm64) — 2 vCPU / 8GB by default</td><td role="cell"><span class="req-label" aria-hidden="true">Where to check</span>Service <code>compute.googleapis.com</code>, quota metric <code>T2A_CPUS</code> in your target region</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px; color:var(--ink-faint); margin-top:14px">Node count and machine type are adjustable in <code>terraform.tfvars</code> if your project has more headroom — or less. The published image is arm64-only, so any replacement machine type needs to stay on an arm64 (T2A) family.</p>
   </div>
 </section>
 
 <section class="rule-top" id="steps">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">What actually happens</div>
-      <h2>One script, all in the browser</h2>
+      <h2>Deploy from Cloud Shell</h2>
     </div>
     <p class="section-sub">No Terraform, Docker, or kubectl on your machine for this path — Cloud
       Shell already has all of them, and a single guided script drives the whole deploy.</p>
@@ -497,7 +514,7 @@
     <div class="steplist">
       <div class="stepcard">
         <div class="n">1</div>
-        <div><h3>Sign in to your project</h3><p>The button opens Cloud Shell with the repo already cloned, and prompts you to pick a GCP project if one isn't set yet — use an existing project with billing already linked, or <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">create one</a> and link billing to it before starting (a brand-new project from the picker won't have billing linked yet, and the setup script checks for that). You'll need the project's <b>Project ID</b>, not its Project Name — GCP allows these to differ.</p></div>
+        <div><h3>Sign in to your project</h3><p>Choose a project with billing enabled or <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">create a project</a> and link billing first. In Cloud Shell, enter the <b>Project ID</b>. The display name may differ.</p></div>
       </div>
       <div class="stepcard">
         <div class="n">2</div>
@@ -517,16 +534,11 @@
       </div>
       <div class="stepcard">
         <div class="n">6</div>
-        <div><h3>Open the Ask app</h3><p>The script prints the <code>kubectl</code> credentials command at the end. Run <code>kubectl get svc omnigate-omnigate-http</code>, open <code>https://&lt;that IP&gt;/</code>, and sign in with the login you set in step 3.</p><p>It opens on HTTPS. The first time, your browser will say the certificate is not trusted, because the stack makes its own: choose <b>Advanced</b>, then continue to the site. The connection is encrypted either way; to remove the warning, give the stack your own certificate in the deploy form (<b>Your own certificate</b>).</p></div>
+        <div><h3>Open the Ask app</h3><p>The script prints the <code>kubectl</code> credentials command at the end. Run <code>kubectl get svc omnigate-omnigate-http</code>, open <code>https://&lt;that IP&gt;/</code>, and sign in with the login you set in step 3.</p><p>The stack uses a self-signed certificate by default. For a trusted connection, configure <a href="#access">your own certificate</a>.</p></div>
       </div>
     </div>
     <div class="callout" style="margin-top:22px">
-      <b>What's new in 1.1.0.</b> ThinkingSense now reads what your warehouses, databases, BI tools and Git repositories already record (who runs which statements, what each table is built from, the metrics each tool defines) and turns it into proposals a steward approves; the readers that touch your platforms are off until you switch them on.
-      A trust layer adds stewards and owners, search and asset pages, a lineage explorer, table health, data contracts, change notices, access requests, SAML sign-in and SCIM.
-      Fixes include: an account or token with an unknown role word is now a reader, never an admin; every secret setting takes a file, an encrypted value or a vault reference; the audit log is kept on disk by default.
-      <b>Upgrading a running deployment:</b> it keeps its image tag until you change it, and a data source whose URL you change needs its password typed again.
-      We checked the deployment itself on all four clouds; the new readers need your own platforms to try.
-      <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0" target="_blank" rel="noopener">Read the 1.1.0 release notes.</a>
+      <b>Upgrading?</b> A running deployment keeps its image tag until you change it. If you change a saved source URL, enter its password again. See <a href="releases.html">what’s new</a> or read the <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0" target="_blank" rel="noopener">full release notes on GitHub</a>.
     </div>
     <div class="callout" style="margin-top:22px">
       <b>Choose the demo data.</b> A new install is seeded with an invented supply-chain data set by default. To start with another, set <code>demo_dataset</code> in <code>terraform.tfvars</code> (before the script applies it):
@@ -545,49 +557,42 @@
   </div>
 </section>
 
+<section class="rule-top" id="architecture">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How a request reaches GKE</h2>
+    </div>
+    <p class="section-sub">An Ask App request hits a public GCP Network Load Balancer, which
+      routes into the GKE cluster to the <code>omnigate</code> pod. <code>omnigate</code> in turn
+      queries the seeded <code>postgres</code> pod over JDBC — that's the whole federated-query
+      path.</p>
+    <figure class="diagram">
+      <img src="gcp-architecture.svg" alt="An Ask App user sends an HTTPS request to a GCP external passthrough Network Load Balancer, which routes into the GKE cluster to the omnigate Deployment pod. The omnigate pod queries the postgres StatefulSet pod over JDBC on port 5432 across the suppliers, inventory, and procurement schemas. Both pods have their own persistent volume claim on the standard-rwo StorageClass.">
+      <figcaption>Both pods run in the same GKE node pool (Ampere/arm64, matching the arm64-only omnigate image) and each mount their own PVC on the standard-rwo StorageClass (GCP Persistent Disk).</figcaption>
+    </figure>
+  </div>
+</section>
+
+
+
 <section class="rule-top" id="access">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Before you share the link</div>
-      <h2>Signing in, and who can reach it</h2>
+      <h2>Set sign-in and network access</h2>
     </div>
-    <p class="section-sub">Two logins, both set at deploy time. Business users sign in to the Ask app with the login you chose. The
-      admin console (<code>/admin</code>) and the admin API need a separate <b>admin login</b> (user <code>admin</code>), so they are never open to the internet.
-      In <code>terraform.tfvars</code>, <code>omnigate_admin_password</code> is optional (blank = the Ask-app password) and <code>allowed_client_cidrs = "203.0.113.7/32"</code> limits who can connect; run <code>terraform apply</code> again after changing it.</p>
+    <p class="section-sub">Keep separate accounts for Ask and admin. The console (<code>/admin</code>) and admin API use <code>admin</code>. In <code>terraform.tfvars</code>, a blank <code>omnigate_admin_password</code> reuses the Ask password. To allow one client address, set <code>allowed_client_cidrs = "203.0.113.7/32"</code> and rerun <code>terraform apply</code>.</p>
     <p class="section-sub">Leave the address list blank for a first try-out and the app is reachable from anywhere. Once you connect real data, set it to your
       own address or network (Search for your public IP and enter it followed by <code>/32</code>.): the Ask app's agent endpoint answers questions without a login using your Anthropic key, and we are fixing that in the app itself.</p>
-    <p class="section-sub"><b>HTTPS is on by default</b> and plain HTTP is closed, so passwords and answers are encrypted in transit. With no certificate supplied the stack makes a self-signed one (hence the browser warning above); to use your own, paste a PKCS12 file (base64) and its password into the deploy form and the warning goes away, provided you open the site by the name the certificate is for.</p>
+    <p class="section-sub">The stack serves HTTPS and closes plain HTTP. To use a trusted certificate, enter a base64-encoded PKCS12 file and its password under <b>Your own certificate</b>. Open the hostname on the certificate.</p>
   </div>
 </section>
 
-<section class="rule-top" id="prereqs">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Before you run the script</div>
-      <h2>Project prerequisites</h2>
-    </div>
-    <p class="section-sub">Confirmed live while building this stack — worth checking first,
-      especially on a fresh project.</p>
 
-    <div class="table-scroll">
-      <table class="cfg-table">
-        <thead><tr><th>Resource</th><th>Needed</th><th>Where to check</th></tr></thead>
-        <tbody>
-          <tr><td>Billing</td><td>A billing account linked to the project</td><td><code>gcloud billing projects describe &lt;project&gt;</code></td></tr>
-          <tr><td>APIs</td><td>Kubernetes Engine, Compute Engine, Artifact Registry</td><td><code>setup.sh</code> enables these for you automatically</td></tr>
-          <tr><td>Compute</td><td>T2A (Ampere/arm64) — 2 vCPU / 8GB by default</td><td>Service <code>compute.googleapis.com</code>, quota metric <code>T2A_CPUS</code> in your target region</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="font-size:13px; color:var(--ink-faint); margin-top:14px">Node count and machine type are adjustable in <code>terraform.tfvars</code> if your project has more headroom — or less. The published image is arm64-only, so any replacement machine type needs to stay on an arm64 (T2A) family.</p>
-  </div>
-</section>
 
 <section class="rule-top" id="cli">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Prefer the CLI</div>
-      <h2>Same stack, from your terminal</h2>
+      <h2>Deploy from the terminal</h2>
     </div>
     <p class="section-sub">Useful for scripting a deploy, or if you'd rather review the plan
       yourself before anything gets created. Needs <code>gcloud</code>, <code>terraform</code>,
@@ -630,7 +635,6 @@
 <section class="rule-top" id="infra-manager">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Prefer the Console</div>
       <h2>Deploy with Infrastructure Manager</h2>
     </div>
     <p class="section-sub">Google's Infrastructure Manager runs the same Terraform for you, keeps the state, and lets you update or
@@ -649,9 +653,7 @@
           <div class="n">2</div>
           <div><h3>Create the deployment</h3><p>In the Console open <b>Infrastructure Manager</b> &rarr; <b>Create</b>. Choose a region such as <code>us-central1</code>, your service account, and the source <b>Git repository</b>.</p></div>
         </div>
-        <pre class="code"><span class="k">Repository</span>  <span class="s">https://github.com/thinkingsense-ai/Docker.git</span>
-<span class="k">Directory</span>   <span class="s">resource-manager/omnigategkestack</span>
-<span class="k">Ref</span>         <span class="s">gke-stack-v1.0.24</span></pre>
+        <p><a href="releases.html#gcp-deployment">Get the repository, directory and release tag using the release notes</a>.</p>
       </div>
     </div>
 
@@ -691,14 +693,9 @@
 <section class="rule-top" id="manage">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">After it's deployed</div>
-      <h2>Check on it, or take it down</h2>
+      <h2>Inspect or remove the stack</h2>
     </div>
-    <p class="section-sub">There's no single "stack" object to look up here the way there is on
-      AWS or OCI — GCP has no equivalent of a CloudFormation stack's Outputs tab or an OCI
-      Resource Manager stack's Outputs group. Checking on (or tearing down) this deployment means
-      talking to the actual GKE cluster directly, from the same Cloud Shell directory (or any
-      other authenticated <code>gcloud</code>/<code>kubectl</code> session) you deployed from.</p>
+    <p class="section-sub">Check the GKE cluster from the Cloud Shell directory used for deployment, or use an authenticated <code>gcloud</code>/<code>kubectl</code> session.</p>
 
     <div class="grid2">
       <div>
@@ -739,10 +736,9 @@
 <section class="rule-top" id="upgrading">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Later</div>
       <h2>Upgrading</h2>
     </div>
-    <p class="section-sub">New releases are linked on this page. To move a running deployment to one, run <code>git pull</code> in your clone, then <code>terraform plan</code> and <code>terraform apply</code>. Your data, settings and licence are kept. Take a backup first (the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md" target="_blank" rel="noopener">backup guide</a> has two scripts, tested end to end), and see the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md" target="_blank" rel="noopener">upgrade guide</a> for how to go back and what to do if an upgrade fails. From app v0.10.10, <b>Operations → Infrastructure</b> in the admin console shows the replicas, their versions and, for each pod, what the cluster says about it, so you can watch an upgrade (see the <a href="guide.html#infrastructure">guide</a>).</p>
+    <p class="section-sub">Back up first using the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md" target="_blank" rel="noopener">backup guide</a>. In your clone, run <code>git pull</code>, review <code>terraform plan</code>, then run <code>terraform apply</code>. The upgrade preserves data, settings and licence. Watch replica versions and pod status in <a href="admin-operations.html#infrastructure">Operations → Infrastructure</a>. For recovery or rollback, see the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md" target="_blank" rel="noopener">upgrade guide</a>.</p>
   </div>
 </section>
 </main>
@@ -766,33 +762,15 @@
         </ul>
       </div>
       <div>
-        <h4>Architecture</h4>
-        <ul>
-          <li><a href="platform.html">Architecture overview</a></li>
-          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
-          <li><a href="agents.html">Governed agents</a></li>
-          <li><a href="models.html">Model tuning</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Reference</h4>
-        <ul>
-          <li><a href="api.html">APIs and protocols</a></li>
-          <li><a href="configuration.html">Configuration</a></li>
-          <li><a href="connectors.html">Connectors</a></li>
-          <li><a href="releases.html">Release notes</a></li>
-          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
-          <li><a href="llms.txt">llms.txt for AI tools</a></li>
-        </ul>
-      </div>
-      <div>
         <h4>Guides</h4>
         <ul>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
-          <li><a href="guide.html#operate">Deployment operations</a></li>
-          <li><a href="guide.html#troubleshooting">Troubleshooting</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
+          <li><a href="admin-quality.html">Answer quality</a></li>
+          <li><a href="admin-operations.html">Deployment operations</a></li>
+          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
         </ul>
       </div>
       <div>
@@ -806,10 +784,25 @@
         </ul>
       </div>
       <div>
-        <h4>Security</h4>
+        <h4>Platform &amp; security</h4>
         <ul>
+          <li><a href="platform.html">Architecture overview</a></li>
+          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
+          <li><a href="agents.html">Governed agents</a></li>
+          <li><a href="models.html">Model tuning</a></li>
           <li><a href="security.html">Security</a></li>
-          <li><a href="evidence.html">Evidence</a></li>
+          <li><a href="evidence.html">Benchmarks and evidence</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="api.html">APIs and protocols</a></li>
+          <li><a href="configuration.html">Configuration</a></li>
+          <li><a href="connectors.html">Connectors</a></li>
+          <li><a href="releases.html">What’s new</a></li>
+          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
+          <li><a href="llms.txt">llms.txt for AI tools</a></li>
         </ul>
       </div>
     </div>

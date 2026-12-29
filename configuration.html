@@ -9,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ThinkingSense documentation">
 <meta property="og:title" content="Configuration — ThinkingSense">
-<meta property="og:description" content="ThinkingSense configuration reference: every OMNIGATE_* environment variable with its default and what it changes — ports and TLS, sources and query engine, sign-in and audit, models and Ask, agents, workflows, MCP and the risk modules, plus the image, model sidecar and add-on variables.">
+<meta property="og:description" content="Set up a data source, admin sign-in, model routing and HTTP access. Search the full configuration reference for defaults and accepted values.">
 <meta property="og:url" content="https://thinkingsense-ai.github.io/configuration.html">
 <meta name="twitter:card" content="summary">
 <link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
@@ -22,7 +22,7 @@
    "@id": "https://thinkingsense-ai.github.io/configuration.html#article",
    "headline": "Configuration",
    "name": "Configuration — ThinkingSense",
-   "description": "ThinkingSense configuration reference: every OMNIGATE_* environment variable with its default and what it changes — ports and TLS, sources and query engine, sign-in and audit, models and Ask, agents, workflows, MCP and the risk modules, plus the image, model sidecar and add-on variables.",
+   "description": "Set up a data source, admin sign-in, model routing and HTTP access. Search the full configuration reference for defaults and accepted values.",
    "url": "https://thinkingsense-ai.github.io/configuration.html",
    "inLanguage": "en",
    "isPartOf": {
@@ -64,23 +64,20 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <!-- SITE-META:end -->
-<meta name="description" content="ThinkingSense configuration reference: every OMNIGATE_* environment variable with its default and what it changes — ports and TLS, sources and query engine, sign-in and audit, models and Ask, agents, workflows, MCP and the risk modules, plus the image, model sidecar and add-on variables.">
+<meta name="description" content="Set up a data source, admin sign-in, model routing and HTTP access. Search the full configuration reference for defaults and accepted values.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
     color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0;
-    --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff; --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f;
-    --navy:#102f29; --navy-soft:#edf5ef; --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34;
-    --teal:#205b51; --teal-soft:#e6f0ec; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
-    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8;
+    --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff; --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38;
+    --navy:#0c3c38; --navy-soft:#f4f8f5; --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38;
+    --teal:#0c3c38; --teal-soft:#e6f2eb; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
     --shadow:0 1px 2px rgba(16,47,41,.05), 0 12px 28px -14px rgba(16,47,41,.2);
-    --diagram-ink:#102f29; --diagram-line:#78988d;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
   }
 
 
@@ -383,7 +380,7 @@
   .btn:hover{ background:var(--mist); color:var(--ink); border-color:var(--rule-strong); }
   .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
   .btn.primary:hover{ background:var(--accent-strong); border-color:var(--accent-strong); color:var(--on-accent); opacity:1; }
-  :focus-visible{ outline:3px solid #185c4b; outline-offset:4px; }
+  :focus-visible{ outline:3px solid #087969; outline-offset:4px; }
   .eyebrow, .kicker{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.085em; font-weight:680; }
   .eyebrow{ background:var(--accent-soft); border:1px solid var(--rule); border-radius:6px; font-size:11px; }
   .kicker{ font-size:12px; }
@@ -399,7 +396,7 @@
   section.rule-top:nth-of-type(even){ background:var(--mist); }
   .rule-top{ border-top:1px solid var(--rule); }
   .outcome, .role, .start-card, .stack-card, .hero-stat, .card, .panel, figure.diagram, .layer-wrap, .wf, .pack, .model-step, .conn-tile{ border-radius:var(--radius); }
-  :root{ --hero-glow:#e3f1e8; }
+  :root{ --hero-glow:#e6f2eb; }
 
 
   nav.top + .wrap{ background:radial-gradient(ellipse at 78% 20%, var(--hero-glow) 0, transparent 60%); max-width:none; padding:0; }
@@ -434,6 +431,21 @@
   .ly-dom{ font-size:10px; font-weight:700; letter-spacing:.12em; }
 
   /* PAGE:start */
+  main > .wrap > .hero { padding-bottom: 1rem; }
+  #common-settings { padding-block: 1rem 2.5rem; }
+  #full-reference { padding-block: 2.5rem; }
+  #full-reference, #how, .cfg-sec, .cfg-sec h3 { scroll-margin-top: 5rem; }
+  .cfg-intro { margin: .5rem 0 1rem; color: var(--ink-dim); }
+  .cfg-examples { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+  .cfg-example { padding: 1rem 1.25rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--panel); }
+  .cfg-example h3 { font-size: 1.1rem; }
+  .cfg-example p { margin: .4rem 0; color: var(--ink-dim); }
+  .cfg-example pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: .65rem 0; padding: .6rem .75rem; border-radius: 5px; background: var(--mist); color: var(--ink); font-size: .84rem; }
+  .cfg-example a, .cfg-basics summary { color: var(--accent); }
+  .cfg-basics { margin-top: 1.25rem; }
+  .cfg-basics summary { cursor: pointer; }
+  .cfg-sec [hidden], .cfg-sec[hidden] { display: none; }
+  @media (max-width: 700px) { .cfg-examples { grid-template-columns: 1fr; } }
   .cfg-filter{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-top:22px; }
   .cfg-filter label{ font-weight:650; font-size:14px; }
   .cfg-filter input{ flex:1 1 300px; max-width:520px; padding:10px 16px; border:1px solid var(--rule-strong); border-radius:999px; font:inherit; font-size:14.5px; background:var(--panel); color:var(--ink); }
@@ -465,17 +477,17 @@
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
   :root{ color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0; --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff;
-    --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f; --navy:#102f29; --navy-soft:#edf5ef;
-    --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34; --teal:#205b51; --teal-soft:#e6f0ec;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8; --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff;
+    --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38; --navy:#0c3c38; --navy-soft:#f4f8f5;
+    --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38; --teal:#0c3c38; --teal-soft:#e6f2eb;
     --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
-    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
-    --diagram-ink:#102f29; --diagram-line:#78988d;
-    --hero-dark:#102e34; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a5f3d5; --foot-text:#c9ddd5;
-    --hero-glow:transparent; --radius:14px;
-    --sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    --display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#adc4ba;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
+    --hero-dark:#0c3c38; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a7e8cc; --foot-text:#c9ddd5;
+    --hero-glow:transparent; --radius:10px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    --display:var(--sans); }
   body{ font-family:var(--sans); }
   h1, h2, h3{ font-family:var(--display); font-weight:700; }
   h1{ letter-spacing:-.03em; }
@@ -483,19 +495,35 @@
   .eyebrow, .kicker{ font-family:var(--sans); font-weight:600; letter-spacing:.1em; color:var(--accent); }
   .eyebrow{ background:none; border:0; border-radius:0; padding:0; font-size:12.5px; }
   .btn{ font-weight:600; }
-  #main .btn, #main .btn.large{ border-radius:999px; }
+  #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
-  nav.top{ background:rgba(251,252,248,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
-  footer{ background:var(--forest); color:var(--foot-text); border-top:0; }
-  footer .brand span{ color:#fff; }
-  .footer-grid.site-footer h4{ color:#fff; letter-spacing:.1em; }
-  .footer-grid.site-footer a{ color:var(--foot-text); }
-  .footer-grid.site-footer a:hover{ color:#fff; }
-  .footer-blurb{ font-size:13.5px; color:var(--foot-text); max-width:300px; }
-  .footer-blurb a{ color:var(--hero-mint); }
-  footer .footer-bottom{ color:var(--foot-text); border-top-color:rgba(255,255,255,.14); }
+  nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+  footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
+  footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
+  .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
+  .footer-grid.site-footer a:hover, .footer-blurb a{ color:var(--accent); }
+  .footer-blurb{ font-size:13.5px; max-width:300px; }
+  footer .footer-bottom{ color:var(--ink-dim); border-top-color:var(--rule); }
+  .btn.primary{ background:var(--forest); color:var(--on-accent); }
+  .btn.primary:hover{ background:var(--accent); }
   .navlinks{ display:flex; align-items:center; gap:2px; font-size:13.5px; }
   .navdrop-trigger{ padding:8px 9px; border-radius:8px; font-weight:560; color:var(--ink); }
   .navdrop-trigger:hover, .navdrop.open > .navdrop-trigger{ color:var(--accent); background:var(--mist); }
@@ -511,12 +539,25 @@
   .navdrop-menu a[aria-current="page"] b{ color:var(--accent); }
   .navdrop.open .navdrop-menu{ display:block; }
   .mobilenav-panel{ min-width:250px; max-height:calc(100vh - 90px); overflow-y:auto; padding:8px; }
-  .mobilenav-panel .mn-head{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); padding:10px 10px 4px; }
-  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); margin-top:4px; }
+  .mobilenav-panel .mn-group summary{ display:flex; justify-content:space-between; align-items:center; padding:10px; border:0; color:var(--ink); font-size:15px; }
+  .mn-group summary::after{ content:"+"; color:var(--accent); }
+  .mn-group[open] summary::after{ content:"−"; }
+  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); }
   .mobilenav-panel a{ display:block; padding:7px 10px; }
   .mobilenav-panel a[aria-current="page"]{ color:var(--accent); }
   .mobilenav{ display:none; position:relative; margin-left:auto; }
   @media (max-width:1060px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
+  @media(max-width:520px){
+    nav.top .inner{ position:relative; }
+    .mobilenav{ position:static; }
+    .mobilenav-panel{ left:12px; right:12px; top:100%; min-width:0; }
+  }
+  @media(max-width:360px){
+    nav.top .inner{ gap:4px; padding-inline:8px; }
+    nav.top .brand{ font-size:1rem; gap:5px; }
+    nav.top .brand .logo{ width:26px; }
+    .mobilenav > details > summary{ padding-inline:8px; }
+  }
   .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
   .skip-link:focus{ left:12px; }
   .section-head h1{ font-size:clamp(1.5rem,2.5vw,2.15rem); margin-bottom:14px; }
@@ -535,7 +576,7 @@
   .tech-list b{ color:var(--ink); }
   .tech-steps, .tech-list{ grid-template-columns:minmax(0,1fr); }
   .tech-steps li, .tech-list li{ min-width:0; overflow-wrap:anywhere; }
-  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(6,1fr); gap:20px; }
+  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(5,1fr); gap:20px; }
   .footer-grid.site-footer h4{ margin-bottom:10px; }
   .footer-grid.site-footer li{ margin-bottom:6px; line-height:1.35; }
   .footer-grid.site-footer a{ font-size:13px; }
@@ -566,12 +607,35 @@
         </div>
       </div>
       <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Architecture <span class="caret" aria-hidden="true">▾</span></button>
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-guides">
+          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
+          <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
+          <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
+          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-usecases">
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
+          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
+          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
+          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Platform &amp; security <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-how">
           <a href="platform.html"><b>Architecture overview</b><span>Components, the query path, and where permissions apply</span></a>
           <a href="ontology.html"><b>Ontology &amp; knowledge graph</b><span>Entities, metrics and terms, and how they are reviewed</span></a>
           <a href="agents.html"><b>Governed agents</b><span>Triggers, tools, rules and approvals</span></a>
           <a href="models.html"><b>Model tuning</b><span>Train a small model for a task you repeat</span></a>
+          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
+          <a href="evidence.html"><b>Benchmarks and evidence</b><span>Benchmark results and how they were measured</span></a>
         </div>
       </div>
       <div class="navdrop current">
@@ -580,75 +644,49 @@
           <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
           <a href="configuration.html" aria-current="page"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
-          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-guides">
-          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
-          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html#operate"><b>Deployment operations</b><span>Health, replicas, upgrades and backups</span></a>
-          <a href="guide.html#troubleshooting"><b>Troubleshooting</b><span>Common problems and what to do</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
-          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
-          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
-          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-trust">Security <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-trust">
-          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
-          <a href="evidence.html"><b>Evidence</b><span>Benchmark results and how they were measured</span></a>
+          <a href="releases.html"><b>What’s new</b><span>What changed in each version</span></a>
         </div>
       </div>
     </div>
     <div class="mobilenav">
       <details>
         <summary>Menu</summary>
-        <div class="mobilenav-panel">
-          <div class="mn-group"><div class="mn-head">Get started</div>
+        <div class="mobilenav-panel"><a href="index.html">Docs home</a>
+          <details class="mn-group"><summary>Get started</summary>
             <a href="deploy-docker.html">Quick start with Docker</a>
             <a href="deploy.html">Choose a deployment</a>
             <a href="demo-data.html">Sample data</a>
             <a href="demo.html">Product tour</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Architecture</div>
-            <a href="platform.html">Architecture overview</a>
-            <a href="ontology.html">Ontology &amp; knowledge graph</a>
-            <a href="agents.html">Governed agents</a>
-            <a href="models.html">Model tuning</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Reference</div>
-            <a href="api.html">APIs and protocols</a>
-            <a href="configuration.html" aria-current="page">Configuration</a>
-            <a href="connectors.html">Connectors</a>
-            <a href="releases.html">Release notes</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Guides</div>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+          </details>
+          <details class="mn-group"><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
-            <a href="guide.html#operate">Deployment operations</a>
-            <a href="guide.html#troubleshooting">Troubleshooting</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Use cases</div>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
+            <a href="admin-quality.html">Answer quality</a>
+            <a href="admin-operations.html">Deployment operations</a>
+            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+          </details>
+          <details class="mn-group"><summary>Use cases</summary>
             <a href="solutions.html">All use cases</a>
             <a href="it-risk.html">IT and operational risk</a>
             <a href="code-risk.html">Code risk</a>
             <a href="vendor-risk.html">Vendor risk</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Security</div>
+          </details>
+          <details class="mn-group"><summary>Platform &amp; security</summary>
+            <a href="platform.html">Architecture overview</a>
+            <a href="ontology.html">Ontology &amp; knowledge graph</a>
+            <a href="agents.html">Governed agents</a>
+            <a href="models.html">Model tuning</a>
             <a href="security.html">Security</a>
-            <a href="evidence.html">Evidence</a>
-          </div>
+            <a href="evidence.html">Benchmarks and evidence</a>
+          </details>
+          <details class="mn-group" open><summary>Reference</summary>
+            <a href="api.html">APIs and protocols</a>
+            <a href="configuration.html" aria-current="page">Configuration</a>
+            <a href="connectors.html">Connectors</a>
+            <a href="releases.html">What’s new</a>
+          </details>
         </div>
       </details>
     </div>
@@ -660,31 +698,64 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <span class="eyebrow">● Reference</span>
+
     <h1>Configuration</h1>
-    <p class="lede">Every environment variable an operator sets to run ThinkingSense: what it changes, and what the server does when it is unset.
-      Defaults were read from the server code in December 2026 (release 1.1.0).</p>
-    <div class="cfg-filter" role="search">
-      <label for="cfg-q">Filter settings</label>
-      <input id="cfg-q" type="search" placeholder="A name, a default or a word, such as PORT, OIDC or DuckDB" autocomplete="off" spellcheck="false">
-      <span id="cfg-count" aria-live="polite"></span>
-    </div>
-    <nav class="toc" aria-label="On this page">
-      <span class="toc-h">On this page</span><a href="#how">How settings are given</a><a href="#server">Server</a><a href="#sources">Sources and queries</a><a href="#harvest">Reading your platforms</a><a href="#trust">Trust layer</a><a href="#sign-in">Sign-in and audit</a><a href="#models">Models and Ask</a><a href="#agents">Agents and modules</a><a href="#add-ons">Add-ons</a>
-    </nav>
+    <p class="lede">Start with a common task or <a href="#full-reference">search the full reference</a> for a setting and its default.</p>
   </div>
 </div>
-
-<section id="how" class="rule-top">
+<section id="common-settings" aria-labelledby="common-heading">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">Basics</div><h2>How settings are given</h2></div>
+    <h2 id="common-heading">Common settings</h2>
+    <p class="cfg-intro">Set these environment variables on the server container before it starts. Each example stands on its own.</p>
+    <div class="cfg-examples">
+        <div class="cfg-example">
+          <h3>Connect a database</h3>
+          <p>Give a source a name and a read-only database account. Replace the sample host and password. A source list saved in the console takes precedence.</p>
+          <pre><code>OMNIGATE_BACKENDS=sales=jdbc:postgresql://db:5432/sales|report_reader|&lt;password&gt;</code></pre>
+          <a href="#OMNIGATE_BACKENDS">Source format and limits</a>
+        </div>
+        <div class="cfg-example">
+          <h3>Set up admin sign-in</h3>
+          <p>Mount a file with a hashed admin account entry at the path below. If you started with the local Docker demo, remove its insecure-mode override before sharing it.</p>
+          <pre><code>OMNIGATE_AUTH_USERS_FILE=/run/secrets/admin-users</code></pre>
+          <a href="#OMNIGATE_AUTH_USERS">Account format and password hashing</a>
+        </div>
+        <div class="cfg-example">
+          <h3>Keep Ask on a local model</h3>
+          <p>With a local model server configured, use this mode to answer questions locally. A mode saved on the Models page takes precedence at restart.</p>
+          <pre><code>OMNIGATE_LLM_MODE=local-only</code></pre>
+          <a href="#OMNIGATE_LLM_MODE">Model modes and defaults</a>
+        </div>
+        <div class="cfg-example">
+          <h3>Set the address in shared links</h3>
+          <p>Use the HTTPS address people open in a browser. Alerts and questionnaires use it when they link back to your deployment.</p>
+          <pre><code>OMNIGATE_PUBLIC_URL=https://ask.example.org</code></pre>
+          <a href="#OMNIGATE_PUBLIC_URL">Public URL and sign-in links</a>
+        </div>
+    </div>
+  </div>
+</section>
+<section id="full-reference" class="rule-top" aria-labelledby="reference-heading">
+  <div class="wrap">
+    <h2 id="reference-heading">Full reference</h2>
+    <div class="cfg-filter" role="search">
+      <label for="cfg-q">Filter the reference</label>
+      <input id="cfg-q" type="search" placeholder="Try PORT, OIDC or DuckDB" autocomplete="off" spellcheck="false">
+      <span id="cfg-count" aria-live="polite"></span>
+    </div>
+    <nav class="toc" aria-label="Reference topics">
+      <span class="toc-h">Topics</span><a href="#how">How settings are given</a><a href="#server">Server</a><a href="#sources">Sources and queries</a><a href="#harvest">Reading your platforms</a><a href="#trust">Trust layer</a><a href="#sign-in">Sign-in and audit</a><a href="#models">Models and Ask</a><a href="#agents">Agents and modules</a><a href="#add-ons">Add-ons</a>
+    </nav>
+    <details id="how" class="cfg-basics">
+      <summary>How to set variables, read defaults and supply secrets</summary>
     <ul class="tech-list">
-      <li><b>Environment variables, read at start-up.</b> The server's settings are named <code>OMNIGATE_*</code>. In the Docker quick start they are set on the server service in <code>docker-compose.yml</code>; the cloud stacks' Helm charts set them on the server container. Settings that people change while the server runs (sources, workspaces, access rules, models) are kept in the metadata store, not here.</li>
-      <li><b>Defaults.</b> The Default column is what the server does when the variable is unset. Where the Compose file or a Helm chart sets a different value, both are given.</li>
+      <li><b>At startup.</b> Put server variables under the server service’s <code>environment</code> in <code>docker-compose.yml</code>, or on the server container in Helm. Changes made in the console are saved in the metadata store.</li>
+      <li><b>Defaults.</b> Each row lists the server default and any Compose or Helm override.</li>
       <li><b>Secrets.</b> Rows tagged <span class="tag sec">secret</span> hold passwords, keys, tokens or connection strings with credentials. Every setting tagged <span class="tag">_FILE · enc:v1: · vault://</span> can also be given as <code>NAME_FILE=/path</code> (a mounted file), as an <code>enc:v1:</code> value made with <code>java -cp omnigate.jar com.omnigate.secrets.SecretEnv NAME value</code> (decrypted with <a href="#OMNIGATE_CONFIG_ENCRYPTION_KEY"><code>OMNIGATE_CONFIG_ENCRYPTION_KEY</code></a>), or as a <code>vault://</code> or <code>cyberark://</code> reference. A value in one of these forms is resolved, never used as written: a broken one stops the server at start for a setting read at start, and is logged once and treated as unset for an optional one. Settings tagged <span class="tag">enc:v1: · vault://</span> take an encrypted value or a reference but not <code>_FILE</code>, whose name already means something else for them. The encryption key itself accepts a <code>_FILE</code> path or a reference, and its older keys a <code>_FILE</code> path. Give every other setting as a plain value.</li>
-      <li><b>Scope.</b> Listed here: the settings operators set, and the variables the images, the Compose files, the local model sidecar and the add-ons read. The server also reads internal tuning and test switches that are not listed; they can change between releases without notice.</li>
+      <li><b>Scope.</b> The tables cover operator settings for the server, images, Compose, model sidecar and add-ons. Internal test switches can change between releases.</li>
       <li><b>Related.</b> Each interface with its sign-in and limits: <a href="api.html">APIs and protocols</a>. Every port: <a href="platform.html#ports">Architecture → Ports</a>. Hardening a deployment: <a href="security.html">Security</a>.</li>
     </ul>
+    </details>
   </div>
 </section>
 
@@ -784,8 +855,8 @@
     <div class="tablewrap"><table class="cfg-table vars">
       <thead><tr><th>Variable</th><th>Default</th><th>What it does</th></tr></thead>
       <tbody>
-        <tr><td><a class="var" id="OMNIGATE_RELEASE_TAG" href="#OMNIGATE_RELEASE_TAG">OMNIGATE_RELEASE_TAG</a></td><td><code>v1.1.0</code> (build argument in the Dockerfile and compose)</td><td>Which published release's jar and web app the image build downloads.<span class="vals">Values: release tag, e.g. <code>v1.1.0</code></span></td></tr>
-        <tr><td><a class="var" id="DUCKDB_VERSION" href="#DUCKDB_VERSION">DUCKDB_VERSION</a></td><td><code>v2.0.0</code> (build argument)</td><td>DuckDB extension version baked into the image; must match the DuckDB in the jar.<span class="vals">Values: version tag</span></td></tr>
+        <tr><td><a class="var" id="OMNIGATE_RELEASE_TAG" href="#OMNIGATE_RELEASE_TAG">OMNIGATE_RELEASE_TAG</a></td><td><a href="releases.html#release-image-tag">Published application tag</a> (build argument in the Dockerfile and compose)</td><td>Which published release's jar and web app the image build downloads.<span class="vals">Values: release tag</span></td></tr>
+        <tr><td><a class="var" id="DUCKDB_VERSION" href="#DUCKDB_VERSION">DUCKDB_VERSION</a></td><td><a href="releases.html#release-duckdb-tag">Bundled DuckDB tag</a> (build argument)</td><td>DuckDB extension version baked into the image; must match the DuckDB in the jar.<span class="vals">Values: version tag</span></td></tr>
         <tr><td><a class="var" id="JDK_JAVA_OPTIONS" href="#JDK_JAVA_OPTIONS">JDK_JAVA_OPTIONS</a></td><td>set by the image to a list of <code>--add-opens</code> flags</td><td>JVM options; the image's flags are needed for cluster mode, so keep them when adding your own (for example heap size).<span class="vals">Values: JVM flags</span></td></tr>
         <tr><td><a class="var" id="OMNIGATE_URL" href="#OMNIGATE_URL">OMNIGATE_URL</a></td><td><code>http://omnigate:8080</code></td><td>Address the one-shot <code>seed-questions</code> helper uses to reach the server and approve the demo questions.<span class="vals">Values: URL</span></td></tr>
         <tr><td><a class="var" id="ADMIN_USER" href="#ADMIN_USER">ADMIN_USER</a></td><td>empty</td><td>Admin user the <code>seed-questions</code> helper signs in as once admin sign-in is on; put it in <code>.env</code>.</td></tr>
@@ -833,15 +904,15 @@
         <tr><td><a class="var" id="OMNIGATE_DUAL_EXEC_ENABLED" href="#OMNIGATE_DUAL_EXEC_ENABLED">OMNIGATE_DUAL_EXEC_ENABLED</a></td><td><code>false</code>; compose has <code>true</code> in a commented-out line</td><td>Runs each statement from the Oracle-wire listener on both the default PostgreSQL connection and the Oracle database in <code>OMNIGATE_ORACLE_*</code>, returning the result of the authority side (<code>OMNIGATE_DUAL_EXEC_AUTHORITY</code>, default <code>postgres</code>).<span class="vals">Values: <code>true</code> / <code>false</code></span></td></tr>
         <tr><td><a class="var" id="OMNIGATE_ACCESS_NATIVE_RLS_DIALECT" href="#OMNIGATE_ACCESS_NATIVE_RLS_DIALECT">OMNIGATE_ACCESS_NATIVE_RLS_DIALECT</a></td><td>unset (the gateway's own row and column rules only)</td><td>Also passes the end user into each source's own row-level security (PostgreSQL <code>set_config</code>, Oracle VPD, SQL Server session context, MySQL/MariaDB session variables, Snowflake role), on top of the gateway's rules.<span class="vals">Values: <code>auto</code> (every type below, read from each connection), or a comma list of <code>postgres</code>, <code>oracle</code>, <code>sqlserver</code>, <code>mysql</code> (alias <code>mariadb</code>), <code>snowflake</code>; an unknown name is rejected with an error</span></td></tr>
         <tr><td><a class="var" id="OMNIGATE_SOURCE_ACCOUNT_AUDIT" href="#OMNIGATE_SOURCE_ACCOUNT_AUDIT">OMNIGATE_SOURCE_ACCOUNT_AUDIT</a></td><td>on</td><td>At start-up, warns in the log about any named source whose service account can do more than read.<span class="vals">Values: <code>false</code> turns it off; any other value keeps it on</span></td></tr>
-      </tbody>
         <tr><td><a class="var" id="OMNIGATE_OAUTH_CLIENT_ID_" href="#OMNIGATE_OAUTH_CLIENT_ID_">OMNIGATE_OAUTH_&lt;ID&gt;_CLIENT_ID</a></td><td>unset (that connector's <strong>Connect</strong> is refused)</td><td>Client id of the OAuth app this deployment registered with a SaaS connector (Salesforce, GitHub, Microsoft Graph and others); <code>&lt;ID&gt;</code> is the connector's id in capitals with <code>-</code> as <code>_</code>, such as <code>SALESFORCE</code> or <code>AZURE_DEVOPS</code>. Needs <code>OMNIGATE_OAUTH_&lt;ID&gt;_CLIENT_SECRET</code> too.<span class="vals">Values: client id</span></td></tr>
         <tr><td><a class="var" id="OMNIGATE_OAUTH_CLIENT_SECRET_" href="#OMNIGATE_OAUTH_CLIENT_SECRET_">OMNIGATE_OAUTH_&lt;ID&gt;_CLIENT_SECRET</a><span class="tag sec">secret</span></td><td>unset</td><td>Client secret of that OAuth app, sent when a person connects and when their token is refreshed (plain value only).<span class="vals">Values: client secret</span></td></tr>
+      </tbody>
     </table></div>
     <h3 class="sub-h" id="query-engine-and-federation">Query engine and federation</h3>
     <div class="tablewrap"><table class="cfg-table vars">
       <thead><tr><th>Variable</th><th>Default</th><th>What it does</th></tr></thead>
       <tbody>
-        <tr><td><a class="var" id="OMNIGATE_FEDERATION_ENGINE" href="#OMNIGATE_FEDERATION_ENGINE">OMNIGATE_FEDERATION_ENGINE</a></td><td>unset: DuckDB first, the standard engines as fallback (the default since 0.10.29)</td><td>Chooses the engine for the join and aggregate step of a query across two or more sources: an embedded DuckDB, with anything it cannot take (a sub-query, integer division, a failure) run on the standard engines.<span class="vals">Values: unset or <code>duckdb</code>: DuckDB first; any other value, such as <code>standard</code>: the standard engines only</span></td></tr>
+        <tr><td><a class="var" id="OMNIGATE_FEDERATION_ENGINE" href="#OMNIGATE_FEDERATION_ENGINE">OMNIGATE_FEDERATION_ENGINE</a></td><td>unset: DuckDB first, the standard engines as fallback (the default)</td><td>Chooses the engine for the join and aggregate step of a query across two or more sources: an embedded DuckDB, with anything it cannot take (a sub-query, integer division, a failure) run on the standard engines.<span class="vals">Values: unset or <code>duckdb</code>: DuckDB first; any other value, such as <code>standard</code>: the standard engines only</span></td></tr>
         <tr><td><a class="var" id="OMNIGATE_QUERY_ENGINE" href="#OMNIGATE_QUERY_ENGINE">OMNIGATE_QUERY_ENGINE</a></td><td>not read (removed)</td><td>No effect: the external query-engine option it selected was removed, and the cross-source engine is now chosen with <code>OMNIGATE_FEDERATION_ENGINE</code>.</td></tr>
         <tr><td><a class="var" id="OMNIGATE_TRINO_JDBC_URL" href="#OMNIGATE_TRINO_JDBC_URL">OMNIGATE_TRINO_JDBC_URL</a><span class="tag sec">secret</span></td><td>not read (removed)</td><td>No effect: it pointed the removed external query-engine option at its coordinator.</td></tr>
         <tr><td><a class="var" id="OMNIGATE_FEDERATION_TOTAL_TIMEOUT_SECONDS" href="#OMNIGATE_FEDERATION_TOTAL_TIMEOUT_SECONDS">OMNIGATE_FEDERATION_TOTAL_TIMEOUT_SECONDS</a></td><td><code>120</code></td><td>Longest one federated statement may run before it is cancelled and the caller gets SQLSTATE <code>57014</code>.<span class="vals">Values: Whole seconds; <code>0</code> = no limit</span></td></tr>
@@ -902,7 +973,7 @@
       </tbody>
     </table></div>
     <h3 class="sub-h" id="allowed-hosts-for-sign-in-catalog-bi-and-semantic-imports">Allowed hosts for sign-in, catalog, BI and semantic imports</h3>
-    <p class="cfg-note">Every <code>*_HOSTS</code> variable below except <code>OMNIGATE_AWS_STS_HOSTS</code> works the same way: the saved source URL is the only address called, over <code>https</code>, checked when it is saved and before every call. Public hosts need no entry; an address on your own network (RFC 1918, carrier-grade NAT, IPv6 unique local) is called only when its host is listed; cloud metadata addresses are always refused; a listed loopback <code>host:port</code> may use plain <code>http</code> (for tests).</p>
+    <p class="cfg-note">For <code>*_HOSTS</code> except <code>OMNIGATE_AWS_STS_HOSTS</code>, the server checks the saved source URL on save and before each call. Public HTTPS hosts need no entry. List each private host (RFC 1918, carrier-grade NAT or IPv6 unique local). Cloud metadata addresses are blocked. Tests can use <code>http</code> for a listed loopback <code>host:port</code>.</p>
     <div class="tablewrap"><table class="cfg-table vars">
       <thead><tr><th>Variable</th><th>Default</th><th>What it does</th></tr></thead>
       <tbody>
@@ -1273,7 +1344,7 @@
       </tbody>
     </table></div>
     <h3 class="sub-h" id="single-sign-on-oidc-and-provisioning">Single sign-on (OIDC and SAML) and provisioning</h3>
-    <p class="cfg-note">The admin console reads <code>OMNIGATE_AUTH_OIDC_*</code>. The Ask app reads <code>OMNIGATE_APP_OIDC_*</code> and falls back, field by field, to the <code>OMNIGATE_AUTH_OIDC_*</code> value, so one app registration with both redirect URIs (<code>/auth/oidc/callback</code> and <code>/app/oidc/callback</code>) serves both. The admin-only settings (<code>_ADMIN_USERS</code>, <code>_ADMIN_GROUPS</code>, <code>_ALLOWED_GROUPS</code>) never apply to the Ask app, where a person must already exist as a single-sign-on business user or, with SCIM on, be an active person SCIM provisioned.</p>
+    <p class="cfg-note">The console uses <code>OMNIGATE_AUTH_OIDC_*</code>. Ask uses <code>OMNIGATE_APP_OIDC_*</code> and inherits missing fields from the console. For one registration, add both <code>/auth/oidc/callback</code> and <code>/app/oidc/callback</code>. <code>_ADMIN_USERS</code>, <code>_ADMIN_GROUPS</code> and <code>_ALLOWED_GROUPS</code> apply only to the console. Ask requires an existing SSO business user or an active SCIM-provisioned user.</p>
     <div class="tablewrap"><table class="cfg-table vars">
       <thead><tr><th>Variable</th><th>Default</th><th>What it does</th></tr></thead>
       <tbody>
@@ -1732,8 +1803,24 @@
       });
       g.sec.hidden = !!t && !any;
     });
-    count.textContent = t ? (n + ' of ' + rows.length + ' settings') : (rows.length + ' settings');
+    count.textContent = t ? (n + ' of ' + rows.length + ' entries') : (rows.length + ' entries');
   }
+  function revealTarget(hash){
+    var target = document.getElementById(hash.slice(1));
+    if(!target) return;
+    if(target.id === 'how') target.open = true;
+    if(q.value && target.closest('[hidden]')){
+      q.value = '';
+      run();
+      target.scrollIntoView();
+    }
+  }
+  document.addEventListener('click', function(event){
+    var link = event.target.closest('a[href^="#"]');
+    if(link) revealTarget(link.hash);
+  });
+  window.addEventListener('hashchange', function(){ revealTarget(location.hash); });
+  revealTarget(location.hash);
   q.addEventListener('input', run);
   run();
 })();
@@ -1759,33 +1846,15 @@
         </ul>
       </div>
       <div>
-        <h4>Architecture</h4>
-        <ul>
-          <li><a href="platform.html">Architecture overview</a></li>
-          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
-          <li><a href="agents.html">Governed agents</a></li>
-          <li><a href="models.html">Model tuning</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Reference</h4>
-        <ul>
-          <li><a href="api.html">APIs and protocols</a></li>
-          <li><a href="configuration.html" aria-current="page">Configuration</a></li>
-          <li><a href="connectors.html">Connectors</a></li>
-          <li><a href="releases.html">Release notes</a></li>
-          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
-          <li><a href="llms.txt">llms.txt for AI tools</a></li>
-        </ul>
-      </div>
-      <div>
         <h4>Guides</h4>
         <ul>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
-          <li><a href="guide.html#operate">Deployment operations</a></li>
-          <li><a href="guide.html#troubleshooting">Troubleshooting</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
+          <li><a href="admin-quality.html">Answer quality</a></li>
+          <li><a href="admin-operations.html">Deployment operations</a></li>
+          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
         </ul>
       </div>
       <div>
@@ -1799,10 +1868,25 @@
         </ul>
       </div>
       <div>
-        <h4>Security</h4>
+        <h4>Platform &amp; security</h4>
         <ul>
+          <li><a href="platform.html">Architecture overview</a></li>
+          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
+          <li><a href="agents.html">Governed agents</a></li>
+          <li><a href="models.html">Model tuning</a></li>
           <li><a href="security.html">Security</a></li>
-          <li><a href="evidence.html">Evidence</a></li>
+          <li><a href="evidence.html">Benchmarks and evidence</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="api.html">APIs and protocols</a></li>
+          <li><a href="configuration.html" aria-current="page">Configuration</a></li>
+          <li><a href="connectors.html">Connectors</a></li>
+          <li><a href="releases.html">What’s new</a></li>
+          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
+          <li><a href="llms.txt">llms.txt for AI tools</a></li>
         </ul>
       </div>
     </div>

@@ -9,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ThinkingSense documentation">
 <meta property="og:title" content="Governed agents — ThinkingSense docs">
-<meta property="og:description" content="How ThinkingSense agents gather evidence, apply rules and route a proposed action to a named reviewer.">
+<meta property="og:description" content="Follow an invoice agent as it spots a possible duplicate and asks for approval. Explore the evidence, controls, decision record and agent setup.">
 <meta property="og:url" content="https://thinkingsense-ai.github.io/agents.html">
 <meta name="twitter:card" content="summary">
 <link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
@@ -20,9 +20,9 @@
   {
    "@type": "TechArticle",
    "@id": "https://thinkingsense-ai.github.io/agents.html#article",
-   "headline": "From an investigation to a reviewed decision",
+   "headline": "Governed agents",
    "name": "Governed agents — ThinkingSense docs",
-   "description": "How ThinkingSense agents gather evidence, apply rules and route a proposed action to a named reviewer.",
+   "description": "Follow an invoice agent as it spots a possible duplicate and asks for approval. Explore the evidence, controls, decision record and agent setup.",
    "url": "https://thinkingsense-ai.github.io/agents.html",
    "inLanguage": "en",
    "isPartOf": {
@@ -50,13 +50,13 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Architecture",
+     "name": "Platform & security",
      "item": "https://thinkingsense-ai.github.io/platform.html"
     },
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "From an investigation to a reviewed decision",
+     "name": "Governed agents",
      "item": "https://thinkingsense-ai.github.io/agents.html"
     }
    ]
@@ -64,23 +64,20 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <!-- SITE-META:end -->
-<meta name="description" content="How ThinkingSense agents gather evidence, apply rules and route a proposed action to a named reviewer.">
+<meta name="description" content="Follow an invoice agent as it spots a possible duplicate and asks for approval. Explore the evidence, controls, decision record and agent setup.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
     color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0;
-    --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff; --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f;
-    --navy:#102f29; --navy-soft:#edf5ef; --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34;
-    --teal:#205b51; --teal-soft:#e6f0ec; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
-    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8;
+    --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff; --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38;
+    --navy:#0c3c38; --navy-soft:#f4f8f5; --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38;
+    --teal:#0c3c38; --teal-soft:#e6f2eb; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
     --shadow:0 1px 2px rgba(16,47,41,.05), 0 12px 28px -14px rgba(16,47,41,.2);
-    --diagram-ink:#102f29; --diagram-line:#78988d;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
   }
 
 
@@ -383,7 +380,7 @@
   .btn:hover{ background:var(--mist); color:var(--ink); border-color:var(--rule-strong); }
   .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
   .btn.primary:hover{ background:var(--accent-strong); border-color:var(--accent-strong); color:var(--on-accent); opacity:1; }
-  :focus-visible{ outline:3px solid #185c4b; outline-offset:4px; }
+  :focus-visible{ outline:3px solid #087969; outline-offset:4px; }
   .eyebrow, .kicker{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.085em; font-weight:680; }
   .eyebrow{ background:var(--accent-soft); border:1px solid var(--rule); border-radius:6px; font-size:11px; }
   .kicker{ font-size:12px; }
@@ -399,7 +396,7 @@
   section.rule-top:nth-of-type(even){ background:var(--mist); }
   .rule-top{ border-top:1px solid var(--rule); }
   .outcome, .role, .start-card, .stack-card, .hero-stat, .card, .panel, figure.diagram, .layer-wrap, .wf, .pack, .model-step, .conn-tile{ border-radius:var(--radius); }
-  :root{ --hero-glow:#e3f1e8; }
+  :root{ --hero-glow:#e6f2eb; }
 
 
   nav.top + .wrap{ background:radial-gradient(ellipse at 78% 20%, var(--hero-glow) 0, transparent 60%); max-width:none; padding:0; }
@@ -431,20 +428,37 @@
     .wrap{ padding-left:20px; padding-right:20px; }
   }
 
+  main#main > section[id]{ background:var(--bg); scroll-margin-top:5rem; }
+  #main > section.rule-top[id], #technical-reference{ border-top:1px solid var(--rule); }
+  #record, #technical-reference{ padding-block:clamp(1.5rem,4vw,3rem); }
+  #agents-title{ margin:0 0 1.15rem; font-size:clamp(2rem,3.8vw,3rem); line-height:1.1; letter-spacing:-.035em; }
+  .invoice-case{ max-width:68ch; }
+  .invoice-case h2{ margin:0 0 .45rem; font-size:clamp(1.2rem,2vw,1.5rem); }
+  .invoice-case p{ margin:.5rem 0; }
+  .approval-request{ margin:1rem 0; padding:1rem 1.1rem; background:var(--mist); border-left:3px solid var(--accent); }
+  .approval-request figcaption{ font-size:.85rem; font-weight:650; color:var(--accent); }
+  .approval-request blockquote{ margin:.4rem 0 0; font-size:clamp(1.1rem,2vw,1.35rem); line-height:1.4; }
+  .decision-fields{ margin-top:.85rem; }
+  .decision-fields summary, .agent-topics summary{ color:var(--accent); cursor:pointer; }
+  .decision-fields td{ white-space:normal; }
+  .agent-topics{ margin-top:1rem; border-top:1px solid var(--rule); padding-top:.6rem; }
+  .agent-topics summary{ font-weight:650; }
+  #technical-reference .toc{ margin-top:.8rem; }
+
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
   :root{ color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0; --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff;
-    --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f; --navy:#102f29; --navy-soft:#edf5ef;
-    --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34; --teal:#205b51; --teal-soft:#e6f0ec;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8; --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff;
+    --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38; --navy:#0c3c38; --navy-soft:#f4f8f5;
+    --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38; --teal:#0c3c38; --teal-soft:#e6f2eb;
     --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
-    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
-    --diagram-ink:#102f29; --diagram-line:#78988d;
-    --hero-dark:#102e34; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a5f3d5; --foot-text:#c9ddd5;
-    --hero-glow:transparent; --radius:14px;
-    --sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    --display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#adc4ba;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
+    --hero-dark:#0c3c38; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a7e8cc; --foot-text:#c9ddd5;
+    --hero-glow:transparent; --radius:10px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    --display:var(--sans); }
   body{ font-family:var(--sans); }
   h1, h2, h3{ font-family:var(--display); font-weight:700; }
   h1{ letter-spacing:-.03em; }
@@ -452,19 +466,35 @@
   .eyebrow, .kicker{ font-family:var(--sans); font-weight:600; letter-spacing:.1em; color:var(--accent); }
   .eyebrow{ background:none; border:0; border-radius:0; padding:0; font-size:12.5px; }
   .btn{ font-weight:600; }
-  #main .btn, #main .btn.large{ border-radius:999px; }
+  #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
-  nav.top{ background:rgba(251,252,248,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
-  footer{ background:var(--forest); color:var(--foot-text); border-top:0; }
-  footer .brand span{ color:#fff; }
-  .footer-grid.site-footer h4{ color:#fff; letter-spacing:.1em; }
-  .footer-grid.site-footer a{ color:var(--foot-text); }
-  .footer-grid.site-footer a:hover{ color:#fff; }
-  .footer-blurb{ font-size:13.5px; color:var(--foot-text); max-width:300px; }
-  .footer-blurb a{ color:var(--hero-mint); }
-  footer .footer-bottom{ color:var(--foot-text); border-top-color:rgba(255,255,255,.14); }
+  nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+  footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
+  footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
+  .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
+  .footer-grid.site-footer a:hover, .footer-blurb a{ color:var(--accent); }
+  .footer-blurb{ font-size:13.5px; max-width:300px; }
+  footer .footer-bottom{ color:var(--ink-dim); border-top-color:var(--rule); }
+  .btn.primary{ background:var(--forest); color:var(--on-accent); }
+  .btn.primary:hover{ background:var(--accent); }
   .navlinks{ display:flex; align-items:center; gap:2px; font-size:13.5px; }
   .navdrop-trigger{ padding:8px 9px; border-radius:8px; font-weight:560; color:var(--ink); }
   .navdrop-trigger:hover, .navdrop.open > .navdrop-trigger{ color:var(--accent); background:var(--mist); }
@@ -480,12 +510,25 @@
   .navdrop-menu a[aria-current="page"] b{ color:var(--accent); }
   .navdrop.open .navdrop-menu{ display:block; }
   .mobilenav-panel{ min-width:250px; max-height:calc(100vh - 90px); overflow-y:auto; padding:8px; }
-  .mobilenav-panel .mn-head{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); padding:10px 10px 4px; }
-  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); margin-top:4px; }
+  .mobilenav-panel .mn-group summary{ display:flex; justify-content:space-between; align-items:center; padding:10px; border:0; color:var(--ink); font-size:15px; }
+  .mn-group summary::after{ content:"+"; color:var(--accent); }
+  .mn-group[open] summary::after{ content:"−"; }
+  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); }
   .mobilenav-panel a{ display:block; padding:7px 10px; }
   .mobilenav-panel a[aria-current="page"]{ color:var(--accent); }
   .mobilenav{ display:none; position:relative; margin-left:auto; }
   @media (max-width:1060px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
+  @media(max-width:520px){
+    nav.top .inner{ position:relative; }
+    .mobilenav{ position:static; }
+    .mobilenav-panel{ left:12px; right:12px; top:100%; min-width:0; }
+  }
+  @media(max-width:360px){
+    nav.top .inner{ gap:4px; padding-inline:8px; }
+    nav.top .brand{ font-size:1rem; gap:5px; }
+    nav.top .brand .logo{ width:26px; }
+    .mobilenav > details > summary{ padding-inline:8px; }
+  }
   .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
   .skip-link:focus{ left:12px; }
   .section-head h1{ font-size:clamp(1.5rem,2.5vw,2.15rem); margin-bottom:14px; }
@@ -504,7 +547,7 @@
   .tech-list b{ color:var(--ink); }
   .tech-steps, .tech-list{ grid-template-columns:minmax(0,1fr); }
   .tech-steps li, .tech-list li{ min-width:0; overflow-wrap:anywhere; }
-  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(6,1fr); gap:20px; }
+  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(5,1fr); gap:20px; }
   .footer-grid.site-footer h4{ margin-bottom:10px; }
   .footer-grid.site-footer li{ margin-bottom:6px; line-height:1.35; }
   .footer-grid.site-footer a{ font-size:13px; }
@@ -534,13 +577,36 @@
           <a href="demo.html"><b>Product tour</b><span>45 screens from a running server, no setup</span></a>
         </div>
       </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-guides">
+          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
+          <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
+          <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
+          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="navdrop-menu" id="sitenav-usecases">
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
+          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
+          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
+          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
+        </div>
+      </div>
       <div class="navdrop current">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Architecture <span class="caret" aria-hidden="true">▾</span></button>
+        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-how">Platform &amp; security <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-how">
           <a href="platform.html"><b>Architecture overview</b><span>Components, the query path, and where permissions apply</span></a>
           <a href="ontology.html"><b>Ontology &amp; knowledge graph</b><span>Entities, metrics and terms, and how they are reviewed</span></a>
           <a href="agents.html" aria-current="page"><b>Governed agents</b><span>Triggers, tools, rules and approvals</span></a>
           <a href="models.html"><b>Model tuning</b><span>Train a small model for a task you repeat</span></a>
+          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
+          <a href="evidence.html"><b>Benchmarks and evidence</b><span>Benchmark results and how they were measured</span></a>
         </div>
       </div>
       <div class="navdrop">
@@ -549,75 +615,49 @@
           <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
           <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
-          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-guides">
-          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
-          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html#operate"><b>Deployment operations</b><span>Health, replicas, upgrades and backups</span></a>
-          <a href="guide.html#troubleshooting"><b>Troubleshooting</b><span>Common problems and what to do</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
-          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
-          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
-          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-trust">Security <span class="caret" aria-hidden="true">▾</span></button>
-        <div class="navdrop-menu" id="sitenav-trust">
-          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
-          <a href="evidence.html"><b>Evidence</b><span>Benchmark results and how they were measured</span></a>
+          <a href="releases.html"><b>What’s new</b><span>What changed in each version</span></a>
         </div>
       </div>
     </div>
     <div class="mobilenav">
       <details>
         <summary>Menu</summary>
-        <div class="mobilenav-panel">
-          <div class="mn-group"><div class="mn-head">Get started</div>
+        <div class="mobilenav-panel"><a href="index.html">Docs home</a>
+          <details class="mn-group"><summary>Get started</summary>
             <a href="deploy-docker.html">Quick start with Docker</a>
             <a href="deploy.html">Choose a deployment</a>
             <a href="demo-data.html">Sample data</a>
             <a href="demo.html">Product tour</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Architecture</div>
-            <a href="platform.html">Architecture overview</a>
-            <a href="ontology.html">Ontology &amp; knowledge graph</a>
-            <a href="agents.html" aria-current="page">Governed agents</a>
-            <a href="models.html">Model tuning</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Reference</div>
-            <a href="api.html">APIs and protocols</a>
-            <a href="configuration.html">Configuration</a>
-            <a href="connectors.html">Connectors</a>
-            <a href="releases.html">Release notes</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Guides</div>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+          </details>
+          <details class="mn-group"><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
-            <a href="guide.html#operate">Deployment operations</a>
-            <a href="guide.html#troubleshooting">Troubleshooting</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Use cases</div>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
+            <a href="admin-quality.html">Answer quality</a>
+            <a href="admin-operations.html">Deployment operations</a>
+            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+          </details>
+          <details class="mn-group"><summary>Use cases</summary>
             <a href="solutions.html">All use cases</a>
             <a href="it-risk.html">IT and operational risk</a>
             <a href="code-risk.html">Code risk</a>
             <a href="vendor-risk.html">Vendor risk</a>
-          </div>
-          <div class="mn-group"><div class="mn-head">Security</div>
+          </details>
+          <details class="mn-group" open><summary>Platform &amp; security</summary>
+            <a href="platform.html">Architecture overview</a>
+            <a href="ontology.html">Ontology &amp; knowledge graph</a>
+            <a href="agents.html" aria-current="page">Governed agents</a>
+            <a href="models.html">Model tuning</a>
             <a href="security.html">Security</a>
-            <a href="evidence.html">Evidence</a>
-          </div>
+            <a href="evidence.html">Benchmarks and evidence</a>
+          </details>
+          <details class="mn-group"><summary>Reference</summary>
+            <a href="api.html">APIs and protocols</a>
+            <a href="configuration.html">Configuration</a>
+            <a href="connectors.html">Connectors</a>
+            <a href="releases.html">What’s new</a>
+          </details>
         </div>
       </details>
     </div>
@@ -627,27 +667,50 @@
   </div>
 </nav>
 <main id="main">
-<div class="wrap">
-  <div class="hero">
-    <span class="eyebrow">● Governed agents · technical guide</span>
-    <h1>From an investigation to a <em>reviewed decision</em></h1>
-    <p class="lede">An agent gathers permitted evidence, evaluates rules you set, and prepares a recommendation. A named reviewer makes the approval decision, with the evidence and the proposed action in front of them. This page walks the path and lists what you configure.</p>
-    <div class="hero-ctas"><a class="btn primary" href="#path">Walk the path</a><a class="btn" href="#abba">Event-driven agents (ABBA)</a><a class="btn" href="demo.html">Take the product tour</a></div>
-    <p class="up-link">This is the technical guide. The overview for your team is at <a href="https://thinkingsense.ai">thinkingsense.ai</a>.</p>
+<section id="record" aria-labelledby="agents-title">
+  <div class="wrap">
+    <h1 id="agents-title">Governed agents</h1>
+    <div class="invoice-case">
+      <h2>A possible duplicate payment</h2>
+      <p>Northstar Components’ invoice 90017 comes up for payment. The agent finds a prior payment with the same vendor and invoice number.</p>
+      <figure class="approval-request">
+        <figcaption>Agent to the accounts payable reviewer</figcaption>
+        <blockquote>“I found a matching payment for invoice 90017. May I queue this request for duplicate review?”</blockquote>
+      </figure>
+      <p>The reviewer checks the invoice against the payment and decides whether to approve. In this dry run, approval records the decision and previews the action. No payment changes.</p>
+      <details class="decision-fields">
+        <summary>View the sample decision record</summary>
+      <table class="cfg-table" style="margin-top:10px">
+        <tr><td>Recommendation</td><td>Hold for duplicate review</td></tr>
+        <tr><td>Reason</td><td>Prior payment and invoice details match.</td></tr>
+        <tr><td>Allowed action</td><td>Queue the payment request for review.</td></tr>
+        <tr><td>Approver</td><td>Designated accounts payable reviewer.</td></tr>
+        <tr><td>Execution mode</td><td>Simulated action for pilot evaluation.</td></tr></table>
+      </details>
+    </div>
   </div>
-</div>
+</section>
+
+<section id="technical-reference" aria-labelledby="reference-heading">
+  <div class="wrap">
+    <h2 id="reference-heading">Technical reference</h2>
+    <nav class="toc" aria-labelledby="reference-heading">
+      <a href="#path">Workflow steps</a><a href="#configure">Agent setup</a><a href="#guardrails">Access and approvals</a><a href="#abba">Event-driven agents (ABBA)</a><a href="#scheduled">Scheduled agents</a>
+    </nav>
+  </div>
+</section>
 
 <section id="path" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">The path</div><h2>Six steps, and where each one is enforced</h2></div>
+    <div class="section-head"><h2>How a workflow runs</h2></div>
     <p class="section-sub">Shown on the IT and operational risk sample set. The workflow is the product’s workflow API (commercial edition).</p>
-    <div class="wf"><ol class="wf-steps"><li><div class="wf-n">1</div><div><h4>Ask in plain language</h4><p>One question, answered by a single query that joins the sources at the time you ask. It runs with the asker’s permissions.</p></div></li><li><div class="wf-n">2</div><div><h4>Gather the evidence</h4><p>The workflow collects the facts for one entity from each permitted source, with the source named beside each fact.</p></div></li><li><div class="wf-n">3</div><div><h4>Check it against your rules</h4><p>Fixed rules decide what is allowed, not the model. Each rule shows whether it held.</p></div></li><li><div class="wf-n">4</div><div><h4>Recommend, within the allowed actions</h4><p>The model proposes an action, but can only choose from the actions your policy permits, and it explains why.</p></div></li><li><div class="wf-n">5</div><div><h4>A person approves</h4><p>The approval is tied to the exact facts shown. The person who started the workflow cannot approve it, and an AI identity cannot approve at all. Above a limit, two approvers are required.</p></div></li><li><div class="wf-n">6</div><div><h4>Act, and keep the record</h4><p>The action goes to the system that owns it, or is shown as a dry run first. Every step is written to a tamper-evident decision record.</p></div></li></ol></div>
+    <div class="wf"><ol class="wf-steps"><li><div class="wf-n">1</div><div><h4>Ask in plain language</h4><p>Query the sources together using the asker’s permissions.</p></div></li><li><div class="wf-n">2</div><div><h4>Gather the evidence</h4><p>Collect the facts about one item and name the source of each fact.</p></div></li><li><div class="wf-n">3</div><div><h4>Check it against your rules</h4><p>Fixed rules decide what is allowed, not the model. Each rule shows whether it held.</p></div></li><li><div class="wf-n">4</div><div><h4>Recommend, within the allowed actions</h4><p>The model proposes an action, but can only choose from the actions your policy permits, and it explains why.</p></div></li><li><div class="wf-n">5</div><div><h4>A person approves</h4><p>The reviewer approves the exact facts shown. AI identities and the person who started the workflow cannot approve. Changes above the limit need two approvers.</p></div></li><li><div class="wf-n">6</div><div><h4>Act, and keep the record</h4><p>The action goes to the system that owns it, or is shown as a dry run first. Every step is written to a tamper-evident decision record.</p></div></li></ol></div>
   </div>
 </section>
 
 <section id="configure" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">What you configure</div><h2>Three decisions, made by your team</h2></div>
+    <div class="section-head"><h2>What to configure</h2></div>
     
     <div class="grid3"><div class="feature"><div class="num">01</div><h3>Where the agent looks</h3><p>Approved sources, entity mappings, and the identity used to reach each system. Scope the first workflow to the records it needs.</p></div><div class="feature"><div class="num">02</div><h3>What it can propose</h3><p>The rules, the allowed actions, and the information a reviewer needs to judge an exception.</p></div><div class="feature"><div class="num">03</div><h3>Who can approve</h3><p>Review groups, separation of duties, and any requirement for more than one approver.</p></div></div>
   </div>
@@ -655,53 +718,48 @@
 
 <section id="guardrails" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">Guardrails</div><h2>Why the model cannot act on its own</h2></div>
+    <div class="section-head"><h2>Access and approval rules</h2></div>
     
     <div class="grid3"><div class="feature"><div class="num">01</div><h3>Same path for AI and people</h3><p>An agent connecting over MCP goes through the same firewall, routing and rate limits as a person’s session, under the same row and column rules.</p></div><div class="feature"><div class="num">02</div><h3>Choice, not authority</h3><p>The model picks from a list your policy defines. It cannot invent an action, and it cannot approve one.</p></div><div class="feature"><div class="num">03</div><h3>Dry run first</h3><p>Start by simulating the action and reviewing exactly what would be sent. Enable write-back only after access, approval and reversal are validated.</p></div></div>
   </div>
 </section>
 
-<section id="record" class="rule-top">
-  <div class="wrap">
-    <div class="section-head"><div class="kicker">Decision record · illustrative</div><h2>What the reviewer sees</h2></div>
-    <p class="section-sub">The same illustrative invoice case as on thinkingsense.ai. The data is invented.</p>
-    <div class="callout"><b>Proposed decision · Invoice 90017 · dry run</b>
-      <table class="cfg-table" style="margin-top:10px">
-        <tr><td>Recommendation</td><td>Hold for duplicate review</td></tr>
-        <tr><td>Reason</td><td>Prior payment and invoice details match.</td></tr>
-        <tr><td>Allowed action</td><td>Queue the payment request for review.</td></tr>
-        <tr><td>Approver</td><td>Designated accounts payable reviewer.</td></tr>
-        <tr><td>Execution mode</td><td>Simulated action for pilot evaluation.</td></tr></table></div>
-  </div>
-</section>
-
 <section id="abba" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">ABBA agents · from 0.10.26, swarms in 0.10.27, measured in 0.10.28</div><h2>Agents that wake on business events</h2></div>
-    <p class="section-sub">ABBA (Autonomous Business Bots &amp; Agents) is implemented from app version 0.10.26. An agent watches for an event, reads your systems with its owner’s access, works out what happened, and then notifies someone or proposes an action. A person approves every write.</p>
+    <div class="section-head"><div class="kicker">ABBA agents</div><h2>Agents that wake on business events</h2></div>
+    <p class="section-sub">ABBA (Autonomous Business Bots &amp; Agents) can respond to events using its owner’s access. For example, an outage can trigger a proposed problem record. A person approves every write.</p>
     <div class="wf"><ol class="wf-steps">
-      <li><div class="wf-n">1</div><div><h4>Describe the agent in words</h4><p>A person with the “may create agents” grant writes what to watch for and what to do. The model drafts a spec: goal, triggers, tools, where it may send things, and how far it may act alone. The person reviews and saves it. Every agent starts as a draft, runs in shadow, and only then goes live.</p></div></li>
-      <li><div class="wf-n">2</div><div><h4>An event wakes it</h4><p>A schedule or a linked Ask alert; new or changed rows in an ERP, SaaS or database table; a signed webhook from a SaaS tool; a news or status feed (after a keyword, watchlist and model triage); Slack, through your own Slack app; or a business mailbox over IMAP.</p></div></li>
-      <li><div class="wf-n">3</div><div><h4>Outside text is read, not obeyed</h4><p>A separate reader with no tools reads feeds, Slack, mail and webhooks and fills fixed fields. The agent that acts sees those fields, never the raw text, and a request written in a message is never passed on as an instruction. Secrets and personal data are redacted before anything is stored.</p></div></li>
+      <li><div class="wf-n">1</div><div><h4>Describe the agent in words</h4><p>With the “may create agents” grant, describe the trigger and expected action. Review the drafted goal, tools, destinations and limits. Save the draft, test it in shadow mode, then decide when to go live.</p></div></li>
+      <li><div class="wf-n">2</div><div><h4>An event wakes it</h4><p>Triggers include a schedule, Ask alert, changed database or SaaS row, signed webhook, Slack message or IMAP email. News and status feeds pass through keyword, watchlist and model checks first.</p></div></li>
+      <li><div class="wf-n">3</div><div><h4>Outside text is read, not obeyed</h4><p>A tool-free reader extracts fixed fields from messages and webhooks. The acting agent sees those fields only. Redaction removes secrets and personal data before storage.</p></div></li>
       <li><div class="wf-n">4</div><div><h4>It reads as its owner</h4><p>Questions go through the same governed path as the owner’s Ask questions, with the same row policies and masked columns, plus the knowledge base.</p></div></li>
       <li><div class="wf-n">5</div><div><h4>The policy gate decides how far it goes</h4><p>Each action is allowed, sent for approval, or blocked. The limit is the lowest of the agent’s spec, the administrator’s ceiling for that kind of action, and the product’s. If an action names an identifier, figure, email or URL that came only from outside text, it goes one step less far.</p></div></li>
       <li><div class="wf-n">6</div><div><h4>A person approves in the inbox</h4><p>Proposals wait in the Ask app’s inbox. An approval is bound to a hash of the exact proposal. Money and external writes need two approvers, and an agent’s owner cannot approve its proposals. A waiting proposal sends reminders, escalates to backup approvers, then expires. Every step is written to a hash-chained decision record.</p></div></li>
     </ol></div>
+    <details class="agent-topics">
+      <summary>Evidence, shadow mode and write-back</summary>
     <div class="grid3" style="margin-top:24px">
       <div class="feature"><div class="num">Cases</div><h3>Agents share what they found</h3><p>Runs about the same matter (a shared identifier or name, within 72 hours) join one case. Each run sees what earlier runs recorded, and an action is claimed on the case first, so a second agent does not do it again.</p></div>
       <div class="feature"><div class="num">Shadow</div><h3>Everything but the last step</h3><p>In shadow an agent drafts its notifications and renders its write-backs, and nothing is sent. Editing a live agent puts it back in shadow. A notification a local model wrote is held for a person if any figure in it is not one the run read.</p></div>
-      <div class="feature"><div class="num">Write-back</div><h3>Sent once, after approval</h3><p>An agent can propose a ServiceNow problem record, an Oracle Fusion invoice hold, or a call to an HTTP system an administrator registered. Approving one records the exact request. Since 0.10.37 an operation an administrator keeps from an OpenAPI description is sent once, after a person other than the agent's owner approves the exact request, to allowed hosts only; <code>OMNIGATE_AGENT_WRITES=dry-run</code> keeps every write a dry run. The problem-record and invoice-hold tools are still dry runs.</p></div>
+      <div class="feature"><div class="num">Write-back</div><h3>Sent once, after approval</h3><p>An agent can propose a ServiceNow problem record, an Oracle Fusion invoice hold, or a call to an HTTP system an administrator registered. Approving one records the exact request. An operation an administrator keeps from an OpenAPI description is sent once, after a person other than the agent's owner approves the exact request, to allowed hosts only; <code>OMNIGATE_AGENT_WRITES=dry-run</code> keeps every write a dry run. The problem-record and invoice-hold tools are still dry runs.</p></div>
     </div>
+    </details>
+    <details class="agent-topics">
+      <summary>Swarm roles, limits and templates</summary>
     <div class="grid3" style="margin-top:16px">
-      <div class="feature"><div class="num">Swarms · 0.10.27</div><h3>Agents that work as a team</h3><p>A swarm is a team of 2 to 8 agents, each with a role: watcher, investigator, assessor, actor, critic or comms. An agent hands the next role a task, and the team works one case. What a handed-on task may read, write and approve is the intersection of everyone it acts for, and none of them may approve its proposal.</p></div>
+      <div class="feature"><div class="num">Swarms</div><h3>Agents that work as a team</h3><p>Give 2 to 8 agents roles such as watcher, investigator or critic. They hand tasks to each other on one case. A task can use only permissions shared by everyone it represents. None of those people can approve its proposal.</p></div>
       <div class="feature"><div class="num">Limits</div><h3>A budget and a kill switch</h3><p>Each swarm caps hand-offs per run and per case, repeats (a cooldown), runs and tokens per day. A chain stops at three hand-offs and never loops back. Pausing a swarm stops new hand-offs and the runs they started.</p></div>
       <div class="feature"><div class="num">Templates</div><h3>Ready for three packs</h3><p>IT risk (outages to problem records), cash risk (payment exceptions) and supply chain (a supplier’s disruption to BOM exposure). Each makes four draft agents. Its critic checks the team’s claims against the rows it read, and stops a matter whose claims do not hold.</p></div>
     </div>
+    </details>
+    <details class="agent-topics">
+      <summary>Policy checks, audit and scorecards</summary>
     <div class="grid3" style="margin-top:16px">
-      <div class="feature"><div class="num">Rules · 0.10.28</div><h3>Your rules can say no</h3><p>An administrator registers your own rules service. It is sent each proposal, its case and what the agents read, and can block it outright or ask for more approvers by rating. A service that cannot be reached blocks. Approvers can also hold a proposal or send it back to its owner for a change.</p></div>
+      <div class="feature"><div class="num">Rules</div><h3>Your rules can say no</h3><p>An administrator registers your own rules service. It is sent each proposal, its case and what the agents read, and can block it outright or ask for more approvers by rating. A service that cannot be reached blocks. Approvers can also hold a proposal or send it back to its owner for a change.</p></div>
       <div class="feature"><div class="num">Audit</div><h3>A read-only auditor and a signed record</h3><p>An auditor reads every case, its proposals and its decision record, and approves nothing. A case’s record downloads signed (Ed25519), and the public key is published, so anyone can check it was not altered. A case page can follow each agent’s state live.</p></div>
       <div class="feature"><div class="num">Scorecard</div><h3>Measured against people</h3><p>Each agent’s page shows how often people agreed with it, its false positives and misses, the time to its first evidence and its cost per useful case. Any run can be kept as a test and replayed, with nothing sent. Owners are told at 80% and 100% of a daily budget, and an agent that keeps failing pauses itself.</p></div>
     </div>
+    </details>
     <table class="cfg-table" style="margin-top:24px">
       <tr><td>Turning it on</td><td>Agents are off for everyone until an administrator gives a person the grant (admin console, Users &amp; access). A person may own 5 agents by default.</td></tr>
       <tr><td>Editions</td><td>Free, shadow only: 1 agent per installation running on its own, plus swarms (3 that people build and one from each template), whose agents count with their swarm. Commercial: no installation cap unless the licence sets one.</td></tr>
@@ -710,15 +768,15 @@
       <tr><td>Swarms</td><td>A person makes a swarm of their own agents (5 at most); an administrator can make one that mixes people’s agents. On the bundled local 4B model, the cash-risk template passed 5 of 5 acceptance runs.</td></tr>
       <tr><td>Not yet</td><td>Live write-back for the built-in problem-record and invoice-hold tools, and pre-approved envelopes (T4). Every action still needs a named person’s approval of the exact payload.</td></tr>
     </table>
-    <ul class="linklist"><li><a href="guide.html#abba-agents">Setting up agents (admin guide)</a></li><li><a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.28">0.10.28 upgrade notes</a></li><li><a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.27">0.10.27 upgrade notes</a></li><li><a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.26">0.10.26 upgrade notes</a></li></ul>
+    <ul class="linklist"><li><a href="admin-operations.html#abba-agents">Setting up agents (admin guide)</a></li><li><a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.28">Agent controls and scorecards</a></li><li><a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.27">Agent swarms</a></li><li><a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.26">Event-driven agents</a></li></ul>
   </div>
 </section>
 
 <section id="scheduled" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">On a schedule</div><h2>Agents that run without being asked</h2></div>
+    <div class="section-head"><h2>Agents that run without being asked</h2></div>
     
-    <p style="max-width:70ch">Scheduled agents run on a trigger, query the data, summarize, and deliver the result by email or Slack. An admin can approve or flag an individual past run to vouch for that exact output. Proactive insights re-check approved questions and flag material changes.</p><ul class="linklist"><li><a href="it-risk.html">See the full IT-risk workflow</a></li><li><a href="guide.html#agents">Setting up agents (administrator's guide)</a></li><li><a href="models.html">Next: tuning a small model for a repeatable task →</a></li></ul>
+    <p style="max-width:70ch">Scheduled agents run on a trigger, query the data, summarize, and deliver the result by email or Slack. An admin can approve or flag an individual past run to vouch for that exact output. Proactive insights re-check approved questions and flag material changes.</p><ul class="linklist"><li><a href="it-risk.html">See the full IT-risk workflow</a></li><li><a href="admin-operations.html#agents">Setting up agents (administrator's guide)</a></li><li><a href="models.html">Tune a small model for a repeatable task</a></li><li><a href="demo.html">Take the product tour</a></li><li><a href="https://thinkingsense.ai">Thinking Sense product overview</a></li></ul>
   </div>
 </section>
 </main>
@@ -742,33 +800,15 @@
         </ul>
       </div>
       <div>
-        <h4>Architecture</h4>
-        <ul>
-          <li><a href="platform.html">Architecture overview</a></li>
-          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
-          <li><a href="agents.html" aria-current="page">Governed agents</a></li>
-          <li><a href="models.html">Model tuning</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Reference</h4>
-        <ul>
-          <li><a href="api.html">APIs and protocols</a></li>
-          <li><a href="configuration.html">Configuration</a></li>
-          <li><a href="connectors.html">Connectors</a></li>
-          <li><a href="releases.html">Release notes</a></li>
-          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
-          <li><a href="llms.txt">llms.txt for AI tools</a></li>
-        </ul>
-      </div>
-      <div>
         <h4>Guides</h4>
         <ul>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
-          <li><a href="guide.html#operate">Deployment operations</a></li>
-          <li><a href="guide.html#troubleshooting">Troubleshooting</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
+          <li><a href="admin-quality.html">Answer quality</a></li>
+          <li><a href="admin-operations.html">Deployment operations</a></li>
+          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
         </ul>
       </div>
       <div>
@@ -782,10 +822,25 @@
         </ul>
       </div>
       <div>
-        <h4>Security</h4>
+        <h4>Platform &amp; security</h4>
         <ul>
+          <li><a href="platform.html">Architecture overview</a></li>
+          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
+          <li><a href="agents.html" aria-current="page">Governed agents</a></li>
+          <li><a href="models.html">Model tuning</a></li>
           <li><a href="security.html">Security</a></li>
-          <li><a href="evidence.html">Evidence</a></li>
+          <li><a href="evidence.html">Benchmarks and evidence</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="api.html">APIs and protocols</a></li>
+          <li><a href="configuration.html">Configuration</a></li>
+          <li><a href="connectors.html">Connectors</a></li>
+          <li><a href="releases.html">What’s new</a></li>
+          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
+          <li><a href="llms.txt">llms.txt for AI tools</a></li>
         </ul>
       </div>
     </div>
