@@ -208,10 +208,13 @@ CSS = """/* SITE-NAV:start (written by tools/site_nav.py; edit there) */
     .mobilenav{ position:static; }
     .mobilenav-panel{ left:12px; right:12px; top:100%; min-width:0; }
   }
+  .compact-action{ display:none; }
+  @media(max-width:380px){
+    nav.top .navcta{ display:none; }
+    .mobilenav-panel .compact-action{ display:block; padding:6px 10px; }
+  }
   @media(max-width:360px){
     nav.top .inner{ gap:4px; padding-inline:8px; }
-    nav.top .brand{ font-size:1rem; gap:5px; }
-    nav.top .brand .logo{ width:26px; }
     .mobilenav > details > summary{ padding-inline:8px; }
   }
   .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
@@ -310,7 +313,7 @@ def build_nav(page, cta):
         '  <a class="skip-link" href="#main">Skip to content</a>\n'
         '  <div class="inner">\n'
         '    <div class="brandwrap">\n'
-        f'      <a class="brand" href="{PRODUCT_SITE}" title="ThinkingSense product site" style="text-decoration:none; color:var(--ink);">\n'
+        f'      <a class="brand product-wordmark" href="{PRODUCT_SITE}" title="ThinkingSense product site">\n'
         f'        {LOGO}<span>thinking sense</span>\n'
         '      </a>\n'
         '      <a class="brand-docs" href="index.html">Docs</a>\n'
@@ -319,7 +322,8 @@ def build_nav(page, cta):
         '    <div class="mobilenav">\n'
         '      <details>\n'
         '        <summary>Menu</summary>\n'
-        '        <div class="mobilenav-panel"><a href="index.html">Docs home</a>\n' + "\n".join(mobile) + "\n        </div>\n"
+        f'        <div class="mobilenav-panel"><a href="index.html">Docs home</a>\n'
+        f'          <div class="compact-action">{cta}</div>\n' + "\n".join(mobile) + "\n        </div>\n"
         '      </details>\n'
         '    </div>\n'
         '    <div class="navcta">\n'

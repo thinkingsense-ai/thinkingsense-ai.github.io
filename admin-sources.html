@@ -449,10 +449,13 @@
     .mobilenav{ position:static; }
     .mobilenav-panel{ left:12px; right:12px; top:100%; min-width:0; }
   }
+  .compact-action{ display:none; }
+  @media(max-width:380px){
+    nav.top .navcta{ display:none; }
+    .mobilenav-panel .compact-action{ display:block; padding:6px 10px; }
+  }
   @media(max-width:360px){
     nav.top .inner{ gap:4px; padding-inline:8px; }
-    nav.top .brand{ font-size:1rem; gap:5px; }
-    nav.top .brand .logo{ width:26px; }
     .mobilenav > details > summary{ padding-inline:8px; }
   }
   .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
@@ -482,6 +485,7 @@
   /* SITE-NAV:end */
 </style>
 <link rel="stylesheet" href="admin-guide.css">
+<link rel="stylesheet" href="wordmark.css">
 </head>
 <body>
 
@@ -489,7 +493,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="inner">
     <div class="brandwrap">
-      <a class="brand" href="https://www.thinkingsense.ai/" title="ThinkingSense product site" style="text-decoration:none; color:var(--ink);">
+      <a class="brand product-wordmark" href="https://www.thinkingsense.ai/" title="ThinkingSense product site">
         <svg class="logo" viewBox="150 124 724 740" aria-hidden="true" focusable="false"><polygon class="lg-hex" points="512,190 805,350 805,672 512,830 218,672 218,350" fill="none" stroke-width="36" stroke-linejoin="round"/><g class="lg-spoke" stroke-width="34"><line x1="512" y1="190" x2="512" y2="512"/><line x1="218" y1="672" x2="512" y2="512"/><line x1="805" y1="672" x2="512" y2="512"/></g><circle class="lg-node" cx="512" cy="192" r="53"/><circle class="lg-node" cx="218" cy="672" r="53"/><circle class="lg-node" cx="805" cy="672" r="53"/><circle class="lg-hub" cx="512" cy="512" r="93"/></svg><span>thinking sense</span>
       </a>
       <a class="brand-docs" href="index.html">Docs</a>
@@ -550,6 +554,7 @@
       <details>
         <summary>Menu</summary>
         <div class="mobilenav-panel"><a href="index.html">Docs home</a>
+          <div class="compact-action"><a class="btn small primary" href="deploy-docker.html">Quick start</a></div>
           <details class="mn-group"><summary>Get started</summary>
             <a href="deploy-docker.html">Quick start with Docker</a>
             <a href="deploy.html">Choose a deployment</a>
