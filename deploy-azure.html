@@ -363,6 +363,7 @@
   /* SITE-NAV:end */
 </style>
 <link rel="stylesheet" href="wordmark.css">
+<link rel="stylesheet" href="typography.css">
 </head>
 <body>
 
@@ -504,8 +505,8 @@
         </tbody>
       </table>
     </div>
-    <p style="font-size:14px; margin-top:14px"><b>New subscription?</b> A new Azure subscription often starts with <b>zero</b> quota for the Ampere (ARM) VM families, and the deployment then stops at Azure's pre-check with <code>InsufficientVCPUQuota</code> before anything is created. Before you deploy, check with <code>az vm list-usage --location &lt;region&gt; --query "[?name.value=='standardDPSv5Family']" -o table</code>. If the limit is under 4, request an increase for <i>Standard DPSv5 Family vCPUs</i> in your region (Portal: Subscriptions, Usage + quotas). It is free; approval can take longer if it goes through a support request.</p>
-    <p style="font-size:13px; color:var(--ink-faint); margin-top:14px">Node count and storage sizes are all adjustable in the wizard if your subscription has more headroom — or less.</p>
+    <p style="margin-top:14px"><b>New subscription?</b> A new Azure subscription often starts with <b>zero</b> quota for the Ampere (ARM) VM families, and the deployment then stops at Azure's pre-check with <code>InsufficientVCPUQuota</code> before anything is created. Before you deploy, check with <code>az vm list-usage --location &lt;region&gt; --query "[?name.value=='standardDPSv5Family']" -o table</code>. If the limit is under 4, request an increase for <i>Standard DPSv5 Family vCPUs</i> in your region (Portal: Subscriptions, Usage + quotas). It is free; approval can take longer if it goes through a support request.</p>
+    <p style="color:var(--ink-faint); margin-top:14px">Node count and storage sizes are all adjustable in the wizard if your subscription has more headroom — or less.</p>
 
     <div class="callout" style="margin-top:24px">
       <b>Clean-room validated end to end on a real Azure subscription</b> (<code>westus2</code>) —
@@ -647,7 +648,7 @@
           <div><h3>Check on it</h3><p>Fetches credentials (installing <code>kubectl</code> first if it's missing — confirmed live that <code>az aks get-credentials</code> alone doesn't do that), checks the pods/Services, then actually <code>curl</code>s the Ask app to confirm it's serving, not just that Kubernetes reports it as <code>Running</code>.</p></div>
         </div>
         <pre class="code"><span class="k">./verify.sh</span> &lt;your-resource-group&gt;</pre>
-        <p style="font-size:13px; color:var(--ink-faint); margin-top:10px">Or by hand: <code>az aks get-credentials --resource-group &lt;your-rg&gt; --name omnigate-aks</code>, then <code>kubectl get pods</code> / <code>kubectl get svc omnigate-omnigate-http</code> — if <code>EXTERNAL-IP</code> isn't <code>&lt;pending&gt;</code>, that's your Ask app, at <code>https://&lt;that IP&gt;/</code>.</p>
+        <p style="color:var(--ink-faint); margin-top:10px">Or by hand: <code>az aks get-credentials --resource-group &lt;your-rg&gt; --name omnigate-aks</code>, then <code>kubectl get pods</code> / <code>kubectl get svc omnigate-omnigate-http</code> — if <code>EXTERNAL-IP</code> isn't <code>&lt;pending&gt;</code>, that's your Ask app, at <code>https://&lt;that IP&gt;/</code>.</p>
       </div>
       <div>
         <div class="stepcard" style="border:none; padding:0;">
@@ -655,7 +656,7 @@
           <div><h3>Tear it down</h3><p>Lists what's in the resource group, asks you to type <code>destroy</code> to confirm, then deletes it — the entire teardown story, since everything the template created lives in that one resource group.</p></div>
         </div>
         <pre class="code"><span class="k">./destroy.sh</span> &lt;your-resource-group&gt;</pre>
-        <p style="font-size:13px; color:var(--ink-faint); margin-top:10px">Or by hand: <code>az group delete --name &lt;your-rg&gt; --yes --no-wait</code>. Full details in the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/resource-manager/omnigateaksstack/README.md#cleanup" target="_blank" rel="noopener">README's Cleanup section</a>.</p>
+        <p style="color:var(--ink-faint); margin-top:10px">Or by hand: <code>az group delete --name &lt;your-rg&gt; --yes --no-wait</code>. Full details in the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/resource-manager/omnigateaksstack/README.md#cleanup" target="_blank" rel="noopener">README's Cleanup section</a>.</p>
       </div>
     </div>
   </div>

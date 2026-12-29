@@ -556,6 +556,7 @@
   /* SITE-NAV:end */
 </style>
 <link rel="stylesheet" href="wordmark.css">
+<link rel="stylesheet" href="typography.css">
 </head>
 <body>
 
@@ -1160,7 +1161,7 @@ SELECT o.id, o.total FROM (SELECT * FROM orders WHERE tenant_id = ?) AS o</pre><
     </div>
     <div class="card" style="margin-top:6px">
       <div class="card-head"><div class="card-title">Inferred candidates go to review</div></div>
-      <p style="margin:0; font-size:13.6px; color:var(--ink-dim)">Declared foreign keys are written to the ontology at onboarding. Everything inferred (value-overlap joins, mined join patterns,
+      <p style="margin:0; color:var(--ink-dim)">Declared foreign keys are written to the ontology at onboarding. Everything inferred (value-overlap joins, mined join patterns,
         terms extracted from uploaded documents) goes to <b>Ontology review</b> for a person. An opt-in threshold,
         <code>OMNIGATE_ONTOLOGY_PROFILE_JOIN_AUTOACCEPT_THRESHOLD</code> (off by default), can accept high-confidence value-overlap joins automatically.
         PII column grants are never applied automatically. More: <a href="ontology.html">Ontology &amp; knowledge graph</a>.</p>

@@ -362,6 +362,7 @@
   /* SITE-NAV:end */
 </style>
 <link rel="stylesheet" href="wordmark.css">
+<link rel="stylesheet" href="typography.css">
 </head>
 <body>
 
@@ -504,7 +505,7 @@
         </tbody>
       </table>
     </div>
-    <p style="font-size:13px; color:var(--ink-faint); margin-top:14px">Node count and machine type are adjustable in <code>terraform.tfvars</code> if your project has more headroom — or less. The published image is arm64-only, so any replacement machine type needs to stay on an arm64 (T2A) family.</p>
+    <p style="color:var(--ink-faint); margin-top:14px">Node count and machine type are adjustable in <code>terraform.tfvars</code> if your project has more headroom — or less. The published image is arm64-only, so any replacement machine type needs to stay on an arm64 (T2A) family.</p>
   </div>
 </section>
 
@@ -715,7 +716,7 @@
 
 <span class="k">kubectl get pods</span> -n default
 <span class="k">kubectl get svc</span> omnigate-omnigate-http -n default</pre>
-        <p style="font-size:13px; color:var(--ink-faint); margin-top:10px">If <code>EXTERNAL-IP</code> isn't <code>&lt;pending&gt;</code>, that's your Ask app, at <code>https://&lt;that IP&gt;/</code>.</p>
+        <p style="color:var(--ink-faint); margin-top:10px">If <code>EXTERNAL-IP</code> isn't <code>&lt;pending&gt;</code>, that's your Ask app, at <code>https://&lt;that IP&gt;/</code>.</p>
       </div>
       <div>
         <div class="stepcard" style="border:none; padding:0;">
@@ -723,7 +724,7 @@
           <div><h3>Tear it down</h3><p>Run from the same <code>omnigategkestack</code> directory you deployed from — reopening via the Cloud Shell button above clones fresh and won't have this deployment's state.</p></div>
         </div>
         <pre class="code"><span class="k">./destroy.sh</span></pre>
-        <p style="font-size:13px; color:var(--ink-faint); margin-top:10px">Runs <code>terraform destroy</code> when this directory has real state; otherwise offers a confirm-gated fallback that deletes the known resources directly by name. Leaves the Artifact Registry image alone either way — see the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/resource-manager/omnigategkestack/README.md#cleanup" target="_blank" rel="noopener">README's Cleanup section</a> for that and for the manual <code>gcloud delete</code> commands this falls back to.</p>
+        <p style="color:var(--ink-faint); margin-top:10px">Runs <code>terraform destroy</code> when this directory has real state; otherwise offers a confirm-gated fallback that deletes the known resources directly by name. Leaves the Artifact Registry image alone either way — see the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/resource-manager/omnigategkestack/README.md#cleanup" target="_blank" rel="noopener">README's Cleanup section</a> for that and for the manual <code>gcloud delete</code> commands this falls back to.</p>
       </div>
     </div>
 
