@@ -57,22 +57,10 @@ NAV = [
         ("Sample data", "demo-data.html", "Data sets with approved questions, and what to ask them"),
         ("Product tour", "demo.html", "45 screens from a running server, no setup"),
     ]),
-    ("how", "Architecture", [
-        ("Architecture overview", "platform.html", "Components, the query path, and where permissions apply"),
-        ("Ontology & knowledge graph", "ontology.html", "Entities, metrics and terms, and how they are reviewed"),
-        ("Governed agents", "agents.html", "Triggers, tools, rules and approvals"),
-        ("Model tuning", "models.html", "Train a small model for a task you repeat"),
-    ]),
-    ("reference", "Reference", [
-        ("APIs and protocols", "api.html", "HTTP, PostgreSQL wire protocol, MCP and workflows"),
-        ("Configuration", "configuration.html", "Environment variables, ports and defaults"),
-        ("Connectors", "connectors.html", "Every supported source, and how to add one"),
-        ("Release notes", "releases.html", "What changed in each version"),
-    ]),
     ("guides", "Guides", [
+        ("Use the Ask app", "ask-guide.html", "Ask, check, save and share answers"),
         ("Administer ThinkingSense", "guide.html", "Connect sources, set access, check answers"),
         ("Admin cheat sheet", "admin-cheatsheet.html", "Every page of the admin console"),
-        ("Use the Ask app", "ask-guide.html", "Ask, check, save and share answers"),
         ("Deployment operations", "guide.html#operate", "Health, replicas, upgrades and backups"),
         ("Troubleshooting", "guide.html#troubleshooting", "Common problems and what to do"),
     ]),
@@ -82,9 +70,19 @@ NAV = [
         ("Code risk", "code-risk.html", "Published vulnerabilities to approved changes"),
         ("Vendor risk", "vendor-risk.html", "Vendors, their evidence and what is still open"),
     ]),
-    ("trust", "Security", [
+    ("how", "Platform & security", [
+        ("Architecture overview", "platform.html", "Components, the query path, and where permissions apply"),
+        ("Ontology & knowledge graph", "ontology.html", "Entities, metrics and terms, and how they are reviewed"),
+        ("Governed agents", "agents.html", "Triggers, tools, rules and approvals"),
+        ("Model tuning", "models.html", "Train a small model for a task you repeat"),
         ("Security", "security.html", "Identity, row and column rules, audit history"),
-        ("Evidence", "evidence.html", "Benchmark results and how they were measured"),
+        ("Benchmarks and evidence", "evidence.html", "Benchmark results and how they were measured"),
+    ]),
+    ("reference", "Reference", [
+        ("APIs and protocols", "api.html", "HTTP, PostgreSQL wire protocol, MCP and workflows"),
+        ("Configuration", "configuration.html", "Environment variables, ports and defaults"),
+        ("Connectors", "connectors.html", "Every supported source, and how to add one"),
+        ("Release notes", "releases.html", "What changed in each version"),
     ]),
 ]
 
@@ -100,13 +98,13 @@ PAGE_GROUP = {
     "guide.html": "guides", "admin-cheatsheet.html": "guides", "ask-guide.html": "guides",
     "solutions.html": "usecases", "it-risk.html": "usecases", "code-risk.html": "usecases",
     "vendor-risk.html": "usecases", "code-risk-demo.html": "usecases",
-    "security.html": "trust", "evidence.html": "trust",
+    "security.html": "how", "evidence.html": "how",
 }
 
 # The page a destination's breadcrumb points at.
 GROUP_HOME = {
     "start": "deploy.html", "how": "platform.html", "reference": "api.html", "guides": "guide.html",
-    "usecases": "solutions.html", "trust": "security.html",
+    "usecases": "solutions.html",
 }
 
 # Footer links beyond the menus (label, href).
@@ -131,17 +129,17 @@ LOGO = ('<svg class="logo" viewBox="150 124 724 740" aria-hidden="true" focusabl
 CSS = """/* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
   :root{ color-scheme:light;
-    --bg:#fbfcf8; --panel:#ffffff; --panel-2:#f6fbf7; --mist:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c;
-    --rule:#d6e1d8; --rule-strong:#a8bcb0; --forest:#102f29; --forest-2:#10372f; --mint:#c5efdc; --on-accent:#ffffff;
-    --logo-hex:#12b5b0; --logo-node:#5ce0d9; --logo-hub:#0a8f8f; --navy:#102f29; --navy-soft:#edf5ef;
-    --accent:#185c4b; --accent-soft:#e3f1e8; --accent-strong:#103f34; --teal:#205b51; --teal-soft:#e6f0ec;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8; --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff;
+    --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38; --navy:#0c3c38; --navy-soft:#f4f8f5;
+    --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38; --teal:#0c3c38; --teal-soft:#e6f2eb;
     --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
-    --code-bg:#102f29; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
-    --diagram-ink:#102f29; --diagram-line:#78988d;
-    --hero-dark:#102e34; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a5f3d5; --foot-text:#c9ddd5;
-    --hero-glow:transparent; --radius:14px;
-    --sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    --display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#adc4ba;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
+    --hero-dark:#0c3c38; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a7e8cc; --foot-text:#c9ddd5;
+    --hero-glow:transparent; --radius:10px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    --display:var(--sans); }
   body{ font-family:var(--sans); }
   h1, h2, h3{ font-family:var(--display); font-weight:700; }
   h1{ letter-spacing:-.03em; }
@@ -149,19 +147,19 @@ CSS = """/* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   .eyebrow, .kicker{ font-family:var(--sans); font-weight:600; letter-spacing:.1em; color:var(--accent); }
   .eyebrow{ background:none; border:0; border-radius:0; padding:0; font-size:12.5px; }
   .btn{ font-weight:600; }
-  #main .btn, #main .btn.large{ border-radius:999px; }
+  #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
-  nav.top{ background:rgba(251,252,248,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
   #main > section:nth-of-type(even){ background:var(--mist); }
   #main > section.rule-top{ border-top:0; }
-  footer{ background:var(--forest); color:var(--foot-text); border-top:0; }
-  footer .brand span{ color:#fff; }
-  .footer-grid.site-footer h4{ color:#fff; letter-spacing:.1em; }
-  .footer-grid.site-footer a{ color:var(--foot-text); }
-  .footer-grid.site-footer a:hover{ color:#fff; }
-  .footer-blurb{ font-size:13.5px; color:var(--foot-text); max-width:300px; }
-  .footer-blurb a{ color:var(--hero-mint); }
-  footer .footer-bottom{ color:var(--foot-text); border-top-color:rgba(255,255,255,.14); }
+  footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
+  footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
+  .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
+  .footer-grid.site-footer a:hover, .footer-blurb a{ color:var(--accent); }
+  .footer-blurb{ font-size:13.5px; max-width:300px; }
+  footer .footer-bottom{ color:var(--ink-dim); border-top-color:var(--rule); }
+  .btn.primary{ background:var(--forest); color:var(--on-accent); }
+  .btn.primary:hover{ background:var(--accent); }
   .navlinks{ display:flex; align-items:center; gap:2px; font-size:13.5px; }
   .navdrop-trigger{ padding:8px 9px; border-radius:8px; font-weight:560; color:var(--ink); }
   .navdrop-trigger:hover, .navdrop.open > .navdrop-trigger{ color:var(--accent); background:var(--mist); }
@@ -177,12 +175,25 @@ CSS = """/* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   .navdrop-menu a[aria-current="page"] b{ color:var(--accent); }
   .navdrop.open .navdrop-menu{ display:block; }
   .mobilenav-panel{ min-width:250px; max-height:calc(100vh - 90px); overflow-y:auto; padding:8px; }
-  .mobilenav-panel .mn-head{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); padding:10px 10px 4px; }
-  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); margin-top:4px; }
+  .mobilenav-panel .mn-group summary{ display:flex; justify-content:space-between; align-items:center; padding:10px; border:0; color:var(--ink); font-size:15px; }
+  .mn-group summary::after{ content:"+"; color:var(--accent); }
+  .mn-group[open] summary::after{ content:"−"; }
+  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); }
   .mobilenav-panel a{ display:block; padding:7px 10px; }
   .mobilenav-panel a[aria-current="page"]{ color:var(--accent); }
   .mobilenav{ display:none; position:relative; margin-left:auto; }
   @media (max-width:1060px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
+  @media(max-width:520px){
+    nav.top .inner{ position:relative; }
+    .mobilenav{ position:static; }
+    .mobilenav-panel{ left:12px; right:12px; top:100%; min-width:0; }
+  }
+  @media(max-width:360px){
+    nav.top .inner{ gap:4px; padding-inline:8px; }
+    nav.top .brand{ font-size:1rem; gap:5px; }
+    nav.top .brand .logo{ width:26px; }
+    .mobilenav > details > summary{ padding-inline:8px; }
+  }
   .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
   .skip-link:focus{ left:12px; }
   .section-head h1{ font-size:clamp(1.5rem,2.5vw,2.15rem); margin-bottom:14px; }
@@ -201,7 +212,7 @@ CSS = """/* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   .tech-list b{ color:var(--ink); }
   .tech-steps, .tech-list{ grid-template-columns:minmax(0,1fr); }
   .tech-steps li, .tech-list li{ min-width:0; overflow-wrap:anywhere; }
-  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(6,1fr); gap:20px; }
+  .footer-grid.site-footer{ grid-template-columns:1.4fr repeat(5,1fr); gap:20px; }
   .footer-grid.site-footer h4{ margin-bottom:10px; }
   .footer-grid.site-footer li{ margin-bottom:6px; line-height:1.35; }
   .footer-grid.site-footer a{ font-size:13px; }
@@ -271,7 +282,9 @@ def build_nav(page, cta):
             f'        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-{key}">'
             f'{esc(label)} <span class="caret" aria-hidden="true">▾</span></button>\n'
             f'        <div class="navdrop-menu" id="sitenav-{key}">\n' + "\n".join(links) + "\n        </div>\n      </div>")
-        mobile.append(f'          <div class="mn-group"><div class="mn-head">{esc(label)}</div>\n' + "\n".join(mlinks) + "\n          </div>")
+        expanded = " open" if key == group else ""
+        mobile.append(f'          <details class="mn-group"{expanded}><summary>{esc(label)}</summary>\n'
+                      + "\n".join(mlinks) + "\n          </details>")
     return (
         '<nav class="top" aria-label="Documentation">\n'
         '  <a class="skip-link" href="#main">Skip to content</a>\n'
@@ -286,7 +299,7 @@ def build_nav(page, cta):
         '    <div class="mobilenav">\n'
         '      <details>\n'
         '        <summary>Menu</summary>\n'
-        '        <div class="mobilenav-panel">\n' + "\n".join(mobile) + "\n        </div>\n"
+        '        <div class="mobilenav-panel"><a href="index.html">Docs home</a>\n' + "\n".join(mobile) + "\n        </div>\n"
         '      </details>\n'
         '    </div>\n'
         '    <div class="navcta">\n'
@@ -336,7 +349,7 @@ def page_facts(page, text):
     return title, desc, headline
 
 
-def build_meta(page, text, fonts=False):
+def build_meta(page, text):
     title, desc, headline = page_facts(page, text)
     url = url_of(page)
     org = {"@type": "Organization", "@id": PRODUCT_SITE + "#organization", "name": "ThinkingSense",
@@ -374,15 +387,11 @@ def build_meta(page, text, fonts=False):
         '<meta name="twitter:card" content="summary">\n'
         '<link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">\n'
         f'<script type="application/ld+json">\n{ld}\n</script>\n'
-        + (FONT_LINKS if fonts else '') +
         '<!-- SITE-META:end -->')
 
 
 # ---------------------------------------------------------------- brand
 
-FONT_LINKS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-              '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-              '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">\n')
 SERIF = 'Georgia,"Times New Roman",serif'
 STYLE_RE = re.compile(r'(<style[^>]*>)(.*?)(</style>)', re.S)
 DARK_MEDIA = re.compile(r'@media[^{]*prefers-color-scheme\s*:\s*dark', re.S)
@@ -448,10 +457,9 @@ def build_directory():
 
 
 def rewrite(page, text):
-    has_nav = NAV_RE.search(text) is not None
     text = META_RE.sub("", text, count=1)
     anchor = re.search(r'<meta name="description"[^>]*>|<title>.*?</title>', text, re.S)
-    text = text[:anchor.end()] + "\n" + build_meta(page, text, fonts=has_nav) + text[anchor.end():]
+    text = text[:anchor.end()] + "\n" + build_meta(page, text) + text[anchor.end():]
 
     m = NAV_RE.search(text)
     if not m:

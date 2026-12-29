@@ -1,7 +1,7 @@
 <svg viewBox="0 0 860 660" xmlns="http://www.w3.org/2000/svg" role="img"
      aria-label="An Ask App user sends an HTTPS request to an OCI Network Load Balancer, which routes into the OKE cluster to the omnigate Deployment pod. The omnigate pod queries the postgres StatefulSet pod over JDBC on port 5432 across the suppliers, inventory, and procurement schemas. Both pods have their own persistent volume claim on the oci-bv StorageClass.">
   <style>
-    :root { --bg:#ffffff; --panel:#fbfcf8; --panel-2:#edf5ef; --ink:#172a26; --ink-dim:#4e635c; --ink-faint:#4e635c; --rule:#d6e1d8; --rule-strong:#a8bcb0; --accent:#185c4b; --accent-soft:#e3f1e8; --navy:#102f29; --navy-soft:#edf5ef; --teal:#205b51; --teal-soft:#e6f0ec; }
+    :root { --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665; --rule:#d8e5df; --rule-strong:#a8bfb8; --accent:#087969; --accent-soft:#e6f2eb; --navy:#0c3c38; --navy-soft:#f4f8f5; --teal:#0c3c38; --teal-soft:#e6f2eb; }
     text { font-family: 'Inter', -apple-system, Helvetica, Arial, sans-serif; fill: var(--ink); }
     .title { font-size: 16px; font-weight: 700; }
     .h { font-size: 13.5px; font-weight: 700; }
