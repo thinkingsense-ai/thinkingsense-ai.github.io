@@ -14,7 +14,7 @@ This site is the technical documentation: architecture, APIs, configuration, dep
 
 - [Use the Ask app](https://thinkingsense-ai.github.io/ask-guide.html): A short guide for business users: sign in, ask in plain words, check how an answer was built, save it, attach a file, and what to do when something looks wrong.
 - [Administer ThinkingSense](https://thinkingsense-ai.github.io/guide.html): Task guides for source setup, identity and access, answer quality and deployment operations.
-- [Source setup](https://thinkingsense-ai.github.io/admin-sources.html): Connect data sources and define the metrics, terms and relationships that give the data meaning.
+- [Source setup](https://thinkingsense-ai.github.io/admin-sources.html): Connect a Postgres invoice database, test access and check a known record. Find setup details for other sources, shared metrics and workspace access.
 - [Identity and access](https://thinkingsense-ai.github.io/admin-access.html): Set up sign-in, connect your identity provider and control which data each user or agent can reach.
 - [Answer quality](https://thinkingsense-ai.github.io/admin-quality.html): Review answers, correct recurring mistakes and test how models and generated SQL behave.
 - [Deployment operations](https://thinkingsense-ai.github.io/admin-operations.html): Check deployment health, run agent workflows and troubleshoot problems in production.

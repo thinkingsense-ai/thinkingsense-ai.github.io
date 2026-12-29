@@ -9,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ThinkingSense documentation">
 <meta property="og:title" content="Source setup — ThinkingSense">
-<meta property="og:description" content="Connect data sources and define the metrics, terms and relationships that give the data meaning.">
+<meta property="og:description" content="Connect a Postgres invoice database, test access and check a known record. Find setup details for other sources, shared metrics and workspace access.">
 <meta property="og:url" content="https://thinkingsense-ai.github.io/admin-sources.html">
 <meta name="twitter:card" content="summary">
 <link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
@@ -20,9 +20,9 @@
   {
    "@type": "TechArticle",
    "@id": "https://thinkingsense-ai.github.io/admin-sources.html#article",
-   "headline": "Source setup",
+   "headline": "Data sources",
    "name": "Source setup — ThinkingSense",
-   "description": "Connect data sources and define the metrics, terms and relationships that give the data meaning.",
+   "description": "Connect a Postgres invoice database, test access and check a known record. Find setup details for other sources, shared metrics and workspace access.",
    "url": "https://thinkingsense-ai.github.io/admin-sources.html",
    "inLanguage": "en",
    "isPartOf": {
@@ -56,7 +56,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Source setup",
+     "name": "Data sources",
      "item": "https://thinkingsense-ai.github.io/admin-sources.html"
     }
    ]
@@ -65,7 +65,7 @@
 }
 </script>
 <!-- SITE-META:end -->
-<meta name="description" content="Connect data sources and define the metrics, terms and relationships that give the data meaning.">
+<meta name="description" content="Connect a Postgres invoice database, test access and check a known record. Find setup details for other sources, shared metrics and workspace access.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
@@ -356,6 +356,19 @@
   .ops-links{ margin:0 0 18px; padding:0 0 0 18px; display:grid; gap:8px; max-width:760px; }
   .g-table.ts td:first-child{ width:34%; color:var(--ink); font-weight:600; }
   .g-table.ts td{ color:var(--ink-dim); }
+  .source-header{ padding-top:clamp(1.25rem,4vw,3rem); }
+  .source-header h1{ font-size:clamp(2rem,4vw,3rem); line-height:1.1; }
+  main#main > section.g-sec{ background:var(--bg); padding-block:clamp(1.5rem,4vw,3rem); }
+  main#main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .g-sec ul, .source-steps{ padding-inline-start:1.45rem; margin:.65rem 0 1rem; }
+  .g-sec li + li, .g-sec p + p{ margin-top:.55rem; }
+  .g-sec strong, .g-sec b{ color:var(--ink); }
+  .source-steps li::marker{ color:var(--accent); font-weight:700; }
+  .g-sec h4{ margin:1.5rem 0 .5rem; font-size:1.04rem; }
+  .g-sec code{ overflow-wrap:anywhere; }
+  .g-sec pre{ overflow:auto; max-width:720px; padding:1rem; background:var(--mist); border:1px solid var(--rule); border-radius:var(--radius); }
+  .g-sec pre code{ padding:0; border:0; background:transparent; }
+  .g-sec .g-fig, #connect .toc{ max-width:720px; }
   /* PAGE:end */
 
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
@@ -566,72 +579,86 @@
 </nav>
 <main id="main">
 <div class="wrap">
-  <header class="hero">
+  <header class="source-header">
     <a class="guide-back" href="guide.html">← Admin guide</a>
-    <h1>Source setup</h1>
-    <p class="lede">Connect data sources and define the metrics, terms and relationships that give the data meaning.</p>
-    <nav class="toc" aria-label="On this page"><span class="toc-h">On this page</span>
-      <a href="#connect">Connect a source</a>
-      <a href="#meaning">Define what the data means</a>
-    </nav>
+    <h1>Data sources</h1>
   </header>
 </div>
 
-<section class="rule-top g-sec" id="connect"><div class="wrap">
- <div class="kicker">Data</div>
- <h2>Connect a source</h2>
- <p class="section-sub">In <b>Org settings → Data sources</b> (<code>/admin/sources</code>), choose your source and select <b>Test connection</b>. For a CSV, choose <b>Uploads</b>. For an OAuth-enabled service, choose <b>SaaS apps</b>. A new connection creates a draft data model for review. The free edition reads up to three sources. See the <a href="connectors.html">connector catalog</a>.</p>
- <div class="callout" style="margin:0 0 8px;max-width:760px"><b>From configuration instead.</b> Sources can also be set at start-up with
-  <code>OMNIGATE_BACKENDS</code>: named connections, <code>name=jdbcUrl|user|pass</code>, separated by semicolons. The
-  <a href="deploy-docker.html#own-database">Docker quick start</a> shows where to put it. Give each connection a <code>SELECT</code>-only
-  database account.</div>
+<section class="g-sec" id="connect"><div class="wrap">
+  <h2>Connect the invoice database</h2>
+  <p>In this example, billing keeps invoices in Postgres.</p>
+  <ol class="source-steps">
+    <li><strong>Add the database.</strong> In <b>Org settings → Data sources</b>, choose PostgreSQL. Name it <code>billing</code>. Enter your JDBC URL (such as <code>jdbc:postgresql://db:5432/billing</code>) and a <code>SELECT</code>-only login.</li>
+    <li><strong>Test and save.</strong> Select <b>Test connection</b>. If the invoice schema appears, select <b>Save</b> and review the draft model. If it’s missing, check the URL and permissions, then retest.</li>
+    <li><strong>Check one invoice.</strong> In Ask, try “What is the vendor ID on invoice 90017?” The example answer is <code>V-142</code>. Use a real invoice from your database and compare the answer with its vendor ID.</li>
+  </ol>
+  <nav class="toc" aria-label="On this page">
+    <a href="#connect">Connect a database</a>
+    <a href="#source-options">Other setup options</a>
+    <a href="#meaning">Metrics and workspace settings</a>
+  </nav>
+</div></section>
 
- <h3 id="mcp-servers">MCP servers: approve what a question may call</h3>
- <p>ThinkingSense discovers tools on your MCP servers. Only approved tools and tools marked read-only can run automatically. Deny a tool at any time without restarting.</p>
- <figure class="g-fig"><img src="img/admin-mcp.jpg" alt="MCP servers page with the empty state explaining how to configure servers"><figcaption>Data Sources → MCP servers. Configure with <code>OMNIGATE_MCP_SERVERS</code>.</figcaption></figure>
+<section class="rule-top g-sec" id="source-options"><div class="wrap">
+  <h2>Other setup options</h2>
+  <p>On <b>Data sources</b> (<code>/admin/sources</code>), choose <b>Uploads</b> for CSV or <b>SaaS apps</b> for an OAuth service. The free edition reads up to three sources. See the <a href="connectors.html">full connector catalog</a>.</p>
+  <h3>Configure databases at startup</h3>
+  <p>Set <code>OMNIGATE_BACKENDS</code> to one <code>name=jdbcUrl|user|pass</code> entry per connection. Separate entries with semicolons and use a <code>SELECT</code>-only login for each. The <a href="deploy-docker.html#own-database">Docker quick start</a> shows where to set it.</p>
+  <h3 id="mcp-servers">Approve MCP tools</h3>
+  <p>Set <code>OMNIGATE_MCP_SERVERS</code>, then review the tools ThinkingSense discovers under <b>Data Sources → MCP servers</b>. Only approved tools and tools marked read-only can run automatically. You can deny a tool without restarting.</p>
+  <figure class="g-fig"><img src="img/admin-mcp.jpg" alt="MCP servers page before a server is configured" loading="lazy"></figure>
 
-<h3 id="attached-files">Files attached in Ask</h3>
- <p>Users with upload access can attach CSV, TSV, Excel, Parquet or JSON data. Ask queries all rows as typed tables, one per Excel sheet. For example, join a budget sheet to actual sales by region. The answer names the file and sheet.</p>
- <ul>
-  <li><strong>Only theirs.</strong> Only the person who attached it can use it, in that conversation; nobody else, no other route and no admin can query its contents. Row filters and column rules still apply to the warehouse side of a join.</li>
-  <li><strong>Kept safely.</strong> Encrypted at rest in the control database, a directory, S3 or Azure Blob Storage (<code>OMNIGATE_ATTACHMENTS_STORE</code>), usable after a restart and on every replica, and deleted when the Workspace's retention (7 days unless set) runs out. Every upload, use and deletion is in the audit log.</li>
-  <li><strong>Checked.</strong> The type is read from the file's bytes; macro-enabled Office files and zip bombs are refused. Admins set the size limit and retention and can delete files on Users &amp; access › Attached files.</li>
- </ul>
+  <h3 id="attached-files">Files attached in Ask</h3>
+  <p>People with upload access can query every row of a CSV, TSV, Excel, Parquet or JSON file as a typed table. Each Excel sheet becomes a table. For example, join a budget sheet to sales by region. The answer names the file and sheet.</p>
+  <ul>
+    <li><strong>Access.</strong> Only the uploader can query the file, and only in that conversation. This also prevents admins from querying it. Warehouse row filters and column rules still apply to joins.</li>
+    <li><strong>Storage.</strong> <code>OMNIGATE_ATTACHMENTS_STORE</code> selects the control database, a directory, S3 or Azure Blob Storage. Files are encrypted at rest, survive restarts and work across replicas. The audit log records uploads, use and deletion.</li>
+    <li><strong>Controls.</strong> ThinkingSense checks the file’s bytes and rejects macro-enabled Office files and zip bombs. Files expire after the workspace retention period (7 days by default). Under <b>Users &amp; access → Attached files</b>, admins can set size and retention limits or delete files.</li>
+  </ul>
 </div></section>
 
 <section class="rule-top g-sec" id="meaning"><div class="wrap">
- <div class="kicker">Meaning</div>
- <h2>Define what the data means</h2>
- <p class="section-sub">Give a term like “revenue” one definition for everyone in a Workspace.</p>
+  <h2>Metrics and workspace settings</h2>
+  <h3 id="semantic-model">Define a shared metric</h3>
+  <p>Give “revenue” one definition for the workspace. The metrics YAML describes three parts of the model.</p>
+  <ul>
+    <li><code>entities</code> define tables, typed dimensions and synonyms, segments, join cardinality and drill hierarchies. Older metric files imply the entity for each metric.</li>
+    <li><code>views</code> list the members a question can use and specify one join path.</li>
+    <li><code>calendar</code> defines the week start, fiscal year and custom periods.</li>
+  </ul>
+  <h4>How Ask uses the model</h4>
+  <p>Governed Ask is on by default. For questions covered by a view, the model uses its names. The semantic layer checks them, generates SQL and aggregates measures per entity before joining to avoid double counting. Set <code>governedAsk: off</code> in the metrics YAML to disable it.</p>
+  <ul>
+    <li><strong>Labels.</strong> Answers identify certified metrics (“📐 Metric: revenue · Certified”) and applied segments (“🎯 Segment: enterprise”). Questions outside the view follow the usual path and show “Not from a certified metric”.</li>
+    <li><strong>Business terms.</strong> “Big accounts” can apply the enterprise segment’s condition. “Territory” can identify a dimension. Ask also checks SQL it writes directly to preserve the condition.</li>
+    <li><strong>Time and drill-down.</strong> Model fiscal years and quarters, including 4-4-5 calendars, show empty periods and use the last balance over time. “Drill into East” or “break that down” follows the next level of a declared hierarchy.</li>
+    <li><strong>Admin → Metrics.</strong> Stewards can certify or deprecate metrics. Use the playground to try grains and transforms and inspect the chart, SQL and curl call.</li>
+  </ul>
 
- <h3 id="semantic-model">The semantic model and governed Ask</h3>
- <p>Metrics belong to a business model declared in the metrics YAML: <code>entities</code> (a table, typed dimensions with synonyms, segments such as "enterprise customers", joins with their cardinality, drill hierarchies), <code>views</code> (the members a question may use, with one join path) and a <code>calendar</code> (week start, fiscal year, custom periods). Existing metric files keep working: each metric's entity is implied.</p>
- <ul>
-  <li><strong>Governed Ask, by default.</strong> For a question a view covers, the model writes a small semantic query using only the view's names, and the layer checks every name and writes the SQL. Measures are aggregated per entity before joining, so a total never doubles. The answer shows "📐 Metric: revenue · Certified", and a segment it applied as "🎯 Segment: enterprise". Other questions are answered as before and say "Not from a certified metric". <code>governedAsk: off</code> in the metrics YAML turns it off.</li>
-  <li><strong>Business words.</strong> A segment's name or synonym ("big accounts") applies its declared condition, and a dimension's synonym ("territory") is that dimension, also when Ask writes the SQL itself: the statement is checked to keep the condition.</li>
-  <li><strong>Time.</strong> Fiscal years and quarters (including 4-4-5), every period shown even when empty, and balances that take the last value over time.</li>
-  <li><strong>Drill down.</strong> "Break that down" or "drill into East" goes one level down a declared hierarchy.</li>
-  <li><strong>Admin › Metrics.</strong> The catalog shows each metric's steward status (certify, deprecate), and the playground tries a metric with grains, transforms, a chart, its SQL and a curl call.</li>
- </ul>
+  <h3 id="semantic-interop">Import and check definitions</h3>
+  <p>Under <b>Context → More → Sources of meaning</b>, imports propose additions, flag changed definitions as drift and deprecate missing items while keeping their records. Unreadable items include a reason.</p>
+  <ul>
+    <li><strong>dbt Cloud.</strong> Schedule imports from a job’s latest manifest, including ratio, derived and cumulative metrics.</li>
+    <li><strong>Snowflake.</strong> Import semantic views, Cortex Analyst YAML and Horizon tags.</li>
+    <li><strong>Power BI.</strong> Import models through the scanner API or TMDL in Git. Common DAX translates to SQL. For other measures, Power BI can compute the result with the user’s token and row-level security. The answer says “computed by Power BI”.</li>
+    <li><strong>Alation and MicroStrategy.</strong> Import Alation glossary terms, stewards and trust flags, or MicroStrategy facts, attributes and metrics.</li>
+  </ul>
+  <p>Before approval, each imported metric runs through the gateway. Where available, compare its result with Power BI <code>executeQueries</code>, Snowflake <code>SEMANTIC_VIEW(...)</code> or a MicroStrategy report. Approving a failed or mismatched check requires a reason. A steward resolves conflicting definitions of the same name.</p>
+  <h4>Connect other tools</h4>
+  <ul>
+    <li><strong>Microsoft Teams.</strong> Set up the Azure Bot and download the app package under <b>Ship → Teams</b>. Entra IDs match people to their SCIM-provisioned users. Answer cards include the chart and SQL. Follow-ups stay in the thread.</li>
+    <li><strong>OneLake and ADLS Gen2.</strong> An <code>onelake</code> source uses DuckDB and an Entra service principal to read Delta and Iceberg tables and join them to other sources. Images include the extensions for offline use. Elsewhere, install them once or set <code>OMNIGATE_DUCKDB_EXTENSIONS_INSTALL=true</code>.</li>
+    <li><strong>Power BI SQL connections.</strong> The PostgreSQL wire endpoint answers Npgsql catalog queries within each person’s access. Clients use SCRAM-SHA-256. For an older client that requires cleartext, <code>OMNIGATE_PGWIRE_PASSWORD_AUTH=password</code> restores it.</li>
+  </ul>
+  <p>The readers and Teams integration have been tested with vendor examples and stand-in services. Run the relevant <code>scripts/*_check/check.py</code> with a real account for a live check.</p>
+  <h4>Manage cost and publish changes</h4>
+  <p>In <b>Groups → Cost limits</b>, set a Snowflake warehouse, statement timeout, row cap, BigQuery bytes cap or daily or monthly credit budget. At 80%, users see a warning. At 100%, new questions are blocked until reset or admin override. Cached and rollup answers remain available.</p>
+  <p>Export metrics, terms, policy and workspace instructions as YAML. Plan changes in a pull request and apply them after review. The server repository includes a CLI and sample Azure DevOps pipeline in <code>docs/guides/semantics-as-code.md</code>. You can write certified metrics back to Power BI and Alation.</p>
 
-<h3 id="semantic-interop">Definitions from your other tools, Teams and cost limits</h3>
-<p>You can import existing definitions from dbt, Power BI, MicroStrategy or a catalog. Every tool can then use the same metric.</p>
-<ul>
- <li><strong>Sources of meaning</strong> (Context &rarr; More). Each import is a proposal. New items are proposed as added, an item changed at its source as drift, and an item gone from its source is deprecated, not deleted. Anything that could not be read is listed with the reason.</li>
- <li><strong>Checked by running.</strong> Every imported metric runs through the gateway before approval, and is compared with the source tool's own answer where it can give one (Power BI <code>executeQueries</code>, Snowflake <code>SEMANTIC_VIEW(...)</code>, a MicroStrategy report). A failed or mismatched check needs a stated reason to approve. The same name defined two ways becomes a conflict for a steward to settle.</li>
- <li><strong>Readers.</strong> dbt Cloud (a job's latest manifest, on a schedule, including ratio, derived and cumulative metrics); Snowflake semantic views, Cortex Analyst YAML and Horizon tags; Power BI semantic models through the scanner API or TMDL in Git, with common DAX translated to SQL; Alation glossary, stewards and trust flags; MicroStrategy facts, attributes and metrics.</li>
- <li><strong>Power BI measures that do not translate</strong> can be answered through Power BI itself, with the person's own token so its row-level security applies, and are labelled "computed by Power BI".</li>
- <li><strong>Microsoft Teams.</strong> Ship &rarr; Teams sets up your Azure Bot and downloads the app package. People are matched to their SCIM-provisioned user by Entra id; answers come back as cards with the chart and SQL, and follow-ups stay in the thread.</li>
- <li><strong>OneLake and ADLS Gen2.</strong> A <code>onelake</code> data source reads Delta and Iceberg tables directly through DuckDB with an Entra service principal, and joins them with your other sources. The images include the DuckDB extensions it needs, so it works without internet access; elsewhere, set <code>OMNIGATE_DUCKDB_EXTENSIONS_INSTALL=true</code> or install them once.</li>
- <li><strong>Power BI on the SQL endpoint.</strong> The PostgreSQL wire endpoint answers the catalog queries Power BI's connector (Npgsql) sends, filtered by each person's access. Clients now sign in with SCRAM-SHA-256; <code>OMNIGATE_PGWIRE_PASSWORD_AUTH=password</code> restores cleartext for an old client.</li>
- <li><strong>Cost limits per group</strong> (Groups &rarr; Cost limits): a Snowflake warehouse, statement timeout, row cap, BigQuery bytes cap and a daily or monthly credit budget. People are warned at 80%; at 100% new questions are refused until the budget resets or an administrator overrides it, while cached and rollup answers still come back.</li>
- <li><strong>Definitions as code.</strong> Export metrics, terms, policy and workspace instructions as YAML, plan a change on a pull request and apply it through the usual review. A sample Azure DevOps pipeline and the CLI are in <code>docs/guides/semantics-as-code.md</code> in the server repository. Certified metrics can be written back to Power BI and Alation.</li>
-</ul>
-<p>The readers and Teams have been tested against each vendor's documented examples and stand-in services; each has a live check (<code>scripts/*_check/check.py</code>) that runs against a real account when you give it one.</p>
-
-<h3 id="workspace-context">Workspaces: schemas and their own context</h3>
-<p><b>Settings → Groups</b> lets you give a Workspace access to whole sources, individual schemas or specific tables.</p>
-<pre><code>namespaces:
+  <h3 id="workspace-context">Set workspace access and context</h3>
+  <p>Use <b>Settings → Groups</b> to grant access to a source, schema or table. Here, BOM can also read the treasury accounts table.</p>
+  <pre><code>namespaces:
   - id: treasury
     name: Treasury
     schemas: ["pg.treasury"]
@@ -639,8 +666,9 @@
     name: BOM
     schemas: ["pg.bom"]
     tables: ["pg.treasury.accounts"]</code></pre>
-<p>A statement that reads a table outside the Workspace is refused, and a table name that two schemas hold must be written with its schema. The model sees only the Workspace's tables. The Default workspace still reads every schema of a source no Workspace names whole. This is enforced by ThinkingSense, not by the database: for strict isolation, give each Workspace its own database role.</p>
-<p>Choose a Workspace in the top bar. Its Context pages let you edit terms, metrics, table settings, instructions, approved questions, ontology entries, join keys, value labels and data assets. Publish the draft on <b>Versions</b>, or move it with <em>Export context</em> and <em>Import into draft</em>. Edit the shared ontology from the Default workspace’s Changes tab. Ask shows starters for the selected Workspace and saves questions to its draft.</p>
+  <p>The model sees only workspace tables. ThinkingSense rejects queries outside that scope. Qualify table names that occur in two schemas. The Default workspace can read every schema of a source unless a workspace claims the whole source. For database-enforced isolation, give each workspace its own database role.</p>
+  <p>Select the workspace in the top bar. In <b>Context</b>, edit terms, metrics, table settings, instructions, approved questions, ontology entries, join keys, value labels and data assets. Publish on <b>Versions</b>, or move a draft with <b>Export context</b> and <b>Import into draft</b>.</p>
+  <p>Edit the shared ontology in the Default workspace’s <b>Changes</b> tab. Ask shows starters for the selected workspace and saves questions to its draft.</p>
 </div></section>
 </main>
 
