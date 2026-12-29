@@ -178,45 +178,6 @@ CSS = """/* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   .footer-grid.site-footer a:hover, .footer-blurb a{ color:var(--accent); }
   .footer-blurb{ font-size:13.5px; max-width:300px; }
   footer .footer-bottom{ color:var(--ink-dim); border-top-color:var(--rule); }
-  .btn.primary{ background:var(--forest); color:var(--on-accent); }
-  .btn.primary:hover{ background:var(--accent); }
-  .navlinks{ display:flex; align-items:center; gap:2px; font-size:13.5px; }
-  .navdrop-trigger{ padding:8px 9px; border-radius:8px; font-weight:560; color:var(--ink); }
-  .navdrop-trigger:hover, .navdrop.open > .navdrop-trigger{ color:var(--accent); background:var(--mist); }
-  .navdrop.current > .navdrop-trigger{ color:var(--accent); }
-  .navdrop-menu{ margin-top:8px; min-width:292px; padding:6px; text-align:left; }
-  .navdrop-menu::before{ top:-10px; height:10px; }
-  .navdrop:last-child .navdrop-menu{ left:auto; right:0; transform:none; }
-  .navdrop-menu a{ display:block; padding:8px 10px; border-radius:7px; white-space:normal; text-decoration:none; color:var(--ink); }
-  .navdrop-menu a b{ display:block; font-size:13.5px; font-weight:680; }
-  .navdrop-menu a span{ display:block; font-size:12px; font-weight:500; color:var(--ink-faint); line-height:1.35; margin-top:1px; }
-  .navdrop-menu a:hover{ background:var(--panel-2); }
-  .navdrop-menu a:hover b{ color:var(--accent); }
-  .navdrop-menu a[aria-current="page"] b{ color:var(--accent); }
-  .navdrop.open .navdrop-menu{ display:block; }
-  .mobilenav-panel{ min-width:250px; max-height:calc(100vh - 90px); overflow-y:auto; padding:8px; }
-  .mobilenav-panel .mn-group summary{ display:flex; justify-content:space-between; align-items:center; padding:10px; border:0; color:var(--ink); font-size:15px; }
-  .mn-group summary::after{ content:"+"; color:var(--accent); }
-  .mn-group[open] summary::after{ content:"−"; }
-  .mobilenav-panel .mn-group + .mn-group{ border-top:1px solid var(--rule); }
-  .mobilenav-panel a{ display:block; padding:7px 10px; }
-  .mobilenav-panel a[aria-current="page"]{ color:var(--accent); }
-  .mobilenav{ display:none; position:relative; margin-left:auto; }
-  @media (max-width:1060px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
-  @media(max-width:520px){
-    nav.top .inner{ position:relative; }
-    .mobilenav{ position:static; }
-    .mobilenav-panel{ left:12px; right:12px; top:100%; min-width:0; }
-  }
-  .compact-action{ display:none; }
-  @media(max-width:400px){
-    nav.top .navcta{ display:none; }
-    .mobilenav-panel .compact-action{ display:block; padding:6px 10px; }
-  }
-  @media(max-width:360px){
-    nav.top .inner{ gap:4px; padding-inline:8px; }
-    .mobilenav > details > summary{ padding-inline:8px; }
-  }
   .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
   .skip-link:focus{ left:12px; }
   .section-head h1{ font-size:clamp(1.5rem,2.5vw,2.15rem); margin-bottom:14px; }
@@ -246,22 +207,27 @@ CSS = """/* SITE-NAV:start (written by tools/site_nav.py; edit there) */
 JS = """<!-- SITE-NAV:js:start (written by tools/site_nav.py) -->
 <script>
 (function(){
-  var drops = document.querySelectorAll('nav.top .navdrop');
-  function closeAll(except){
-    drops.forEach(function(d){ if(d!==except){ d.classList.remove('open'); var b=d.querySelector('.navdrop-trigger'); if(b) b.setAttribute('aria-expanded','false'); } });
-  }
-  drops.forEach(function(d){
-    var b = d.querySelector('.navdrop-trigger');
-    b.addEventListener('click', function(e){
-      e.stopPropagation();
-      var open = !d.classList.contains('open');
-      closeAll(d);
-      d.classList.toggle('open', open);
-      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  const nav = document.querySelector('nav.top');
+  const menus = nav.querySelectorAll('.navdrop, .mobilenav > details');
+  function closeOutside(target) {
+    menus.forEach(menu => {
+      if (menu.open && !menu.contains(target)) menu.open = false;
     });
+  }
+  document.addEventListener('click', event => {
+    closeOutside(event.target);
+    if (event.target.closest('.mobilenav-panel a, .navdrop-menu a')) closeOutside(null);
   });
-  document.addEventListener('click', function(e){ if(!e.target.closest('nav.top .navdrop')) closeAll(null); });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeAll(null); });
+  document.addEventListener('focusin', event => closeOutside(event.target));
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const menu = Array.from(menus).find(item => item.open);
+    if (menu) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+  window.matchMedia('(max-width:960px)').addEventListener('change', () => closeOutside(null));
 })();
 </script>
 <!-- SITE-NAV:js:end -->"""
@@ -301,13 +267,12 @@ def build_nav(page, cta):
             mlinks.append(f'            <a href="{esc(href)}"{cur}>{esc(text)}</a>')
         cls = "navdrop current" if key == group else "navdrop"
         drops.append(
-            f'      <div class="{cls}">\n'
-            f'        <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-{key}">'
-            f'{esc(label)} <span class="caret" aria-hidden="true">▾</span></button>\n'
-            f'        <div class="navdrop-menu" id="sitenav-{key}">\n' + "\n".join(links) + "\n        </div>\n      </div>")
-        expanded = " open" if key == group else ""
-        mobile.append(f'          <details class="mn-group"{expanded}><summary>{esc(label)}</summary>\n'
-                      + "\n".join(mlinks) + "\n          </details>")
+            f'      <details class="{cls}" name="docs-navigation">\n'
+            f'        <summary class="navdrop-trigger">{esc(label)}</summary>\n'
+            f'        <div class="navdrop-menu" id="sitenav-{key}">\n' + "\n".join(links) + "\n        </div>\n      </details>")
+        mobile.append(f'          <div class="mn-group"><div class="mn-group-title">{esc(label)}</div>\n'
+                      + "\n".join(mlinks) + "\n          </div>")
+    mobile_action = re.sub(r' class="[^"]*"', '', cta)
     return (
         '<nav class="top" aria-label="Documentation">\n'
         '  <a class="skip-link" href="#main">Skip to content</a>\n'
@@ -323,7 +288,7 @@ def build_nav(page, cta):
         '      <details>\n'
         '        <summary>Menu</summary>\n'
         f'        <div class="mobilenav-panel"><a href="index.html">Docs home</a>\n'
-        f'          <div class="compact-action">{cta}</div>\n' + "\n".join(mobile) + "\n        </div>\n"
+        + "\n".join(mobile) + f'\n          <div class="compact-action">{mobile_action}</div>\n        </div>\n'
         '      </details>\n'
         '    </div>\n'
         '    <div class="navcta">\n'
