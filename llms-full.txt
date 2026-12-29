@@ -2199,19 +2199,29 @@ Go deeper
 Page: https://thinkingsense-ai.github.io/agents.html
 Title: Governed agents — ThinkingSense docs
 
-● Governed agents · technical guide
+# Governed agents
 
-# From an investigation to a reviewed decision
+## A possible duplicate payment
 
-An agent gathers evidence, checks your rules and proposes an allowed action. A named reviewer sees the evidence and decides whether to approve.
+Northstar Components’ invoice 90017 comes up for payment. The agent finds a prior payment with the same vendor and invoice number.
 
-Walk the pathEvent-driven agents (ABBA)[Take the product tour](https://thinkingsense-ai.github.io/demo.html)
+Agent to the accounts payable reviewer
 
-This is the technical guide. The overview for your team is at [thinkingsense.ai](https://thinkingsense.ai).
+“I found a matching payment for invoice 90017. May I queue this request for duplicate review?”
 
-The path
+The reviewer checks the invoice against the payment and decides whether to approve. In this dry run, approval records the decision and previews the action. No payment changes.
 
-## Six steps, and where each one is enforced
+View the sample decision record
+
+| Recommendation | Hold for duplicate review |
+| Reason | Prior payment and invoice details match. |
+| Allowed action | Queue the payment request for review. |
+| Approver | Designated accounts payable reviewer. |
+| Execution mode | Simulated action for pilot evaluation. |
+
+## Technical reference
+
+## How a workflow runs
 
 Shown on the IT and operational risk sample set. The workflow is the product’s workflow API (commercial edition).
 
@@ -2263,9 +2273,7 @@ The reviewer approves the exact facts shown. AI identities and the person who st
 
 The action goes to the system that owns it, or is shown as a dry run first. Every step is written to a tamper-evident decision record.
 
-What you configure
-
-## Three decisions, made by your team
+## What to configure
 
 01
 
@@ -2285,9 +2293,7 @@ The rules, the allowed actions, and the information a reviewer needs to judge an
 
 Review groups, separation of duties, and any requirement for more than one approver.
 
-Guardrails
-
-## Why the model cannot act on its own
+## Access and approval rules
 
 01
 
@@ -2306,20 +2312,6 @@ The model picks from a list your policy defines. It cannot invent an action, and
 ### Dry run first
 
 Start by simulating the action and reviewing exactly what would be sent. Enable write-back only after access, approval and reversal are validated.
-
-Decision record · illustrative
-
-## What the reviewer sees
-
-The same illustrative invoice case as on thinkingsense.ai. The data is invented.
-
-Proposed decision · Invoice 90017 · dry run
-
-| Recommendation | Hold for duplicate review |
-| Reason | Prior payment and invoice details match. |
-| Allowed action | Queue the payment request for review. |
-| Approver | Designated accounts payable reviewer. |
-| Execution mode | Simulated action for pilot evaluation. |
 
 ABBA agents
 
@@ -2375,6 +2367,8 @@ Each action is allowed, sent for approval, or blocked. The limit is the lowest o
 
 Proposals wait in the Ask app’s inbox. An approval is bound to a hash of the exact proposal. Money and external writes need two approvers, and an agent’s owner cannot approve its proposals. A waiting proposal sends reminders, escalates to backup approvers, then expires. Every step is written to a hash-chained decision record.
 
+Evidence, shadow mode and write-back
+
 Cases
 
 ### Agents share what they found
@@ -2393,6 +2387,8 @@ Write-back
 
 An agent can propose a ServiceNow problem record, an Oracle Fusion invoice hold, or a call to an HTTP system an administrator registered. Approving one records the exact request. An operation an administrator keeps from an OpenAPI description is sent once, after a person other than the agent's owner approves the exact request, to allowed hosts only; `OMNIGATE_AGENT_WRITES=dry-run` keeps every write a dry run. The problem-record and invoice-hold tools are still dry runs.
 
+Swarm roles, limits and templates
+
 Swarms
 
 ### Agents that work as a team
@@ -2410,6 +2406,8 @@ Templates
 ### Ready for three packs
 
 IT risk (outages to problem records), cash risk (payment exceptions) and supply chain (a supplier’s disruption to BOM exposure). Each makes four draft agents. Its critic checks the team’s claims against the rows it read, and stops a matter whose claims do not hold.
+
+Policy checks, audit and scorecards
 
 Rules
 
@@ -2449,7 +2447,9 @@ Scheduled agents run on a trigger, query the data, summarize, and deliver the re
 
 - [See the full IT-risk workflow](https://thinkingsense-ai.github.io/it-risk.html)
 - [Setting up agents (administrator's guide)](https://thinkingsense-ai.github.io/admin-operations.html#agents)
-- [Next: tuning a small model for a repeatable task →](https://thinkingsense-ai.github.io/models.html)
+- [Tune a small model for a repeatable task](https://thinkingsense-ai.github.io/models.html)
+- [Take the product tour](https://thinkingsense-ai.github.io/demo.html)
+- [Thinking Sense product overview](https://thinkingsense.ai)
 
 
 ---
