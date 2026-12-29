@@ -14,9 +14,9 @@ main#main :is(p, li, dd, td) a:not(.btn, .var, .act),
 #finalwrap p a:not(.ghost) { color: var(--control-link); text-decoration: underline; }
 main#main :is(p, li, dd, td) a:not(.btn, .var, .act):hover,
 #finalwrap p a:not(.ghost):hover { color: var(--control-deep); }
-#main :is(.home-actions, .home-routes, .start-links, .platform-links, .tuning-links, .evidence-links) a:not(.btn),
+#main :is(.home-actions, .start-links, .platform-links, .tuning-links, .evidence-links) a:not(.btn),
 #main a.guide-back { color: var(--control-link); font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
-#main :is(.home-actions, .home-routes, .start-links, .platform-links, .tuning-links, .evidence-links) a:not(.btn):hover,
+#main :is(.home-actions, .start-links, .platform-links, .tuning-links, .evidence-links) a:not(.btn):hover,
 #main a.guide-back:hover, #main a.var:hover { color: var(--control-deep); }
 #main :is(.toc, .capjump, .cs-toc) a, #main a.act {
   display: inline-block; padding: 6px 14px; border: 1px solid var(--control-outline);

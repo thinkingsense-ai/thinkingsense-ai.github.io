@@ -39,7 +39,6 @@ main#main :is(p, li, dd, td), #main .notes p,
 #main .home-start h1 { font-size: var(--type-home-title); line-height: 1.02; overflow-wrap: anywhere; }
 #main .home-start > div > p { font-size: var(--type-home-intro); line-height: 1.55; }
 main#main:has(.home-start) section h2 { font-size: var(--type-home-section); }
-#main .home-routes h2 { font-size: var(--type-subheading); }
 
 /* Supporting labels and code keep their own roles in diagrams and reference tables. */
 #main :is(p, li, dd, td) code { overflow-wrap: anywhere; }

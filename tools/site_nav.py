@@ -293,17 +293,16 @@ def build_footer(page):
         return (f'        <div class="foot-group"><h4>{esc(label)}</h4>\n'
                 '        <ul>\n' + "\n".join(rows) + '\n        </ul></div>')
 
-    groups = {}
-    for key, label, items in NAV:
-        links = [(text, href) for text, href, _ in items] + FOOTER_EXTRA.get(key, [])
-        groups[key] = link_group(label, links)
-    groups["resources"] = link_group("Resources", [
-        ("Docker repository", DOCKER_REPO), ("llms.txt for AI tools", "llms.txt"),
-        ("Full docs in Markdown", "llms-full.txt"), ("Sitemap", "sitemap.xml"),
-    ])
-    cols = []
-    for first, second in [("start", "guides"), ("how", "usecases"), ("reference", "resources")]:
-        cols.append('      <div>\n' + groups[first] + '\n' + groups[second] + '\n      </div>')
+    links_by_group = {key: [(text, href) for text, href, _ in items] + FOOTER_EXTRA.get(key, [])
+                      for key, _, items in NAV}
+    cols = [
+        link_group("Guides", links_by_group["start"] + links_by_group["guides"]),
+        link_group("Platform & use cases", links_by_group["how"] + links_by_group["usecases"]),
+        link_group("Resources", links_by_group["reference"] + [
+            ("Docker repository", DOCKER_REPO), ("llms.txt for AI tools", "llms.txt"),
+            ("Full docs in Markdown", "llms-full.txt"), ("Sitemap", "sitemap.xml"),
+        ]),
+    ]
     anchor = ' id="find"' if page == "index.html" else ""
     return (
         '<footer>\n'
@@ -311,7 +310,7 @@ def build_footer(page):
         '    <div class="docs-foot-cols">\n'
         '      <div>\n'
         f'        <a class="product-wordmark" href="{PRODUCT_SITE}">{LOGO} <span>thinking sense</span></a>\n'
-        '        <p>Technical documentation for Thinking Sense.</p>\n'
+        '        <p>Guides and technical reference for running Thinking Sense.</p>\n'
         '      </div>\n' + "\n".join(cols) + "\n    </div>\n"
         '    <div class="foot-fine">© 2026 Thinking Sense. Thinking Sense is proprietary software. '
         'The free-edition Docker image is publicly available. See the Docker repository for its terms.</div>\n'
