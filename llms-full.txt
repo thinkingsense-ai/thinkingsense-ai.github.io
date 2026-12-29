@@ -1701,57 +1701,45 @@ More detail, including the questionnaire template format, how SOC 2 reports are 
 Page: https://thinkingsense-ai.github.io/platform.html
 Title: Architecture overview — ThinkingSense
 
-● Architecture
+# Platform architecture
 
-# Architecture overview
+Teams, agents and apps ask questions. ThinkingSense reads live data with the caller’s permissions and routes proposed actions for approval.
 
-Ask one question across your systems. ThinkingSense resolves business terms, checks the caller’s permissions and sends each part of the query to the source that holds the data.
+People, agents and apps
 
-Start with the overview ↓ Follow one query [Connector catalog](https://thinkingsense-ai.github.io/connectors.html)
+Ask in the app, send an API request or start a workflow.
 
-4
+Shared ontology and rulesConnect terms like service, vendor and incident. Check what the caller may see.
 
-wire protocols
+Live systems → answer
 
-50+
+Query the sources in place using approved SQL, metrics and business rules.
 
-connectors
+Approval → action
 
-1
+A reviewer checks the evidence before an action goes to a system such as ServiceNow.
 
-shared pipeline
+Reviewed feedback informs ontology updates, [semantic routing](https://thinkingsense-ai.github.io/admin-quality.html#models-router) and [LLM-to-SLM training](https://thinkingsense-ai.github.io/models.html).
 
-2
+Illustrative systems and risk data. Actions use the commercial workflow API.
 
-editions, same code
+## From question to approved action
 
-Overview
+“Which tier-1 services had an outage in the last 90 days and still have a critical vulnerability?”
 
-## One governed layer between every question and every system
+- Find the service. The analyst’s query joins incidents in Postgres with vulnerabilities in MariaDB. Treasury Management has both an outage and an open critical vulnerability.
+- Check the evidence. One outage lasted 64 minutes against a 45-minute recovery target. The vendor was last assessed 520 days ago, beyond the annual review limit.
+- Approve the action. The workflow proposes bringing the vendor review forward. A reviewer other than the requester checks the evidence and approves the proposal.
 
-Follow a question from the person or agent at the top to the systems it needs below.
+The decision record links the approval to the evidence. The sample previews the vendor owner’s ticket as a dry run.
 
-#### People and AI agents, same rules
+[See the sample evidence and decision](https://thinkingsense-ai.github.io/it-risk.html#walkthrough)Trace the query across both databases
 
-Ask appSlackDashboardsABBA agents and workflowsMCPAPIJDBCJS SDK
+## Technical reference
 
-Meaning and rulesWhat the business means, who may see what, and the rules that apply, enforced before anything runs
+Related platform guides
 
-#### Where data lives · read in place, never copied
-
-SalesforceOracle EBSFusion AppsNetSuiteSAP HANA50+ sources
-
-#### How answers are made · written once, checked, reused
-
-Approved SQLMetricsBusiness rulesRollupsLanguage modelPolicies
-
-#### Where decisions land · after a person approves
-
-ServiceNowJiraSlackEmailNetSuiteYour APIs
-
-The diagram uses invented IT and finance risk data. The systems shown are examples. Actions use the commercial workflow API.
-
-[Ontology & knowledge graph Define business meaning once, and link records across sources Definitions, relationships and policy are learned from schemas, sampled values, query logs and documents, and nothing inferred goes live without a person. Read the ontology guide →](https://thinkingsense-ai.github.io/ontology.html) [Governed agents Gather facts, check rules, and put a reviewer in charge An agent can only propose from the actions your policy allows. A named person approves, and every step lands in a tamper-evident record. Read the agents guide →](https://thinkingsense-ai.github.io/agents.html) [Small-model tuning Train for one repeatable task, then measure it on unseen cases Recorded decisions become a dataset, a LoRA adapter is trained and served locally, and a promotion gate compares it with your current path. Read the tuning guide →](https://thinkingsense-ai.github.io/models.html) [Connectors Read each source where it is, in its own protocol Databases, lakehouse tables, NoSQL, Kafka, object storage, any authenticated REST API, and your own sources through the connector SDK. Open the connector catalog →](https://thinkingsense-ai.github.io/connectors.html)
+[Ontology & knowledge graph Define business meaning once, and link records across sources Definitions, relationships and policy are learned from schemas, sampled values, query logs and documents, with inferred changes proposed for review. Read the ontology guide →](https://thinkingsense-ai.github.io/ontology.html) [Governed agents Gather facts, check rules, and put a reviewer in charge An agent can only propose from the actions your policy allows. A named person approves, and every step lands in a tamper-evident record. Read the agents guide →](https://thinkingsense-ai.github.io/agents.html) [Small-model tuning Train for one repeatable task, then measure it on unseen cases Recorded decisions become a dataset, a LoRA adapter is trained and served locally, and a promotion gate compares it with your current path. Read the tuning guide →](https://thinkingsense-ai.github.io/models.html) [Connectors Read each source where it is, in its own protocol Databases, lakehouse tables, NoSQL, Kafka, object storage, any authenticated REST API, and your own sources through the connector SDK. Open the connector catalog →](https://thinkingsense-ai.github.io/connectors.html)
 
 What runs
 

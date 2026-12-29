@@ -29,7 +29,7 @@ This site is the technical documentation: architecture, APIs, configuration, dep
 
 ## Platform & security
 
-- [Architecture overview](https://thinkingsense-ai.github.io/platform.html): ThinkingSense architecture: the components and ports, the ordered statement pipeline, how cross-source queries are planned and run in DuckDB, where access is enforced, how Ask answers, the ontology, the semantic model, agents and extension points.
+- [Architecture overview](https://thinkingsense-ai.github.io/platform.html): See the ThinkingSense architecture, follow a risk question from live data to an approved action, and explore the query pipeline, permissions and technical reference.
 - [Ontology & knowledge graph](https://thinkingsense-ai.github.io/ontology.html): How ThinkingSense builds, reviews and uses business meaning: definitions, relationships, records and policy.
 - [Governed agents](https://thinkingsense-ai.github.io/agents.html): How ThinkingSense agents gather evidence, apply rules and route a proposed action to a named reviewer.
 - [Model tuning](https://thinkingsense-ai.github.io/models.html): How ThinkingSense captures decisions, tunes a small model, evaluates it on unseen cases and decides whether to promote it.

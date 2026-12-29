@@ -9,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ThinkingSense documentation">
 <meta property="og:title" content="Architecture overview — ThinkingSense">
-<meta property="og:description" content="ThinkingSense architecture: the components and ports, the ordered statement pipeline, how cross-source queries are planned and run in DuckDB, where access is enforced, how Ask answers, the ontology, the semantic model, agents and extension points.">
+<meta property="og:description" content="See the ThinkingSense architecture, follow a risk question from live data to an approved action, and explore the query pipeline, permissions and technical reference.">
 <meta property="og:url" content="https://thinkingsense-ai.github.io/platform.html">
 <meta name="twitter:card" content="summary">
 <link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
@@ -20,9 +20,9 @@
   {
    "@type": "TechArticle",
    "@id": "https://thinkingsense-ai.github.io/platform.html#article",
-   "headline": "Architecture overview",
+   "headline": "Platform architecture",
    "name": "Architecture overview — ThinkingSense",
-   "description": "ThinkingSense architecture: the components and ports, the ordered statement pipeline, how cross-source queries are planned and run in DuckDB, where access is enforced, how Ask answers, the ontology, the semantic model, agents and extension points.",
+   "description": "See the ThinkingSense architecture, follow a risk question from live data to an approved action, and explore the query pipeline, permissions and technical reference.",
    "url": "https://thinkingsense-ai.github.io/platform.html",
    "inLanguage": "en",
    "isPartOf": {
@@ -50,7 +50,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Architecture overview",
+     "name": "Platform architecture",
      "item": "https://thinkingsense-ai.github.io/platform.html"
     }
    ]
@@ -59,7 +59,7 @@
 }
 </script>
 <!-- SITE-META:end -->
-<meta name="description" content="ThinkingSense architecture: the components and ports, the ordered statement pipeline, how cross-source queries are planned and run in DuckDB, where access is enforced, how Ask answers, the ontology, the semantic model, agents and extension points.">
+<meta name="description" content="See the ThinkingSense architecture, follow a risk question from live data to an approved action, and explore the query pipeline, permissions and technical reference.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
@@ -416,6 +416,30 @@
   .onb-grid .feature p{ font-size:13.2px; }
   @media (max-width:1060px){ .onb-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (max-width:600px){ .onb-grid{ grid-template-columns:1fr; } .cfg-table.stages td:nth-child(2){ white-space:normal; } }
+  #overview{ padding-block:clamp(1.5rem,3vw,2.75rem) 1.5rem; }
+  #platform-title{ margin:0 0 .4rem; font-size:clamp(2rem,3.8vw,3rem); line-height:1.1; letter-spacing:-.035em; }
+  .platform-feedback{ margin:1rem 0 0; padding:.65rem .8rem; border-radius:var(--radius); background:var(--mist); font-size:.875rem; }
+  .platform-feedback span{ color:var(--accent); font-weight:700; }
+  .platform-intro{ max-width:76ch; margin:0 0 1rem; color:var(--ink-dim); }
+  #overview .layer-wrap{ margin:0; }
+  #overview .layer-svg{ max-width:900px; margin-inline:auto; }
+  .layer-stack .ls-tier p{ margin:.2rem 0 0; font-size:.875rem; color:var(--ink-dim); }
+  #question-to-action, #technical-reference{ padding-block:clamp(1.75rem,4vw,3.5rem); }
+  #main section[id], #main h3[id]{ scroll-margin-top:5rem; }
+  .platform-question{ margin:1rem 0; padding:0 0 0 1rem; border-left:3px solid var(--accent); max-width:64ch; font-size:clamp(1.1rem,2vw,1.4rem); color:var(--ink); }
+  .action-path{ max-width:76ch; padding-left:1.6rem; margin:1rem 0; }
+  .action-path li{ margin:.6rem 0; padding-left:.3rem; color:var(--ink-dim); }
+  .action-path li::marker{ color:var(--accent); font-weight:700; }
+  .action-path strong{ color:var(--ink); }
+  .action-result{ max-width:76ch; }
+  .platform-links{ display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; margin:.8rem 0 0; }
+  .platform-guides{ margin-top:1rem; }
+  .platform-guides summary{ cursor:pointer; color:var(--accent); }
+  .platform-guides .parts-grid{ margin-top:.75rem; }
+  @media (max-width:900px){
+    #overview .layer-svg{ display:none; }
+    .layer-stack{ display:grid; }
+  }
   /* PAGE:end */
 
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
@@ -624,44 +648,14 @@
   </div>
 </nav>
 <main id="main">
-<div class="wrap">
-  <div class="hero">
-    <span class="eyebrow">● Architecture</span>
-    <h1>Architecture overview</h1>
-    <p class="lede">Ask one question across your systems. ThinkingSense resolves business terms, checks the caller’s permissions and sends each part of the query to the source that holds the data.</p>
-    <div class="hero-ctas">
-      <a class="btn primary" href="#overview">Start with the overview ↓</a>
-      <a class="btn" href="#it-risk-workflow">Follow one query</a>
-      <a class="btn" href="connectors.html">Connector catalog</a>
-    </div>
-    <div class="hero-stats">
-      <div class="hero-stat"><div class="v">4</div><div class="l">wire protocols</div></div>
-      <div class="hero-stat"><div class="v">50+</div><div class="l">connectors</div></div>
-      <div class="hero-stat"><div class="v">1</div><div class="l">shared pipeline</div></div>
-      <div class="hero-stat"><div class="v">2</div><div class="l">editions, same code</div></div>
-    </div>
-    <nav class="toc" aria-label="On this page">
-      <span class="toc-h">On this page</span>
-      <a href="#overview">Overview</a><a href="#components">Components and ports</a><a href="#architecture">Statement pipeline</a>
-      <a href="#federation">Cross-source queries</a><a href="#it-risk-workflow">One query, end to end</a><a href="#enforcement">Enforcement points</a>
-      <a href="#ask-pipeline">How Ask answers</a><a href="#ontology-generation">Ontology generation</a><a href="#semantic-model">Semantic model</a>
-      <a href="#flywheel">Feedback loop</a><a href="#agents-runtime">Agent runtime</a><a href="#extend">Extension points</a><a href="#connectors">Connectors</a>
-    </nav>
-  </div>
-</div>
-
-<!-- ================= OVERVIEW ================= -->
-<section id="overview" class="rule-top">
+<section id="overview" aria-labelledby="platform-title">
   <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Overview</div>
-      <h2>One governed layer between every question and every system</h2>
-    </div>
-    <p class="section-sub">Follow a question from the person or agent at the top to the systems it needs below.</p>
-    <div class="layer-wrap">
+    <h1 id="platform-title">Platform architecture</h1>
+    <p class="platform-intro">Teams, agents and apps ask questions. ThinkingSense reads live data with the caller’s permissions and routes proposed actions for approval.</p>
+    <figure class="layer-wrap">
       <svg class="layer-svg" viewBox="0 0 1000 680" role="img" aria-labelledby="ly-t ly-d" xmlns="http://www.w3.org/2000/svg">
 <title id="ly-t">One governed layer between every question and every system</title>
-<desc id="ly-d">People and AI agents use the Ask app, ABBA workflow agents, automations and APIs at the top. In the middle sits a layer of meaning and rules that applies access and policy. Underneath, one tier shows where the data lives, one shows how answers are made, and one shows where approved decisions land.</desc>
+<desc id="ly-d">People and AI agents use the Ask app, ABBA workflow agents, automations and APIs at the top. The shared ontology links business records, and access rules govern what each caller can read. Underneath, one tier shows where the data lives, one shows how answers are made, and one shows where approved decisions land.</desc>
 <defs><marker id="ly-ar-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="var(--accent)"/></marker><marker id="ly-ar-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="var(--teal)"/></marker></defs>
 <text class="ly-text ly-dim ly-cap" x="500" y="22" text-anchor="middle">PEOPLE AND AI AGENTS, SAME RULES</text>
 <rect class="ly-who" x="232" y="34" width="128" height="24" rx="12"/><text class="ly-text ly-chip-t" x="296" y="50" text-anchor="middle">Business users</text>
@@ -757,7 +751,7 @@
 <rect class="ly-node-s" x="468" y="391" width="64" height="22" rx="7"/><text class="ly-text ly-chip-t" x="500" y="406" text-anchor="middle" style="font-size:11px">Risk</text>
 <rect class="ly-act" x="284" y="393" width="92" height="18" rx="9"/><text class="ly-text ly-chip-t" x="330" y="406" text-anchor="middle" style="font-size:10px">Reassess vendor</text>
 <rect class="ly-act" x="624" y="393" width="92" height="18" rx="9"/><text class="ly-text ly-chip-t" x="670" y="406" text-anchor="middle" style="font-size:10px">Hold payment</text>
-<text class="ly-text ly-cap" x="500" y="429" text-anchor="middle" style="font-size:12px">MEANING AND RULES</text>
+<text class="ly-text ly-cap" x="500" y="429" text-anchor="middle" style="font-size:12px">SHARED ONTOLOGY AND RULES</text>
 <rect class="ly-shadow" x="55" y="525" width="260" height="104" rx="10"/>
 <rect class="ly-panel" x="50" y="520" width="260" height="104" rx="10"/>
 <rect class="ly-chip-d" x="58" y="530" width="114" height="22" rx="7"/>
@@ -816,23 +810,51 @@
 <path class="ly-flow-g" d="M700 458 C700 486 890 490 890 516" marker-end="url(#ly-ar-g)"/>
 </svg>
       <div class="layer-stack">
-      <div class="ls-tier"><h4>People and AI agents, same rules</h4><div class="ls-chips"><span>Ask app</span><span>Slack</span><span>Dashboards</span><span>ABBA agents and workflows</span><span>MCP</span><span>API</span><span>JDBC</span><span>JS SDK</span></div></div>
-      <div class="ls-arrow" aria-hidden="true">↕</div>
-      <div class="ls-core"><b>Meaning and rules</b><span>What the business means, who may see what, and the rules that apply, enforced before anything runs</span></div>
-      <div class="ls-arrow" aria-hidden="true">↕</div>
-      <div class="ls-tier ls-d"><h4>Where data lives · read in place, never copied</h4><div class="ls-chips"><span>Salesforce</span><span>Oracle EBS</span><span>Fusion Apps</span><span>NetSuite</span><span>SAP HANA</span><span>50+ sources</span></div></div>
-      <div style="height:10px"></div>
-      <div class="ls-tier ls-l"><h4>How answers are made · written once, checked, reused</h4><div class="ls-chips"><span>Approved SQL</span><span>Metrics</span><span>Business rules</span><span>Rollups</span><span>Language model</span><span>Policies</span></div></div>
-      <div style="height:10px"></div>
-      <div class="ls-tier ls-a"><h4>Where decisions land · after a person approves</h4><div class="ls-chips"><span>ServiceNow</span><span>Jira</span><span>Slack</span><span>Email</span><span>NetSuite</span><span>Your APIs</span></div></div>
-    </div>
-      <p class="layer-note">The diagram uses invented IT and finance risk data. The systems shown are examples. Actions use the commercial workflow API.</p>
-    </div>
+        <div class="ls-tier"><b>People, agents and apps</b><p>Ask in the app, send an API request or start a workflow.</p></div>
+        <div class="ls-arrow" aria-hidden="true">↓</div>
+        <div class="ls-core"><b>Shared ontology and rules</b><span>Connect terms like service, vendor and incident. Check what the caller may see.</span></div>
+        <div class="ls-arrow" aria-hidden="true">↓</div>
+        <div class="ls-tier"><b>Live systems → answer</b><p>Query the sources in place using approved SQL, metrics and business rules.</p></div>
+        <div class="ls-arrow" aria-hidden="true">↓</div>
+        <div class="ls-tier"><b>Approval → action</b><p>A reviewer checks the evidence before an action goes to a system such as ServiceNow.</p></div>
+      </div>
+      <p class="platform-feedback"><span aria-hidden="true">↺</span> Reviewed feedback informs <a href="#flywheel">ontology updates</a>, <a href="admin-quality.html#models-router">semantic routing</a> and <a href="models.html">LLM-to-SLM training</a>.</p>
+      <figcaption class="layer-note">Illustrative systems and risk data. Actions use the commercial workflow API.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="question-to-action" aria-labelledby="example-heading">
+  <div class="wrap">
+    <h2 id="example-heading">From question to approved action</h2>
+    <blockquote class="platform-question">“Which tier-1 services had an outage in the last 90 days and still have a critical vulnerability?”</blockquote>
+    <ol class="action-path">
+      <li><strong>Find the service.</strong> The analyst’s query joins incidents in Postgres with vulnerabilities in MariaDB. Treasury Management has both an outage and an open critical vulnerability.</li>
+      <li><strong>Check the evidence.</strong> One outage lasted 64 minutes against a 45-minute recovery target. The vendor was last assessed 520 days ago, beyond the annual review limit.</li>
+      <li><strong>Approve the action.</strong> The workflow proposes bringing the vendor review forward. A reviewer other than the requester checks the evidence and approves the proposal.</li>
+    </ol>
+    <p class="action-result">The decision record links the approval to the evidence. The sample previews the vendor owner’s ticket as a dry run.</p>
+    <p class="platform-links"><a href="it-risk.html#walkthrough">See the sample evidence and decision</a><a href="#it-risk-workflow">Trace the query across both databases</a></p>
+  </div>
+</section>
+
+<section id="technical-reference" aria-labelledby="reference-heading">
+  <div class="wrap">
+    <h2 id="reference-heading">Technical reference</h2>
+    <nav class="toc" aria-label="Technical topics">
+      <span class="toc-h">Technical topics</span>
+      <a href="#overview">Architecture diagram</a><a href="#components">Components and ports</a><a href="#architecture">Statement pipeline</a>
+      <a href="#federation">Cross-source queries</a><a href="#it-risk-workflow">One query, end to end</a><a href="#enforcement">Enforcement points</a>
+      <a href="#ask-pipeline">How Ask answers</a><a href="#ontology-generation">Ontology generation</a><a href="#semantic-model">Semantic model</a>
+      <a href="#flywheel">Feedback loop</a><a href="#agents-runtime">Agent runtime</a><a href="#extend">Extension points</a><a href="#connectors">Connectors</a>
+    </nav>
+    <details class="platform-guides">
+      <summary>Related platform guides</summary>
     <div class="parts-grid">
       <a class="part" href="ontology.html">
         <span class="part-label">Ontology &amp; knowledge graph</span>
         <span class="part-t">Define business meaning once, and link records across sources</span>
-        <span class="part-d">Definitions, relationships and policy are learned from schemas, sampled values, query logs and documents, and nothing inferred goes live without a person.</span>
+        <span class="part-d">Definitions, relationships and policy are learned from schemas, sampled values, query logs and documents, with inferred changes proposed for review.</span>
         <span class="part-go">Read the ontology guide →</span>
       </a>
       <a class="part" href="agents.html">
@@ -854,6 +876,7 @@
         <span class="part-go">Open the connector catalog →</span>
       </a>
     </div>
+    </details>
   </div>
 </section>
 
