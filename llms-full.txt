@@ -4454,274 +4454,112 @@ Read by the add-on containers, not by the ThinkingSense server.
 Page: https://thinkingsense-ai.github.io/connectors.html
 Title: Connectors — ThinkingSense
 
-● How it works · Connectors
-
 # Connectors
 
-Find the system you want to query. ThinkingSense reads it in place, using its native protocol.
+## Who issued invoice 90017?
 
-[Connect a source](https://thinkingsense-ai.github.io/admin-sources.html#connect) [How a query reaches two sources](https://thinkingsense-ai.github.io/platform.html#it-risk-workflow)
+- **Billing · Postgres** : Invoice 90017Vendor ID `V-142`
 
-Connectors
+- **Vendor directory · MySQL** : Northstar ComponentsVendor ID `V-142`
 
-## 50+ data sources, extensible without rebuilding the server
+Northstar Components. In this example, each connector reads its record in place. ThinkingSense matches the vendor IDs to answer the question, using your permissions.
 
-Choose a connector below. For example, use a JDBC preset for PostgreSQL, the Iceberg reader for a lakehouse table, or REST for an authenticated JSON API.
+[Connect a source](https://thinkingsense-ai.github.io/admin-sources.html#connect) Browse connectors
 
-### Databases — named JDBC presets, cost-based federated planning
+## Connector catalog
 
-OR
+ThinkingSense reads 50+ data sources using their native protocols.
 
-Oracle
+### Databases
 
-PG
+Use the named JDBC presets. The planner estimates costs for queries across sources.
 
-Postgres
+- Oracle
+- Postgres
+- MySQL / MariaDB
+- SQL Server
+- Snowflake
+- Redshift
+- BigQuery
+- Databricks
+- Aurora
+- AlloyDB
+- Supabase
+- ClickHouse
+- CockroachDB
+- SQLite
+- Druid
+- Pinot
+- IBM Db2
+- Vertica
+- SingleStore
+- SAP HANA
 
-My
+### Lakehouse table formats
 
-MySQL / MariaDB
+Readers follow schema changes and use table metadata to skip unneeded partitions and read snapshots.
 
-MS
-
-SQL Server
-
-SF
-
-Snowflake
-
-RS
-
-Redshift
-
-BQ
-
-BigQuery
-
-DB
-
-Databricks
-
-AU
-
-Aurora
-
-AD
-
-AlloyDB
-
-SB
-
-Supabase
-
-CH
-
-ClickHouse
-
-CR
-
-CockroachDB
-
-Sq
-
-SQLite
-
-Dr
-
-Druid
-
-Pn
-
-Pinot
-
-Db
-
-IBM Db2
-
-Vt
-
-Vertica
-
-Ss
-
-SingleStore
-
-HA
-
-SAP HANA
-
-### Lakehouse table formats — real schema evolution and partition pruning, not flat files
-
-Read table metadata, snapshots and schema changes directly.
-
-Ic
-
-Apache Iceberg
-
-De
-
-Delta Lake
-
-Hu
-
-Apache Hudi
-
-DS
-
-Delta Sharing
+- Apache Iceberg
+- Delta Lake
+- Apache Hudi
+- Delta Sharing
 
 ### NoSQL & document stores
 
-Mo
-
-MongoDB
-
-Ca
-
-Cassandra
-
-Dy
-
-DynamoDB
+- MongoDB
+- Cassandra
+- DynamoDB
 
 ### Streaming
 
 Each query captures a watermark for each Kafka partition, so the scan has a fixed end.
 
-Ka
+- Apache Kafka
 
-Apache Kafka
+### SaaS & productivity
 
-### SaaS & productivity — via the generic REST connector
+These services are examples of authenticated JSON APIs you can query with the REST connector.
 
-Use REST for any authenticated JSON API. The entries below are examples.
-
-SF
-
-Salesforce
-
-Hu
-
-HubSpot
-
-SN
-
-ServiceNow
-
-Sl
-
-Slack
-
-Gh
-
-GitHub
-
-Sp
-
-SharePoint
-
-No
-
-Notion
-
-At
-
-Airtable
-
-Tr
-
-Trello
-
-As
-
-Asana
-
-Ji
-
-Jira
-
-Co
-
-Confluence
-
-NS
-
-NetSuite
-
-OF
-
-Oracle Fusion Apps
-
-Ze
-
-Zendesk
-
-Sh
-
-Shopify
-
-St
-
-Stripe
-
-Di
-
-Discord
-
-Yt
-
-YouTube
-
-+
-
-any REST API
+- Salesforce
+- HubSpot
+- ServiceNow
+- Slack
+- GitHub
+- SharePoint
+- Notion
+- Airtable
+- Trello
+- Asana
+- Jira
+- Confluence
+- NetSuite
+- Oracle Fusion Apps
+- Zendesk
+- Shopify
+- Stripe
+- Discord
+- YouTube
+- any REST API
 
 ### Storage & custom sources
 
-S3
+- Amazon S3
+- S3-compatible
+- Azure Blob
+- custom via SDK
 
-Amazon S3
-
-S3
-
-S3-compatible
-
-Az
-
-Azure Blob
-
-+
-
-custom via SDK
-
-Don't see your source? Add it — no core rebuild
+Add a custom source
 
 For a custom source, implement `ConnectorProvider`, package it as a JAR and place it in `OMNIGATE_CONNECTORS_DIR`. The server discovers it without a core rebuild.
 
-If the source already exposes an authenticated JSON API, use the REST connector without writing code.
+For an authenticated JSON API, use the REST connector directly.
 
-Related
+## Related guides
 
-## Once a source is connected
-
-### Add it
-
-Data sources, MCP servers and documents are added on the admin console.
-
-- [Connect a source →](https://thinkingsense-ai.github.io/admin-sources.html#connect)
-
-### Who sees what
-
-Row and column rules apply to every source the gateway can query; some databases also enforce their own.
-
-- [The gateway's rules, and the database's own →](https://thinkingsense-ai.github.io/security.html#sources)
-
-### Joins across sources
-
-How the planner splits a question by source and joins the results.
-
-- [Joins across sources →](https://thinkingsense-ai.github.io/admin-operations.html#cross-source)
-- [The DuckDB engine →](https://thinkingsense-ai.github.io/admin-operations.html#duckdb-engine)
+- [Follow a query across two sources](https://thinkingsense-ai.github.io/platform.html#it-risk-workflow)
+- [Check gateway and database permissions](https://thinkingsense-ai.github.io/security.html#sources)
+- [Configure cross-source joins](https://thinkingsense-ai.github.io/admin-operations.html#cross-source)
+- [Read about the DuckDB engine](https://thinkingsense-ai.github.io/admin-operations.html#duckdb-engine)
 
 
 ---

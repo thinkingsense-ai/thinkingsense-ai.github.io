@@ -9,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ThinkingSense documentation">
 <meta property="og:title" content="Connectors — ThinkingSense">
-<meta property="og:description" content="The data sources ThinkingSense reads in place: databases, lakehouse tables, NoSQL, Kafka, SaaS through the REST connector, object storage, and custom sources through the connector SDK.">
+<meta property="og:description" content="See how ThinkingSense matches an invoice to its vendor across two systems. Browse supported data sources and learn how to add a connector.">
 <meta property="og:url" content="https://thinkingsense-ai.github.io/connectors.html">
 <meta name="twitter:card" content="summary">
 <link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
@@ -22,7 +22,7 @@
    "@id": "https://thinkingsense-ai.github.io/connectors.html#article",
    "headline": "Connectors",
    "name": "Connectors — ThinkingSense",
-   "description": "The data sources ThinkingSense reads in place: databases, lakehouse tables, NoSQL, Kafka, SaaS through the REST connector, object storage, and custom sources through the connector SDK.",
+   "description": "See how ThinkingSense matches an invoice to its vendor across two systems. Browse supported data sources and learn how to add a connector.",
    "url": "https://thinkingsense-ai.github.io/connectors.html",
    "inLanguage": "en",
    "isPartOf": {
@@ -65,7 +65,7 @@
 }
 </script>
 <!-- SITE-META:end -->
-<meta name="description" content="The data sources ThinkingSense reads in place: databases, lakehouse tables, NoSQL, Kafka, SaaS through the REST connector, object storage, and custom sources through the connector SDK.">
+<meta name="description" content="See how ThinkingSense matches an invoice to its vendor across two systems. Browse supported data sources and learn how to add a connector.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
@@ -467,6 +467,26 @@
   .wf .wf-steps h4{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; }
   /* PAGE:end */
 
+  main#main > section[id]{ background:var(--bg); scroll-margin-top:5rem; padding-block:clamp(1.75rem,4vw,3rem); }
+  #main > section.rule-top[id]{ border-top:1px solid var(--rule); }
+  #invoice-example h1{ font-size:clamp(2.25rem,5vw,3.25rem); margin:0 0 .6rem; }
+  #invoice-example h2{ font-size:clamp(1.25rem,2.4vw,1.6rem); margin:0 0 1rem; }
+  .source-pair{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:44rem; margin:0 0 1rem; border:1px solid var(--rule); border-radius:var(--radius); overflow:hidden; }
+  .source-pair > div{ padding:.8rem 1rem; }
+  .source-pair > div + div{ border-left:1px solid var(--rule); }
+  .source-pair dt{ font-size:.88rem; font-weight:600; color:var(--accent); }
+  .source-pair dd{ margin:.25rem 0 0; line-height:1.45; }
+  .source-pair dd span{ display:block; color:var(--ink-dim); }
+  .source-answer{ max-width:65ch; margin:0; }
+  #invoice-example .hero-ctas{ margin-top:1rem; flex-wrap:wrap; }
+  #catalog h3[id]{ font-size:1.12rem; margin:1.5rem 0 .25rem; scroll-margin-top:5rem; }
+  .connector-names{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(9rem,100%),1fr)); gap:.25rem 1rem; list-style:none; padding:.65rem 0 0; margin:0; }
+  .connector-names li{ margin:0; }
+  @media(max-width:480px){
+    .source-pair{ grid-template-columns:1fr; }
+    .source-pair > div + div{ border-left:0; border-top:1px solid var(--rule); }
+  }
+
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
   :root{ color-scheme:light;
@@ -673,121 +693,130 @@
   </div>
 </nav>
 <main id="main">
-<div class="wrap">
-  <div class="hero">
-    <span class="eyebrow">● How it works · Connectors</span>
-    <h1>Connectors</h1>
-    <p class="lede">Find the system you want to query. ThinkingSense reads it in place, using its native protocol.</p>
+<section id="invoice-example" aria-labelledby="connectors-title">
+  <div class="wrap">
+    <h1 id="connectors-title">Connectors</h1>
+    <h2>Who issued invoice 90017?</h2>
+    <dl class="source-pair">
+      <div>
+        <dt>Billing · Postgres</dt>
+        <dd>Invoice 90017<span>Vendor ID <code>V-142</code></span></dd>
+      </div>
+      <div>
+        <dt>Vendor directory · MySQL</dt>
+        <dd>Northstar Components<span>Vendor ID <code>V-142</code></span></dd>
+      </div>
+    </dl>
+    <p class="source-answer"><strong>Northstar Components.</strong> In this example, each connector reads its record in place. ThinkingSense matches the vendor IDs to answer the question, using your permissions.</p>
     <div class="hero-ctas">
       <a class="btn primary" href="admin-sources.html#connect">Connect a source</a>
-      <a class="btn" href="platform.html#it-risk-workflow">How a query reaches two sources</a>
+      <a class="btn" href="#catalog">Browse connectors</a>
     </div>
   </div>
-</div>
+</section>
 
 <section id="catalog" class="rule-top">
   <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Connectors</div>
-      <h2>50+ data sources, extensible without rebuilding the server</h2>
-    </div>
-    <p class="section-sub">Choose a connector below. For example, use a JDBC preset for PostgreSQL, the Iceberg reader for a lakehouse table, or REST for an authenticated JSON API.</p>
+    <h2>Connector catalog</h2>
+    <p>ThinkingSense reads 50+ data sources using their native protocols.</p>
 
-    <h3 id="databases" style="font-family:'Inter'; font-size:14.5px; margin-bottom:12px">Databases — named JDBC presets, cost-based federated planning</h3>
-    <div class="conn-grid" style="margin-bottom:32px">
-      <div class="conn-tile"><div class="conn-badge">OR</div><div class="conn-label">Oracle</div></div>
-      <div class="conn-tile"><div class="conn-badge">PG</div><div class="conn-label">Postgres</div></div>
-      <div class="conn-tile"><div class="conn-badge">My</div><div class="conn-label">MySQL / MariaDB</div></div>
-      <div class="conn-tile"><div class="conn-badge">MS</div><div class="conn-label">SQL Server</div></div>
-      <div class="conn-tile"><div class="conn-badge">SF</div><div class="conn-label">Snowflake</div></div>
-      <div class="conn-tile"><div class="conn-badge">RS</div><div class="conn-label">Redshift</div></div>
-      <div class="conn-tile"><div class="conn-badge">BQ</div><div class="conn-label">BigQuery</div></div>
-      <div class="conn-tile"><div class="conn-badge">DB</div><div class="conn-label">Databricks</div></div>
-      <div class="conn-tile"><div class="conn-badge">AU</div><div class="conn-label">Aurora</div></div>
-      <div class="conn-tile"><div class="conn-badge">AD</div><div class="conn-label">AlloyDB</div></div>
-      <div class="conn-tile"><div class="conn-badge">SB</div><div class="conn-label">Supabase</div></div>
-      <div class="conn-tile"><div class="conn-badge">CH</div><div class="conn-label">ClickHouse</div></div>
-      <div class="conn-tile"><div class="conn-badge">CR</div><div class="conn-label">CockroachDB</div></div>
-      <div class="conn-tile"><div class="conn-badge">Sq</div><div class="conn-label">SQLite</div></div>
-      <div class="conn-tile"><div class="conn-badge">Dr</div><div class="conn-label">Druid</div></div>
-      <div class="conn-tile"><div class="conn-badge">Pn</div><div class="conn-label">Pinot</div></div>
-      <div class="conn-tile"><div class="conn-badge">Db</div><div class="conn-label">IBM Db2</div></div>
-      <div class="conn-tile"><div class="conn-badge">Vt</div><div class="conn-label">Vertica</div></div>
-      <div class="conn-tile"><div class="conn-badge">Ss</div><div class="conn-label">SingleStore</div></div>
-      <div class="conn-tile"><div class="conn-badge">HA</div><div class="conn-label">SAP HANA</div></div>
-    </div>
+    <h3 id="databases">Databases</h3>
+    <p>Use the named JDBC presets. The planner estimates costs for queries across sources.</p>
+    <ul class="connector-names">
+      <li>Oracle</li>
+      <li>Postgres</li>
+      <li>MySQL / MariaDB</li>
+      <li>SQL Server</li>
+      <li>Snowflake</li>
+      <li>Redshift</li>
+      <li>BigQuery</li>
+      <li>Databricks</li>
+      <li>Aurora</li>
+      <li>AlloyDB</li>
+      <li>Supabase</li>
+      <li>ClickHouse</li>
+      <li>CockroachDB</li>
+      <li>SQLite</li>
+      <li>Druid</li>
+      <li>Pinot</li>
+      <li>IBM Db2</li>
+      <li>Vertica</li>
+      <li>SingleStore</li>
+      <li>SAP HANA</li>
+    </ul>
 
-    <h3 id="lakehouse" style="font-family:'Inter'; font-size:14.5px; margin-bottom:6px">Lakehouse table formats — real schema evolution and partition pruning, not flat files</h3>
-    <p style="font-size:12.6px; color:var(--ink-faint); margin-bottom:12px">Read table metadata, snapshots and schema changes directly.</p>
-    <div class="conn-grid" style="margin-bottom:32px">
-      <div class="conn-tile"><div class="conn-badge">Ic</div><div class="conn-label">Apache Iceberg</div></div>
-      <div class="conn-tile"><div class="conn-badge">De</div><div class="conn-label">Delta Lake</div></div>
-      <div class="conn-tile"><div class="conn-badge">Hu</div><div class="conn-label">Apache Hudi</div></div>
-      <div class="conn-tile"><div class="conn-badge">DS</div><div class="conn-label">Delta Sharing</div></div>
-    </div>
+    <h3 id="lakehouse">Lakehouse table formats</h3>
+    <p>Readers follow schema changes and use table metadata to skip unneeded partitions and read snapshots.</p>
+    <ul class="connector-names">
+      <li>Apache Iceberg</li>
+      <li>Delta Lake</li>
+      <li>Apache Hudi</li>
+      <li>Delta Sharing</li>
+    </ul>
 
-    <h3 id="nosql" style="font-family:'Inter'; font-size:14.5px; margin-bottom:6px">NoSQL &amp; document stores</h3>
-    <div class="conn-grid" style="margin-bottom:32px">
-      <div class="conn-tile"><div class="conn-badge">Mo</div><div class="conn-label">MongoDB</div></div>
-      <div class="conn-tile"><div class="conn-badge">Ca</div><div class="conn-label">Cassandra</div></div>
-      <div class="conn-tile"><div class="conn-badge">Dy</div><div class="conn-label">DynamoDB</div></div>
-    </div>
+    <h3 id="nosql">NoSQL &amp; document stores</h3>
+    <ul class="connector-names">
+      <li>MongoDB</li>
+      <li>Cassandra</li>
+      <li>DynamoDB</li>
+    </ul>
 
-    <h3 id="streaming" style="font-family:'Inter'; font-size:14.5px; margin-bottom:6px">Streaming</h3>
-    <p style="font-size:12.6px; color:var(--ink-faint); margin-bottom:12px">Each query captures a watermark for each Kafka partition, so the scan has a fixed end.</p>
-    <div class="conn-grid" style="margin-bottom:32px">
-      <div class="conn-tile"><div class="conn-badge">Ka</div><div class="conn-label">Apache Kafka</div></div>
-    </div>
+    <h3 id="streaming">Streaming</h3>
+    <p>Each query captures a watermark for each Kafka partition, so the scan has a fixed end.</p>
+    <ul class="connector-names">
+      <li>Apache Kafka</li>
+    </ul>
 
-    <h3 id="saas" style="font-family:'Inter'; font-size:14.5px; margin-bottom:6px">SaaS &amp; productivity — via the generic REST connector</h3>
-    <p style="font-size:12.6px; color:var(--ink-faint); margin-bottom:12px">Use REST for any authenticated JSON API. The entries below are examples.</p>
-    <div class="conn-grid" style="margin-bottom:32px">
-      <div class="conn-tile"><div class="conn-badge">SF</div><div class="conn-label">Salesforce</div></div>
-      <div class="conn-tile"><div class="conn-badge">Hu</div><div class="conn-label">HubSpot</div></div>
-      <div class="conn-tile"><div class="conn-badge">SN</div><div class="conn-label">ServiceNow</div></div>
-      <div class="conn-tile"><div class="conn-badge">Sl</div><div class="conn-label">Slack</div></div>
-      <div class="conn-tile"><div class="conn-badge">Gh</div><div class="conn-label">GitHub</div></div>
-      <div class="conn-tile"><div class="conn-badge">Sp</div><div class="conn-label">SharePoint</div></div>
-      <div class="conn-tile"><div class="conn-badge">No</div><div class="conn-label">Notion</div></div>
-      <div class="conn-tile"><div class="conn-badge">At</div><div class="conn-label">Airtable</div></div>
-      <div class="conn-tile"><div class="conn-badge">Tr</div><div class="conn-label">Trello</div></div>
-      <div class="conn-tile"><div class="conn-badge">As</div><div class="conn-label">Asana</div></div>
-      <div class="conn-tile"><div class="conn-badge">Ji</div><div class="conn-label">Jira</div></div>
-      <div class="conn-tile"><div class="conn-badge">Co</div><div class="conn-label">Confluence</div></div>
-      <div class="conn-tile"><div class="conn-badge">NS</div><div class="conn-label">NetSuite</div></div>
-      <div class="conn-tile"><div class="conn-badge">OF</div><div class="conn-label">Oracle Fusion Apps</div></div>
-      <div class="conn-tile"><div class="conn-badge">Ze</div><div class="conn-label">Zendesk</div></div>
-      <div class="conn-tile"><div class="conn-badge">Sh</div><div class="conn-label">Shopify</div></div>
-      <div class="conn-tile"><div class="conn-badge">St</div><div class="conn-label">Stripe</div></div>
-      <div class="conn-tile"><div class="conn-badge">Di</div><div class="conn-label">Discord</div></div>
-      <div class="conn-tile"><div class="conn-badge">Yt</div><div class="conn-label">YouTube</div></div>
-      <div class="conn-tile ghost"><div class="conn-badge" style="background:var(--rule-strong);color:var(--ink-dim)">+</div><div class="conn-label">any REST API</div></div>
-    </div>
+    <h3 id="saas">SaaS &amp; productivity</h3>
+    <p>These services are examples of authenticated JSON APIs you can query with the REST connector.</p>
+    <ul class="connector-names">
+      <li>Salesforce</li>
+      <li>HubSpot</li>
+      <li>ServiceNow</li>
+      <li>Slack</li>
+      <li>GitHub</li>
+      <li>SharePoint</li>
+      <li>Notion</li>
+      <li>Airtable</li>
+      <li>Trello</li>
+      <li>Asana</li>
+      <li>Jira</li>
+      <li>Confluence</li>
+      <li>NetSuite</li>
+      <li>Oracle Fusion Apps</li>
+      <li>Zendesk</li>
+      <li>Shopify</li>
+      <li>Stripe</li>
+      <li>Discord</li>
+      <li>YouTube</li>
+      <li>any REST API</li>
+    </ul>
 
-    <h3 id="storage" style="font-family:'Inter'; font-size:14.5px; margin-bottom:12px">Storage &amp; custom sources</h3>
-    <div class="conn-grid">
-      <div class="conn-tile"><div class="conn-badge">S3</div><div class="conn-label">Amazon S3</div></div>
-      <div class="conn-tile"><div class="conn-badge">S3</div><div class="conn-label">S3-compatible</div></div>
-      <div class="conn-tile"><div class="conn-badge">Az</div><div class="conn-label">Azure Blob</div></div>
-      <div class="conn-tile ghost"><div class="conn-badge" style="background:var(--purple);color:#fff">+</div><div class="conn-label">custom via SDK</div></div>
-    </div>
+    <h3 id="storage">Storage &amp; custom sources</h3>
+    <ul class="connector-names">
+      <li>Amazon S3</li>
+      <li>S3-compatible</li>
+      <li>Azure Blob</li>
+      <li>custom via SDK</li>
+    </ul>
 
     <div class="problem-callout" style="margin-top:32px">
-      <div class="pc-label">Don't see your source? Add it — no core rebuild</div>
+      <div class="pc-label">Add a custom source</div>
       <p>For a custom source, implement <code>ConnectorProvider</code>, package it as a JAR and place it in <code>OMNIGATE_CONNECTORS_DIR</code>. The server discovers it without a core rebuild.</p>
-      <p>If the source already exposes an authenticated JSON API, use the REST connector without writing code.</p>
+      <p>For an authenticated JSON API, use the REST connector directly.</p>
     </div>
   </div>
 </section>
 
 <section id="next" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">Related</div><h2>Once a source is connected</h2></div>
-    <div class="grid3">
-      <div class="start-card"><h3>Add it</h3><p>Data sources, MCP servers and documents are added on the admin console.</p><ul class="start-links"><li><a href="admin-sources.html#connect">Connect a source →</a></li></ul></div>
-      <div class="start-card"><h3>Who sees what</h3><p>Row and column rules apply to every source the gateway can query; some databases also enforce their own.</p><ul class="start-links"><li><a href="security.html#sources">The gateway's rules, and the database's own →</a></li></ul></div>
-      <div class="start-card"><h3>Joins across sources</h3><p>How the planner splits a question by source and joins the results.</p><ul class="start-links"><li><a href="admin-operations.html#cross-source">Joins across sources →</a></li><li><a href="admin-operations.html#duckdb-engine">The DuckDB engine →</a></li></ul></div>
-    </div>
+    <h2>Related guides</h2>
+    <ul class="start-links">
+      <li><a href="platform.html#it-risk-workflow">Follow a query across two sources</a></li>
+      <li><a href="security.html#sources">Check gateway and database permissions</a></li>
+      <li><a href="admin-operations.html#cross-source">Configure cross-source joins</a></li>
+      <li><a href="admin-operations.html#duckdb-engine">Read about the DuckDB engine</a></li>
+    </ul>
   </div>
 </section>
 </main>

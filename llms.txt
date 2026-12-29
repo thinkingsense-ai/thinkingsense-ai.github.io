@@ -40,7 +40,7 @@ This site is the technical documentation: architecture, APIs, configuration, dep
 
 - [APIs and protocols](https://thinkingsense-ai.github.io/api.html): Try common ThinkingSense API calls with short requests and sample responses. Browse the full reference for authentication, endpoints, protocols and limits.
 - [Configuration](https://thinkingsense-ai.github.io/configuration.html): Set up a data source, admin sign-in, model routing and HTTP access. Search the full configuration reference for defaults and accepted values.
-- [Connectors](https://thinkingsense-ai.github.io/connectors.html): The data sources ThinkingSense reads in place: databases, lakehouse tables, NoSQL, Kafka, SaaS through the REST connector, object storage, and custom sources through the connector SDK.
+- [Connectors](https://thinkingsense-ai.github.io/connectors.html): See how ThinkingSense matches an invoice to its vendor across two systems. Browse supported data sources and learn how to add a connector.
 - [What’s new](https://thinkingsense-ai.github.io/releases.html): What changed in each ThinkingSense release, newest first, with links to the full notes.
 
 ## Optional
