@@ -9,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ThinkingSense documentation">
 <meta property="og:title" content="Small-model tuning — ThinkingSense docs">
-<meta property="og:description" content="How ThinkingSense captures decisions, tunes a small model, evaluates it on unseen cases and decides whether to promote it.">
+<meta property="og:description" content="See how a reviewed invoice decision can train a small model, when a larger model helps, and how to evaluate the result before deployment.">
 <meta property="og:url" content="https://thinkingsense-ai.github.io/models.html">
 <meta name="twitter:card" content="summary">
 <link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
@@ -20,9 +20,9 @@
   {
    "@type": "TechArticle",
    "@id": "https://thinkingsense-ai.github.io/models.html#article",
-   "headline": "Train for the task you repeat",
+   "headline": "Small-model tuning",
    "name": "Small-model tuning — ThinkingSense docs",
-   "description": "How ThinkingSense captures decisions, tunes a small model, evaluates it on unseen cases and decides whether to promote it.",
+   "description": "See how a reviewed invoice decision can train a small model, when a larger model helps, and how to evaluate the result before deployment.",
    "url": "https://thinkingsense-ai.github.io/models.html",
    "inLanguage": "en",
    "isPartOf": {
@@ -56,7 +56,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Train for the task you repeat",
+     "name": "Small-model tuning",
      "item": "https://thinkingsense-ai.github.io/models.html"
     }
    ]
@@ -65,7 +65,7 @@
 }
 </script>
 <!-- SITE-META:end -->
-<meta name="description" content="How ThinkingSense captures decisions, tunes a small model, evaluates it on unseen cases and decides whether to promote it.">
+<meta name="description" content="See how a reviewed invoice decision can train a small model, when a larger model helps, and how to evaluate the result before deployment.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
@@ -428,6 +428,20 @@
     .wrap{ padding-left:20px; padding-right:20px; }
   }
 
+  main#main > section[id]{ background:var(--bg); scroll-margin-top:5rem; }
+  #main > section.rule-top[id], #technical-reference{ border-top:1px solid var(--rule); }
+  #invoice-example, #technical-reference{ padding-block:clamp(1.5rem,4vw,3rem); }
+  #tuning-title{ margin:0 0 1.15rem; font-size:clamp(2rem,3.8vw,3rem); line-height:1.1; letter-spacing:-.035em; }
+  .tuning-example{ max-width:74ch; }
+  .tuning-example h2{ margin:0 0 .45rem; font-size:clamp(1.2rem,2vw,1.5rem); }
+  .tuning-steps{ margin:1rem 0; padding:.9rem 1.15rem; border-left:3px solid var(--accent); background:var(--mist); }
+  .tuning-steps dt{ font-weight:650; color:var(--accent); }
+  .tuning-steps dd{ margin:.2rem 0 0; }
+  .tuning-steps dd + dt{ margin-top:.8rem; }
+  .tuning-links{ display:flex; flex-wrap:wrap; gap:.4rem 1.3rem; margin:1rem 0 0; }
+  #technical-reference .toc{ margin-top:.8rem; }
+  .tuning-status{ max-width:78ch; margin:1rem 0 0; color:var(--ink-dim); }
+
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
   :root{ color-scheme:light;
@@ -634,24 +648,36 @@
   </div>
 </nav>
 <main id="main">
-<div class="wrap">
-  <div class="hero">
-    <span class="eyebrow">● Small-model tuning · technical guide</span>
-    <h1>Train for the task you <em>repeat</em></h1>
-    <p class="lede">Can a small model classify an invoice exception as accurately as your current model? Test both on the same reviewed cases before changing how you route work.</p>
-    <div class="hero-ctas"><a class="btn primary" href="#loop">See the pipeline</a><a class="btn" href="evidence.html#measure">How results are scored</a></div>
-    <p class="up-link">This is the technical guide. The overview for your team is at <a href="https://thinkingsense.ai">thinkingsense.ai</a>.</p>
+<section id="invoice-example" aria-labelledby="tuning-title">
+  <div class="wrap">
+    <h1 id="tuning-title">Small-model tuning</h1>
+    <div class="tuning-example">
+      <h2>Learning from an invoice review</h2>
+      <p>In this example, invoice 90017 matches a prior payment. An accounts payable reviewer approves the agent’s recommendation to <strong>queue it for duplicate review</strong>.</p>
+      <dl class="tuning-steps">
+        <dt>How the small model learns</dt>
+        <dd>Pair the redacted invoice and payment evidence with the reviewer’s choice. Train the small model on many such pairs, then test it on invoices held back from training.</dd>
+        <dt>When a larger model helps</dt>
+        <dd>On the next invoice, the vendor and invoice number match, but the amounts differ. In local-first mode, the small model proposes a decision. If the evidence does not support it, the router can ask an approved larger model to reassess the case within budget. A person still approves any action.</dd>
+      </dl>
+      <p class="tuning-links"><a href="agents.html#record">See the invoice decision</a><a href="#loop">Follow the training steps</a></p>
+    </div>
   </div>
-</div>
+</section>
 
-<div class="wrap"><div class="problem-callout" style="margin-top:0">
-  <div class="pc-label">Status, stated plainly</div>
-  <p>The product includes step capture, LoRA scripts, GGUF conversion, local serving and a promotion check. Production promotion and measured tuning gains are still unproven. A pilot tests your task against your baseline.</p>
-</div></div>
+<section id="technical-reference" aria-labelledby="reference-heading">
+  <div class="wrap">
+    <h2 id="reference-heading">Technical reference</h2>
+    <nav class="toc" aria-labelledby="reference-heading">
+      <a href="#loop">Training pipeline</a><a href="#scorecard">Evaluation</a><a href="#routing">Model routing</a><a href="#trial">Pilot setup</a>
+    </nav>
+    <p class="tuning-status">The product includes step capture, LoRA training scripts, GGUF conversion, local serving and a promotion check. Production promotion and measured tuning gains are still unproven. A pilot compares results against your baseline.</p>
+  </div>
+</section>
 
 <section id="loop" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">The pipeline</div><h2>From recorded decisions to a model you can evaluate</h2></div>
+    <div class="section-head"><h2>How to train and test a model</h2></div>
     
     <div class="wf"><ol class="wf-steps"><li><div class="wf-n">1</div><div><h4>Capture</h4><p>Every agent step is recorded as the exact prompt and the decision parsed from it. When a small model’s step is replaced by a larger model’s, both are kept as a pair on the same step.</p></div></li><li><div class="wf-n">2</div><div><h4>Prepare</h4><p>Keep only examples a real tool call confirmed or a person approved. Build a versioned dataset, check provenance and redaction, and reserve unseen cases for evaluation.</p></div></li><li><div class="wf-n">3</div><div><h4>Fine-tune</h4><p>Train a LoRA adapter with the training scripts, convert it to GGUF, and serve it through the local model server.</p></div></li><li><div class="wf-n">4</div><div><h4>Evaluate</h4><p>Run the current model path and the tuned model on the same unseen cases. Compare decision quality, cost and latency, and how often a case has to escalate.</p></div></li><li><div class="wf-n">5</div><div><h4>Promote, or don’t</h4><p>The promotion gate compares two measured accuracies against a margin you set and returns promote, reject or inconclusive. Deployment, canary and rollback stay manual.</p></div></li></ol></div>
   </div>
@@ -659,15 +685,16 @@
 
 <section id="scorecard" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">The scorecard</div><h2>Agree what must improve before anything is promoted</h2></div>
-    
+    <div class="section-head"><h2>What to measure before promotion</h2></div>
+
     <div class="grid3"><div class="feature"><div class="num">01</div><h3>Decision quality</h3><p>Agreement with reviewed outcomes, with errors broken out by exception type.</p></div><div class="feature"><div class="num">02</div><h3>Cost and latency</h3><p>Cost per completed case, median and tail latency, and the effect of escalation.</p></div><div class="feature"><div class="num">03</div><h3>Coverage and fallback</h3><p>Uncertain or out-of-scope cases escalate to an approved model or a human reviewer. Source permissions and action policy apply during execution, whichever model ran.</p></div></div>
+    <p class="tuning-links"><a href="evidence.html#measure">How results are scored</a></p>
   </div>
 </section>
 
 <section id="routing" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">Routing</div><h2>Local first, with escalation</h2></div>
+    <div class="section-head"><h2>Local-first routing and fallback</h2></div>
     
     <p style="max-width:70ch">Docker uses local-first routing. A low score, failed check or empty answer triggers a cloud fallback within budget. Set <code>OMNIGATE_LLM_MODE</code> to cloud-first (server default), local-first, local-only or customer-model-only. A tuned adapter uses the same routing and access rules as the local model.</p>
   </div>
@@ -675,9 +702,10 @@
 
 <section id="trial" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">A design-partner trial</div><h2>What is agreed before training starts</h2></div>
-    
+    <div class="section-head"><h2>What to agree before a pilot</h2></div>
+
     <div class="grid3"><div class="feature"><div class="num">01</div><h3>One stable task</h3><p>A repeatable task with a baseline, for example classifying invoice exceptions.</p></div><div class="feature"><div class="num">02</div><h3>A success threshold</h3><p>The margin the tuned model has to beat, and on how many held-out cases. A dozen cases cannot detect a small gain, so plan for 150 to 200.</p></div><div class="feature"><div class="num">03</div><h3>Data terms</h3><p>Who owns the examples, what use is permitted, how they are redacted and how long they are kept, agreed with the data owner before anything is exported.</p></div></div><p style="margin-top:20px"><a class="btn primary" href="https://thinkingsense.ai/pricing">Pilot scope and pricing on thinkingsense.ai</a></p>
+    <p><a href="https://thinkingsense.ai">Thinking Sense product overview</a></p>
   </div>
 </section>
 </main>

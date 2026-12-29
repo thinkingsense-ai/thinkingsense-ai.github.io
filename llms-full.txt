@@ -2457,23 +2457,22 @@ Scheduled agents run on a trigger, query the data, summarize, and deliver the re
 Page: https://thinkingsense-ai.github.io/models.html
 Title: Small-model tuning — ThinkingSense docs
 
-● Small-model tuning · technical guide
+# Small-model tuning
 
-# Train for the task you repeat
+## Learning from an invoice review
 
-Can a small model classify an invoice exception as accurately as your current model? Test both on the same reviewed cases before changing how you route work.
+In this example, invoice 90017 matches a prior payment. An accounts payable reviewer approves the agent’s recommendation to queue it for duplicate review.
 
-See the pipeline[How results are scored](https://thinkingsense-ai.github.io/evidence.html#measure)
+- **How the small model learns** : Pair the redacted invoice and payment evidence with the reviewer’s choice. Train the small model on many such pairs, then test it on invoices held back from training.
+- **When a larger model helps** : On the next invoice, the vendor and invoice number match, but the amounts differ. In local-first mode, the small model proposes a decision. If the evidence does not support it, the router can ask an approved larger model to reassess the case within budget. A person still approves any action.
 
-This is the technical guide. The overview for your team is at [thinkingsense.ai](https://thinkingsense.ai).
+[See the invoice decision](https://thinkingsense-ai.github.io/agents.html#record)Follow the training steps
 
-Status, stated plainly
+## Technical reference
 
-The product includes step capture, LoRA scripts, GGUF conversion, local serving and a promotion check. Production promotion and measured tuning gains are still unproven. A pilot tests your task against your baseline.
+The product includes step capture, LoRA training scripts, GGUF conversion, local serving and a promotion check. Production promotion and measured tuning gains are still unproven. A pilot compares results against your baseline.
 
-The pipeline
-
-## From recorded decisions to a model you can evaluate
+## How to train and test a model
 
 -
 
@@ -2515,9 +2514,7 @@ Run the current model path and the tuned model on the same unseen cases. Compare
 
 The promotion gate compares two measured accuracies against a margin you set and returns promote, reject or inconclusive. Deployment, canary and rollback stay manual.
 
-The scorecard
-
-## Agree what must improve before anything is promoted
+## What to measure before promotion
 
 01
 
@@ -2537,15 +2534,13 @@ Cost per completed case, median and tail latency, and the effect of escalation.
 
 Uncertain or out-of-scope cases escalate to an approved model or a human reviewer. Source permissions and action policy apply during execution, whichever model ran.
 
-Routing
+[How results are scored](https://thinkingsense-ai.github.io/evidence.html#measure)
 
-## Local first, with escalation
+## Local-first routing and fallback
 
 Docker uses local-first routing. A low score, failed check or empty answer triggers a cloud fallback within budget. Set `OMNIGATE_LLM_MODE` to cloud-first (server default), local-first, local-only or customer-model-only. A tuned adapter uses the same routing and access rules as the local model.
 
-A design-partner trial
-
-## What is agreed before training starts
+## What to agree before a pilot
 
 01
 
@@ -2566,6 +2561,8 @@ The margin the tuned model has to beat, and on how many held-out cases. A dozen 
 Who owns the examples, what use is permitted, how they are redacted and how long they are kept, agreed with the data owner before anything is exported.
 
 [Pilot scope and pricing on thinkingsense.ai](https://thinkingsense.ai/pricing)
+
+[Thinking Sense product overview](https://thinkingsense.ai)
 
 
 ---
