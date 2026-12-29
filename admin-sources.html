@@ -513,7 +513,7 @@
           <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
           <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
-          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
+          <a href="releases.html"><b>What’s new</b><span>What changed in each version</span></a>
         </div>
       </div>
     </div>
@@ -554,7 +554,7 @@
             <a href="api.html">APIs and protocols</a>
             <a href="configuration.html">Configuration</a>
             <a href="connectors.html">Connectors</a>
-            <a href="releases.html">Release notes</a>
+            <a href="releases.html">What’s new</a>
           </details>
         </div>
       </details>
@@ -590,7 +590,7 @@
  <p>ThinkingSense discovers tools on your MCP servers. Only approved tools and tools marked read-only can run automatically. Deny a tool at any time without restarting.</p>
  <figure class="g-fig"><img src="img/admin-mcp.jpg" alt="MCP servers page with the empty state explaining how to configure servers"><figcaption>Data Sources → MCP servers. Configure with <code>OMNIGATE_MCP_SERVERS</code>.</figcaption></figure>
 
-<h3 id="attached-files">Files attached in Ask (from 0.10.37)</h3>
+<h3 id="attached-files">Files attached in Ask</h3>
  <p>Users with upload access can attach CSV, TSV, Excel, Parquet or JSON data. Ask queries all rows as typed tables, one per Excel sheet. For example, join a budget sheet to actual sales by region. The answer names the file and sheet.</p>
  <ul>
   <li><strong>Only theirs.</strong> Only the person who attached it can use it, in that conversation; nobody else, no other route and no admin can query its contents. Row filters and column rules still apply to the warehouse side of a join.</li>
@@ -604,7 +604,7 @@
  <h2>Define what the data means</h2>
  <p class="section-sub">Give a term like “revenue” one definition for everyone in a Workspace.</p>
 
- <h3 id="semantic-model">The semantic model and governed Ask (from 0.10.37)</h3>
+ <h3 id="semantic-model">The semantic model and governed Ask</h3>
  <p>Metrics belong to a business model declared in the metrics YAML: <code>entities</code> (a table, typed dimensions with synonyms, segments such as "enterprise customers", joins with their cardinality, drill hierarchies), <code>views</code> (the members a question may use, with one join path) and a <code>calendar</code> (week start, fiscal year, custom periods). Existing metric files keep working: each metric's entity is implied.</p>
  <ul>
   <li><strong>Governed Ask, by default.</strong> For a question a view covers, the model writes a small semantic query using only the view's names, and the layer checks every name and writes the SQL. Measures are aggregated per entity before joining, so a total never doubles. The answer shows "📐 Metric: revenue · Certified", and a segment it applied as "🎯 Segment: enterprise". Other questions are answered as before and say "Not from a certified metric". <code>governedAsk: off</code> in the metrics YAML turns it off.</li>
@@ -614,8 +614,8 @@
   <li><strong>Admin › Metrics.</strong> The catalog shows each metric's steward status (certify, deprecate), and the playground tries a metric with grains, transforms, a chart, its SQL and a curl call.</li>
  </ul>
 
-<h3 id="semantic-interop">Definitions from your other tools, Teams and cost limits (from 0.10.34)</h3>
-<p>Since 0.10.34 you can import existing definitions from dbt, Power BI, MicroStrategy or a catalog. Every tool can then use the same metric.</p>
+<h3 id="semantic-interop">Definitions from your other tools, Teams and cost limits</h3>
+<p>You can import existing definitions from dbt, Power BI, MicroStrategy or a catalog. Every tool can then use the same metric.</p>
 <ul>
  <li><strong>Sources of meaning</strong> (Context &rarr; More). Each import is a proposal. New items are proposed as added, an item changed at its source as drift, and an item gone from its source is deprecated, not deleted. Anything that could not be read is listed with the reason.</li>
  <li><strong>Checked by running.</strong> Every imported metric runs through the gateway before approval, and is compared with the source tool's own answer where it can give one (Power BI <code>executeQueries</code>, Snowflake <code>SEMANTIC_VIEW(...)</code>, a MicroStrategy report). A failed or mismatched check needs a stated reason to approve. The same name defined two ways becomes a conflict for a steward to settle.</li>
@@ -627,10 +627,10 @@
  <li><strong>Cost limits per group</strong> (Groups &rarr; Cost limits): a Snowflake warehouse, statement timeout, row cap, BigQuery bytes cap and a daily or monthly credit budget. People are warned at 80%; at 100% new questions are refused until the budget resets or an administrator overrides it, while cached and rollup answers still come back.</li>
  <li><strong>Definitions as code.</strong> Export metrics, terms, policy and workspace instructions as YAML, plan a change on a pull request and apply it through the usual review. A sample Azure DevOps pipeline and the CLI are in <code>docs/guides/semantics-as-code.md</code> in the server repository. Certified metrics can be written back to Power BI and Alation.</li>
 </ul>
-<p>The readers and Teams have been tested against each vendor's documented examples and stand-in services; each has a live check (<code>scripts/*_check/check.py</code>) that runs against a real account when you give it one. New in 0.10.34.</p>
+<p>The readers and Teams have been tested against each vendor's documented examples and stand-in services; each has a live check (<code>scripts/*_check/check.py</code>) that runs against a real account when you give it one.</p>
 
 <h3 id="workspace-context">Workspaces: schemas and their own context</h3>
-<p>Since 0.10.27, <b>Settings → Groups</b> lets you give a Workspace access to whole sources, individual schemas or specific tables.</p>
+<p><b>Settings → Groups</b> lets you give a Workspace access to whole sources, individual schemas or specific tables.</p>
 <pre><code>namespaces:
   - id: treasury
     name: Treasury
@@ -701,7 +701,7 @@
           <li><a href="api.html">APIs and protocols</a></li>
           <li><a href="configuration.html">Configuration</a></li>
           <li><a href="connectors.html">Connectors</a></li>
-          <li><a href="releases.html">Release notes</a></li>
+          <li><a href="releases.html">What’s new</a></li>
           <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
           <li><a href="llms.txt">llms.txt for AI tools</a></li>
         </ul>

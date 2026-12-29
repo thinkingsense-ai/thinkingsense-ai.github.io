@@ -572,7 +572,7 @@
           <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
           <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
-          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
+          <a href="releases.html"><b>What’s new</b><span>What changed in each version</span></a>
         </div>
       </div>
     </div>
@@ -613,7 +613,7 @@
             <a href="api.html">APIs and protocols</a>
             <a href="configuration.html">Configuration</a>
             <a href="connectors.html">Connectors</a>
-            <a href="releases.html">Release notes</a>
+            <a href="releases.html">What’s new</a>
           </details>
         </div>
       </details>
@@ -960,7 +960,7 @@
         loaded (<code>col IN (…)</code>), so that source returns only rows that can join. The preserved side of a left join is never narrowed, and floating-point keys are never pushed.</li>
       <li><b>Finish in DuckDB.</b> Joins, aggregates, sorting and limits run as SQL in DuckDB, and the rows go back through the caller's protocol.</li>
     </ol>
-    <p class="section-sub">DuckDB has been the default engine since 0.10.29; <code>OMNIGATE_FEDERATION_ENGINE=standard</code> turns it off. It steps aside, all or nothing,
+    <p class="section-sub">DuckDB is the default engine. <code>OMNIGATE_FEDERATION_ENGINE=standard</code> turns it off. It steps aside, all or nothing,
       for statements it cannot run: unsupported column types, sub-queries, integer division, a plan it cannot render, a failure, or no free heavy-query slot.
       The statement then runs on the standard engines: the embedded Calcite planner and a native parallel join engine. Each statement has its own DuckDB memory limit
       and spill cap, and up to 10 heavy statements run at once (<code>OMNIGATE_MAX_CONCURRENT_HEAVY_QUERIES</code>). On a cluster, each statement runs on the replica that received it.</p>
@@ -1075,7 +1075,7 @@ SELECT o.id, o.total FROM (SELECT * FROM orders WHERE tenant_id = ?) AS o</pre><
     <ol class="tech-steps">
       <li><b>Route.</b> Register the question so Stop can cancel it, classify it (fast, agentic or predictive), scope the catalog to the asker's workspace, and answer small talk and questions about Ask without SQL. Predictive questions go to the prediction service when one is configured.</li>
       <li><b>Deterministic answers first.</b> Approved parameterised templates (the model only picks a template and extracts values), drill-downs on a governed answer, and typed SQL from the admin console.</li>
-      <li><b>Governed answers.</b> If the question names a metric of a view in the workspace, the model fills a small JSON semantic query whose member names are an enum. The semantic layer checks every name and compiles the SQL. This is the default since 0.10.37.</li>
+      <li><b>Governed answers.</b> If the question names a metric of a view in the workspace, the model fills a small JSON semantic query whose member names are an enum. The semantic layer checks every name and compiles the SQL. This is the default.</li>
       <li><b>Other sources.</b> External MCP tools when configured, glossary and catalog definitions, and policy documents the asker may read. Requests to change data are refused from their wording, before any model call.</li>
       <li><b>Write SQL.</b> The model plans one SQL step, several steps, or a document search. The schema in its prompt carries the semantic model's joins and the measures the question names, and leaves out columns the asker may not read.</li>
       <li><b>Check and repair before running.</b> Schema qualification and typo repair; a schema-fidelity check with one retry; a confidence score from 0 to 100 (schema fidelity, join grounding, column fidelity, ontology coverage); shape checks for grain, periods, segments, labels, row limits and ranks; and validation against the engine.</li>
@@ -1183,7 +1183,7 @@ SELECT o.id, o.total FROM (SELECT * FROM orders WHERE tenant_id = ?) AS o</pre><
       <li><b>Triggers.</b> Schedules, new rows in a source, HMAC-signed webhooks, RSS and Atom feeds, Slack events, IMAP mailboxes, and code-risk and vendor-risk triggers. Events go to a durable ledger and are claimed under a lease, so replicas never run one event twice and a crashed run resumes.</li>
       <li><b>Loop.</b> A bounded loop of model turns and tool calls, each step written before the next. Budget, kill switch and status are checked before every turn and tool call. Outside text is read by a model call with no tools into typed fields; after reading outside text, an action goes one tier less far unless its values came from trusted reads.</li>
       <li><b>Policy gate</b>, outside the model: each side-effecting call is allowed, needs approval, or is blocked. Approvals come from a person, never an agent, and are bound to the exact request.</li>
-      <li><b>Write-back.</b> Since 0.10.37, an operation an admin keeps from an OpenAPI description is sent once after approval, to allowed hosts only. <code>OMNIGATE_AGENT_WRITES=dry-run</code> keeps every write a dry run. The problem-record and payment-hold tools are still dry runs.</li>
+      <li><b>Write-back.</b> An operation an admin keeps from an OpenAPI description is sent once after approval, to allowed hosts only. <code>OMNIGATE_AGENT_WRITES=dry-run</code> keeps every write a dry run. The problem-record and payment-hold tools are still dry runs.</li>
       <li><b>Budgets and breakers.</b> Daily run and token budgets per agent or team, with alerts at 80% and 100%. A breaker pauses an agent after 5 failed or blocked runs in a row.</li>
     </ul>
     <p class="section-sub">More: <a href="agents.html">Governed agents</a>.</p>
@@ -1306,7 +1306,7 @@ SELECT o.id, o.total FROM (SELECT * FROM orders WHERE tenant_id = ?) AS o</pre><
           <li><a href="api.html">APIs and protocols</a></li>
           <li><a href="configuration.html">Configuration</a></li>
           <li><a href="connectors.html">Connectors</a></li>
-          <li><a href="releases.html">Release notes</a></li>
+          <li><a href="releases.html">What’s new</a></li>
           <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
           <li><a href="llms.txt">llms.txt for AI tools</a></li>
         </ul>

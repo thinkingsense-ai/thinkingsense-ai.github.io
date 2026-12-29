@@ -402,7 +402,7 @@
           <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
           <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
-          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
+          <a href="releases.html"><b>What’s new</b><span>What changed in each version</span></a>
         </div>
       </div>
     </div>
@@ -443,7 +443,7 @@
             <a href="api.html">APIs and protocols</a>
             <a href="configuration.html">Configuration</a>
             <a href="connectors.html">Connectors</a>
-            <a href="releases.html">Release notes</a>
+            <a href="releases.html">What’s new</a>
           </details>
         </div>
       </details>
@@ -525,12 +525,7 @@
       </div>
     </div>
     <div class="callout" style="margin-top:22px">
-      <b>What's new in 1.1.0.</b> ThinkingSense now reads what your warehouses, databases, BI tools and Git repositories already record (who runs which statements, what each table is built from, the metrics each tool defines) and turns it into proposals a steward approves; the readers that touch your platforms are off until you switch them on.
-      A trust layer adds stewards and owners, search and asset pages, a lineage explorer, table health, data contracts, change notices, access requests, SAML sign-in and SCIM.
-      Fixes include: an account or token with an unknown role word is now a reader, never an admin; every secret setting takes a file, an encrypted value or a vault reference; the audit log is kept on disk by default.
-      <b>Upgrading a running deployment:</b> it keeps its image tag until you change it, and a data source whose URL you change needs its password typed again.
-      We checked the deployment itself on all four clouds; the new readers need your own platforms to try.
-      <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0" target="_blank" rel="noopener">Read the 1.1.0 release notes.</a>
+      <b>Upgrading?</b> A running deployment keeps its image tag until you change it. If you change a saved source URL, enter its password again. See <a href="releases.html">what’s new</a> or read the <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0" target="_blank" rel="noopener">full release notes on GitHub</a>.
     </div>
     <div class="callout" style="margin-top:22px">
       <b>Choose the demo data.</b> A new install is seeded with an invented supply-chain data set by default. To start with another, set <code>demo_dataset</code> in <code>terraform.tfvars</code> (before the script applies it):
@@ -651,9 +646,7 @@
           <div class="n">2</div>
           <div><h3>Create the deployment</h3><p>In the Console open <b>Infrastructure Manager</b> &rarr; <b>Create</b>. Choose a region such as <code>us-central1</code>, your service account, and the source <b>Git repository</b>.</p></div>
         </div>
-        <pre class="code"><span class="k">Repository</span>  <span class="s">https://github.com/thinkingsense-ai/Docker.git</span>
-<span class="k">Directory</span>   <span class="s">resource-manager/omnigategkestack</span>
-<span class="k">Ref</span>         <span class="s">gke-stack-v1.0.24</span></pre>
+        <p><a href="releases.html#gcp-deployment">Get the repository, directory and release tag using the release notes</a>.</p>
       </div>
     </div>
 
@@ -740,7 +733,7 @@
       <div class="kicker">Later</div>
       <h2>Upgrading</h2>
     </div>
-    <p class="section-sub">Back up first using the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md" target="_blank" rel="noopener">backup guide</a>. In your clone, run <code>git pull</code>, review <code>terraform plan</code>, then run <code>terraform apply</code>. The upgrade preserves data, settings and licence. Watch replica versions and pod status in <a href="admin-operations.html#infrastructure">Operations → Infrastructure</a> (app 0.10.10+). For recovery or rollback, see the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md" target="_blank" rel="noopener">upgrade guide</a>.</p>
+    <p class="section-sub">Back up first using the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md" target="_blank" rel="noopener">backup guide</a>. In your clone, run <code>git pull</code>, review <code>terraform plan</code>, then run <code>terraform apply</code>. The upgrade preserves data, settings and licence. Watch replica versions and pod status in <a href="admin-operations.html#infrastructure">Operations → Infrastructure</a>. For recovery or rollback, see the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md" target="_blank" rel="noopener">upgrade guide</a>.</p>
   </div>
 </section>
 </main>
@@ -802,7 +795,7 @@
           <li><a href="api.html">APIs and protocols</a></li>
           <li><a href="configuration.html">Configuration</a></li>
           <li><a href="connectors.html">Connectors</a></li>
-          <li><a href="releases.html">Release notes</a></li>
+          <li><a href="releases.html">What’s new</a></li>
           <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
           <li><a href="llms.txt">llms.txt for AI tools</a></li>
         </ul>

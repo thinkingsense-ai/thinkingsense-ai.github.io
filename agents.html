@@ -582,7 +582,7 @@
           <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
           <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
-          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
+          <a href="releases.html"><b>What’s new</b><span>What changed in each version</span></a>
         </div>
       </div>
     </div>
@@ -623,7 +623,7 @@
             <a href="api.html">APIs and protocols</a>
             <a href="configuration.html">Configuration</a>
             <a href="connectors.html">Connectors</a>
-            <a href="releases.html">Release notes</a>
+            <a href="releases.html">What’s new</a>
           </details>
         </div>
       </details>
@@ -684,8 +684,8 @@
 
 <section id="abba" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">ABBA agents · from 0.10.26, swarms in 0.10.27, measured in 0.10.28</div><h2>Agents that wake on business events</h2></div>
-    <p class="section-sub">Since 0.10.26, ABBA (Autonomous Business Bots &amp; Agents) can respond to events using its owner’s access. For example, an outage can trigger a proposed problem record. A person approves every write.</p>
+    <div class="section-head"><div class="kicker">ABBA agents</div><h2>Agents that wake on business events</h2></div>
+    <p class="section-sub">ABBA (Autonomous Business Bots &amp; Agents) can respond to events using its owner’s access. For example, an outage can trigger a proposed problem record. A person approves every write.</p>
     <div class="wf"><ol class="wf-steps">
       <li><div class="wf-n">1</div><div><h4>Describe the agent in words</h4><p>With the “may create agents” grant, describe the trigger and expected action. Review the drafted goal, tools, destinations and limits. Save the draft, test it in shadow mode, then decide when to go live.</p></div></li>
       <li><div class="wf-n">2</div><div><h4>An event wakes it</h4><p>Triggers include a schedule, Ask alert, changed database or SaaS row, signed webhook, Slack message or IMAP email. News and status feeds pass through keyword, watchlist and model checks first.</p></div></li>
@@ -697,15 +697,15 @@
     <div class="grid3" style="margin-top:24px">
       <div class="feature"><div class="num">Cases</div><h3>Agents share what they found</h3><p>Runs about the same matter (a shared identifier or name, within 72 hours) join one case. Each run sees what earlier runs recorded, and an action is claimed on the case first, so a second agent does not do it again.</p></div>
       <div class="feature"><div class="num">Shadow</div><h3>Everything but the last step</h3><p>In shadow an agent drafts its notifications and renders its write-backs, and nothing is sent. Editing a live agent puts it back in shadow. A notification a local model wrote is held for a person if any figure in it is not one the run read.</p></div>
-      <div class="feature"><div class="num">Write-back</div><h3>Sent once, after approval</h3><p>An agent can propose a ServiceNow problem record, an Oracle Fusion invoice hold, or a call to an HTTP system an administrator registered. Approving one records the exact request. Since 0.10.37 an operation an administrator keeps from an OpenAPI description is sent once, after a person other than the agent's owner approves the exact request, to allowed hosts only; <code>OMNIGATE_AGENT_WRITES=dry-run</code> keeps every write a dry run. The problem-record and invoice-hold tools are still dry runs.</p></div>
+      <div class="feature"><div class="num">Write-back</div><h3>Sent once, after approval</h3><p>An agent can propose a ServiceNow problem record, an Oracle Fusion invoice hold, or a call to an HTTP system an administrator registered. Approving one records the exact request. An operation an administrator keeps from an OpenAPI description is sent once, after a person other than the agent's owner approves the exact request, to allowed hosts only; <code>OMNIGATE_AGENT_WRITES=dry-run</code> keeps every write a dry run. The problem-record and invoice-hold tools are still dry runs.</p></div>
     </div>
     <div class="grid3" style="margin-top:16px">
-      <div class="feature"><div class="num">Swarms · 0.10.27</div><h3>Agents that work as a team</h3><p>Give 2 to 8 agents roles such as watcher, investigator or critic. They hand tasks to each other on one case. A task can use only permissions shared by everyone it represents. None of those people can approve its proposal.</p></div>
+      <div class="feature"><div class="num">Swarms</div><h3>Agents that work as a team</h3><p>Give 2 to 8 agents roles such as watcher, investigator or critic. They hand tasks to each other on one case. A task can use only permissions shared by everyone it represents. None of those people can approve its proposal.</p></div>
       <div class="feature"><div class="num">Limits</div><h3>A budget and a kill switch</h3><p>Each swarm caps hand-offs per run and per case, repeats (a cooldown), runs and tokens per day. A chain stops at three hand-offs and never loops back. Pausing a swarm stops new hand-offs and the runs they started.</p></div>
       <div class="feature"><div class="num">Templates</div><h3>Ready for three packs</h3><p>IT risk (outages to problem records), cash risk (payment exceptions) and supply chain (a supplier’s disruption to BOM exposure). Each makes four draft agents. Its critic checks the team’s claims against the rows it read, and stops a matter whose claims do not hold.</p></div>
     </div>
     <div class="grid3" style="margin-top:16px">
-      <div class="feature"><div class="num">Rules · 0.10.28</div><h3>Your rules can say no</h3><p>An administrator registers your own rules service. It is sent each proposal, its case and what the agents read, and can block it outright or ask for more approvers by rating. A service that cannot be reached blocks. Approvers can also hold a proposal or send it back to its owner for a change.</p></div>
+      <div class="feature"><div class="num">Rules</div><h3>Your rules can say no</h3><p>An administrator registers your own rules service. It is sent each proposal, its case and what the agents read, and can block it outright or ask for more approvers by rating. A service that cannot be reached blocks. Approvers can also hold a proposal or send it back to its owner for a change.</p></div>
       <div class="feature"><div class="num">Audit</div><h3>A read-only auditor and a signed record</h3><p>An auditor reads every case, its proposals and its decision record, and approves nothing. A case’s record downloads signed (Ed25519), and the public key is published, so anyone can check it was not altered. A case page can follow each agent’s state live.</p></div>
       <div class="feature"><div class="num">Scorecard</div><h3>Measured against people</h3><p>Each agent’s page shows how often people agreed with it, its false positives and misses, the time to its first evidence and its cost per useful case. Any run can be kept as a test and replayed, with nothing sent. Owners are told at 80% and 100% of a daily budget, and an agent that keeps failing pauses itself.</p></div>
     </div>
@@ -717,7 +717,7 @@
       <tr><td>Swarms</td><td>A person makes a swarm of their own agents (5 at most); an administrator can make one that mixes people’s agents. On the bundled local 4B model, the cash-risk template passed 5 of 5 acceptance runs.</td></tr>
       <tr><td>Not yet</td><td>Live write-back for the built-in problem-record and invoice-hold tools, and pre-approved envelopes (T4). Every action still needs a named person’s approval of the exact payload.</td></tr>
     </table>
-    <ul class="linklist"><li><a href="admin-operations.html#abba-agents">Setting up agents (admin guide)</a></li><li><a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.28">0.10.28 upgrade notes</a></li><li><a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.27">0.10.27 upgrade notes</a></li><li><a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.26">0.10.26 upgrade notes</a></li></ul>
+    <ul class="linklist"><li><a href="admin-operations.html#abba-agents">Setting up agents (admin guide)</a></li><li><a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.28">Agent controls and scorecards</a></li><li><a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.27">Agent swarms</a></li><li><a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.26">Event-driven agents</a></li></ul>
   </div>
 </section>
 
@@ -787,7 +787,7 @@
           <li><a href="api.html">APIs and protocols</a></li>
           <li><a href="configuration.html">Configuration</a></li>
           <li><a href="connectors.html">Connectors</a></li>
-          <li><a href="releases.html">Release notes</a></li>
+          <li><a href="releases.html">What’s new</a></li>
           <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
           <li><a href="llms.txt">llms.txt for AI tools</a></li>
         </ul>

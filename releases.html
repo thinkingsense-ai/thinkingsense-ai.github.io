@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes — ThinkingSense</title>
+<title>What’s new — ThinkingSense</title>
 <!-- SITE-META:start (written by tools/site_nav.py) -->
 <link rel="canonical" href="https://thinkingsense-ai.github.io/releases.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ThinkingSense documentation">
-<meta property="og:title" content="Release notes — ThinkingSense">
+<meta property="og:title" content="What’s new — ThinkingSense">
 <meta property="og:description" content="What changed in each ThinkingSense release, newest first, with links to the full notes.">
 <meta property="og:url" content="https://thinkingsense-ai.github.io/releases.html">
 <meta name="twitter:card" content="summary">
@@ -20,8 +20,8 @@
   {
    "@type": "TechArticle",
    "@id": "https://thinkingsense-ai.github.io/releases.html#article",
-   "headline": "Release notes",
-   "name": "Release notes — ThinkingSense",
+   "headline": "What’s new",
+   "name": "What’s new — ThinkingSense",
    "description": "What changed in each ThinkingSense release, newest first, with links to the full notes.",
    "url": "https://thinkingsense-ai.github.io/releases.html",
    "inLanguage": "en",
@@ -56,7 +56,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Release notes",
+     "name": "What’s new",
      "item": "https://thinkingsense-ai.github.io/releases.html"
     }
    ]
@@ -590,7 +590,7 @@
           <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
           <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
-          <a href="releases.html" aria-current="page"><b>Release notes</b><span>What changed in each version</span></a>
+          <a href="releases.html" aria-current="page"><b>What’s new</b><span>What changed in each version</span></a>
         </div>
       </div>
     </div>
@@ -631,7 +631,7 @@
             <a href="api.html">APIs and protocols</a>
             <a href="configuration.html">Configuration</a>
             <a href="connectors.html">Connectors</a>
-            <a href="releases.html" aria-current="page">Release notes</a>
+            <a href="releases.html" aria-current="page">What’s new</a>
           </details>
         </div>
       </details>
@@ -645,8 +645,8 @@
 <div class="wrap">
   <div class="hero">
     <span class="eyebrow">● Guides · Release notes</span>
-    <h1>Release notes</h1>
-    <p class="lede">Select a release for its full notes. Before updating a running deployment, read the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md">upgrading guide</a>.</p>
+    <h1>What’s new</h1>
+    <p class="lede">Select a release for its notes or jump to <a href="#deployment-values">deployment commands and build defaults</a>. Before updating a running deployment, read the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md">upgrading guide</a>.</p>
   </div>
 </div>
 
@@ -763,6 +763,42 @@
     <p class="section-sub" style="margin-top:22px">Every release is listed on <a href="https://github.com/thinkingsense-ai/Docker/releases">GitHub</a>. The <a href="demo.html">product tour</a> shows the current screens.</p>
   </div>
 </section>
+<section class="rule-top" id="deployment-values">
+  <div class="wrap">
+    <h2>Deployment values for release 1.1.0</h2>
+    <p>These values match the deployment guides and the configuration reference for this release.</p>
+    <ul class="tech-list">
+      <li id="release-image-tag"><b>Image build.</b> <code>OMNIGATE_RELEASE_TAG=v1.1.0</code> selects the application JAR and web app.</li>
+      <li id="release-duckdb-tag"><b>DuckDB extension.</b> <code>DUCKDB_VERSION=v2.0.0</code> matches the library in the JAR.</li>
+      <li id="kubernetes-status-versions"><b>Kubernetes status.</b> Read-only access for the Infrastructure page starts with <code>oke-stack-v1.1.16</code>, <code>eks-stack-v1.0.19</code>, <code>aks-stack-v1.0.14</code> and <code>gke-stack-v1.0.2</code>.</li>
+    </ul>
+    <h3 class="sub-h" id="aws-deployment">AWS · Create the CloudFormation stack</h3>
+    <pre class="code"><span class="k">aws cloudformation create-stack</span> \
+  <span class="k">--stack-name</span> <span class="s">omnigate-eks</span> \
+  <span class="k">--template-url</span> <span class="s">https://thinkingsense-cfn-templates.s3.amazonaws.com/eks-stack-v1.0.45/template.yaml</span> \
+  <span class="k">--capabilities</span> <span class="s">CAPABILITY_NAMED_IAM</span> \
+  <span class="k">--parameters</span> <span class="s">ParameterKey=OmnigateAppPassword,ParameterValue=&lt;plain-text-password&gt;</span></pre>
+    <p><a href="deploy-aws.html">Back to the AWS guide</a></p>
+    <h3 class="sub-h" id="azure-deployment">Azure · Deploy the ARM template</h3>
+    <pre class="code"><span class="k">az deployment group create</span> \
+  <span class="k">--resource-group</span> <span class="s">omnigate-aks-rg</span> \
+  <span class="k">--template-uri</span> <span class="s">https://github.com/thinkingsense-ai/Docker/releases/download/aks-stack-v1.0.35/azuredeploy.json</span> \
+  <span class="k">--parameters</span> <span class="s">appPassword='&lt;plain-text-password&gt;' llmApiKey='&lt;anthropic-api-key&gt;'</span></pre>
+    <p><a href="deploy-azure.html">Back to the Azure guide</a></p>
+    <h3 class="sub-h" id="docker-deployment">Docker · Pull the application image</h3>
+    <pre class="code">docker pull ocir.us-phoenix-1.oci.oraclecloud.com/ax8tpjdxhykk/omnigate:v1.1.0</pre>
+    <p><a href="deploy-docker.html">Back to the Docker guide</a></p>
+    <h3 class="sub-h" id="gcp-deployment">Google Cloud · Get the repository, directory and release tag</h3>
+    <pre class="code"><span class="k">Repository</span>  <span class="s">https://github.com/thinkingsense-ai/Docker.git</span>
+<span class="k">Directory</span>   <span class="s">resource-manager/omnigategkestack</span>
+<span class="k">Ref</span>         <span class="s">gke-stack-v1.0.24</span></pre>
+    <p><a href="deploy-gcp.html">Back to the Google Cloud guide</a></p>
+    <h3 class="sub-h" id="oci-deployment">Oracle Cloud · Download the stack archive</h3>
+    <pre class="code"><span class="k">curl</span> -sL -o omnigateokestack.zip \
+  <span class="s">https://github.com/thinkingsense-ai/Docker/releases/download/oke-stack-v1.1.38/omnigateokestack-v1.1.38.zip</span></pre>
+    <p><a href="deploy-oci.html">Back to the Oracle Cloud guide</a></p>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -822,7 +858,7 @@
           <li><a href="api.html">APIs and protocols</a></li>
           <li><a href="configuration.html">Configuration</a></li>
           <li><a href="connectors.html">Connectors</a></li>
-          <li><a href="releases.html" aria-current="page">Release notes</a></li>
+          <li><a href="releases.html" aria-current="page">What’s new</a></li>
           <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
           <li><a href="llms.txt">llms.txt for AI tools</a></li>
         </ul>

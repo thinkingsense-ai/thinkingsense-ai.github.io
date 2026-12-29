@@ -402,7 +402,7 @@
           <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
           <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
-          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
+          <a href="releases.html"><b>What’s new</b><span>What changed in each version</span></a>
         </div>
       </div>
     </div>
@@ -443,7 +443,7 @@
             <a href="api.html">APIs and protocols</a>
             <a href="configuration.html">Configuration</a>
             <a href="connectors.html">Connectors</a>
-            <a href="releases.html">Release notes</a>
+            <a href="releases.html">What’s new</a>
           </details>
         </div>
       </details>
@@ -521,12 +521,7 @@
       </div>
     </div>
     <div class="callout" style="margin-top:22px">
-      <b>What's new in 1.1.0.</b> ThinkingSense now reads what your warehouses, databases, BI tools and Git repositories already record (who runs which statements, what each table is built from, the metrics each tool defines) and turns it into proposals a steward approves; the readers that touch your platforms are off until you switch them on.
-      A trust layer adds stewards and owners, search and asset pages, a lineage explorer, table health, data contracts, change notices, access requests, SAML sign-in and SCIM.
-      Fixes include: an account or token with an unknown role word is now a reader, never an admin; every secret setting takes a file, an encrypted value or a vault reference; the audit log is kept on disk by default.
-      <b>Upgrading a running deployment:</b> it keeps its image tag until you change it, and a data source whose URL you change needs its password typed again.
-      We checked the deployment itself on all four clouds; the new readers need your own platforms to try.
-      <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0" target="_blank" rel="noopener">Read the 1.1.0 release notes.</a>
+      <b>Upgrading?</b> A running deployment keeps its image tag until you change it. If you change a saved source URL, enter its password again. See <a href="releases.html">what’s new</a> or read the <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0" target="_blank" rel="noopener">full release notes on GitHub</a>.
     </div>
     <div class="callout" style="margin-top:22px">
       <b>Choose the demo data.</b> A new install is seeded with <code>all-packs</code> by default: every pack at once (supply chain, manufacturing, IT and operational risk, BOM, Treasury and the Smithsonian sample), with one Workspace per pack in the Ask app and IT and operational risk listed first. To start with just one, set the <b>Demo data</b> parameter (under Advanced) on the CloudFormation form:
@@ -600,11 +595,7 @@
           <div class="n">1</div>
           <div><h3>Create the stack</h3><p>Pulls the same published CloudFormation template.</p></div>
         </div>
-        <pre class="code"><span class="k">aws cloudformation create-stack</span> \
-  <span class="k">--stack-name</span> <span class="s">omnigate-eks</span> \
-  <span class="k">--template-url</span> <span class="s">https://thinkingsense-cfn-templates.s3.amazonaws.com/eks-stack-v1.0.45/template.yaml</span> \
-  <span class="k">--capabilities</span> <span class="s">CAPABILITY_NAMED_IAM</span> \
-  <span class="k">--parameters</span> <span class="s">ParameterKey=OmnigateAppPassword,ParameterValue=&lt;plain-text-password&gt;</span></pre>
+        <p><a href="releases.html#aws-deployment">Create the CloudFormation stack using the release notes</a>.</p>
       </div>
       <div>
         <div class="stepcard" style="border:none; padding:0;">
@@ -678,7 +669,7 @@
 
     <div class="callout" style="margin-top:20px">
       <b>Billing note:</b> deleting the stack stops the EKS cluster, node group, and load balancer
-      charges. If you deployed an older release than <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/eks-stack-v1.0.18" target="_blank" rel="noopener">eks-stack-v1.0.18</a>,
+      charges. If you deployed an older release than <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/eks-stack-v1.0.18" target="_blank" rel="noopener">the volume cleanup fix</a>,
       the delete may leave one orphaned EBS volume behind (a since-fixed bug where deleting the
       Helm release didn't reclaim the Postgres data volume before the cluster went away) — check
       with <code>aws ec2 describe-volumes --filters Name=status,Values=available</code> and clean
@@ -693,7 +684,7 @@
       <div class="kicker">Later</div>
       <h2>Upgrading</h2>
     </div>
-    <p class="section-sub">Back up first using the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md" target="_blank" rel="noopener">backup guide</a>. In CloudFormation, choose <b>Update stack</b>, select the new template, keep the parameters and review the change set. In-place upgrades require <code>eks-stack-v1.0.18</code> or later as the target. The upgrade preserves data, settings and licence. Watch replica versions and pod status in <a href="admin-operations.html#infrastructure">Operations → Infrastructure</a> (app 0.10.10+). For recovery or rollback, see the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md" target="_blank" rel="noopener">upgrade guide</a>.</p>
+    <p class="section-sub">Back up first using the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md" target="_blank" rel="noopener">backup guide</a>. In CloudFormation, choose <b>Update stack</b>, select the new template, keep the parameters and review the change set. Choose a target that supports <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/eks-stack-v1.0.18">in-place upgrades</a>. The upgrade preserves data, settings and licence. Watch replica versions and pod status in <a href="admin-operations.html#infrastructure">Operations → Infrastructure</a>. For recovery or rollback, see the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md" target="_blank" rel="noopener">upgrade guide</a>.</p>
   </div>
 </section>
 </main>
@@ -755,7 +746,7 @@
           <li><a href="api.html">APIs and protocols</a></li>
           <li><a href="configuration.html">Configuration</a></li>
           <li><a href="connectors.html">Connectors</a></li>
-          <li><a href="releases.html">Release notes</a></li>
+          <li><a href="releases.html">What’s new</a></li>
           <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
           <li><a href="llms.txt">llms.txt for AI tools</a></li>
         </ul>

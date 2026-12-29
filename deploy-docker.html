@@ -413,7 +413,7 @@
           <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
           <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
-          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
+          <a href="releases.html"><b>What’s new</b><span>What changed in each version</span></a>
         </div>
       </div>
     </div>
@@ -454,7 +454,7 @@
             <a href="api.html">APIs and protocols</a>
             <a href="configuration.html">Configuration</a>
             <a href="connectors.html">Connectors</a>
-            <a href="releases.html">Release notes</a>
+            <a href="releases.html">What’s new</a>
           </details>
         </div>
       </details>
@@ -508,12 +508,7 @@
     </div>
 
     <div class="callout" style="margin:0 0 22px">
-      <b>What's new in 1.1.0.</b> ThinkingSense now reads what your warehouses, databases, BI tools and Git repositories already record (who runs which statements, what each table is built from, the metrics each tool defines) and turns it into proposals a steward approves; the readers that touch your platforms are off until you switch them on.
-      A trust layer adds stewards and owners, search and asset pages, a lineage explorer, table health, data contracts, change notices, access requests, SAML sign-in and SCIM.
-      Fixes include: an account or token with an unknown role word is now a reader, never an admin; every secret setting takes a file, an encrypted value or a vault reference; the audit log is kept on disk by default.
-      <b>Upgrading a running deployment:</b> it keeps its image tag until you change it, and a data source whose URL you change needs its password typed again.
-      We checked the deployment itself on all four clouds; the new readers need your own platforms to try.
-      <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0" target="_blank" rel="noopener">Read the 1.1.0 release notes.</a>
+      <b>Upgrading?</b> A running deployment keeps its image tag until you change it. If you change a saved source URL, enter its password again. See <a href="releases.html">what’s new</a> or read the <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0" target="_blank" rel="noopener">full release notes on GitHub</a>.
     </div>
 
     <div class="steplist">
@@ -638,7 +633,7 @@ open http://localhost:8080/admin</pre>
     </div>
     <p class="section-sub">If you only want the application itself (for example on an ARM server or an Apple-silicon Mac) and will bring your own database,
       a pre-built <b>arm64-only</b> image is published in our public Oracle registry. It does not include the demo database or the local models, and it is not built for Intel/AMD machines.</p>
-    <pre class="code">docker pull ocir.us-phoenix-1.oci.oraclecloud.com/ax8tpjdxhykk/omnigate:v1.1.0</pre>
+    <p><a href="releases.html#docker-deployment">Pull the application image using the release notes</a>.</p>
     <p style="font-size:13px; color:var(--ink-faint); margin-top:10px">Most people should use the Compose route above, which works on both architectures and wires everything together for you.</p>
   </div>
 </section>
@@ -701,7 +696,7 @@ open http://localhost:8080/admin</pre>
           <li><a href="api.html">APIs and protocols</a></li>
           <li><a href="configuration.html">Configuration</a></li>
           <li><a href="connectors.html">Connectors</a></li>
-          <li><a href="releases.html">Release notes</a></li>
+          <li><a href="releases.html">What’s new</a></li>
           <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
           <li><a href="llms.txt">llms.txt for AI tools</a></li>
         </ul>

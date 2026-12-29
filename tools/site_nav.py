@@ -84,7 +84,7 @@ NAV = [
         ("APIs and protocols", "api.html", "HTTP, PostgreSQL wire protocol, MCP and workflows"),
         ("Configuration", "configuration.html", "Environment variables, ports and defaults"),
         ("Connectors", "connectors.html", "Every supported source, and how to add one"),
-        ("Release notes", "releases.html", "What changed in each version"),
+        ("What’s new", "releases.html", "What changed in each version"),
     ]),
 ]
 

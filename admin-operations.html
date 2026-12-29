@@ -513,7 +513,7 @@
           <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
           <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
-          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
+          <a href="releases.html"><b>What’s new</b><span>What changed in each version</span></a>
         </div>
       </div>
     </div>
@@ -554,7 +554,7 @@
             <a href="api.html">APIs and protocols</a>
             <a href="configuration.html">Configuration</a>
             <a href="connectors.html">Connectors</a>
-            <a href="releases.html">Release notes</a>
+            <a href="releases.html">What’s new</a>
           </details>
         </div>
       </details>
@@ -591,7 +591,7 @@
  <p class="section-sub">Use the health page to find the failing component. For slow joins, check the query engine and its memory limits.</p>
 
  <h3 id="infrastructure">Infrastructure: is this deployment healthy?</h3>
- <p>Open <b>Operations → Infrastructure</b> (0.10.10+). This read-only admin page refreshes every five seconds. Look for <em>Healthy</em>, <em>Needs attention</em> or <em>Problem</em>, then read the reason. For example, “1 of 2 replicas have joined the cluster” points to a replica issue. “AI model: key rejected (HTTP 401)” points to credentials.</p>
+ <p>Open <b>Operations → Infrastructure</b>. This read-only admin page refreshes every five seconds. Look for <em>Healthy</em>, <em>Needs attention</em> or <em>Problem</em>, then read the reason. For example, “1 of 2 replicas have joined the cluster” points to a replica issue. “AI model: key rejected (HTTP 401)” points to credentials.</p>
  <figure class="g-fig"><img src="img/admin-infrastructure.jpg" alt="Infrastructure page showing a healthy status, the deployment's version, licence and certificate, and the replica"><figcaption>Operations → Infrastructure on a healthy deployment: status, version and uptime, licence, certificate, the replica with its last five minutes.</figcaption></figure>
  <table class="g-table"><thead><tr><th>Section</th><th>What it shows</th></tr></thead><tbody>
   <tr><td>Deployment</td><td>App version and uptime, edition and licence (with days left), the HTTPS certificate (self-signed or your own, and when it expires), where settings are stored, and replicas joined out of replicas expected.</td></tr>
@@ -606,30 +606,30 @@
  <figure class="g-fig"><img src="img/admin-infrastructure-kubernetes.jpg" alt="Kubernetes section with the workload, load balancer, volume and a table of pods"><figcaption>The Kubernetes section: the workload and its rollout, the load balancer address, the data volume, and each pod with its node, zone, image tag and restarts.</figcaption></figure>
  <ul>
   <li><strong>During an upgrade.</strong> It is served by a replica that is up, so it can say what is wrong with the others: the second replica starting, a bad image tag on one replica while the other keeps serving, a node being drained. The measured walk-through is in the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md#watching-it-happen-the-infrastructure-page-app-v01010-and-later" target="_blank" rel="noopener">upgrading guide</a>. If every replica is down there is no page to open: use your cloud console or <code>kubectl get pods</code>.</li>
-  <li><strong>Kubernetes access.</strong> The cloud stacks give the app a read-only role for its own namespace (pods, events, volume claims, services, workloads and disruption budgets) and a read of node state. No secrets, logs, exec or write access of any kind. Turn the whole view off with <code>observability.kubernetes.enabled=false</code>, or only the node read with <code>observability.kubernetes.nodes=false</code>, in the Helm values. Stack releases before <code>oke-stack-v1.1.16</code>, <code>eks-stack-v1.0.19</code>, <code>aks-stack-v1.0.14</code> and <code>gke-stack-v1.0.2</code> do not set this up; the page then works without the Kubernetes section.</li>
+  <li><strong>Kubernetes access.</strong> The cloud stacks give the app a read-only role for its own namespace (pods, events, volume claims, services, workloads and disruption budgets) and a read of node state. No secrets, logs, exec or write access of any kind. Turn the whole view off with <code>observability.kubernetes.enabled=false</code>, or only the node read with <code>observability.kubernetes.nodes=false</code>, in the Helm values. Older stacks omit the Kubernetes section if the read-only role is missing. See <a href="releases.html#kubernetes-status-versions">supported stack releases</a>.</li>
   <li><strong>What it is not.</strong> It shows the current state and the last few minutes, kept in memory; they start again when a replica restarts. It is not saved history, an alerting system or a replacement for your cloud's own monitoring. Prometheus metrics at <code>/metrics</code> remain the way to feed those.</li>
  </ul>
 
 <h3 id="cross-source">Joins across sources</h3>
-<p>The planner reads source catalog counts every six hours. Set <code>OMNIGATE_STATS_REFRESH_INTERVAL_MINUTES</code> to change the interval. It sends filters and column lists to S3, REST and Iceberg. Since 0.10.29 it pushes same-source joins down when one join key is unique. For a cross-source aggregate, it samples up to 200,000 rows of two columns per source and groups locally if that saves transfer time. Allow a fresh database connection per signed-in parallel read so session policies apply.</p>
+<p>The planner reads source catalog counts every six hours. Set <code>OMNIGATE_STATS_REFRESH_INTERVAL_MINUTES</code> to change the interval. It sends filters and column lists to S3, REST and Iceberg. It pushes same-source joins down when one join key is unique. For a cross-source aggregate, it samples up to 200,000 rows of two columns per source and groups locally if that saves transfer time. Allow a fresh database connection per signed-in parallel read so session policies apply.</p>
 
-<h3 id="duckdb-engine">The DuckDB engine (from 0.10.29)</h3>
+<h3 id="duckdb-engine">The DuckDB engine</h3>
 <p>DuckDB joins and aggregates rows on the replica that received the query. Sources return only rows that can join, including REST, S3/Parquet and MCP-artifact tables. Unsupported queries or failures fall back to the standard engines. Set <code>OMNIGATE_FEDERATION_ENGINE=standard</code> on every replica to use only those engines.</p>
 <ul>
  <li><strong>Memory.</strong> DuckDB's memory is outside the Java heap. Each statement gets half of the memory the heap leaves free, divided by <code>OMNIGATE_MAX_CONCURRENT_HEAVY_QUERIES</code> (default 10), between 256MB and 4GB; <code>OMNIGATE_DUCKDB_MEMORY_LIMIT</code> sets it.</li>
  <li><strong>Spill.</strong> Past that limit DuckDB writes to <code>OMNIGATE_DUCKDB_TEMP_DIRECTORY</code> (<code>/tmp/omnigate-duckdb</code> in the images), up to <code>OMNIGATE_DUCKDB_MAX_TEMP_SIZE</code> per statement (default: half of that disk's free space, divided by the heavy-query slots, at least 1GB). A statement that needs more runs on the previous engines. On Kubernetes, mount an <code>emptyDir</code> with a <code>sizeLimit</code> at the spill directory and set the pod's <code>ephemeral-storage</code> limit.</li>
  <li><strong>Split reads.</strong> <code>OMNIGATE_DUCKDB_SCAN_SPLITS</code> reads each large database table in that many slices. It is off by default because on one machine it was slower; measure it where each connection to a remote source is the limit. Slices of PostgreSQL and Oracle tables share one point in time (Oracle needs <code>GRANT EXECUTE ON DBMS_FLASHBACK</code>); MySQL and MariaDB split only with <code>OMNIGATE_DISTRIBUTED_SCAN_MYSQL_SPLITS=true</code>.</li>
 </ul>
-<p>The server log says which engine ran each statement ("executed via the DuckDB engine", or the previous engine's name). Averages of decimal columns now keep at least six decimals on every path. Changed in 0.10.29.</p>
+<p>The server log says which engine ran each statement ("executed via the DuckDB engine", or the previous engine's name). Averages of decimal columns now keep at least six decimals on every path.</p>
 
 <h3 id="large-joins">Large joins and memory</h3>
-<p>Aggregates over a join are folded in as rows stream past, in memory and in disk-spill mode, so a join of millions of rows no longer holds the joined rows. A plain join stops reading once it has the rows that can be returned. The disk-spill threshold scales with the heap, and the heap guard now also stops a runaway <code>/api/query</code> statement. Set <code>OMNIGATE_PARALLEL_JOIN_STREAM_AGGREGATE=false</code> to restore the previous behaviour. Changed in 0.10.5.</p>
+<p>Aggregates over a join are folded in as rows stream past, in memory and in disk-spill mode, so a join of millions of rows no longer holds the joined rows. A plain join stops reading once it has the rows that can be returned. The disk-spill threshold scales with the heap, and the heap guard now also stops a runaway <code>/api/query</code> statement. Set <code>OMNIGATE_PARALLEL_JOIN_STREAM_AGGREGATE=false</code> to restore the previous behaviour.</p>
 
 <h3 id="resume">Resuming a federated question</h3>
-<ol><li>Set <code>OMNIGATE_FEDERATION_CHECKPOINT_DIR</code> to a private, persistent directory. Set <code>OMNIGATE_FEDERATION_CHECKPOINT_POLICY_VERSION</code> to your permissions revision and update it when upstream permissions change.</li><li>If a source fails, Ask names the incomplete input. Retry the same question with the trace’s <code>federationRunId</code> to reuse completed inputs.</li></ol><p>A different user, different sources or an expired checkpoint starts a fresh run. Checkpoints expire after one hour by default (0.10.24).</p>
+<ol><li>Set <code>OMNIGATE_FEDERATION_CHECKPOINT_DIR</code> to a private, persistent directory. Set <code>OMNIGATE_FEDERATION_CHECKPOINT_POLICY_VERSION</code> to your permissions revision and update it when upstream permissions change.</li><li>If a source fails, Ask names the incomplete input. Retry the same question with the trace’s <code>federationRunId</code> to reuse completed inputs.</li></ol><p>A different user, different sources or an expired checkpoint starts a fresh run. Checkpoints expire after one hour by default.</p>
 
 <h3 id="timestamps">Timestamps in results</h3>
-<p>Single-source JSON results show time-zone-aware values in UTC, for example <code>2026-11-20T08:15:00Z</code> for PostgreSQL <code>timestamptz</code>. Read a zone-less <code>timestamp</code> in its original zone. This applies to <code>/api/query</code>, Ask, conversations and embeds. Multi-source results omit the offset. Wire protocols keep their existing formats (0.10.25).</p>
+<p>Single-source JSON results show time-zone-aware values in UTC, for example <code>2026-11-20T08:15:00Z</code> for PostgreSQL <code>timestamptz</code>. Read a zone-less <code>timestamp</code> in its original zone. This applies to <code>/api/query</code>, Ask, conversations and embeds. Multi-source results omit the offset. Wire protocols keep their existing formats.</p>
 </div></section>
 
 <section class="rule-top g-sec" id="agents"><div class="wrap">
@@ -638,45 +638,45 @@
  <p class="section-sub">Agents that wake on business events, and the Code risk and Vendor risk workflows that analysts use in the Ask app.</p>
 
  <h3 id="abba-agents">ABBA agents: setting them up</h3>
-<p>From 0.10.26, agents wake on business events, read your systems as their owner, and notify people or propose actions that a person approves. How they work is on the <a href="agents.html#abba">agents page</a>. To set them up:</p>
+<p>Agents wake on business events, read your systems as their owner, and notify people or propose actions that a person approves. How they work is on the <a href="agents.html#abba">agents page</a>. To set them up:</p>
 <ol>
  <li><strong>Grant it.</strong> In Settings → Users &amp; access, tick <em>may create agents</em> for each person who should have agents, and change their agent limit if 5 is not right. Nobody has the grant until you give it.</li>
  <li><strong>Connect the sources the agents will read.</strong> On Ship › Agents, connect your company's Slack app (the page shows the request URL, <code>https://&lt;host&gt;/agents/slack/events</code>, and the bot events and scopes to set) and add business mailboxes (IMAP). A mailbox is added with the name of the person who agreed that agents may read it, and the page records your confirmation. Secrets are kept only when settings are encrypted at rest (<code>OMNIGATE_CONFIG_ENCRYPTION_KEY</code>) or as <code>vault://</code> references, and are never shown back. Webhooks from SaaS tools go to <code>https://&lt;host&gt;/agents/webhook</code>.</li>
  <li><strong>Set the limits.</strong> On the same page, set the ceiling for each kind of action, the approval rules, and the write targets an agent may propose writes to. In this release every write-back is a dry run.</li>
  <li><strong>Let people make agents.</strong> In the Ask app, the Agents page drafts an agent from a description. It runs in shadow first, and its owner makes it live. Proposals wait in the Ask app's inbox; each case shows the timeline of what the agents found and did.</li>
 </ol>
-<p>The pause switch on Ship › Agents stops every agent at once, on every replica, and <code>OMNIGATE_AGENTS=off</code> switches the feature off. Event payloads and finished runs' text are kept for <code>OMNIGATE_AGENTS_RETENTION_DAYS</code> (default 30), with secrets and personal data redacted. The free edition holds one agent per installation running on its own, plus swarms (from 0.10.28), all in shadow only.</p>
-<h4 id="abba-swarms">Swarms (from 0.10.27)</h4>
+<p>The pause switch on Ship › Agents stops every agent at once, on every replica, and <code>OMNIGATE_AGENTS=off</code> switches the feature off. Event payloads and finished runs' text are kept for <code>OMNIGATE_AGENTS_RETENTION_DAYS</code> (default 30), with secrets and personal data redacted. The free edition holds one agent per installation running on its own, plus swarms, all in shadow only.</p>
+<h4 id="abba-swarms">Swarms</h4>
 <p>Group your agents into a swarm on the Agents page. Admins can combine different owners’ agents in <b>Ship → Agents</b>. An IT risk, cash risk or supply chain template creates four draft agents and lists missing triggers or destinations. The swarm panel shows usage, hand-off limits, cooldown and daily run and token budgets. Pausing stops hand-offs and the runs they started.</p>
-<h4 id="abba-controls">Rules checks, auditors and the scorecard (from 0.10.28)</h4>
+<h4 id="abba-controls">Rules checks, auditors and the scorecard</h4>
 <ul>
  <li><strong>A rules check.</strong> On Ship › Agents, register your rules service: an https URL on the allowed-hosts list, the kinds of action it judges, optionally the swarms, a timeout and a bearer token (kept, never shown again). It receives each proposal with its case and what the agents read, in the <code>thinkingsense.rules-check.v1</code> format, and answers <code>pass</code> or <code>block</code> with reasons, a rating and, if it wants more, a number of approvals. It is asked when the proposal is made, after an edit and at the last approval; a block is final, and a service that cannot be reached blocks.</li>
  <li><strong>Auditors.</strong> In Settings → Users &amp; access, tick <em>Audit agents (read only)</em>. An auditor reads every case and downloads its decision record signed; the public key is at <code>/app/agents/audit/key</code>. The record is signed with an installation key kept in the config store, or with the key in <code>OMNIGATE_EXPORT_SIGNING_KEY_FILE</code>, which anyone who must not be able to sign should not be able to read.</li>
  <li><strong>The scorecard and tests.</strong> On an agent's page, review its runs (right, right but changed, should not have acted, missed something); approval decisions count too. Keep a run as a test to replay it, in shadow with nothing sent; tests also run with the answer tests on the Tests page and its schedule.</li>
  <li><strong>Cost and limits.</strong> The Agents page shows runs, tokens and cost by agent and swarm, in dollars where <code>OMNIGATE_LLM_PRICING</code> prices the model. Owners are told at 80% and 100% of a daily budget. An agent whose last <code>OMNIGATE_AGENT_BREAKER_RUNS</code> runs (default 5) all failed, or were all stopped by policy, is paused and its owner told. <code>OMNIGATE_AGENT_LEASE_SECONDS</code> (250 to 600, default 300) sets how soon another replica takes over a crashed replica's events.</li>
 </ul>
-<h4 id="agent-models">Which model runs an agent (from 0.10.33)</h4>
+<h4 id="agent-models">Which model runs an agent</h4>
 <p>An agent's turns need replies held to a JSON schema. These connections give them:</p>
 <ul>
  <li><strong>A local model</strong> through llama.cpp, vLLM or another OpenAI-compatible server on your own machines (the schema becomes a grammar or guided decoding).</li>
  <li><strong>Anthropic's API</strong> (<code>OMNIGATE_LLM_API_KEY</code> with <code>OMNIGATE_LLM_MODE=cloud-first</code>, or <code>local-first</code> with escalation). The schema is sent as a structured output. The default model is <code>claude-opus-5-5</code>; set <code>OMNIGATE_LLM_MODEL</code> to choose another, for example <code>claude-sonnet-5-5</code> to halve the cost. A model name the API does not know fails with a message naming it.</li>
  <li><strong>An OpenAI-compatible hosted endpoint.</strong> A reply wrapped in a code fence or a sentence is still read, and a reply that cannot be read is quoted on the failed run.</li>
 </ul>
-<p>From 0.10.32, a run whose model fails can be handed once to a stronger one (<a href="#code-risk-agents">hand-over</a>).</p>
+<p>A run whose model fails can be handed once to a stronger one (<a href="#code-risk-agents">hand-over</a>).</p>
 
-<h3 id="code-risk">Code risk: from published vulnerabilities to approved changes (from 0.10.31)</h3>
+<h3 id="code-risk">Code risk: from published vulnerabilities to approved changes</h3>
 <p>Use <b>Code risk</b> in Ask to find vulnerable packages your code uses. Analysts schedule fixes in team change windows, then track build checks, approvals and the decision record.</p>
 <ul>
  <li><strong>Who sees it.</strong> It uses the grants on <em>Users &amp; access</em> and adds none. <em>Audit agents</em> reads it. <em>Create agents</em> also adds software and raises changes. <em>Approve workflows</em> also approves changes and accepts risk. Without one of the three, there is no menu item and the API is refused.</li>
  <li><strong>What you run.</strong> Software can come from Git repositories on any host (GitHub, GitLab, Bitbucket, Azure DevOps, self-hosted), server folders, CycloneDX or SPDX SBOMs, a CMDB table, access and API logs (server headers and outside traffic), and documents such as Confluence pages. Versions found in documents count only once a person confirms them.</li>
- <li><strong>Private repositories.</strong> An administrator gives the server a read-only token for each host, or for each organisation on a host: from 0.10.35 on the admin console (Ship &rarr; Code risk, Git sign-ins), or in <code>OMNIGATE_CODERISK_GIT_CREDENTIALS</code> (or <code>..._FILE</code>), for example <code>github.com/acme-bank=TOKEN</code>. The form shows which hosts the server can sign in to, never the tokens. An address with a token typed into it is refused. Use https addresses: ssh is not supported yet.</li>
+ <li><strong>Private repositories.</strong> An administrator gives the server a read-only token for each host, or for each organisation on a host: on the admin console (Ship &rarr; Code risk, Git sign-ins), or in <code>OMNIGATE_CODERISK_GIT_CREDENTIALS</code> (or <code>..._FILE</code>), for example <code>github.com/acme-bank=TOKEN</code>. The form shows which hosts the server can sign in to, never the tokens. An address with a token typed into it is refused. Use https addresses: ssh is not supported yet.</li>
  <li><strong>Where the facts come from.</strong> OSV, NVD, CISA's known-exploited list and FIRST EPSS. Whether a version is affected is decided by comparing version ranges, never by a model. Nothing is called until software has been added. <code>OMNIGATE_NVD_API_KEY</code> speeds up the first check.</li>
  <li><strong>Fewer, ranked changes.</strong> Each package version gets one change, however many advisories it fixes. An exploited vulnerability that your code uses in tier-1 software is an emergency and skips the change windows. A team whose recent changes failed gets one slot fewer per window. Everything deferred says why.</li>
  <li><strong>Approvals.</strong> The person who raises a change cannot approve it. Tier-1 software and emergencies need a code owner and second-line risk. An approval is bound to the exact change. The pull request and the ServiceNow change request are drafted in full but not sent. Build checks run only commands an administrator lists in <code>OMNIGATE_CODERISK_BUILD_COMMANDS</code>.</li>
  <li><strong>Agents.</strong> <code>check_exposure</code> and <code>suggest_code_change</code> act as the agent's owner, and the <code>code-risk</code> team template reads security news, checks exposure and drafts the change for a person to send.</li>
 </ul>
-<p>The full guide is <code>docs/CODE_RISK_GUIDE.md</code> in the server repository. Not yet built: code fixes written by a model, sending the pull request and ticket, and Gradle, Go, Cargo and NuGet manifests (upload an SBOM for these meanwhile). New in 0.10.31.</p>
-<h4 id="code-risk-start">Start here: an administrator sets it up, analysts ask (from 0.10.35)</h4>
+<p>The full guide is <code>docs/CODE_RISK_GUIDE.md</code> in the server repository. Not yet built: code fixes written by a model, sending the pull request and ticket, and Gradle, Go, Cargo and NuGet manifests (upload an SBOM for these meanwhile).</p>
+<h4 id="code-risk-start">Start here: an administrator sets it up, analysts ask</h4>
 <p>Step by step with screenshots: <a href="code-risk.html">Code risk: start here</a>, or the <a href="code-risk-demo.html">click-through demo</a>.</p>
 <p>An analyst can investigate threats, create agents and propose changes. A second person must approve each change.</p>
 <ul>
@@ -685,7 +685,7 @@
  <li><strong>Analyst: make the agent.</strong> One click on the Code risk page makes a vulnerability watch agent that wakes when new threats appear, checks them and drafts the fixes. It starts in shadow.</li>
  <li><strong>Approvals.</strong> Each change lists who can approve it, and says when nobody can yet.</li>
 </ul>
-<h4 id="code-risk-agents">An agent that runs Code risk on its own (from 0.10.32)</h4>
+<h4 id="code-risk-agents">An agent that runs Code risk on its own</h4>
 <p>A watch agent can draft a change when a new threat affects a repository. A person submits the draft for approval.</p>
 <ul>
  <li><strong><code>watch_repositories</code>.</strong> Makes Code risk watch https repositories, or every public repository of a GitHub user or organisation (at most 20, no forks or archived ones). Repositories already watched are scanned again. It needs an owner with <em>Create agents</em> or <em>Approve workflows</em>.</li>
@@ -693,9 +693,9 @@
  <li><strong>Hand-over to a stronger model.</strong> When a run's model gives unusable replies, gets nowhere, finishes without support or does not answer, the run is handed once to a stronger model, such as a 14B beside a 4B on the same machine (<code>OMNIGATE_AGENT_ESCALATION_PORT</code> or <code>_ENDPOINT</code>). The activity names both models and why.</li>
  <li><strong>Run now.</strong> An agent's owner can run it at once from its page.</li>
 </ul>
-<p>Section 6 of <code>docs/CODE_RISK_GUIDE.md</code> has a worked example. New in 0.10.32.</p>
+<p>Section 6 of <code>docs/CODE_RISK_GUIDE.md</code> has a worked example.</p>
 
-<h3 id="vendor-risk">Vendor risk: vendors, their evidence and what is still open (from 0.10.45)</h3>
+<h3 id="vendor-risk">Vendor risk: vendors, their evidence and what is still open</h3>
 <p>Track vendor evidence and the services that depend on each vendor. Follow the <a href="vendor-risk.html">Vendor risk walkthrough</a> for setup and screenshots.</p>
 <ul>
  <li><strong>Admin console, Ship &rarr; Vendor risk.</strong> Holds:
@@ -713,7 +713,7 @@
  <li><strong>Questionnaires and remediation.</strong> Vendors answer through a link with no account. Waivers are decided by a second person and reopen on their end date.</li>
  <li><strong>Agents.</strong> The read-only <code>check_vendor</code> tool answers &ldquo;which of our vendors and services depend on this supplier?&rdquo;.</li>
 </ul>
-<p>The full guide is <code>docs/VENDOR_RISK_GUIDE.md</code>. New in 0.10.45.</p>
+<p>The full guide is <code>docs/VENDOR_RISK_GUIDE.md</code>.</p>
 </div></section>
 
 <section class="rule-top g-sec" id="troubleshooting"><div class="wrap">
@@ -728,7 +728,7 @@
    <tr><td>A business user signs in through single sign-on and is turned away</td><td>Add them on Users &amp; access as a <em>Single sign-on</em> user whose username is the email the provider sends. <a href="admin-access.html#sso">Sign in with your identity provider</a>.</td></tr>
    <tr><td>Ask or the Tests page says the model could not be reached</td><td>The model server is down, or its key was rejected. The Infrastructure page's AI model row shows when it last answered, and when and why it last failed. <a href="#infrastructure">Infrastructure</a>.</td></tr>
    <tr><td>The Infrastructure page says <em>Needs attention</em> or <em>Problem</em></td><td>It lists each reason in plain words, such as a replica that has not joined, an image tag that cannot be pulled or a data source that does not answer. <a href="#infrastructure">Infrastructure</a>.</td></tr>
-   <tr><td><b>Test connection</b> fails on a database source that is already saved</td><td>Fixed in 1.1.0: the page sends the saved source&rsquo;s name, and its saved login is used. On 0.10.55, type the credentials again first.</td></tr>
+   <tr><td><b>Test connection</b> fails on a database source that is already saved</td><td>The test uses the saved source name and login. If your installation prompts for credentials, enter them again.</td></tr>
    <tr><td>A question that joins sources is slow or runs short of memory</td><td>The server log says which engine ran each statement. Memory and spill limits for the DuckDB engine are set per statement. <a href="#duckdb-engine">The DuckDB engine</a> and <a href="#large-joins">Large joins and memory</a>.</td></tr>
    <tr><td>A question over MCP tools stops partway</td><td>Ask names the input that was incomplete. With a checkpoint directory set, the same question can resume from the inputs that completed. <a href="#resume">Resuming a federated question</a>.</td></tr>
    <tr><td>Power BI or an older client cannot sign in to the PostgreSQL endpoint</td><td>Clients sign in with SCRAM-SHA-256. <code>OMNIGATE_PGWIRE_PASSWORD_AUTH=password</code> restores cleartext for an old client. <a href="admin-sources.html#semantic-interop">Definitions from your other tools</a>.</td></tr>
@@ -800,7 +800,7 @@
           <li><a href="api.html">APIs and protocols</a></li>
           <li><a href="configuration.html">Configuration</a></li>
           <li><a href="connectors.html">Connectors</a></li>
-          <li><a href="releases.html">Release notes</a></li>
+          <li><a href="releases.html">What’s new</a></li>
           <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
           <li><a href="llms.txt">llms.txt for AI tools</a></li>
         </ul>

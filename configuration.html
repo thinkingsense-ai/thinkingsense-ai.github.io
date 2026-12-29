@@ -9,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ThinkingSense documentation">
 <meta property="og:title" content="Configuration — ThinkingSense">
-<meta property="og:description" content="ThinkingSense configuration reference: every OMNIGATE_* environment variable with its default and what it changes — ports and TLS, sources and query engine, sign-in and audit, models and Ask, agents, workflows, MCP and the risk modules, plus the image, model sidecar and add-on variables.">
+<meta property="og:description" content="Set up a data source, admin sign-in, model routing and HTTP access. Search the full configuration reference for defaults and accepted values.">
 <meta property="og:url" content="https://thinkingsense-ai.github.io/configuration.html">
 <meta name="twitter:card" content="summary">
 <link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
@@ -22,7 +22,7 @@
    "@id": "https://thinkingsense-ai.github.io/configuration.html#article",
    "headline": "Configuration",
    "name": "Configuration — ThinkingSense",
-   "description": "ThinkingSense configuration reference: every OMNIGATE_* environment variable with its default and what it changes — ports and TLS, sources and query engine, sign-in and audit, models and Ask, agents, workflows, MCP and the risk modules, plus the image, model sidecar and add-on variables.",
+   "description": "Set up a data source, admin sign-in, model routing and HTTP access. Search the full configuration reference for defaults and accepted values.",
    "url": "https://thinkingsense-ai.github.io/configuration.html",
    "inLanguage": "en",
    "isPartOf": {
@@ -65,7 +65,7 @@
 }
 </script>
 <!-- SITE-META:end -->
-<meta name="description" content="ThinkingSense configuration reference: every OMNIGATE_* environment variable with its default and what it changes — ports and TLS, sources and query engine, sign-in and audit, models and Ask, agents, workflows, MCP and the risk modules, plus the image, model sidecar and add-on variables.">
+<meta name="description" content="Set up a data source, admin sign-in, model routing and HTTP access. Search the full configuration reference for defaults and accepted values.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
@@ -431,6 +431,21 @@
   .ly-dom{ font-size:10px; font-weight:700; letter-spacing:.12em; }
 
   /* PAGE:start */
+  main > .wrap > .hero { padding-bottom: 1rem; }
+  #common-settings { padding-block: 1rem 2.5rem; }
+  #full-reference { padding-block: 2.5rem; }
+  #full-reference, #how, .cfg-sec, .cfg-sec h3 { scroll-margin-top: 5rem; }
+  .cfg-intro { margin: .5rem 0 1rem; color: var(--ink-dim); }
+  .cfg-examples { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+  .cfg-example { padding: 1rem 1.25rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--panel); }
+  .cfg-example h3 { font-size: 1.1rem; }
+  .cfg-example p { margin: .4rem 0; color: var(--ink-dim); }
+  .cfg-example pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: .65rem 0; padding: .6rem .75rem; border-radius: 5px; background: var(--mist); color: var(--ink); font-size: .84rem; }
+  .cfg-example a, .cfg-basics summary { color: var(--accent); }
+  .cfg-basics { margin-top: 1.25rem; }
+  .cfg-basics summary { cursor: pointer; }
+  .cfg-sec [hidden], .cfg-sec[hidden] { display: none; }
+  @media (max-width: 700px) { .cfg-examples { grid-template-columns: 1fr; } }
   .cfg-filter{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-top:22px; }
   .cfg-filter label{ font-weight:650; font-size:14px; }
   .cfg-filter input{ flex:1 1 300px; max-width:520px; padding:10px 16px; border:1px solid var(--rule-strong); border-radius:999px; font:inherit; font-size:14.5px; background:var(--panel); color:var(--ink); }
@@ -613,7 +628,7 @@
           <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
           <a href="configuration.html" aria-current="page"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
-          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
+          <a href="releases.html"><b>What’s new</b><span>What changed in each version</span></a>
         </div>
       </div>
     </div>
@@ -654,7 +669,7 @@
             <a href="api.html">APIs and protocols</a>
             <a href="configuration.html" aria-current="page">Configuration</a>
             <a href="connectors.html">Connectors</a>
-            <a href="releases.html">Release notes</a>
+            <a href="releases.html">What’s new</a>
           </details>
         </div>
       </details>
@@ -669,28 +684,62 @@
   <div class="hero">
     <span class="eyebrow">● Reference</span>
     <h1>Configuration</h1>
-    <p class="lede">Look up a setting, its effect and its default. Defaults match the 1.1.0 server code (December 2026).</p>
-    <div class="cfg-filter" role="search">
-      <label for="cfg-q">Filter settings</label>
-      <input id="cfg-q" type="search" placeholder="A name, a default or a word, such as PORT, OIDC or DuckDB" autocomplete="off" spellcheck="false">
-      <span id="cfg-count" aria-live="polite"></span>
-    </div>
-    <nav class="toc" aria-label="On this page">
-      <span class="toc-h">On this page</span><a href="#how">How settings are given</a><a href="#server">Server</a><a href="#sources">Sources and queries</a><a href="#harvest">Reading your platforms</a><a href="#trust">Trust layer</a><a href="#sign-in">Sign-in and audit</a><a href="#models">Models and Ask</a><a href="#agents">Agents and modules</a><a href="#add-ons">Add-ons</a>
-    </nav>
+    <p class="lede">Start with a common task or <a href="#full-reference">search the full reference</a> for a setting and its default.</p>
   </div>
 </div>
-
-<section id="how" class="rule-top">
+<section id="common-settings" aria-labelledby="common-heading">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">Basics</div><h2>How settings are given</h2></div>
+    <h2 id="common-heading">Common settings</h2>
+    <p class="cfg-intro">Set these environment variables on the server container before it starts. Each example stands on its own.</p>
+    <div class="cfg-examples">
+        <div class="cfg-example">
+          <h3>Connect a database</h3>
+          <p>Give a source a name and a read-only database account. Replace the sample host and password. A source list saved in the console takes precedence.</p>
+          <pre><code>OMNIGATE_BACKENDS=sales=jdbc:postgresql://db:5432/sales|report_reader|&lt;password&gt;</code></pre>
+          <a href="#OMNIGATE_BACKENDS">Source format and limits</a>
+        </div>
+        <div class="cfg-example">
+          <h3>Set up admin sign-in</h3>
+          <p>Mount a file with a hashed admin account entry at the path below. If you started with the local Docker demo, remove its insecure-mode override before sharing it.</p>
+          <pre><code>OMNIGATE_AUTH_USERS_FILE=/run/secrets/admin-users</code></pre>
+          <a href="#OMNIGATE_AUTH_USERS">Account format and password hashing</a>
+        </div>
+        <div class="cfg-example">
+          <h3>Keep Ask on a local model</h3>
+          <p>With a local model server configured, use this mode to answer questions locally. A mode saved on the Models page takes precedence at restart.</p>
+          <pre><code>OMNIGATE_LLM_MODE=local-only</code></pre>
+          <a href="#OMNIGATE_LLM_MODE">Model modes and defaults</a>
+        </div>
+        <div class="cfg-example">
+          <h3>Set the address in shared links</h3>
+          <p>Use the HTTPS address people open in a browser. Alerts and questionnaires use it when they link back to your deployment.</p>
+          <pre><code>OMNIGATE_PUBLIC_URL=https://ask.example.org</code></pre>
+          <a href="#OMNIGATE_PUBLIC_URL">Public URL and sign-in links</a>
+        </div>
+    </div>
+  </div>
+</section>
+<section id="full-reference" class="rule-top" aria-labelledby="reference-heading">
+  <div class="wrap">
+    <h2 id="reference-heading">Full reference</h2>
+    <div class="cfg-filter" role="search">
+      <label for="cfg-q">Filter the reference</label>
+      <input id="cfg-q" type="search" placeholder="Try PORT, OIDC or DuckDB" autocomplete="off" spellcheck="false">
+      <span id="cfg-count" aria-live="polite"></span>
+    </div>
+    <nav class="toc" aria-label="Reference topics">
+      <span class="toc-h">Topics</span><a href="#how">How settings are given</a><a href="#server">Server</a><a href="#sources">Sources and queries</a><a href="#harvest">Reading your platforms</a><a href="#trust">Trust layer</a><a href="#sign-in">Sign-in and audit</a><a href="#models">Models and Ask</a><a href="#agents">Agents and modules</a><a href="#add-ons">Add-ons</a>
+    </nav>
+    <details id="how" class="cfg-basics">
+      <summary>How to set variables, read defaults and supply secrets</summary>
     <ul class="tech-list">
-      <li><b>Environment variables, read at start-up.</b> The server's settings are named <code>OMNIGATE_*</code>. In the Docker quick start they are set on the server service in <code>docker-compose.yml</code>; the cloud stacks' Helm charts set them on the server container. Settings that people change while the server runs (sources, workspaces, access rules, models) are kept in the metadata store, not here.</li>
-      <li><b>Defaults.</b> The Default column is what the server does when the variable is unset. Where the Compose file or a Helm chart sets a different value, both are given.</li>
+      <li><b>At startup.</b> Put server variables under the server service’s <code>environment</code> in <code>docker-compose.yml</code>, or on the server container in Helm. Changes made in the console are saved in the metadata store.</li>
+      <li><b>Defaults.</b> Each row lists the server default and any Compose or Helm override.</li>
       <li><b>Secrets.</b> Rows tagged <span class="tag sec">secret</span> hold passwords, keys, tokens or connection strings with credentials. Every setting tagged <span class="tag">_FILE · enc:v1: · vault://</span> can also be given as <code>NAME_FILE=/path</code> (a mounted file), as an <code>enc:v1:</code> value made with <code>java -cp omnigate.jar com.omnigate.secrets.SecretEnv NAME value</code> (decrypted with <a href="#OMNIGATE_CONFIG_ENCRYPTION_KEY"><code>OMNIGATE_CONFIG_ENCRYPTION_KEY</code></a>), or as a <code>vault://</code> or <code>cyberark://</code> reference. A value in one of these forms is resolved, never used as written: a broken one stops the server at start for a setting read at start, and is logged once and treated as unset for an optional one. Settings tagged <span class="tag">enc:v1: · vault://</span> take an encrypted value or a reference but not <code>_FILE</code>, whose name already means something else for them. The encryption key itself accepts a <code>_FILE</code> path or a reference, and its older keys a <code>_FILE</code> path. Give every other setting as a plain value.</li>
-      <li><b>Scope.</b> Listed here: the settings operators set, and the variables the images, the Compose files, the local model sidecar and the add-ons read. The server also reads internal tuning and test switches that are not listed; they can change between releases without notice.</li>
+      <li><b>Scope.</b> The tables cover operator settings for the server, images, Compose, model sidecar and add-ons. Internal test switches can change between releases.</li>
       <li><b>Related.</b> Each interface with its sign-in and limits: <a href="api.html">APIs and protocols</a>. Every port: <a href="platform.html#ports">Architecture → Ports</a>. Hardening a deployment: <a href="security.html">Security</a>.</li>
     </ul>
+    </details>
   </div>
 </section>
 
@@ -790,8 +839,8 @@
     <div class="tablewrap"><table class="cfg-table vars">
       <thead><tr><th>Variable</th><th>Default</th><th>What it does</th></tr></thead>
       <tbody>
-        <tr><td><a class="var" id="OMNIGATE_RELEASE_TAG" href="#OMNIGATE_RELEASE_TAG">OMNIGATE_RELEASE_TAG</a></td><td><code>v1.1.0</code> (build argument in the Dockerfile and compose)</td><td>Which published release's jar and web app the image build downloads.<span class="vals">Values: release tag, e.g. <code>v1.1.0</code></span></td></tr>
-        <tr><td><a class="var" id="DUCKDB_VERSION" href="#DUCKDB_VERSION">DUCKDB_VERSION</a></td><td><code>v2.0.0</code> (build argument)</td><td>DuckDB extension version baked into the image; must match the DuckDB in the jar.<span class="vals">Values: version tag</span></td></tr>
+        <tr><td><a class="var" id="OMNIGATE_RELEASE_TAG" href="#OMNIGATE_RELEASE_TAG">OMNIGATE_RELEASE_TAG</a></td><td><a href="releases.html#release-image-tag">Published application tag</a> (build argument in the Dockerfile and compose)</td><td>Which published release's jar and web app the image build downloads.<span class="vals">Values: release tag</span></td></tr>
+        <tr><td><a class="var" id="DUCKDB_VERSION" href="#DUCKDB_VERSION">DUCKDB_VERSION</a></td><td><a href="releases.html#release-duckdb-tag">Bundled DuckDB tag</a> (build argument)</td><td>DuckDB extension version baked into the image; must match the DuckDB in the jar.<span class="vals">Values: version tag</span></td></tr>
         <tr><td><a class="var" id="JDK_JAVA_OPTIONS" href="#JDK_JAVA_OPTIONS">JDK_JAVA_OPTIONS</a></td><td>set by the image to a list of <code>--add-opens</code> flags</td><td>JVM options; the image's flags are needed for cluster mode, so keep them when adding your own (for example heap size).<span class="vals">Values: JVM flags</span></td></tr>
         <tr><td><a class="var" id="OMNIGATE_URL" href="#OMNIGATE_URL">OMNIGATE_URL</a></td><td><code>http://omnigate:8080</code></td><td>Address the one-shot <code>seed-questions</code> helper uses to reach the server and approve the demo questions.<span class="vals">Values: URL</span></td></tr>
         <tr><td><a class="var" id="ADMIN_USER" href="#ADMIN_USER">ADMIN_USER</a></td><td>empty</td><td>Admin user the <code>seed-questions</code> helper signs in as once admin sign-in is on; put it in <code>.env</code>.</td></tr>
@@ -839,15 +888,15 @@
         <tr><td><a class="var" id="OMNIGATE_DUAL_EXEC_ENABLED" href="#OMNIGATE_DUAL_EXEC_ENABLED">OMNIGATE_DUAL_EXEC_ENABLED</a></td><td><code>false</code>; compose has <code>true</code> in a commented-out line</td><td>Runs each statement from the Oracle-wire listener on both the default PostgreSQL connection and the Oracle database in <code>OMNIGATE_ORACLE_*</code>, returning the result of the authority side (<code>OMNIGATE_DUAL_EXEC_AUTHORITY</code>, default <code>postgres</code>).<span class="vals">Values: <code>true</code> / <code>false</code></span></td></tr>
         <tr><td><a class="var" id="OMNIGATE_ACCESS_NATIVE_RLS_DIALECT" href="#OMNIGATE_ACCESS_NATIVE_RLS_DIALECT">OMNIGATE_ACCESS_NATIVE_RLS_DIALECT</a></td><td>unset (the gateway's own row and column rules only)</td><td>Also passes the end user into each source's own row-level security (PostgreSQL <code>set_config</code>, Oracle VPD, SQL Server session context, MySQL/MariaDB session variables, Snowflake role), on top of the gateway's rules.<span class="vals">Values: <code>auto</code> (every type below, read from each connection), or a comma list of <code>postgres</code>, <code>oracle</code>, <code>sqlserver</code>, <code>mysql</code> (alias <code>mariadb</code>), <code>snowflake</code>; an unknown name is rejected with an error</span></td></tr>
         <tr><td><a class="var" id="OMNIGATE_SOURCE_ACCOUNT_AUDIT" href="#OMNIGATE_SOURCE_ACCOUNT_AUDIT">OMNIGATE_SOURCE_ACCOUNT_AUDIT</a></td><td>on</td><td>At start-up, warns in the log about any named source whose service account can do more than read.<span class="vals">Values: <code>false</code> turns it off; any other value keeps it on</span></td></tr>
-      </tbody>
         <tr><td><a class="var" id="OMNIGATE_OAUTH_CLIENT_ID_" href="#OMNIGATE_OAUTH_CLIENT_ID_">OMNIGATE_OAUTH_&lt;ID&gt;_CLIENT_ID</a></td><td>unset (that connector's <strong>Connect</strong> is refused)</td><td>Client id of the OAuth app this deployment registered with a SaaS connector (Salesforce, GitHub, Microsoft Graph and others); <code>&lt;ID&gt;</code> is the connector's id in capitals with <code>-</code> as <code>_</code>, such as <code>SALESFORCE</code> or <code>AZURE_DEVOPS</code>. Needs <code>OMNIGATE_OAUTH_&lt;ID&gt;_CLIENT_SECRET</code> too.<span class="vals">Values: client id</span></td></tr>
         <tr><td><a class="var" id="OMNIGATE_OAUTH_CLIENT_SECRET_" href="#OMNIGATE_OAUTH_CLIENT_SECRET_">OMNIGATE_OAUTH_&lt;ID&gt;_CLIENT_SECRET</a><span class="tag sec">secret</span></td><td>unset</td><td>Client secret of that OAuth app, sent when a person connects and when their token is refreshed (plain value only).<span class="vals">Values: client secret</span></td></tr>
+      </tbody>
     </table></div>
     <h3 class="sub-h" id="query-engine-and-federation">Query engine and federation</h3>
     <div class="tablewrap"><table class="cfg-table vars">
       <thead><tr><th>Variable</th><th>Default</th><th>What it does</th></tr></thead>
       <tbody>
-        <tr><td><a class="var" id="OMNIGATE_FEDERATION_ENGINE" href="#OMNIGATE_FEDERATION_ENGINE">OMNIGATE_FEDERATION_ENGINE</a></td><td>unset: DuckDB first, the standard engines as fallback (the default since 0.10.29)</td><td>Chooses the engine for the join and aggregate step of a query across two or more sources: an embedded DuckDB, with anything it cannot take (a sub-query, integer division, a failure) run on the standard engines.<span class="vals">Values: unset or <code>duckdb</code>: DuckDB first; any other value, such as <code>standard</code>: the standard engines only</span></td></tr>
+        <tr><td><a class="var" id="OMNIGATE_FEDERATION_ENGINE" href="#OMNIGATE_FEDERATION_ENGINE">OMNIGATE_FEDERATION_ENGINE</a></td><td>unset: DuckDB first, the standard engines as fallback (the default)</td><td>Chooses the engine for the join and aggregate step of a query across two or more sources: an embedded DuckDB, with anything it cannot take (a sub-query, integer division, a failure) run on the standard engines.<span class="vals">Values: unset or <code>duckdb</code>: DuckDB first; any other value, such as <code>standard</code>: the standard engines only</span></td></tr>
         <tr><td><a class="var" id="OMNIGATE_QUERY_ENGINE" href="#OMNIGATE_QUERY_ENGINE">OMNIGATE_QUERY_ENGINE</a></td><td>not read (removed)</td><td>No effect: the external query-engine option it selected was removed, and the cross-source engine is now chosen with <code>OMNIGATE_FEDERATION_ENGINE</code>.</td></tr>
         <tr><td><a class="var" id="OMNIGATE_TRINO_JDBC_URL" href="#OMNIGATE_TRINO_JDBC_URL">OMNIGATE_TRINO_JDBC_URL</a><span class="tag sec">secret</span></td><td>not read (removed)</td><td>No effect: it pointed the removed external query-engine option at its coordinator.</td></tr>
         <tr><td><a class="var" id="OMNIGATE_FEDERATION_TOTAL_TIMEOUT_SECONDS" href="#OMNIGATE_FEDERATION_TOTAL_TIMEOUT_SECONDS">OMNIGATE_FEDERATION_TOTAL_TIMEOUT_SECONDS</a></td><td><code>120</code></td><td>Longest one federated statement may run before it is cancelled and the caller gets SQLSTATE <code>57014</code>.<span class="vals">Values: Whole seconds; <code>0</code> = no limit</span></td></tr>
@@ -1738,8 +1787,24 @@
       });
       g.sec.hidden = !!t && !any;
     });
-    count.textContent = t ? (n + ' of ' + rows.length + ' settings') : (rows.length + ' settings');
+    count.textContent = t ? (n + ' of ' + rows.length + ' entries') : (rows.length + ' entries');
   }
+  function revealTarget(hash){
+    var target = document.getElementById(hash.slice(1));
+    if(!target) return;
+    if(target.id === 'how') target.open = true;
+    if(q.value && target.closest('[hidden]')){
+      q.value = '';
+      run();
+      target.scrollIntoView();
+    }
+  }
+  document.addEventListener('click', function(event){
+    var link = event.target.closest('a[href^="#"]');
+    if(link) revealTarget(link.hash);
+  });
+  window.addEventListener('hashchange', function(){ revealTarget(location.hash); });
+  revealTarget(location.hash);
   q.addEventListener('input', run);
   run();
 })();
@@ -1803,7 +1868,7 @@
           <li><a href="api.html">APIs and protocols</a></li>
           <li><a href="configuration.html" aria-current="page">Configuration</a></li>
           <li><a href="connectors.html">Connectors</a></li>
-          <li><a href="releases.html">Release notes</a></li>
+          <li><a href="releases.html">What’s new</a></li>
           <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
           <li><a href="llms.txt">llms.txt for AI tools</a></li>
         </ul>

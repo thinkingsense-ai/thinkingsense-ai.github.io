@@ -60,7 +60,7 @@ Connect your data, ask questions across systems, and send proposed actions to a 
 - [APIs and protocols](https://thinkingsense-ai.github.io/api.html)
 - [Configuration](https://thinkingsense-ai.github.io/configuration.html)
 - [Connectors](https://thinkingsense-ai.github.io/connectors.html)
-- [Release notes](https://thinkingsense-ai.github.io/releases.html)
+- [What’s new](https://thinkingsense-ai.github.io/releases.html)
 
 For AI tools: [llms.txt](https://thinkingsense-ai.github.io/llms.txt) maps these docs, and [llms-full.txt](https://thinkingsense-ai.github.io/llms-full.txt) holds the text of every page in one Markdown file. For search engines: [sitemap.xml](https://thinkingsense-ai.github.io/sitemap.xml). Product information is on [thinkingsense.ai](https://www.thinkingsense.ai/).
 
@@ -120,7 +120,7 @@ What actually happens
 
 ## Five steps, ending with a first question
 
-What's new in 1.1.0. ThinkingSense now reads what your warehouses, databases, BI tools and Git repositories already record (who runs which statements, what each table is built from, the metrics each tool defines) and turns it into proposals a steward approves; the readers that touch your platforms are off until you switch them on. A trust layer adds stewards and owners, search and asset pages, a lineage explorer, table health, data contracts, change notices, access requests, SAML sign-in and SCIM. Fixes include: an account or token with an unknown role word is now a reader, never an admin; every secret setting takes a file, an encrypted value or a vault reference; the audit log is kept on disk by default. Upgrading a running deployment: it keeps its image tag until you change it, and a data source whose URL you change needs its password typed again. We checked the deployment itself on all four clouds; the new readers need your own platforms to try. [Read the 1.1.0 release notes.](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0)
+Upgrading? A running deployment keeps its image tag until you change it. If you change a saved source URL, enter its password again. See [what’s new](https://thinkingsense-ai.github.io/releases.html) or read the [full release notes on GitHub](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0).
 
 1
 
@@ -251,9 +251,7 @@ Alternative
 
 If you only want the application itself (for example on an ARM server or an Apple-silicon Mac) and will bring your own database, a pre-built arm64-only image is published in our public Oracle registry. It does not include the demo database or the local models, and it is not built for Intel/AMD machines.
 
-```
-docker pull ocir.us-phoenix-1.oci.oraclecloud.com/ax8tpjdxhykk/omnigate:v1.1.0
-```
+[Pull the application image using the release notes](https://thinkingsense-ai.github.io/releases.html#docker-deployment).
 
 Most people should use the Compose route above, which works on both architectures and wires everything together for you.
 
@@ -642,10 +640,10 @@ Browse topics in source setup
 
 - [Connect a source](https://thinkingsense-ai.github.io/admin-sources.html#connect)
 - [MCP servers: approve what a question may call](https://thinkingsense-ai.github.io/admin-sources.html#mcp-servers)
-- [Files attached in Ask (from 0.10.37)](https://thinkingsense-ai.github.io/admin-sources.html#attached-files)
+- [Files attached in Ask](https://thinkingsense-ai.github.io/admin-sources.html#attached-files)
 - [Define what the data means](https://thinkingsense-ai.github.io/admin-sources.html#meaning)
-- [The semantic model and governed Ask (from 0.10.37)](https://thinkingsense-ai.github.io/admin-sources.html#semantic-model)
-- [Definitions from your other tools, Teams and cost limits (from 0.10.34)](https://thinkingsense-ai.github.io/admin-sources.html#semantic-interop)
+- [The semantic model and governed Ask](https://thinkingsense-ai.github.io/admin-sources.html#semantic-model)
+- [Definitions from your other tools, Teams and cost limits](https://thinkingsense-ai.github.io/admin-sources.html#semantic-interop)
 - [Workspaces: schemas and their own context](https://thinkingsense-ai.github.io/admin-sources.html#workspace-context)
 
 ### [Identity and access](https://thinkingsense-ai.github.io/admin-access.html)
@@ -664,7 +662,7 @@ Browse topics in identity and access
 - [Licence for the free image](https://thinkingsense-ai.github.io/admin-access.html#licence)
 - [Control who sees what](https://thinkingsense-ai.github.io/admin-access.html#access)
 - [Security: column tags and policy history](https://thinkingsense-ai.github.io/admin-access.html#security-page)
-- [Read-only API tokens for add-ons (from 0.10.36)](https://thinkingsense-ai.github.io/admin-access.html#read-only-tokens)
+- [Read-only API tokens for add-ons](https://thinkingsense-ai.github.io/admin-access.html#read-only-tokens)
 - [Securing /mcp/agent](https://thinkingsense-ai.github.io/admin-access.html#agent-mcp)
 
 ### [Answer quality](https://thinkingsense-ai.github.io/admin-quality.html)
@@ -677,7 +675,7 @@ Browse topics in answer quality
 - [Answer quality loop](https://thinkingsense-ai.github.io/admin-quality.html#quality-loop)
 - [Models and the semantic router](https://thinkingsense-ai.github.io/admin-quality.html#models-router)
 - [Generated SQL is checked before it runs](https://thinkingsense-ai.github.io/admin-quality.html#sql-validation)
-- [Ask on a local model (from 0.10.30)](https://thinkingsense-ai.github.io/admin-quality.html#local-model-ask)
+- [Ask on a local model](https://thinkingsense-ai.github.io/admin-quality.html#local-model-ask)
 
 ### [Deployment operations](https://thinkingsense-ai.github.io/admin-operations.html)
 
@@ -688,19 +686,19 @@ Browse topics in deployment operations
 - [Deployment operations](https://thinkingsense-ai.github.io/admin-operations.html#operate)
 - [Infrastructure: is this deployment healthy?](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure)
 - [Joins across sources](https://thinkingsense-ai.github.io/admin-operations.html#cross-source)
-- [The DuckDB engine (from 0.10.29)](https://thinkingsense-ai.github.io/admin-operations.html#duckdb-engine)
+- [The DuckDB engine](https://thinkingsense-ai.github.io/admin-operations.html#duckdb-engine)
 - [Large joins and memory](https://thinkingsense-ai.github.io/admin-operations.html#large-joins)
 - [Resuming a federated question](https://thinkingsense-ai.github.io/admin-operations.html#resume)
 - [Timestamps in results](https://thinkingsense-ai.github.io/admin-operations.html#timestamps)
 - [Agents and risk workflows](https://thinkingsense-ai.github.io/admin-operations.html#agents)
 - [ABBA agents: setting them up](https://thinkingsense-ai.github.io/admin-operations.html#abba-agents)
-- [Swarms (from 0.10.27)](https://thinkingsense-ai.github.io/admin-operations.html#abba-swarms)
-- [Rules checks, auditors and the scorecard (from 0.10.28)](https://thinkingsense-ai.github.io/admin-operations.html#abba-controls)
-- [Which model runs an agent (from 0.10.33)](https://thinkingsense-ai.github.io/admin-operations.html#agent-models)
-- [Code risk: from published vulnerabilities to approved changes (from 0.10.31)](https://thinkingsense-ai.github.io/admin-operations.html#code-risk)
-- [Start here: an administrator sets it up, analysts ask (from 0.10.35)](https://thinkingsense-ai.github.io/admin-operations.html#code-risk-start)
-- [An agent that runs Code risk on its own (from 0.10.32)](https://thinkingsense-ai.github.io/admin-operations.html#code-risk-agents)
-- [Vendor risk: vendors, their evidence and what is still open (from 0.10.45)](https://thinkingsense-ai.github.io/admin-operations.html#vendor-risk)
+- [Swarms](https://thinkingsense-ai.github.io/admin-operations.html#abba-swarms)
+- [Rules checks, auditors and the scorecard](https://thinkingsense-ai.github.io/admin-operations.html#abba-controls)
+- [Which model runs an agent](https://thinkingsense-ai.github.io/admin-operations.html#agent-models)
+- [Code risk: from published vulnerabilities to approved changes](https://thinkingsense-ai.github.io/admin-operations.html#code-risk)
+- [Start here: an administrator sets it up, analysts ask](https://thinkingsense-ai.github.io/admin-operations.html#code-risk-start)
+- [An agent that runs Code risk on its own](https://thinkingsense-ai.github.io/admin-operations.html#code-risk-agents)
+- [Vendor risk: vendors, their evidence and what is still open](https://thinkingsense-ai.github.io/admin-operations.html#vendor-risk)
 - [Common problems, and what to do](https://thinkingsense-ai.github.io/admin-operations.html#troubleshooting)
 
 Looking for a console screen? Open the [admin cheat sheet](https://thinkingsense-ai.github.io/admin-cheatsheet.html). For help asking questions, see [Use the Ask app](https://thinkingsense-ai.github.io/ask-guide.html).
@@ -731,7 +729,7 @@ ThinkingSense discovers tools on your MCP servers. Only approved tools and tools
 
 Data Sources → MCP servers. Configure with `OMNIGATE_MCP_SERVERS`.
 
-### Files attached in Ask (from 0.10.37)
+### Files attached in Ask
 
 Users with upload access can attach CSV, TSV, Excel, Parquet or JSON data. Ask queries all rows as typed tables, one per Excel sheet. For example, join a budget sheet to actual sales by region. The answer names the file and sheet.
 
@@ -745,7 +743,7 @@ Meaning
 
 Give a term like “revenue” one definition for everyone in a Workspace.
 
-### The semantic model and governed Ask (from 0.10.37)
+### The semantic model and governed Ask
 
 Metrics belong to a business model declared in the metrics YAML: `entities` (a table, typed dimensions with synonyms, segments such as "enterprise customers", joins with their cardinality, drill hierarchies), `views` (the members a question may use, with one join path) and a `calendar` (week start, fiscal year, custom periods). Existing metric files keep working: each metric's entity is implied.
 
@@ -755,9 +753,9 @@ Metrics belong to a business model declared in the metrics YAML: `entities` (a t
 - Drill down. "Break that down" or "drill into East" goes one level down a declared hierarchy.
 - Admin › Metrics. The catalog shows each metric's steward status (certify, deprecate), and the playground tries a metric with grains, transforms, a chart, its SQL and a curl call.
 
-### Definitions from your other tools, Teams and cost limits (from 0.10.34)
+### Definitions from your other tools, Teams and cost limits
 
-Since 0.10.34 you can import existing definitions from dbt, Power BI, MicroStrategy or a catalog. Every tool can then use the same metric.
+You can import existing definitions from dbt, Power BI, MicroStrategy or a catalog. Every tool can then use the same metric.
 
 - Sources of meaning (Context → More). Each import is a proposal. New items are proposed as added, an item changed at its source as drift, and an item gone from its source is deprecated, not deleted. Anything that could not be read is listed with the reason.
 - Checked by running. Every imported metric runs through the gateway before approval, and is compared with the source tool's own answer where it can give one (Power BI `executeQueries`, Snowflake `SEMANTIC_VIEW(...)`, a MicroStrategy report). A failed or mismatched check needs a stated reason to approve. The same name defined two ways becomes a conflict for a steward to settle.
@@ -769,11 +767,11 @@ Since 0.10.34 you can import existing definitions from dbt, Power BI, MicroStrat
 - Cost limits per group (Groups → Cost limits): a Snowflake warehouse, statement timeout, row cap, BigQuery bytes cap and a daily or monthly credit budget. People are warned at 80%; at 100% new questions are refused until the budget resets or an administrator overrides it, while cached and rollup answers still come back.
 - Definitions as code. Export metrics, terms, policy and workspace instructions as YAML, plan a change on a pull request and apply it through the usual review. A sample Azure DevOps pipeline and the CLI are in `docs/guides/semantics-as-code.md` in the server repository. Certified metrics can be written back to Power BI and Alation.
 
-The readers and Teams have been tested against each vendor's documented examples and stand-in services; each has a live check (`scripts/*_check/check.py`) that runs against a real account when you give it one. New in 0.10.34.
+The readers and Teams have been tested against each vendor's documented examples and stand-in services; each has a live check (`scripts/*_check/check.py`) that runs against a real account when you give it one.
 
 ### Workspaces: schemas and their own context
 
-Since 0.10.27, Settings → Groups lets you give a Workspace access to whole sources, individual schemas or specific tables.
+Settings → Groups lets you give a Workspace access to whole sources, individual schemas or specific tables.
 
 ```
 namespaces:
@@ -817,7 +815,7 @@ One-click cloud stacks use the password set during deployment. For a local trial
 
 ### Admin console areas
 
-New console layout. From 0.10.23 the console is arranged as Context, Develop, Monitor and Ship, with org-wide settings on their own page and a version bar on every page. The [Admin cheat sheet](https://thinkingsense-ai.github.io/admin-cheatsheet.html) covers every page in that layout. The table below is the 0.10.22 layout.
+New console layout. The console is arranged as Context, Develop, Monitor and Ship, with org-wide settings on their own page and a version bar on every page. The [Admin cheat sheet](https://thinkingsense-ai.github.io/admin-cheatsheet.html) covers every page in that layout. The table below shows the older layout.
 
 Overview — a five-step checklist to your first trusted answer, plus any deployment checks that need attention.
 
@@ -923,15 +921,15 @@ Open `/admin/login` and choose “Continue with <provider>.” If login fails, c
 
 ### Running several replicas
 
-Set the same long random `OMNIGATE_OIDC_STATE_SECRET` on every replica. Any replica can then verify the sign-in cookie when the provider redirects the browser. Different keys cause intermittent login failures. A single replica needs no setting (0.10.4).
+Set the same long random `OMNIGATE_OIDC_STATE_SECRET` on every replica. Any replica can then verify the sign-in cookie when the provider redirects the browser. Different keys cause intermittent login failures. A single replica needs no setting.
 
 ### Workspaces from provider groups
 
-Create the person as an SSO business user. At sign-in, the ID token’s `groups` claim supplies roles. To read a different claim, set `OMNIGATE_APP_OIDC_GROUPS_CLAIM`, for example to `cognito:groups`. In Settings → Groups, `access: { roles: ["Sales-Analysts"] }` admits that group. Explicit members also have access. Group changes apply at next sign-in. Since 0.10.25, sessions without a selected Workspace start in the first configured one.
+Create the person as an SSO business user. At sign-in, the ID token’s `groups` claim supplies roles. To read a different claim, set `OMNIGATE_APP_OIDC_GROUPS_CLAIM`, for example to `cognito:groups`. In Settings → Groups, `access: { roles: ["Sales-Analysts"] }` admits that group. Explicit members also have access. Group changes apply at next sign-in. Sessions without a selected Workspace start in the first configured one.
 
 ### Licence for the free image
 
-The free image can run as the commercial edition with a signed licence: set `OMNIGATE_LICENSE` to the token, or mount it at `/opt/omnigate/license`. It is verified offline and re-checked every minute. An expired or invalid licence never stops the server: it stays on the free edition, and the Overview page and `GET /api/config` show the customer, the expiry and the reason. Added in 0.10.5.
+The free image can run as the commercial edition with a signed licence: set `OMNIGATE_LICENSE` to the token, or mount it at `/opt/omnigate/license`. It is verified offline and re-checked every minute. An expired or invalid licence never stops the server: it stays on the free edition, and the Overview page and `GET /api/config` show the customer, the expiry and the reason.
 
 Access
 
@@ -945,7 +943,7 @@ Set user grants in Org settings → Users & access, data access in Groups, and c
 - Policy history. Review changes, test results, authors and reviewers. Approve, reject or roll back a version. `OMNIGATE_POLICY_REVIEW=required` requires a second administrator’s approval.
 - What is actually on. Check each control’s status and each source’s classification, identity forwarding and model access. Missing critical controls block a production-ready rating. See [Security page](https://thinkingsense-ai.github.io/security.html).
 
-### Read-only API tokens for add-ons (from 0.10.36)
+### Read-only API tokens for add-ons
 
 `POST /api/query` runs SQL for scripts and add-ons. With an admin token it can also change data. Give anything that only reads a `sql_reader` token instead: `OMNIGATE_AUTH_API_TOKENS="<admin-token>:admin,<reader-token>:sql_reader"`.
 
@@ -958,7 +956,7 @@ Use a `SELECT`-only database account for each source so the database also enforc
 
 ### Securing /mcp/agent
 
-When admin sign-in is on and no end-user identity provider is configured, `/mcp/agent` requires an admin API token (`Authorization: Bearer ...`). Set `OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true` to restore anonymous access, or `OMNIGATE_AGENT_MCP_ENABLED=false` to switch the endpoint off. Changed in 0.10.5.
+When admin sign-in is on and no end-user identity provider is configured, `/mcp/agent` requires an admin API token (`Authorization: Bearer ...`). Set `OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true` to restore anonymous access, or `OMNIGATE_AGENT_MCP_ENABLED=false` to switch the endpoint off.
 
 
 ---
@@ -995,9 +993,9 @@ Settings → Models.
 
 ### Generated SQL is checked before it runs
 
-The source database checks single-source SQL. The federation planner checks cross-source SQL. For example, if a column belongs to another table, ThinkingSense can move it and add the join. It tries schema-based repairs before asking the model. `OMNIGATE_NL2SQL_REPAIR_ATTEMPTS` defaults to 2. The last attempt can use the configured cloud fallback. This check records repairs in the trace and does not itself block execution. Set `OMNIGATE_NL2SQL_VALIDATE_GATE=false` to disable it (0.10.25).
+The source database checks single-source SQL. The federation planner checks cross-source SQL. For example, if a column belongs to another table, ThinkingSense can move it and add the join. It tries schema-based repairs before asking the model. `OMNIGATE_NL2SQL_REPAIR_ATTEMPTS` defaults to 2. The last attempt can use the configured cloud fallback. This check records repairs in the trace and does not itself block execution. Set `OMNIGATE_NL2SQL_VALIDATE_GATE=false` to disable it.
 
-### Ask on a local model (from 0.10.30)
+### Ask on a local model
 
 With a small local model answering (`OMNIGATE_LLM_MODE` local only or local first), Ask does more of the work itself:
 
@@ -1006,7 +1004,7 @@ With a small local model answering (`OMNIGATE_LLM_MODE` local only or local firs
 - An optional reviewer. `OMNIGATE_NL2SQL_LOCAL_REVIEW_PORT` names a second local model server on the same machine, for example a 14B model, that reviews the small model's draft and may correct it or ask for a missing detail. `OMNIGATE_NL2SQL_LOCAL_REVIEW_VERSION` labels its answers in the audit trail.
 - Ties. "Including ties", "ties included" and "include every tie" all return every tied winner, and a winners question shows only the fields it asked for.
 
-Since 0.10.30, DuckDB can run a multi-source question as one statement. For example, `RANK() OVER (ORDER BY total DESC)` ranks by the computed total. In 0.10.29, every row could rank first.
+DuckDB can run a multi-source question as one statement. For example, `RANK() OVER (ORDER BY total DESC)` ranks by the computed total.
 
 
 ---
@@ -1035,7 +1033,7 @@ Use the health page to find the failing component. For slow joins, check the que
 
 ### Infrastructure: is this deployment healthy?
 
-Open Operations → Infrastructure (0.10.10+). This read-only admin page refreshes every five seconds. Look for Healthy, Needs attention or Problem, then read the reason. For example, “1 of 2 replicas have joined the cluster” points to a replica issue. “AI model: key rejected (HTTP 401)” points to credentials.
+Open Operations → Infrastructure. This read-only admin page refreshes every five seconds. Look for Healthy, Needs attention or Problem, then read the reason. For example, “1 of 2 replicas have joined the cluster” points to a replica issue. “AI model: key rejected (HTTP 401)” points to credentials.
 
 Operations → Infrastructure on a healthy deployment: status, version and uptime, licence, certificate, the replica with its last five minutes.
 
@@ -1054,14 +1052,14 @@ The same page when something is off: the status turns to Needs attention and lis
 The Kubernetes section: the workload and its rollout, the load balancer address, the data volume, and each pod with its node, zone, image tag and restarts.
 
 - During an upgrade. It is served by a replica that is up, so it can say what is wrong with the others: the second replica starting, a bad image tag on one replica while the other keeps serving, a node being drained. The measured walk-through is in the [upgrading guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md#watching-it-happen-the-infrastructure-page-app-v01010-and-later). If every replica is down there is no page to open: use your cloud console or `kubectl get pods`.
-- Kubernetes access. The cloud stacks give the app a read-only role for its own namespace (pods, events, volume claims, services, workloads and disruption budgets) and a read of node state. No secrets, logs, exec or write access of any kind. Turn the whole view off with `observability.kubernetes.enabled=false`, or only the node read with `observability.kubernetes.nodes=false`, in the Helm values. Stack releases before `oke-stack-v1.1.16`, `eks-stack-v1.0.19`, `aks-stack-v1.0.14` and `gke-stack-v1.0.2` do not set this up; the page then works without the Kubernetes section.
+- Kubernetes access. The cloud stacks give the app a read-only role for its own namespace (pods, events, volume claims, services, workloads and disruption budgets) and a read of node state. No secrets, logs, exec or write access of any kind. Turn the whole view off with `observability.kubernetes.enabled=false`, or only the node read with `observability.kubernetes.nodes=false`, in the Helm values. Older stacks omit the Kubernetes section if the read-only role is missing. See [supported stack releases](https://thinkingsense-ai.github.io/releases.html#kubernetes-status-versions).
 - What it is not. It shows the current state and the last few minutes, kept in memory; they start again when a replica restarts. It is not saved history, an alerting system or a replacement for your cloud's own monitoring. Prometheus metrics at `/metrics` remain the way to feed those.
 
 ### Joins across sources
 
-The planner reads source catalog counts every six hours. Set `OMNIGATE_STATS_REFRESH_INTERVAL_MINUTES` to change the interval. It sends filters and column lists to S3, REST and Iceberg. Since 0.10.29 it pushes same-source joins down when one join key is unique. For a cross-source aggregate, it samples up to 200,000 rows of two columns per source and groups locally if that saves transfer time. Allow a fresh database connection per signed-in parallel read so session policies apply.
+The planner reads source catalog counts every six hours. Set `OMNIGATE_STATS_REFRESH_INTERVAL_MINUTES` to change the interval. It sends filters and column lists to S3, REST and Iceberg. It pushes same-source joins down when one join key is unique. For a cross-source aggregate, it samples up to 200,000 rows of two columns per source and groups locally if that saves transfer time. Allow a fresh database connection per signed-in parallel read so session policies apply.
 
-### The DuckDB engine (from 0.10.29)
+### The DuckDB engine
 
 DuckDB joins and aggregates rows on the replica that received the query. Sources return only rows that can join, including REST, S3/Parquet and MCP-artifact tables. Unsupported queries or failures fall back to the standard engines. Set `OMNIGATE_FEDERATION_ENGINE=standard` on every replica to use only those engines.
 
@@ -1069,22 +1067,22 @@ DuckDB joins and aggregates rows on the replica that received the query. Sources
 - Spill. Past that limit DuckDB writes to `OMNIGATE_DUCKDB_TEMP_DIRECTORY` (`/tmp/omnigate-duckdb` in the images), up to `OMNIGATE_DUCKDB_MAX_TEMP_SIZE` per statement (default: half of that disk's free space, divided by the heavy-query slots, at least 1GB). A statement that needs more runs on the previous engines. On Kubernetes, mount an `emptyDir` with a `sizeLimit` at the spill directory and set the pod's `ephemeral-storage` limit.
 - Split reads. `OMNIGATE_DUCKDB_SCAN_SPLITS` reads each large database table in that many slices. It is off by default because on one machine it was slower; measure it where each connection to a remote source is the limit. Slices of PostgreSQL and Oracle tables share one point in time (Oracle needs `GRANT EXECUTE ON DBMS_FLASHBACK`); MySQL and MariaDB split only with `OMNIGATE_DISTRIBUTED_SCAN_MYSQL_SPLITS=true`.
 
-The server log says which engine ran each statement ("executed via the DuckDB engine", or the previous engine's name). Averages of decimal columns now keep at least six decimals on every path. Changed in 0.10.29.
+The server log says which engine ran each statement ("executed via the DuckDB engine", or the previous engine's name). Averages of decimal columns now keep at least six decimals on every path.
 
 ### Large joins and memory
 
-Aggregates over a join are folded in as rows stream past, in memory and in disk-spill mode, so a join of millions of rows no longer holds the joined rows. A plain join stops reading once it has the rows that can be returned. The disk-spill threshold scales with the heap, and the heap guard now also stops a runaway `/api/query` statement. Set `OMNIGATE_PARALLEL_JOIN_STREAM_AGGREGATE=false` to restore the previous behaviour. Changed in 0.10.5.
+Aggregates over a join are folded in as rows stream past, in memory and in disk-spill mode, so a join of millions of rows no longer holds the joined rows. A plain join stops reading once it has the rows that can be returned. The disk-spill threshold scales with the heap, and the heap guard now also stops a runaway `/api/query` statement. Set `OMNIGATE_PARALLEL_JOIN_STREAM_AGGREGATE=false` to restore the previous behaviour.
 
 ### Resuming a federated question
 
 - Set `OMNIGATE_FEDERATION_CHECKPOINT_DIR` to a private, persistent directory. Set `OMNIGATE_FEDERATION_CHECKPOINT_POLICY_VERSION` to your permissions revision and update it when upstream permissions change.
 - If a source fails, Ask names the incomplete input. Retry the same question with the trace’s `federationRunId` to reuse completed inputs.
 
-A different user, different sources or an expired checkpoint starts a fresh run. Checkpoints expire after one hour by default (0.10.24).
+A different user, different sources or an expired checkpoint starts a fresh run. Checkpoints expire after one hour by default.
 
 ### Timestamps in results
 
-Single-source JSON results show time-zone-aware values in UTC, for example `2026-11-20T08:15:00Z` for PostgreSQL `timestamptz`. Read a zone-less `timestamp` in its original zone. This applies to `/api/query`, Ask, conversations and embeds. Multi-source results omit the offset. Wire protocols keep their existing formats (0.10.25).
+Single-source JSON results show time-zone-aware values in UTC, for example `2026-11-20T08:15:00Z` for PostgreSQL `timestamptz`. Read a zone-less `timestamp` in its original zone. This applies to `/api/query`, Ask, conversations and embeds. Multi-source results omit the offset. Wire protocols keep their existing formats.
 
 Agents
 
@@ -1094,27 +1092,27 @@ Agents that wake on business events, and the Code risk and Vendor risk workflows
 
 ### ABBA agents: setting them up
 
-From 0.10.26, agents wake on business events, read your systems as their owner, and notify people or propose actions that a person approves. How they work is on the [agents page](https://thinkingsense-ai.github.io/agents.html#abba). To set them up:
+Agents wake on business events, read your systems as their owner, and notify people or propose actions that a person approves. How they work is on the [agents page](https://thinkingsense-ai.github.io/agents.html#abba). To set them up:
 
 - Grant it. In Settings → Users & access, tick may create agents for each person who should have agents, and change their agent limit if 5 is not right. Nobody has the grant until you give it.
 - Connect the sources the agents will read. On Ship › Agents, connect your company's Slack app (the page shows the request URL, `https://<host>/agents/slack/events`, and the bot events and scopes to set) and add business mailboxes (IMAP). A mailbox is added with the name of the person who agreed that agents may read it, and the page records your confirmation. Secrets are kept only when settings are encrypted at rest (`OMNIGATE_CONFIG_ENCRYPTION_KEY`) or as `vault://` references, and are never shown back. Webhooks from SaaS tools go to `https://<host>/agents/webhook`.
 - Set the limits. On the same page, set the ceiling for each kind of action, the approval rules, and the write targets an agent may propose writes to. In this release every write-back is a dry run.
 - Let people make agents. In the Ask app, the Agents page drafts an agent from a description. It runs in shadow first, and its owner makes it live. Proposals wait in the Ask app's inbox; each case shows the timeline of what the agents found and did.
 
-The pause switch on Ship › Agents stops every agent at once, on every replica, and `OMNIGATE_AGENTS=off` switches the feature off. Event payloads and finished runs' text are kept for `OMNIGATE_AGENTS_RETENTION_DAYS` (default 30), with secrets and personal data redacted. The free edition holds one agent per installation running on its own, plus swarms (from 0.10.28), all in shadow only.
+The pause switch on Ship › Agents stops every agent at once, on every replica, and `OMNIGATE_AGENTS=off` switches the feature off. Event payloads and finished runs' text are kept for `OMNIGATE_AGENTS_RETENTION_DAYS` (default 30), with secrets and personal data redacted. The free edition holds one agent per installation running on its own, plus swarms, all in shadow only.
 
-#### Swarms (from 0.10.27)
+#### Swarms
 
 Group your agents into a swarm on the Agents page. Admins can combine different owners’ agents in Ship → Agents. An IT risk, cash risk or supply chain template creates four draft agents and lists missing triggers or destinations. The swarm panel shows usage, hand-off limits, cooldown and daily run and token budgets. Pausing stops hand-offs and the runs they started.
 
-#### Rules checks, auditors and the scorecard (from 0.10.28)
+#### Rules checks, auditors and the scorecard
 
 - A rules check. On Ship › Agents, register your rules service: an https URL on the allowed-hosts list, the kinds of action it judges, optionally the swarms, a timeout and a bearer token (kept, never shown again). It receives each proposal with its case and what the agents read, in the `thinkingsense.rules-check.v1` format, and answers `pass` or `block` with reasons, a rating and, if it wants more, a number of approvals. It is asked when the proposal is made, after an edit and at the last approval; a block is final, and a service that cannot be reached blocks.
 - Auditors. In Settings → Users & access, tick Audit agents (read only). An auditor reads every case and downloads its decision record signed; the public key is at `/app/agents/audit/key`. The record is signed with an installation key kept in the config store, or with the key in `OMNIGATE_EXPORT_SIGNING_KEY_FILE`, which anyone who must not be able to sign should not be able to read.
 - The scorecard and tests. On an agent's page, review its runs (right, right but changed, should not have acted, missed something); approval decisions count too. Keep a run as a test to replay it, in shadow with nothing sent; tests also run with the answer tests on the Tests page and its schedule.
 - Cost and limits. The Agents page shows runs, tokens and cost by agent and swarm, in dollars where `OMNIGATE_LLM_PRICING` prices the model. Owners are told at 80% and 100% of a daily budget. An agent whose last `OMNIGATE_AGENT_BREAKER_RUNS` runs (default 5) all failed, or were all stopped by policy, is paused and its owner told. `OMNIGATE_AGENT_LEASE_SECONDS` (250 to 600, default 300) sets how soon another replica takes over a crashed replica's events.
 
-#### Which model runs an agent (from 0.10.33)
+#### Which model runs an agent
 
 An agent's turns need replies held to a JSON schema. These connections give them:
 
@@ -1122,23 +1120,23 @@ An agent's turns need replies held to a JSON schema. These connections give them
 - Anthropic's API (`OMNIGATE_LLM_API_KEY` with `OMNIGATE_LLM_MODE=cloud-first`, or `local-first` with escalation). The schema is sent as a structured output. The default model is `claude-opus-5-5`; set `OMNIGATE_LLM_MODEL` to choose another, for example `claude-sonnet-5-5` to halve the cost. A model name the API does not know fails with a message naming it.
 - An OpenAI-compatible hosted endpoint. A reply wrapped in a code fence or a sentence is still read, and a reply that cannot be read is quoted on the failed run.
 
-From 0.10.32, a run whose model fails can be handed once to a stronger one (hand-over).
+A run whose model fails can be handed once to a stronger one (hand-over).
 
-### Code risk: from published vulnerabilities to approved changes (from 0.10.31)
+### Code risk: from published vulnerabilities to approved changes
 
 Use Code risk in Ask to find vulnerable packages your code uses. Analysts schedule fixes in team change windows, then track build checks, approvals and the decision record.
 
 - Who sees it. It uses the grants on Users & access and adds none. Audit agents reads it. Create agents also adds software and raises changes. Approve workflows also approves changes and accepts risk. Without one of the three, there is no menu item and the API is refused.
 - What you run. Software can come from Git repositories on any host (GitHub, GitLab, Bitbucket, Azure DevOps, self-hosted), server folders, CycloneDX or SPDX SBOMs, a CMDB table, access and API logs (server headers and outside traffic), and documents such as Confluence pages. Versions found in documents count only once a person confirms them.
-- Private repositories. An administrator gives the server a read-only token for each host, or for each organisation on a host: from 0.10.35 on the admin console (Ship → Code risk, Git sign-ins), or in `OMNIGATE_CODERISK_GIT_CREDENTIALS` (or `..._FILE`), for example `github.com/acme-bank=TOKEN`. The form shows which hosts the server can sign in to, never the tokens. An address with a token typed into it is refused. Use https addresses: ssh is not supported yet.
+- Private repositories. An administrator gives the server a read-only token for each host, or for each organisation on a host: on the admin console (Ship → Code risk, Git sign-ins), or in `OMNIGATE_CODERISK_GIT_CREDENTIALS` (or `..._FILE`), for example `github.com/acme-bank=TOKEN`. The form shows which hosts the server can sign in to, never the tokens. An address with a token typed into it is refused. Use https addresses: ssh is not supported yet.
 - Where the facts come from. OSV, NVD, CISA's known-exploited list and FIRST EPSS. Whether a version is affected is decided by comparing version ranges, never by a model. Nothing is called until software has been added. `OMNIGATE_NVD_API_KEY` speeds up the first check.
 - Fewer, ranked changes. Each package version gets one change, however many advisories it fixes. An exploited vulnerability that your code uses in tier-1 software is an emergency and skips the change windows. A team whose recent changes failed gets one slot fewer per window. Everything deferred says why.
 - Approvals. The person who raises a change cannot approve it. Tier-1 software and emergencies need a code owner and second-line risk. An approval is bound to the exact change. The pull request and the ServiceNow change request are drafted in full but not sent. Build checks run only commands an administrator lists in `OMNIGATE_CODERISK_BUILD_COMMANDS`.
 - Agents. `check_exposure` and `suggest_code_change` act as the agent's owner, and the `code-risk` team template reads security news, checks exposure and drafts the change for a person to send.
 
-The full guide is `docs/CODE_RISK_GUIDE.md` in the server repository. Not yet built: code fixes written by a model, sending the pull request and ticket, and Gradle, Go, Cargo and NuGet manifests (upload an SBOM for these meanwhile). New in 0.10.31.
+The full guide is `docs/CODE_RISK_GUIDE.md` in the server repository. Not yet built: code fixes written by a model, sending the pull request and ticket, and Gradle, Go, Cargo and NuGet manifests (upload an SBOM for these meanwhile).
 
-#### Start here: an administrator sets it up, analysts ask (from 0.10.35)
+#### Start here: an administrator sets it up, analysts ask
 
 Step by step with screenshots: [Code risk: start here](https://thinkingsense-ai.github.io/code-risk.html), or the [click-through demo](https://thinkingsense-ai.github.io/code-risk-demo.html).
 
@@ -1149,7 +1147,7 @@ An analyst can investigate threats, create agents and propose changes. A second 
 - Analyst: make the agent. One click on the Code risk page makes a vulnerability watch agent that wakes when new threats appear, checks them and drafts the fixes. It starts in shadow.
 - Approvals. Each change lists who can approve it, and says when nobody can yet.
 
-#### An agent that runs Code risk on its own (from 0.10.32)
+#### An agent that runs Code risk on its own
 
 A watch agent can draft a change when a new threat affects a repository. A person submits the draft for approval.
 
@@ -1158,9 +1156,9 @@ A watch agent can draft a change when a new threat affects a repository. A perso
 - Hand-over to a stronger model. When a run's model gives unusable replies, gets nowhere, finishes without support or does not answer, the run is handed once to a stronger model, such as a 14B beside a 4B on the same machine (`OMNIGATE_AGENT_ESCALATION_PORT` or `_ENDPOINT`). The activity names both models and why.
 - Run now. An agent's owner can run it at once from its page.
 
-Section 6 of `docs/CODE_RISK_GUIDE.md` has a worked example. New in 0.10.32.
+Section 6 of `docs/CODE_RISK_GUIDE.md` has a worked example.
 
-### Vendor risk: vendors, their evidence and what is still open (from 0.10.45)
+### Vendor risk: vendors, their evidence and what is still open
 
 Track vendor evidence and the services that depend on each vendor. Follow the [Vendor risk walkthrough](https://thinkingsense-ai.github.io/vendor-risk.html) for setup and screenshots.
 
@@ -1179,7 +1177,7 @@ Track vendor evidence and the services that depend on each vendor. Follow the [V
 - Questionnaires and remediation. Vendors answer through a link with no account. Waivers are decided by a second person and reopen on their end date.
 - Agents. The read-only `check_vendor` tool answers “which of our vendors and services depend on this supplier?”.
 
-The full guide is `docs/VENDOR_RISK_GUIDE.md`. New in 0.10.45.
+The full guide is `docs/VENDOR_RISK_GUIDE.md`.
 
 Troubleshooting
 
@@ -1193,7 +1191,7 @@ Troubleshooting
 | A business user signs in through single sign-on and is turned away | Add them on Users & access as a Single sign-on user whose username is the email the provider sends. [Sign in with your identity provider](https://thinkingsense-ai.github.io/admin-access.html#sso). |
 | Ask or the Tests page says the model could not be reached | The model server is down, or its key was rejected. The Infrastructure page's AI model row shows when it last answered, and when and why it last failed. Infrastructure. |
 | The Infrastructure page says Needs attention or Problem | It lists each reason in plain words, such as a replica that has not joined, an image tag that cannot be pulled or a data source that does not answer. Infrastructure. |
-| Test connection fails on a database source that is already saved | Fixed in 1.1.0: the page sends the saved source’s name, and its saved login is used. On 0.10.55, type the credentials again first. |
+| Test connection fails on a database source that is already saved | The test uses the saved source name and login. If your installation prompts for credentials, enter them again. |
 | A question that joins sources is slow or runs short of memory | The server log says which engine ran each statement. Memory and spill limits for the DuckDB engine are set per statement. The DuckDB engine and Large joins and memory. |
 | A question over MCP tools stops partway | Ask names the input that was incomplete. With a checkpoint directory set, the same question can resume from the inputs that completed. Resuming a federated question. |
 | Power BI or an older client cannot sign in to the PostgreSQL endpoint | Clients sign in with SCRAM-SHA-256. `OMNIGATE_PGWIRE_PASSWORD_AUTH=password` restores cleartext for an old client. [Definitions from your other tools](https://thinkingsense-ai.github.io/admin-sources.html#semantic-interop). |
@@ -1217,7 +1215,7 @@ Reference
 
 In `/admin`, press ⌘K or Ctrl K and type a name. Try “Data sources” to open that page. You can also find saved questions, terms, groups, skills and dashboards.
 
-Which release? This is the console from 0.10.23. In 0.10.22 and earlier the same pages are grouped as Data Sources, Business Catalog, Answer Quality, Automation, Operations and Settings: see [Admin console areas](https://thinkingsense-ai.github.io/admin-access.html#console-areas) in the administrator's guide. Upgrading? Edits made in the console now go to a draft and reach users when you Publish; the [0.10.23 upgrade notes](https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.23) list every change.
+Using an older console? Earlier layouts group the pages as Data Sources, Business Catalog, Answer Quality, Automation, Operations and Settings: see [Admin console areas](https://thinkingsense-ai.github.io/admin-access.html#console-areas) in the administrator's guide. Upgrading? Edits made in the console now go to a draft and reach users when you Publish; the [console upgrade notes](https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.23) list every change.
 
 ### On every page
 
@@ -1556,7 +1554,7 @@ Code risk
 
 # Start here: Code risk in three steps
 
-Find which repositories use a vulnerable package, then send the proposed fix for approval. An admin sets up Code risk. Analysts use it in Ask. Screenshots show 0.10.35.
+Find which repositories use a vulnerable package, then send the proposed fix for approval. An admin sets up Code risk. Analysts use it in Ask.
 
 Prefer to click through it? [Open the click-through demo](https://thinkingsense-ai.github.io/code-risk-demo.html): 13 real screens, from the administrator's setup to the analyst's questions and agent to the approver's approval, about three minutes.
 
@@ -1619,7 +1617,7 @@ Vendor risk
 
 # Start here: Vendor risk
 
-Which critical vendors rely on the same supplier? Vendor risk connects your register to vendor evidence and the services each vendor supports. Track each finding to a fix or a second person’s acceptance. The walkthrough uses release 0.10.45.
+Which critical vendors rely on the same supplier? Vendor risk connects your register to vendor evidence and the services each vendor supports. Track each finding to a fix or a second person’s acceptance.
 
 Who you need. Two people are enough: an analyst and an approver. An analyst can do everything except accept a risk. That needs a second person, because nobody decides a waiver they asked for.
 
@@ -1834,7 +1832,7 @@ Only `SELECT` and `WITH` statements are federated. For two or more sources, the 
 - Narrow the large reads. Small scans load whole (up to 100,000 rows in the first wave). A large scan is set aside and re-read with the join keys already loaded (`col IN (…)`), so that source returns only rows that can join. The preserved side of a left join is never narrowed, and floating-point keys are never pushed.
 - Finish in DuckDB. Joins, aggregates, sorting and limits run as SQL in DuckDB, and the rows go back through the caller's protocol.
 
-DuckDB has been the default engine since 0.10.29; `OMNIGATE_FEDERATION_ENGINE=standard` turns it off. It steps aside, all or nothing, for statements it cannot run: unsupported column types, sub-queries, integer division, a plan it cannot render, a failure, or no free heavy-query slot. The statement then runs on the standard engines: the embedded Calcite planner and a native parallel join engine. Each statement has its own DuckDB memory limit and spill cap, and up to 10 heavy statements run at once (`OMNIGATE_MAX_CONCURRENT_HEAVY_QUERIES`). On a cluster, each statement runs on the replica that received it.
+DuckDB is the default engine. `OMNIGATE_FEDERATION_ENGINE=standard` turns it off. It steps aside, all or nothing, for statements it cannot run: unsupported column types, sub-queries, integer division, a plan it cannot render, a failure, or no free heavy-query slot. The statement then runs on the standard engines: the embedded Calcite planner and a native parallel join engine. Each statement has its own DuckDB memory limit and spill cap, and up to 10 heavy statements run at once (`OMNIGATE_MAX_CONCURRENT_HEAVY_QUERIES`). On a cluster, each statement runs on the replica that received it.
 
 Access control is already in the plan when it is cut into leaves, because the access-control stage rewrites the statement first. Where native row-level security is configured, each leaf opens with the caller's own database session.
 
@@ -1937,7 +1935,7 @@ Ask
 
 - Route. Register the question so Stop can cancel it, classify it (fast, agentic or predictive), scope the catalog to the asker's workspace, and answer small talk and questions about Ask without SQL. Predictive questions go to the prediction service when one is configured.
 - Deterministic answers first. Approved parameterised templates (the model only picks a template and extracts values), drill-downs on a governed answer, and typed SQL from the admin console.
-- Governed answers. If the question names a metric of a view in the workspace, the model fills a small JSON semantic query whose member names are an enum. The semantic layer checks every name and compiles the SQL. This is the default since 0.10.37.
+- Governed answers. If the question names a metric of a view in the workspace, the model fills a small JSON semantic query whose member names are an enum. The semantic layer checks every name and compiles the SQL. This is the default.
 - Other sources. External MCP tools when configured, glossary and catalog definitions, and policy documents the asker may read. Requests to change data are refused from their wording, before any model call.
 - Write SQL. The model plans one SQL step, several steps, or a document search. The schema in its prompt carries the semantic model's joins and the measures the question names, and leaves out columns the asker may not read.
 - Check and repair before running. Schema qualification and typo repair; a schema-fidelity check with one retry; a confidence score from 0 to 100 (schema fidelity, join grounding, column fidelity, ontology coverage); shape checks for grain, periods, segments, labels, row limits and ranks; and validation against the engine.
@@ -2035,7 +2033,7 @@ Agent runtime
 - Triggers. Schedules, new rows in a source, HMAC-signed webhooks, RSS and Atom feeds, Slack events, IMAP mailboxes, and code-risk and vendor-risk triggers. Events go to a durable ledger and are claimed under a lease, so replicas never run one event twice and a crashed run resumes.
 - Loop. A bounded loop of model turns and tool calls, each step written before the next. Budget, kill switch and status are checked before every turn and tool call. Outside text is read by a model call with no tools into typed fields; after reading outside text, an action goes one tier less far unless its values came from trusted reads.
 - Policy gate, outside the model: each side-effecting call is allowed, needs approval, or is blocked. Approvals come from a person, never an agent, and are bound to the exact request.
-- Write-back. Since 0.10.37, an operation an admin keeps from an OpenAPI description is sent once after approval, to allowed hosts only. `OMNIGATE_AGENT_WRITES=dry-run` keeps every write a dry run. The problem-record and payment-hold tools are still dry runs.
+- Write-back. An operation an admin keeps from an OpenAPI description is sent once after approval, to allowed hosts only. `OMNIGATE_AGENT_WRITES=dry-run` keeps every write a dry run. The problem-record and payment-hold tools are still dry runs.
 - Budgets and breakers. Daily run and token budgets per agent or team, with alerts at 80% and 100%. A breaker pauses an agent after 5 failed or blocked runs in a row.
 
 More: [Governed agents](https://thinkingsense-ai.github.io/agents.html).
@@ -2346,11 +2344,11 @@ Proposed decision · Invoice 90017 · dry run
 | Approver | Designated accounts payable reviewer. |
 | Execution mode | Simulated action for pilot evaluation. |
 
-ABBA agents · from 0.10.26, swarms in 0.10.27, measured in 0.10.28
+ABBA agents
 
 ## Agents that wake on business events
 
-Since 0.10.26, ABBA (Autonomous Business Bots & Agents) can respond to events using its owner’s access. For example, an outage can trigger a proposed problem record. A person approves every write.
+ABBA (Autonomous Business Bots & Agents) can respond to events using its owner’s access. For example, an outage can trigger a proposed problem record. A person approves every write.
 
 -
 
@@ -2416,9 +2414,9 @@ Write-back
 
 ### Sent once, after approval
 
-An agent can propose a ServiceNow problem record, an Oracle Fusion invoice hold, or a call to an HTTP system an administrator registered. Approving one records the exact request. Since 0.10.37 an operation an administrator keeps from an OpenAPI description is sent once, after a person other than the agent's owner approves the exact request, to allowed hosts only; `OMNIGATE_AGENT_WRITES=dry-run` keeps every write a dry run. The problem-record and invoice-hold tools are still dry runs.
+An agent can propose a ServiceNow problem record, an Oracle Fusion invoice hold, or a call to an HTTP system an administrator registered. Approving one records the exact request. An operation an administrator keeps from an OpenAPI description is sent once, after a person other than the agent's owner approves the exact request, to allowed hosts only; `OMNIGATE_AGENT_WRITES=dry-run` keeps every write a dry run. The problem-record and invoice-hold tools are still dry runs.
 
-Swarms · 0.10.27
+Swarms
 
 ### Agents that work as a team
 
@@ -2436,7 +2434,7 @@ Templates
 
 IT risk (outages to problem records), cash risk (payment exceptions) and supply chain (a supplier’s disruption to BOM exposure). Each makes four draft agents. Its critic checks the team’s claims against the rows it read, and stops a matter whose claims do not hold.
 
-Rules · 0.10.28
+Rules
 
 ### Your rules can say no
 
@@ -2462,9 +2460,9 @@ Each agent’s page shows how often people agreed with it, its false positives a
 | Not yet | Live write-back for the built-in problem-record and invoice-hold tools, and pre-approved envelopes (T4). Every action still needs a named person’s approval of the exact payload. |
 
 - [Setting up agents (admin guide)](https://thinkingsense-ai.github.io/admin-operations.html#abba-agents)
-- [0.10.28 upgrade notes](https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.28)
-- [0.10.27 upgrade notes](https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.27)
-- [0.10.26 upgrade notes](https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.26)
+- [Agent controls and scorecards](https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.28)
+- [Agent swarms](https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.27)
+- [Event-driven agents](https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.26)
 
 On a schedule
 
@@ -3015,7 +3013,7 @@ A company-published test used 22 business questions over TPC-H data split betwee
 
 22/22With cloud escalation
 
-In 0.10.30, with TPC-H's business terms and relationships in the semantic layer, the local 4B model alone matched the reference on all 22 questions at scale factor 0.1 (median 22 seconds a question). Some of those terms follow the benchmark's wording, so we also score workloads the model had not seen: there the base 4B answered 8 and 6 of 10, and 9 and 6 with a tuned adapter.
+With TPC-H's business terms and relationships in the semantic layer, the local 4B model alone matched the reference on all 22 questions at scale factor 0.1 (median 22 seconds a question). Some of those terms follow the benchmark's wording, so we also score workloads the model had not seen: there the base 4B answered 8 and 6 of 10, and 9 and 6 with a tuned adapter.
 
 [Read the TPC-H methodology in ThinkingSense Labs](https://www.thinkingsense.ai/labs)
 
@@ -3376,18 +3374,62 @@ Title: Configuration — ThinkingSense
 
 # Configuration
 
-Look up a setting, its effect and its default. Defaults match the 1.1.0 server code (December 2026).
+Start with a common task or search the full reference for a setting and its default.
 
-Filter settings
+## Common settings
 
-Basics
+Set these environment variables on the server container before it starts. Each example stands on its own.
 
-## How settings are given
+### Connect a database
 
-- Environment variables, read at start-up. The server's settings are named `OMNIGATE_*`. In the Docker quick start they are set on the server service in `docker-compose.yml`; the cloud stacks' Helm charts set them on the server container. Settings that people change while the server runs (sources, workspaces, access rules, models) are kept in the metadata store, not here.
-- Defaults. The Default column is what the server does when the variable is unset. Where the Compose file or a Helm chart sets a different value, both are given.
+Give a source a name and a read-only database account. Replace the sample host and password. A source list saved in the console takes precedence.
+
+```
+OMNIGATE_BACKENDS=sales=jdbc:postgresql://db:5432/sales|report_reader|<password>
+```
+
+Source format and limits
+
+### Set up admin sign-in
+
+Mount a file with a hashed admin account entry at the path below. If you started with the local Docker demo, remove its insecure-mode override before sharing it.
+
+```
+OMNIGATE_AUTH_USERS_FILE=/run/secrets/admin-users
+```
+
+Account format and password hashing
+
+### Keep Ask on a local model
+
+With a local model server configured, use this mode to answer questions locally. A mode saved on the Models page takes precedence at restart.
+
+```
+OMNIGATE_LLM_MODE=local-only
+```
+
+Model modes and defaults
+
+### Set the address in shared links
+
+Use the HTTPS address people open in a browser. Alerts and questionnaires use it when they link back to your deployment.
+
+```
+OMNIGATE_PUBLIC_URL=https://ask.example.org
+```
+
+Public URL and sign-in links
+
+## Full reference
+
+Filter the reference
+
+How to set variables, read defaults and supply secrets
+
+- At startup. Put server variables under the server service’s `environment` in `docker-compose.yml`, or on the server container in Helm. Changes made in the console are saved in the metadata store.
+- Defaults. Each row lists the server default and any Compose or Helm override.
 - Secrets. Rows tagged secret hold passwords, keys, tokens or connection strings with credentials. Every setting tagged _FILE · enc:v1: · vault:// can also be given as `NAME_FILE=/path` (a mounted file), as an `enc:v1:` value made with `java -cp omnigate.jar com.omnigate.secrets.SecretEnv NAME value` (decrypted with `OMNIGATE_CONFIG_ENCRYPTION_KEY`), or as a `vault://` or `cyberark://` reference. A value in one of these forms is resolved, never used as written: a broken one stops the server at start for a setting read at start, and is logged once and treated as unset for an optional one. Settings tagged enc:v1: · vault:// take an encrypted value or a reference but not `_FILE`, whose name already means something else for them. The encryption key itself accepts a `_FILE` path or a reference, and its older keys a `_FILE` path. Give every other setting as a plain value.
-- Scope. Listed here: the settings operators set, and the variables the images, the Compose files, the local model sidecar and the add-ons read. The server also reads internal tuning and test switches that are not listed; they can change between releases without notice.
+- Scope. The tables cover operator settings for the server, images, Compose, model sidecar and add-ons. Internal test switches can change between releases.
 - Related. Each interface with its sign-in and limits: [APIs and protocols](https://thinkingsense-ai.github.io/api.html). Every port: [Architecture → Ports](https://thinkingsense-ai.github.io/platform.html#ports). Hardening a deployment: [Security](https://thinkingsense-ai.github.io/security.html).
 
 Server
@@ -3482,8 +3524,8 @@ These are read by the Docker images, Compose files and helper containers, not by
 
 | Variable | Default | What it does |
 |---|---|---|
-| OMNIGATE_RELEASE_TAG | `v1.1.0` (build argument in the Dockerfile and compose) | Which published release's jar and web app the image build downloads.Values: release tag, e.g. `v1.1.0` |
-| DUCKDB_VERSION | `v2.0.0` (build argument) | DuckDB extension version baked into the image; must match the DuckDB in the jar.Values: version tag |
+| OMNIGATE_RELEASE_TAG | [Published application tag](https://thinkingsense-ai.github.io/releases.html#release-image-tag) (build argument in the Dockerfile and compose) | Which published release's jar and web app the image build downloads.Values: release tag |
+| DUCKDB_VERSION | [Bundled DuckDB tag](https://thinkingsense-ai.github.io/releases.html#release-duckdb-tag) (build argument) | DuckDB extension version baked into the image; must match the DuckDB in the jar.Values: version tag |
 | JDK_JAVA_OPTIONS | set by the image to a list of `--add-opens` flags | JVM options; the image's flags are needed for cluster mode, so keep them when adding your own (for example heap size).Values: JVM flags |
 | OMNIGATE_URL | `http://omnigate:8080` | Address the one-shot `seed-questions` helper uses to reach the server and approve the demo questions.Values: URL |
 | ADMIN_USER | empty | Admin user the `seed-questions` helper signs in as once admin sign-in is on; put it in `.env`. |
@@ -3535,7 +3577,7 @@ Sources and queries
 
 | Variable | Default | What it does |
 |---|---|---|
-| OMNIGATE_FEDERATION_ENGINE | unset: DuckDB first, the standard engines as fallback (the default since 0.10.29) | Chooses the engine for the join and aggregate step of a query across two or more sources: an embedded DuckDB, with anything it cannot take (a sub-query, integer division, a failure) run on the standard engines.Values: unset or `duckdb`: DuckDB first; any other value, such as `standard`: the standard engines only |
+| OMNIGATE_FEDERATION_ENGINE | unset: DuckDB first, the standard engines as fallback (the default) | Chooses the engine for the join and aggregate step of a query across two or more sources: an embedded DuckDB, with anything it cannot take (a sub-query, integer division, a failure) run on the standard engines.Values: unset or `duckdb`: DuckDB first; any other value, such as `standard`: the standard engines only |
 | OMNIGATE_QUERY_ENGINE | not read (removed) | No effect: the external query-engine option it selected was removed, and the cross-source engine is now chosen with `OMNIGATE_FEDERATION_ENGINE`. |
 | OMNIGATE_TRINO_JDBC_URLsecret | not read (removed) | No effect: it pointed the removed external query-engine option at its coordinator. |
 | OMNIGATE_FEDERATION_TOTAL_TIMEOUT_SECONDS | `120` | Longest one federated statement may run before it is cancelled and the caller gets SQLSTATE `57014`.Values: Whole seconds; `0` = no limit |
@@ -4618,13 +4660,13 @@ How the planner splits a question by source and joins the results.
 ---
 
 Page: https://thinkingsense-ai.github.io/releases.html
-Title: Release notes — ThinkingSense
+Title: What’s new — ThinkingSense
 
 ● Guides · Release notes
 
-# Release notes
+# What’s new
 
-Select a release for its full notes. Before updating a running deployment, read the [upgrading guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
+Select a release for its notes or jump to deployment commands and build defaults. Before updating a running deployment, read the [upgrading guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
 
 New in 1.1.0: ThinkingSense reads your platforms, BI tools and code, and your stewards decide what it becomes. The release reads what your warehouses, databases, BI tools, pipelines and Git repositories already record: who runs which statements, what each table is built from, the reports on top, each tool’s metrics and the SQL and rules in application code. All of it arrives as proposals for the people who own the data. Around it sits a trust layer: stewards, owners and review tasks; search and a page for every asset; a lineage explorer with impact; table health with incidents, and a note on any answer that read an unhealthy table; ODCS data contracts; change notices; access requests and policies pushed to the warehouse; data products; comments and follows; Ask in Slack; and a curation agent that proposes owners and descriptions against your standards. SAML sign-in, SCIM groups and deprovisioning complete single sign-on. An account or token given a role word that is not a role is now a reader, never an admin. The floating image tag moves from `:0.10` to `:1.1`. [Release notes](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0)
 
@@ -4707,6 +4749,64 @@ New in 0.10.24 and 0.10.25. In the product:
 
 Every release is listed on [GitHub](https://github.com/thinkingsense-ai/Docker/releases). The [product tour](https://thinkingsense-ai.github.io/demo.html) shows the current screens.
 
+## Deployment values for release 1.1.0
+
+These values match the deployment guides and the configuration reference for this release.
+
+- Image build. `OMNIGATE_RELEASE_TAG=v1.1.0` selects the application JAR and web app.
+- DuckDB extension. `DUCKDB_VERSION=v2.0.0` matches the library in the JAR.
+- Kubernetes status. Read-only access for the Infrastructure page starts with `oke-stack-v1.1.16`, `eks-stack-v1.0.19`, `aks-stack-v1.0.14` and `gke-stack-v1.0.2`.
+
+### AWS · Create the CloudFormation stack
+
+```
+aws cloudformation create-stack \
+  --stack-name omnigate-eks \
+  --template-url https://thinkingsense-cfn-templates.s3.amazonaws.com/eks-stack-v1.0.45/template.yaml \
+  --capabilities CAPABILITY_NAMED_IAM \
+  --parameters ParameterKey=OmnigateAppPassword,ParameterValue=<plain-text-password>
+```
+
+[Back to the AWS guide](https://thinkingsense-ai.github.io/deploy-aws.html)
+
+### Azure · Deploy the ARM template
+
+```
+az deployment group create \
+  --resource-group omnigate-aks-rg \
+  --template-uri https://github.com/thinkingsense-ai/Docker/releases/download/aks-stack-v1.0.35/azuredeploy.json \
+  --parameters appPassword='<plain-text-password>' llmApiKey='<anthropic-api-key>'
+```
+
+[Back to the Azure guide](https://thinkingsense-ai.github.io/deploy-azure.html)
+
+### Docker · Pull the application image
+
+```
+docker pull ocir.us-phoenix-1.oci.oraclecloud.com/ax8tpjdxhykk/omnigate:v1.1.0
+```
+
+[Back to the Docker guide](https://thinkingsense-ai.github.io/deploy-docker.html)
+
+### Google Cloud · Get the repository, directory and release tag
+
+```
+Repository  https://github.com/thinkingsense-ai/Docker.git
+Directory   resource-manager/omnigategkestack
+Ref         gke-stack-v1.0.24
+```
+
+[Back to the Google Cloud guide](https://thinkingsense-ai.github.io/deploy-gcp.html)
+
+### Oracle Cloud · Download the stack archive
+
+```
+curl -sL -o omnigateokestack.zip \
+  https://github.com/thinkingsense-ai/Docker/releases/download/oke-stack-v1.1.38/omnigateokestack-v1.1.38.zip
+```
+
+[Back to the Oracle Cloud guide](https://thinkingsense-ai.github.io/deploy-oci.html)
+
 
 ---
 
@@ -4775,7 +4875,7 @@ The stack's Outputs tab shows `AskAppUrl` — open it, sign in with the login yo
 
 It opens on HTTPS. The first time, your browser will say the certificate is not trusted, because the stack makes its own: choose Advanced, then continue to the site. The connection is encrypted either way; to remove the warning, give the stack your own certificate in the deploy form (Your own certificate).
 
-What's new in 1.1.0. ThinkingSense now reads what your warehouses, databases, BI tools and Git repositories already record (who runs which statements, what each table is built from, the metrics each tool defines) and turns it into proposals a steward approves; the readers that touch your platforms are off until you switch them on. A trust layer adds stewards and owners, search and asset pages, a lineage explorer, table health, data contracts, change notices, access requests, SAML sign-in and SCIM. Fixes include: an account or token with an unknown role word is now a reader, never an admin; every secret setting takes a file, an encrypted value or a vault reference; the audit log is kept on disk by default. Upgrading a running deployment: it keeps its image tag until you change it, and a data source whose URL you change needs its password typed again. We checked the deployment itself on all four clouds; the new readers need your own platforms to try. [Read the 1.1.0 release notes.](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0)
+Upgrading? A running deployment keeps its image tag until you change it. If you change a saved source URL, enter its password again. See [what’s new](https://thinkingsense-ai.github.io/releases.html) or read the [full release notes on GitHub](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0).
 
 Choose the demo data. A new install is seeded with `all-packs` by default: every pack at once (supply chain, manufacturing, IT and operational risk, BOM, Treasury and the Smithsonian sample), with one Workspace per pack in the Ask app and IT and operational risk listed first. To start with just one, set the Demo data parameter (under Advanced) on the CloudFormation form: `supply-chain`, `it-risk` (IT and operational risk at a financial firm), `bom` (manufacturing bill of materials and sourcing) or `treasury` (cash, payables, hedges and debt across two systems). Each comes with approved questions to try. The choice is read on a fresh install only, so changing it later does not reseed; all-packs is the heaviest and needs the most memory and outbound access to GitHub and Hugging Face (on AWS the default node size ran it, with little headroom). All of the data is invented. [See what is in each set, with example questions.](https://thinkingsense-ai.github.io/demo-data.html)
 
@@ -4817,13 +4917,7 @@ Useful for scripting a deploy, or if you'd rather review the template before Con
 
 Pulls the same published CloudFormation template.
 
-```
-aws cloudformation create-stack \
-  --stack-name omnigate-eks \
-  --template-url https://thinkingsense-cfn-templates.s3.amazonaws.com/eks-stack-v1.0.45/template.yaml \
-  --capabilities CAPABILITY_NAMED_IAM \
-  --parameters ParameterKey=OmnigateAppPassword,ParameterValue=<plain-text-password>
-```
+[Create the CloudFormation stack using the release notes](https://thinkingsense-ai.github.io/releases.html#aws-deployment).
 
 2
 
@@ -4879,13 +4973,13 @@ aws cloudformation delete-stack --stack-name omnigate-eks
 aws cloudformation wait stack-delete-complete --stack-name omnigate-eks
 ```
 
-Billing note: deleting the stack stops the EKS cluster, node group, and load balancer charges. If you deployed an older release than [eks-stack-v1.0.18](https://github.com/thinkingsense-ai/Docker/releases/tag/eks-stack-v1.0.18), the delete may leave one orphaned EBS volume behind (a since-fixed bug where deleting the Helm release didn't reclaim the Postgres data volume before the cluster went away) — check with `aws ec2 describe-volumes --filters Name=status,Values=available` and clean up anything unattached with `aws ec2 delete-volume --volume-id <id>`.
+Billing note: deleting the stack stops the EKS cluster, node group, and load balancer charges. If you deployed an older release than [the volume cleanup fix](https://github.com/thinkingsense-ai/Docker/releases/tag/eks-stack-v1.0.18), the delete may leave one orphaned EBS volume behind (a since-fixed bug where deleting the Helm release didn't reclaim the Postgres data volume before the cluster went away) — check with `aws ec2 describe-volumes --filters Name=status,Values=available` and clean up anything unattached with `aws ec2 delete-volume --volume-id <id>`.
 
 Later
 
 ## Upgrading
 
-Back up first using the [backup guide](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md). In CloudFormation, choose Update stack, select the new template, keep the parameters and review the change set. In-place upgrades require `eks-stack-v1.0.18` or later as the target. The upgrade preserves data, settings and licence. Watch replica versions and pod status in [Operations → Infrastructure](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure) (app 0.10.10+). For recovery or rollback, see the [upgrade guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
+Back up first using the [backup guide](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md). In CloudFormation, choose Update stack, select the new template, keep the parameters and review the change set. Choose a target that supports [in-place upgrades](https://github.com/thinkingsense-ai/Docker/releases/tag/eks-stack-v1.0.18). The upgrade preserves data, settings and licence. Watch replica versions and pod status in [Operations → Infrastructure](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure). For recovery or rollback, see the [upgrade guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
 
 
 ---
@@ -4949,7 +5043,7 @@ The deployment's Outputs tab shows `askAppUrl` — open it, sign in with the log
 
 It opens on HTTPS. The first time, your browser will say the certificate is not trusted, because the stack makes its own: choose Advanced, then continue to the site. The connection is encrypted either way; to remove the warning, give the stack your own certificate in the deploy form (Your own certificate).
 
-What's new in 1.1.0. ThinkingSense now reads what your warehouses, databases, BI tools and Git repositories already record (who runs which statements, what each table is built from, the metrics each tool defines) and turns it into proposals a steward approves; the readers that touch your platforms are off until you switch them on. A trust layer adds stewards and owners, search and asset pages, a lineage explorer, table health, data contracts, change notices, access requests, SAML sign-in and SCIM. Fixes include: an account or token with an unknown role word is now a reader, never an admin; every secret setting takes a file, an encrypted value or a vault reference; the audit log is kept on disk by default. Upgrading a running deployment: it keeps its image tag until you change it, and a data source whose URL you change needs its password typed again. We checked the deployment itself on all four clouds; the new readers need your own platforms to try. [Read the 1.1.0 release notes.](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0)
+Upgrading? A running deployment keeps its image tag until you change it. If you change a saved source URL, enter its password again. See [what’s new](https://thinkingsense-ai.github.io/releases.html) or read the [full release notes on GitHub](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0).
 
 Choose the demo data. A new install is seeded with `all-packs` by default: every pack at once (supply chain, manufacturing, IT and operational risk, BOM, Treasury and the Smithsonian sample), with a picker in the Ask app. To start with just one, set the Demo data choice in the deployment wizard (Advanced step): `supply-chain`, `it-risk` (IT and operational risk at a financial firm), `bom` (manufacturing bill of materials and sourcing) or `treasury` (cash, payables, hedges and debt across two systems). Each comes with approved questions to try. The choice is read on a fresh install only, so changing it later does not reseed; all-packs is the heaviest and needs the most memory and outbound access to GitHub and Hugging Face (on AWS the default node size ran it, with little headroom; it has not yet been run on Azure as the default). All of the data is invented. [See what is in each set, with example questions and a first-ten-minutes walkthrough.](https://thinkingsense-ai.github.io/demo-data.html)
 
@@ -5006,12 +5100,7 @@ az group create \
 
 Pulls the same published Bicep/ARM template.
 
-```
-az deployment group create \
-  --resource-group omnigate-aks-rg \
-  --template-uri https://github.com/thinkingsense-ai/Docker/releases/download/aks-stack-v1.0.35/azuredeploy.json \
-  --parameters appPassword='<plain-text-password>' llmApiKey='<anthropic-api-key>'
-```
+[Deploy the ARM template using the release notes](https://thinkingsense-ai.github.io/releases.html#azure-deployment).
 
 Ask-app login: just type a plain username and password in the wizard — `appPassword` is hashed automatically during deployment, using the deployed image's own hashing utility. No local Docker, no manual hash generation. Full details in the [stack's README](https://github.com/thinkingsense-ai/Docker/blob/main/resource-manager/omnigateaksstack/README.md).
 
@@ -5049,7 +5138,7 @@ Later
 
 ## Upgrading
 
-Back up first using the [backup guide](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md). Deploy the new template into the same resource group with the same parameters. The upgrade preserves data, settings and licence. Watch replica versions and pod status in [Operations → Infrastructure](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure) (app 0.10.10+). For recovery or rollback, see the [upgrade guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
+Back up first using the [backup guide](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md). Deploy the new template into the same resource group with the same parameters. The upgrade preserves data, settings and licence. Watch replica versions and pod status in [Operations → Infrastructure](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure). For recovery or rollback, see the [upgrade guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
 
 
 ---
@@ -5119,7 +5208,7 @@ The script prints the `kubectl` credentials command at the end. Run `kubectl get
 
 It opens on HTTPS. The first time, your browser will say the certificate is not trusted, because the stack makes its own: choose Advanced, then continue to the site. The connection is encrypted either way; to remove the warning, give the stack your own certificate in the deploy form (Your own certificate).
 
-What's new in 1.1.0. ThinkingSense now reads what your warehouses, databases, BI tools and Git repositories already record (who runs which statements, what each table is built from, the metrics each tool defines) and turns it into proposals a steward approves; the readers that touch your platforms are off until you switch them on. A trust layer adds stewards and owners, search and asset pages, a lineage explorer, table health, data contracts, change notices, access requests, SAML sign-in and SCIM. Fixes include: an account or token with an unknown role word is now a reader, never an admin; every secret setting takes a file, an encrypted value or a vault reference; the audit log is kept on disk by default. Upgrading a running deployment: it keeps its image tag until you change it, and a data source whose URL you change needs its password typed again. We checked the deployment itself on all four clouds; the new readers need your own platforms to try. [Read the 1.1.0 release notes.](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0)
+Upgrading? A running deployment keeps its image tag until you change it. If you change a saved source URL, enter its password again. See [what’s new](https://thinkingsense-ai.github.io/releases.html) or read the [full release notes on GitHub](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0).
 
 Choose the demo data. A new install is seeded with an invented supply-chain data set by default. To start with another, set `demo_dataset` in `terraform.tfvars` (before the script applies it): `it-risk` (IT and operational risk at a financial firm), `bom` (manufacturing bill of materials and sourcing), `treasury` (cash, payables, hedges and debt across two systems), or `all-packs` (every pack at once, with a picker in the Ask app). Each comes with approved questions to try. The choice is read on a fresh install only, so changing it later does not reseed; all-packs is the heaviest and needs the most memory and outbound access to GitHub and Hugging Face. With all-packs the Ask app's Workspace dropdown has one entry per pack plus All data. All of the data is invented. [See what is in each set, with example questions.](https://thinkingsense-ai.github.io/demo-data.html)
 
@@ -5203,11 +5292,7 @@ Turn on the Infrastructure Manager, Cloud Build, Kubernetes Engine and Compute E
 
 In the Console open Infrastructure Manager → Create. Choose a region such as `us-central1`, your service account, and the source Git repository.
 
-```
-Repository  https://github.com/thinkingsense-ai/Docker.git
-Directory   resource-manager/omnigategkestack
-Ref         gke-stack-v1.0.24
-```
+[Get the repository, directory and release tag using the release notes](https://thinkingsense-ai.github.io/releases.html#gcp-deployment).
 
 3
 
@@ -5280,7 +5365,7 @@ Later
 
 ## Upgrading
 
-Back up first using the [backup guide](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md). In your clone, run `git pull`, review `terraform plan`, then run `terraform apply`. The upgrade preserves data, settings and licence. Watch replica versions and pod status in [Operations → Infrastructure](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure) (app 0.10.10+). For recovery or rollback, see the [upgrade guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
+Back up first using the [backup guide](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md). In your clone, run `git pull`, review `terraform plan`, then run `terraform apply`. The upgrade preserves data, settings and licence. Watch replica versions and pod status in [Operations → Infrastructure](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure). For recovery or rollback, see the [upgrade guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
 
 
 ---
@@ -5359,7 +5444,7 @@ kubectl get svc omnigate-omnigate-http -n default -o json | jq -r '.status.loadB
 
 That prints the app's real public IP — your URL is `https://<ip>/`. (Cloud Shell already has `oci`, `kubectl`, and `jq` preinstalled.)
 
-What's new in 1.1.0. ThinkingSense now reads what your warehouses, databases, BI tools and Git repositories already record (who runs which statements, what each table is built from, the metrics each tool defines) and turns it into proposals a steward approves; the readers that touch your platforms are off until you switch them on. A trust layer adds stewards and owners, search and asset pages, a lineage explorer, table health, data contracts, change notices, access requests, SAML sign-in and SCIM. Fixes include: an account or token with an unknown role word is now a reader, never an admin; every secret setting takes a file, an encrypted value or a vault reference; the audit log is kept on disk by default. Upgrading a running deployment: it keeps its image tag until you change it, and a data source whose URL you change needs its password typed again. We checked the deployment itself on all four clouds; the new readers need your own platforms to try. [Read the 1.1.0 release notes.](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0)
+Upgrading? A running deployment keeps its image tag until you change it. If you change a saved source URL, enter its password again. See [what’s new](https://thinkingsense-ai.github.io/releases.html) or read the [full release notes on GitHub](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0).
 
 Choose the demo data. A new install is seeded with `all-packs` by default: every pack at once (supply chain, manufacturing, IT and operational risk, BOM, Treasury and the Smithsonian sample), with a picker in the Ask app. To start with just one, set the Demo data choice in the Resource Manager wizard: `supply-chain`, `it-risk` (IT and operational risk at a financial firm), `bom` (manufacturing bill of materials and sourcing) or `treasury` (cash, payables, hedges and debt across two systems). Each comes with approved questions to try. The choice is read on a fresh install only, so changing it later does not reseed; all-packs is the heaviest and needs the most memory and outbound access to GitHub and Hugging Face (on AWS the default node size ran it, with little headroom; it has not yet been run on Oracle Cloud as the default). All of the data is invented. [See what is in each set, with example questions and a first-ten-minutes walkthrough.](https://thinkingsense-ai.github.io/demo-data.html)
 
@@ -5401,10 +5486,9 @@ Useful for scripting a deploy, or if you'd rather review the plan before Console
 
 The CLI's `--config-source` only accepts a local zip, not a URL directly (confirmed live: passing the release URL straight through fails with "Config source does not exist") — download it first. The zip unpacks to an `omnigateokestack/` folder, so `--working-directory` is needed (without it: "Terraform config file is missing in zip file").
 
-```
-curl -sL -o omnigateokestack.zip \
-  https://github.com/thinkingsense-ai/Docker/releases/download/oke-stack-v1.1.38/omnigateokestack-v1.1.38.zip
+[Download the stack archive using the release notes](https://thinkingsense-ai.github.io/releases.html#oci-deployment).
 
+```
 oci resource-manager stack create \
   --compartment-id <compartment-ocid> \
   --config-source omnigateokestack.zip \
@@ -5471,5 +5555,5 @@ Later
 
 ## Upgrading
 
-Back up first using the [backup guide](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md). Edit the stack to use the new release, review the plan and apply it. The cluster stays in place. The upgrade preserves data, settings and licence. Watch replica versions and pod status in [Operations → Infrastructure](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure) (app 0.10.10+). For recovery or rollback, see the [upgrade guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
+Back up first using the [backup guide](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md). Edit the stack to use the new release, review the plan and apply it. The cluster stays in place. The upgrade preserves data, settings and licence. Watch replica versions and pod status in [Operations → Infrastructure](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure). For recovery or rollback, see the [upgrade guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
 

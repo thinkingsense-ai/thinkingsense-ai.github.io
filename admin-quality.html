@@ -513,7 +513,7 @@
           <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
           <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
-          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
+          <a href="releases.html"><b>What’s new</b><span>What changed in each version</span></a>
         </div>
       </div>
     </div>
@@ -554,7 +554,7 @@
             <a href="api.html">APIs and protocols</a>
             <a href="configuration.html">Configuration</a>
             <a href="connectors.html">Connectors</a>
-            <a href="releases.html">Release notes</a>
+            <a href="releases.html">What’s new</a>
           </details>
         </div>
       </details>
@@ -593,9 +593,9 @@
  <figure class="g-fig"><img src="img/admin-models.jpg" alt="LLM settings page with the semantic router card"><figcaption>Settings → Models.</figcaption></figure>
 
 <h3 id="sql-validation">Generated SQL is checked before it runs</h3>
-<p>The source database checks single-source SQL. The federation planner checks cross-source SQL. For example, if a column belongs to another table, ThinkingSense can move it and add the join. It tries schema-based repairs before asking the model. <code>OMNIGATE_NL2SQL_REPAIR_ATTEMPTS</code> defaults to 2. The last attempt can use the configured cloud fallback. This check records repairs in the trace and does not itself block execution. Set <code>OMNIGATE_NL2SQL_VALIDATE_GATE=false</code> to disable it (0.10.25).</p>
+<p>The source database checks single-source SQL. The federation planner checks cross-source SQL. For example, if a column belongs to another table, ThinkingSense can move it and add the join. It tries schema-based repairs before asking the model. <code>OMNIGATE_NL2SQL_REPAIR_ATTEMPTS</code> defaults to 2. The last attempt can use the configured cloud fallback. This check records repairs in the trace and does not itself block execution. Set <code>OMNIGATE_NL2SQL_VALIDATE_GATE=false</code> to disable it.</p>
 
-<h3 id="local-model-ask">Ask on a local model (from 0.10.30)</h3>
+<h3 id="local-model-ask">Ask on a local model</h3>
 <p>With a small local model answering (<code>OMNIGATE_LLM_MODE</code> local only or local first), Ask does more of the work itself:</p>
 <ul>
  <li><strong>Questions in stages.</strong> For shares of a total, counts per number of items (including zero), tied winners, averages per group, annual amounts over a span of years and amounts net of repeated adjustments, the model supplies the parts (the candidate rows, the measure, the population) and Ask assembles the SQL. Other questions are answered as before.</li>
@@ -603,7 +603,7 @@
  <li><strong>An optional reviewer.</strong> <code>OMNIGATE_NL2SQL_LOCAL_REVIEW_PORT</code> names a second local model server on the same machine, for example a 14B model, that reviews the small model's draft and may correct it or ask for a missing detail. <code>OMNIGATE_NL2SQL_LOCAL_REVIEW_VERSION</code> labels its answers in the audit trail.</li>
  <li><strong>Ties.</strong> "Including ties", "ties included" and "include every tie" all return every tied winner, and a winners question shows only the fields it asked for.</li>
 </ul>
-<p>Since 0.10.30, DuckDB can run a multi-source question as one statement. For example, <code>RANK() OVER (ORDER BY total DESC)</code> ranks by the computed total. In 0.10.29, every row could rank first.</p>
+<p>DuckDB can run a multi-source question as one statement. For example, <code>RANK() OVER (ORDER BY total DESC)</code> ranks by the computed total.</p>
 </div></section>
 </main>
 
@@ -664,7 +664,7 @@
           <li><a href="api.html">APIs and protocols</a></li>
           <li><a href="configuration.html">Configuration</a></li>
           <li><a href="connectors.html">Connectors</a></li>
-          <li><a href="releases.html">Release notes</a></li>
+          <li><a href="releases.html">What’s new</a></li>
           <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
           <li><a href="llms.txt">llms.txt for AI tools</a></li>
         </ul>

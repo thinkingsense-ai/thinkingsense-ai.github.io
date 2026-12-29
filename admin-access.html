@@ -513,7 +513,7 @@
           <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
           <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
           <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
-          <a href="releases.html"><b>Release notes</b><span>What changed in each version</span></a>
+          <a href="releases.html"><b>What’s new</b><span>What changed in each version</span></a>
         </div>
       </div>
     </div>
@@ -554,7 +554,7 @@
             <a href="api.html">APIs and protocols</a>
             <a href="configuration.html">Configuration</a>
             <a href="connectors.html">Connectors</a>
-            <a href="releases.html">Release notes</a>
+            <a href="releases.html">What’s new</a>
           </details>
         </div>
       </details>
@@ -586,7 +586,7 @@
  <ol><li>On first boot without configured sign-in, read the one-time <code>admin</code> password with <code>docker logs &lt;container&gt;</code> or <code>kubectl logs deploy/&lt;name&gt;</code>. Only its salted hash is stored in <code>bootstrap-admin</code>.</li><li>Open <code>/admin</code>. Configure <code>OMNIGATE_AUTH_USERS</code>, API tokens or single sign-on to retire the generated account.</li></ol><p>One-click cloud stacks use the password set during deployment. For a local trial only, <code>OMNIGATE_INSECURE=true</code> allows access without sign-in and displays a banner.</p>
 
 <h3 id="console-areas">Admin console areas</h3>
- <div class="callout" style="margin:0 0 16px;max-width:760px"><b>New console layout.</b> From 0.10.23 the console is arranged as Context, Develop, Monitor and Ship, with org-wide settings on their own page and a version bar on every page. The <a href="admin-cheatsheet.html">Admin cheat sheet</a> covers every page in that layout. The table below is the 0.10.22 layout.</div>
+ <div class="callout" style="margin:0 0 16px;max-width:760px"><b>New console layout.</b> The console is arranged as Context, Develop, Monitor and Ship, with org-wide settings on their own page and a version bar on every page. The <a href="admin-cheatsheet.html">Admin cheat sheet</a> covers every page in that layout. The table below shows the older layout.</div>
  <figure class="g-fig"><img src="img/admin-overview.jpg" alt="Admin overview with a getting-started checklist and deployment checks"><figcaption>Overview — a five-step checklist to your first trusted answer, plus any deployment checks that need attention.</figcaption></figure>
  <table class="g-table"><thead><tr><th>Area</th><th>What it is for</th></tr></thead><tbody>
   <tr><td>Data Sources</td><td>Databases, uploads, SaaS apps, MCP servers and documents — what the gateway can reach, and which external tools a question may call.</td></tr>
@@ -646,13 +646,13 @@ OMNIGATE_AUTH_OIDC_ADMIN_USERS=alice@example.com</code></pre>
 <h4>Checking it worked</h4><p>Open <code>/admin/login</code> and choose “Continue with &lt;provider&gt;.” If login fails, check the exact <code>issuer</code>, both redirect URIs and the client secret.</p>
 
 <h3 id="sso-replicas">Running several replicas</h3>
-<p>Set the same long random <code>OMNIGATE_OIDC_STATE_SECRET</code> on every replica. Any replica can then verify the sign-in cookie when the provider redirects the browser. Different keys cause intermittent login failures. A single replica needs no setting (0.10.4).</p>
+<p>Set the same long random <code>OMNIGATE_OIDC_STATE_SECRET</code> on every replica. Any replica can then verify the sign-in cookie when the provider redirects the browser. Different keys cause intermittent login failures. A single replica needs no setting.</p>
 
 <h3 id="sso-workspaces">Workspaces from provider groups</h3>
-<p>Create the person as an SSO business user. At sign-in, the ID token’s <code>groups</code> claim supplies roles. To read a different claim, set <code>OMNIGATE_APP_OIDC_GROUPS_CLAIM</code>, for example to <code>cognito:groups</code>. In <b>Settings → Groups</b>, <code>access: { roles: ["Sales-Analysts"] }</code> admits that group. Explicit members also have access. Group changes apply at next sign-in. Since 0.10.25, sessions without a selected Workspace start in the first configured one.</p>
+<p>Create the person as an SSO business user. At sign-in, the ID token’s <code>groups</code> claim supplies roles. To read a different claim, set <code>OMNIGATE_APP_OIDC_GROUPS_CLAIM</code>, for example to <code>cognito:groups</code>. In <b>Settings → Groups</b>, <code>access: { roles: ["Sales-Analysts"] }</code> admits that group. Explicit members also have access. Group changes apply at next sign-in. Sessions without a selected Workspace start in the first configured one.</p>
 
 <h3 id="licence">Licence for the free image</h3>
-<p>The free image can run as the commercial edition with a signed licence: set <code>OMNIGATE_LICENSE</code> to the token, or mount it at <code>/opt/omnigate/license</code>. It is verified offline and re-checked every minute. An expired or invalid licence never stops the server: it stays on the free edition, and the Overview page and <code>GET /api/config</code> show the customer, the expiry and the reason. Added in 0.10.5.</p>
+<p>The free image can run as the commercial edition with a signed licence: set <code>OMNIGATE_LICENSE</code> to the token, or mount it at <code>/opt/omnigate/license</code>. It is verified offline and re-checked every minute. An expired or invalid licence never stops the server: it stays on the free edition, and the Overview page and <code>GET /api/config</code> show the customer, the expiry and the reason.</p>
 </div></section>
 
 <section class="rule-top g-sec" id="access"><div class="wrap">
@@ -663,7 +663,7 @@ OMNIGATE_AUTH_OIDC_ADMIN_USERS=alice@example.com</code></pre>
  <h3 id="security-page">Security: column tags and policy history</h3>
  <ul><li><b>Column tags.</b> In <b>Settings → Security</b>, choose <em>Suggest tags</em> or add one yourself. Approve a suggested tag to apply the matching policy. For example, a <code>tag: pii</code> rule covers a newly approved <code>pii.email</code> column.</li><li><b>Policy history.</b> Review changes, test results, authors and reviewers. Approve, reject or roll back a version. <code>OMNIGATE_POLICY_REVIEW=required</code> requires a second administrator’s approval.</li><li><b>What is actually on.</b> Check each control’s status and each source’s classification, identity forwarding and model access. Missing critical controls block a production-ready rating. See <a href="security.html">Security page</a>.</li></ul>
 
-<h3 id="read-only-tokens">Read-only API tokens for add-ons (from 0.10.36)</h3>
+<h3 id="read-only-tokens">Read-only API tokens for add-ons</h3>
  <p><code>POST /api/query</code> runs SQL for scripts and add-ons. With an admin token it can also change data. Give anything that only reads a <code>sql_reader</code> token instead: <code>OMNIGATE_AUTH_API_TOKENS="&lt;admin-token&gt;:admin,&lt;reader-token&gt;:sql_reader"</code>.</p>
  <ul>
   <li><strong>What it can do.</strong> Call <code>/api/query</code>, and nothing else: every other admin route answers 403. Every statement it sends runs with the same read-only checks as Ask, so an <code>UPDATE</code> or <code>DELETE</code> is refused with SQLSTATE <code>42501</code> and never reaches the database.</li>
@@ -674,7 +674,7 @@ OMNIGATE_AUTH_OIDC_ADMIN_USERS=alice@example.com</code></pre>
  <p>Use a <code>SELECT</code>-only database account for each source so the database also enforces read-only access.</p>
 
 <h3 id="agent-mcp">Securing /mcp/agent</h3>
-<p>When admin sign-in is on and no end-user identity provider is configured, <code>/mcp/agent</code> requires an admin API token (<code>Authorization: Bearer ...</code>). Set <code>OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true</code> to restore anonymous access, or <code>OMNIGATE_AGENT_MCP_ENABLED=false</code> to switch the endpoint off. Changed in 0.10.5.</p>
+<p>When admin sign-in is on and no end-user identity provider is configured, <code>/mcp/agent</code> requires an admin API token (<code>Authorization: Bearer ...</code>). Set <code>OMNIGATE_AGENT_MCP_ALLOW_ANONYMOUS=true</code> to restore anonymous access, or <code>OMNIGATE_AGENT_MCP_ENABLED=false</code> to switch the endpoint off.</p>
 </div></section>
 </main>
 
@@ -735,7 +735,7 @@ OMNIGATE_AUTH_OIDC_ADMIN_USERS=alice@example.com</code></pre>
           <li><a href="api.html">APIs and protocols</a></li>
           <li><a href="configuration.html">Configuration</a></li>
           <li><a href="connectors.html">Connectors</a></li>
-          <li><a href="releases.html">Release notes</a></li>
+          <li><a href="releases.html">What’s new</a></li>
           <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
           <li><a href="llms.txt">llms.txt for AI tools</a></li>
         </ul>
