@@ -1004,43 +1004,50 @@ Title: Answer quality — ThinkingSense
 
 # Answer quality
 
-Review answers, correct recurring mistakes and test how models and generated SQL behave.
+## Correct a wrong invoice answer
 
-Quality
+In this example, Ask gives vendor ID `V-124` for invoice 90017. The invoice header shows V-142.
 
-## Check answer quality
+- Review. Open the flagged answer in Monitor → Review queue. Compare it with the header. The lookup used the wrong invoice.
+- Correct. In Develop → Improvements, edit the lookup to filter by invoice number. Include the question and checked SQL. Select Accept to update the draft.
+- Verify. Run Develop → Tests. Expect `V-142`. Repeat the question as the analyst in Develop → Playground. When it passes, select Save version, then Publish.
 
-- Open a flagged answer in Monitor → Review queue.
-- In Develop → Improvements, review the suggested fix and add a test. For example, if “last quarter” included this month, test the quarter’s end date.
-- Run Develop → Tests. Use Develop → Playground to check what the user sees.
-- Publish from the version bar when the draft passes.
+## Track reviews and test results
 
-### Answer quality loop
+A thumbs-down flags an answer. The quality loop tracks it from the original question through review, approval and later changes in accuracy. Approve trusted questions in Question Bank or Insights.
 
-Track questions from first use through review, approval and drift monitoring. A thumbs-down flags an answer for review. Approve questions in Question Bank or Insights.
+With tests enabled, accepting a fix with a question and checked SQL adds an answer test. Open the test to compare expected and returned rows. See the [invoice evidence example](https://thinkingsense-ai.github.io/evidence.html#invoice-check).
 
-Answer Quality → Quality loop.
+View the quality loop board
 
-### Models and the semantic router
+Answer Quality → Quality loop
 
-Each question is classified Fast, Agentic or Predictive, and low-confidence SQL escalates to a stronger tier. Escalation thresholds apply immediately; model paths and ports apply on restart. A calibration suite (YAML, against your own backends) checks each tier.
+## Check model routing
 
-Settings → Models.
+The semantic router classifies questions as Fast, Agentic or Predictive. When confidence in the SQL is low, it escalates to a stronger tier.
 
-### Generated SQL is checked before it runs
+In Settings → Models, escalation thresholds take effect immediately. Restart after changing model paths or ports. Run a YAML calibration suite against your own backends to check each tier.
 
-The source database checks single-source SQL. The federation planner checks cross-source SQL. For example, if a column belongs to another table, ThinkingSense can move it and add the join. It tries schema-based repairs before asking the model. `OMNIGATE_NL2SQL_REPAIR_ATTEMPTS` defaults to 2. The last attempt can use the configured cloud fallback. This check records repairs in the trace and does not itself block execution. Set `OMNIGATE_NL2SQL_VALIDATE_GATE=false` to disable it.
+View the model settings screen
 
-### Ask on a local model
+Settings → Models
 
-With a small local model answering (`OMNIGATE_LLM_MODE` local only or local first), Ask does more of the work itself:
+## Check generated SQL
 
-- Questions in stages. For shares of a total, counts per number of items (including zero), tied winners, averages per group, annual amounts over a span of years and amounts net of repeated adjustments, the model supplies the parts (the candidate rows, the measure, the population) and Ask assembles the SQL. Other questions are answered as before.
-- A question before a guess. If a question leaves out a value ("the month I have in mind") or offers alternative definitions without choosing ("measured in visits or units", "credited either to the branch that lent it or the one it came back to"), Ask asks one short question, in the user's own words, before any SQL runs. Choices between values ("depot 1 or 2", "January or February") are filters and are not asked about. The reply continues the original question, keeping its columns, filters, ties and order. `OMNIGATE_ASK_CLARIFY=false` turns clarifying questions off.
-- An optional reviewer. `OMNIGATE_NL2SQL_LOCAL_REVIEW_PORT` names a second local model server on the same machine, for example a 14B model, that reviews the small model's draft and may correct it or ask for a missing detail. `OMNIGATE_NL2SQL_LOCAL_REVIEW_VERSION` labels its answers in the audit trail.
-- Ties. "Including ties", "ties included" and "include every tie" all return every tied winner, and a winners question shows only the fields it asked for.
+The database checks single-source SQL. The federation planner checks cross-source SQL. If a column belongs to another table, ThinkingSense first tries a schema-based repair, such as moving the column reference and adding the join. It then asks the model if needed.
 
-DuckDB can run a multi-source question as one statement. For example, `RANK() OVER (ORDER BY total DESC)` ranks by the computed total.
+`OMNIGATE_NL2SQL_REPAIR_ATTEMPTS` defaults to 2. The last attempt can use the configured cloud fallback. The trace records repairs. This check alone does not block execution. Set `OMNIGATE_NL2SQL_VALIDATE_GATE=false` to turn it off.
+
+## How Ask uses a local model
+
+With `OMNIGATE_LLM_MODE` set to `local-only` or `local-first`, Ask helps a small model build the answer.
+
+- Build the calculation. The model supplies candidate rows, the measure and the population. Ask assembles SQL for shares of a total, counts by number of items (including zero), tied winners, group averages, annual amounts across years and amounts net of repeated adjustments. Other questions follow the usual path.
+- Clarify missing details. If the question omits a month or leaves a definition open, such as “visits or units,” Ask uses the user’s words to ask one question before running SQL. “January or February” and “depot 1 or 2” are value filters. The reply preserves columns, filters, ties and order. Set `OMNIGATE_ASK_CLARIFY=false` to disable clarification.
+- Review a draft. Set `OMNIGATE_NL2SQL_LOCAL_REVIEW_PORT` to use a second model server on the same machine, such as a 14B model. It can correct the draft or ask for a missing detail. `OMNIGATE_NL2SQL_LOCAL_REVIEW_VERSION` labels its answers in the audit trail.
+- Keep tied winners. “Including ties,” “ties included” and “include every tie” return all tied winners with only the requested fields.
+
+DuckDB can run a multi-source query as one statement. For example, `RANK() OVER (ORDER BY total DESC)` ranks rows by their computed total.
 
 
 ---

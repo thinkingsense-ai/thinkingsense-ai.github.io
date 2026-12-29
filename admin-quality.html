@@ -9,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ThinkingSense documentation">
 <meta property="og:title" content="Answer quality — ThinkingSense">
-<meta property="og:description" content="Review answers, correct recurring mistakes and test how models and generated SQL behave.">
+<meta property="og:description" content="Review a wrong invoice answer, correct the lookup and test the result. Check model routing, SQL repairs and local model behavior.">
 <meta property="og:url" content="https://thinkingsense-ai.github.io/admin-quality.html">
 <meta name="twitter:card" content="summary">
 <link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
@@ -22,7 +22,7 @@
    "@id": "https://thinkingsense-ai.github.io/admin-quality.html#article",
    "headline": "Answer quality",
    "name": "Answer quality — ThinkingSense",
-   "description": "Review answers, correct recurring mistakes and test how models and generated SQL behave.",
+   "description": "Review a wrong invoice answer, correct the lookup and test the result. Check model routing, SQL repairs and local model behavior.",
    "url": "https://thinkingsense-ai.github.io/admin-quality.html",
    "inLanguage": "en",
    "isPartOf": {
@@ -65,7 +65,7 @@
 }
 </script>
 <!-- SITE-META:end -->
-<meta name="description" content="Review answers, correct recurring mistakes and test how models and generated SQL behave.">
+<meta name="description" content="Review a wrong invoice answer, correct the lookup and test the result. Check model routing, SQL repairs and local model behavior.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
@@ -356,6 +356,18 @@
   .ops-links{ margin:0 0 18px; padding:0 0 0 18px; display:grid; gap:8px; max-width:760px; }
   .g-table.ts td:first-child{ width:34%; color:var(--ink); font-weight:600; }
   .g-table.ts td{ color:var(--ink-dim); }
+  .quality-header{ padding-top:clamp(1.25rem,4vw,3rem); }
+  .quality-header h1{ font-size:clamp(2rem,4vw,3rem); line-height:1.1; }
+  main#main > section.g-sec{ background:var(--bg); padding-block:clamp(1.5rem,4vw,3rem); }
+  main#main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .g-sec :is(ul,ol){ padding-inline-start:1.45rem; margin:.65rem 0 1rem; }
+  .g-sec li + li, .g-sec p + p{ margin-top:.55rem; }
+  .g-sec strong, .g-sec b{ color:var(--ink); }
+  .review-steps li::marker{ color:var(--accent); font-weight:700; }
+  .g-sec code{ overflow-wrap:anywhere; }
+  .quality-screen, #quality .toc{ max-width:720px; }
+  .quality-screen{ margin-top:.6rem; }
+  .quality-screen summary{ cursor:pointer; font-weight:600; color:var(--accent); padding:.25rem 0; }
   /* PAGE:end */
 
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
@@ -565,45 +577,59 @@
   </div>
 </nav>
 <main id="main">
-<div class="wrap">
-  <header class="hero">
-    <a class="guide-back" href="guide.html">← Admin guide</a>
-    <h1>Answer quality</h1>
-    <p class="lede">Review answers, correct recurring mistakes and test how models and generated SQL behave.</p>
-    <nav class="toc" aria-label="On this page"><span class="toc-h">On this page</span>
-      <a href="#quality-loop">Review and fixes</a>
-      <a href="#models-router">Models and routing</a>
-      <a href="#sql-validation">SQL validation</a>
-      <a href="#local-model-ask">Local models</a>
-    </nav>
-  </header>
-</div>
+<div class="wrap"><header class="quality-header">
+  <a class="guide-back" href="guide.html">← Admin guide</a>
+  <h1>Answer quality</h1>
+</header></div>
 
-<section class="rule-top g-sec" id="quality"><div class="wrap">
- <div class="kicker">Quality</div>
- <h2>Check answer quality</h2>
- <ol><li>Open a flagged answer in <b>Monitor → Review queue</b>.</li><li>In <b>Develop → Improvements</b>, review the suggested fix and add a test. For example, if “last quarter” included this month, test the quarter’s end date.</li><li>Run <b>Develop → Tests</b>. Use <b>Develop → Playground</b> to check what the user sees.</li><li>Publish from the version bar when the draft passes.</li></ol>
+<section class="g-sec" id="quality"><div class="wrap">
+  <h2>Correct a wrong invoice answer</h2>
+  <p>In this example, Ask gives vendor ID <code>V-124</code> for invoice 90017. The invoice header shows <strong>V-142</strong>.</p>
+  <ol class="review-steps">
+    <li><strong>Review.</strong> Open the flagged answer in <b>Monitor → Review queue</b>. Compare it with the header. The lookup used the wrong invoice.</li>
+    <li><strong>Correct.</strong> In <b>Develop → Improvements</b>, edit the lookup to filter by invoice number. Include the question and checked SQL. Select <b>Accept</b> to update the draft.</li>
+    <li><strong>Verify.</strong> Run <b>Develop → Tests</b>. Expect <code>V-142</code>. Repeat the question as the analyst in <b>Develop → Playground</b>. When it passes, select <b>Save version</b>, then <b>Publish</b>.</li>
+  </ol>
+  <nav class="toc" aria-label="On this page">
+    <a href="#quality-loop">Review and tests</a><a href="#models-router">Model routing</a>
+    <a href="#sql-validation">SQL validation</a><a href="#local-model-ask">Local models</a>
+  </nav>
+</div></section>
 
- <h3 id="quality-loop">Answer quality loop</h3>
- <p>Track questions from first use through review, approval and drift monitoring. A thumbs-down flags an answer for review. Approve questions in Question Bank or Insights.</p>
- <figure class="g-fig"><img src="img/admin-quality-loop.jpg" alt="Answer quality loop board with columns Asked, Flagged, Under review, Fixed and trusted"><figcaption>Answer Quality → Quality loop.</figcaption></figure>
+<section class="rule-top g-sec" id="quality-loop"><div class="wrap">
+  <h2>Track reviews and test results</h2>
+  <p>A thumbs-down flags an answer. The quality loop tracks it from the original question through review, approval and later changes in accuracy. Approve trusted questions in <b>Question Bank</b> or <b>Insights</b>.</p>
+  <p>With tests enabled, accepting a fix with a question and checked SQL adds an answer test. Open the test to compare expected and returned rows. See the <a href="evidence.html#invoice-check">invoice evidence example</a>.</p>
+  <details class="quality-screen"><summary>View the quality loop board</summary>
+    <figure class="g-fig"><img src="img/admin-quality-loop.jpg" loading="lazy" alt="Quality loop board with stages from Asked and Flagged to Fixed and trusted"><figcaption>Answer Quality → Quality loop</figcaption></figure>
+  </details>
+</div></section>
 
-<h3 id="models-router">Models and the semantic router</h3>
- <p>Each question is classified Fast, Agentic or Predictive, and low-confidence SQL escalates to a stronger tier. Escalation thresholds apply immediately; model paths and ports apply on restart. A calibration suite (YAML, against your own backends) checks each tier.</p>
- <figure class="g-fig"><img src="img/admin-models.jpg" alt="LLM settings page with the semantic router card"><figcaption>Settings → Models.</figcaption></figure>
+<section class="rule-top g-sec" id="models-router"><div class="wrap">
+  <h2>Check model routing</h2>
+  <p>The semantic router classifies questions as <b>Fast</b>, <b>Agentic</b> or <b>Predictive</b>. When confidence in the SQL is low, it escalates to a stronger tier.</p>
+  <p>In <b>Settings → Models</b>, escalation thresholds take effect immediately. Restart after changing model paths or ports. Run a YAML calibration suite against your own backends to check each tier.</p>
+  <details class="quality-screen"><summary>View the model settings screen</summary>
+    <figure class="g-fig"><img src="img/admin-models.jpg" loading="lazy" alt="Model settings showing the semantic router controls"><figcaption>Settings → Models</figcaption></figure>
+  </details>
+</div></section>
 
-<h3 id="sql-validation">Generated SQL is checked before it runs</h3>
-<p>The source database checks single-source SQL. The federation planner checks cross-source SQL. For example, if a column belongs to another table, ThinkingSense can move it and add the join. It tries schema-based repairs before asking the model. <code>OMNIGATE_NL2SQL_REPAIR_ATTEMPTS</code> defaults to 2. The last attempt can use the configured cloud fallback. This check records repairs in the trace and does not itself block execution. Set <code>OMNIGATE_NL2SQL_VALIDATE_GATE=false</code> to disable it.</p>
+<section class="rule-top g-sec" id="sql-validation"><div class="wrap">
+  <h2>Check generated SQL</h2>
+  <p>The database checks single-source SQL. The federation planner checks cross-source SQL. If a column belongs to another table, ThinkingSense first tries a schema-based repair, such as moving the column reference and adding the join. It then asks the model if needed.</p>
+  <p><code>OMNIGATE_NL2SQL_REPAIR_ATTEMPTS</code> defaults to 2. The last attempt can use the configured cloud fallback. The trace records repairs. This check alone does not block execution. Set <code>OMNIGATE_NL2SQL_VALIDATE_GATE=false</code> to turn it off.</p>
+</div></section>
 
-<h3 id="local-model-ask">Ask on a local model</h3>
-<p>With a small local model answering (<code>OMNIGATE_LLM_MODE</code> local only or local first), Ask does more of the work itself:</p>
-<ul>
- <li><strong>Questions in stages.</strong> For shares of a total, counts per number of items (including zero), tied winners, averages per group, annual amounts over a span of years and amounts net of repeated adjustments, the model supplies the parts (the candidate rows, the measure, the population) and Ask assembles the SQL. Other questions are answered as before.</li>
- <li><strong>A question before a guess.</strong> If a question leaves out a value ("the month I have in mind") or offers alternative definitions without choosing ("measured in visits or units", "credited either to the branch that lent it or the one it came back to"), Ask asks one short question, in the user's own words, before any SQL runs. Choices between values ("depot 1 or 2", "January or February") are filters and are not asked about. The reply continues the original question, keeping its columns, filters, ties and order. <code>OMNIGATE_ASK_CLARIFY=false</code> turns clarifying questions off.</li>
- <li><strong>An optional reviewer.</strong> <code>OMNIGATE_NL2SQL_LOCAL_REVIEW_PORT</code> names a second local model server on the same machine, for example a 14B model, that reviews the small model's draft and may correct it or ask for a missing detail. <code>OMNIGATE_NL2SQL_LOCAL_REVIEW_VERSION</code> labels its answers in the audit trail.</li>
- <li><strong>Ties.</strong> "Including ties", "ties included" and "include every tie" all return every tied winner, and a winners question shows only the fields it asked for.</li>
-</ul>
-<p>DuckDB can run a multi-source question as one statement. For example, <code>RANK() OVER (ORDER BY total DESC)</code> ranks by the computed total.</p>
+<section class="rule-top g-sec" id="local-model-ask"><div class="wrap">
+  <h2>How Ask uses a local model</h2>
+  <p>With <code>OMNIGATE_LLM_MODE</code> set to <code>local-only</code> or <code>local-first</code>, Ask helps a small model build the answer.</p>
+  <ul>
+    <li><strong>Build the calculation.</strong> The model supplies candidate rows, the measure and the population. Ask assembles SQL for shares of a total, counts by number of items (including zero), tied winners, group averages, annual amounts across years and amounts net of repeated adjustments. Other questions follow the usual path.</li>
+    <li><strong>Clarify missing details.</strong> If the question omits a month or leaves a definition open, such as “visits or units,” Ask uses the user’s words to ask one question before running SQL. “January or February” and “depot 1 or 2” are value filters. The reply preserves columns, filters, ties and order. Set <code>OMNIGATE_ASK_CLARIFY=false</code> to disable clarification.</li>
+    <li><strong>Review a draft.</strong> Set <code>OMNIGATE_NL2SQL_LOCAL_REVIEW_PORT</code> to use a second model server on the same machine, such as a 14B model. It can correct the draft or ask for a missing detail. <code>OMNIGATE_NL2SQL_LOCAL_REVIEW_VERSION</code> labels its answers in the audit trail.</li>
+    <li><strong>Keep tied winners.</strong> “Including ties,” “ties included” and “include every tie” return all tied winners with only the requested fields.</li>
+  </ul>
+  <p>DuckDB can run a multi-source query as one statement. For example, <code>RANK() OVER (ORDER BY total DESC)</code> ranks rows by their computed total.</p>
 </div></section>
 </main>
 
