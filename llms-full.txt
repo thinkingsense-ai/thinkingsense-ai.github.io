@@ -410,7 +410,7 @@ Sign in at the address your administrator gave you. For the [local Docker run](h
 
 Choose your Workspace. It sets which data and approved questions you can use.
 
-The sign-in page, with the single sign-on button above the local form.
+Ask sign-in with a local account. Sites with single sign-on also offer their configured provider.
 
 2 · Ask
 
@@ -420,7 +420,7 @@ Pick a starter question to run SQL your administrator has checked. Or type your 
 
 Choose Quick answer for a single question or Deep analysis for several steps. Use Attach file to add data. Try a follow-up like “Break that down by region.”
 
-Approved questions by topic, and the composer with Quick answer, Deep analysis and Attach file.
+Choose a suggested question or enter one in the composer.
 
 3 · Check the answer
 
@@ -430,7 +430,7 @@ Check the label below the answer. It identifies a governed metric, a trusted que
 
 Open How this was answered to see the tables, checks, timing and cost. With the SQL grant, you can also see the query.
 
-"Revenue by territory last quarter": built from the governed revenue metric, from the shop database, with all checks passed.
+Illustrated answer. North has the highest revenue in this sample. Open How this was answered to inspect the steps and SQL.
 
 4 · Keep it
 
@@ -441,7 +441,7 @@ Open How this was answered to see the tables, checks, timing and cost. With the 
 - A dashboard in one request. Ask for it in plain words, for example "a dashboard with revenue by region and orders by month". Each tile is answered under your own access. To change it, say so: "change the first tile to a bar chart".
 - The ⋯ menu under an answer lists what else you can do with it.
 
-A dashboard built from one request, from governed metrics, with a region filter and a drill-down to country.
+Illustrated dashboard with two tiles from one request.
 
 5 · Your own files
 
@@ -451,7 +451,7 @@ With upload access, attach a budget spreadsheet and ask “Which regions went ov
 
 Only you can use the file, in this conversation. It stays encrypted until you remove it or Workspace retention expires (default 7 days).
 
-Answered from an attached `deliveries.csv`. The chips say the answer came from the file, not from a certified metric.
+Illustrated file answer. Harbor Plastics accounts for five late deliveries in the sample.
 
 6 · Bigger questions
 
@@ -461,7 +461,7 @@ In Deep analysis, review the plan before any step runs. Approve, revise or dismi
 
 If a detail is missing, Ask may clarify it first, for example “Which quarter?” If enabled, Include the web sends only the search terms and cites its sources. Python analysis runs forecasts and statistics in an isolated container using data you can access.
 
-A Deep analysis plan: nothing runs until you approve it.
+Illustrated plan. Review the proposed steps before running the analysis.
 
 7 · Shortcuts
 
@@ -740,9 +740,9 @@ Admins and business users can use local accounts or a standard OIDC provider, in
 
 Sign-in and user settings screens
 
-The provider and local sign-in options at `/admin/login`.
+Sign in at `/admin/login`. This demo uses a local account.
 
-Settings → Users & access → Business users.
+Org settings → Users & access. Manage administrator accounts and business-user sign-ins here.
 
 ### Set up an OIDC provider
 
@@ -835,9 +835,9 @@ In Settings → Groups, `access: { roles: ["Sales-Analysts"] }` admits that grou
 
 The console groups tasks under Context, Develop, Monitor and Ship. Organization settings have a separate page. Every page has a version bar. The [admin cheat sheet](https://thinkingsense-ai.github.io/admin-cheatsheet.html) maps each task to its page.
 
-Earlier console layout
+Home shows recent questions and items that need review.
 
-Overview — a five-step checklist to your first trusted answer, plus any deployment checks that need attention.
+Earlier console layout
 
 | Area | What it is for |
 |---|---|
@@ -892,13 +892,13 @@ In this example, Ask gives vendor ID `V-124` for invoice 90017. The invoice head
 
 ## Track reviews and test results
 
-A thumbs-down flags an answer. The quality loop tracks it from the original question through review, approval and later changes in accuracy. Approve trusted questions in Question Bank or Insights.
+A thumbs-down flags an answer for review. Open Review queue to inspect it, then use Trusted questions to manage its approved SQL.
 
 With tests enabled, accepting a fix with a question and checked SQL adds an answer test. Open the test to compare expected and returned rows. See the [invoice evidence example](https://thinkingsense-ai.github.io/evidence.html#invoice-check).
 
-View the quality loop board
+View the review queue
 
-Answer Quality → Quality loop
+Open Review queue to find answers that need attention. Use Tests to check the correction.
 
 ## Check model routing
 
@@ -908,7 +908,7 @@ In Settings → Models, escalation thresholds take effect immediately. Restart a
 
 View the model settings screen
 
-Settings → Models
+Org settings → Models shows the model configuration for this deployment.
 
 ## Check generated SQL
 
@@ -963,11 +963,11 @@ Org settings → Infrastructure on a healthy deployment: status, version and upt
 
 Warnings and their causes
 
-The same page when something is off: the status turns to Needs attention and lists each reason in plain words (here a pod that restarted and two replicas on one node).
+Illustrated warning state. One replica is missing and the model connection timed out.
 
 Kubernetes workload and pods
 
-The Kubernetes section: the workload and its rollout, the load balancer address, the data volume, and each pod with its node, zone, image tag and restarts.
+Illustrated cluster. The Kubernetes section shows rollout status, storage and the state of each pod.
 
 - During an upgrade. It is served by a replica that is up, so it can say what is wrong with the others: the second replica starting, a bad image tag on one replica while the other keeps serving, a node being drained. The measured walk-through is in the [upgrading guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md#watching-it-happen-the-infrastructure-page-app-v01010-and-later). If every replica is down there is no page to open: use your cloud console or `kubectl get pods`.
 - Kubernetes access. The cloud stacks give the app a read-only role for its own namespace (pods, events, volume claims, services, workloads and disruption budgets) and a read of node state. No secrets, logs, exec or write access of any kind. Turn the whole view off with `observability.kubernetes.enabled=false`, or only the node read with `observability.kubernetes.nodes=false`, in the Helm values. Older stacks omit the Kubernetes section if the read-only role is missing. See [supported stack releases](https://thinkingsense-ai.github.io/releases.html#kubernetes-status-versions).
@@ -1278,7 +1278,7 @@ Match the software you run against published vulnerabilities, see which ones you
 
 [Walkthrough](https://thinkingsense-ai.github.io/code-risk.html) [Click-through](https://thinkingsense-ai.github.io/code-risk-demo.html)
 
-The click-through is 13 screens from a running server. Video: [which fix comes first?](https://thinkingsense-ai.github.io/Docker/video-demo/#code-risk)
+The 13-screen tour follows an illustrated change through review and approval. Video: [which fix comes first?](https://thinkingsense-ai.github.io/Docker/video-demo/#code-risk)
 
 ### Vendor risk
 
@@ -1451,7 +1451,7 @@ Open the admin console and go to Ship → More → Code risk. The page has a che
 
 Ship → More → Code risk: the checklist, and the form to add repositories or a whole GitHub organisation.
 
-The repositories being watched, a Git sign-in for private ones (the token is never shown), and one role per person.
+Configure read-only Git access for private repositories and assign a role to each person.
 
 The administrator can add and change software but can never approve a change. Approvals stay with the business users you made approvers.
 
@@ -1467,15 +1467,15 @@ The administrator can add and change software but can never approve a change. Ap
 | Which repositories does code risk watch? | Each repository with its tier and how many vulnerabilities affect it. |
 | Which code risk changes are waiting for approval? | Each waiting change and which approval it still needs. |
 
-"What should we patch this week?" answered in Ask, with the button that opens Code risk.
+Illustrated answer to “What should we patch this week?” Open Code risk to review the proposed change.
 
 2. Make the agent. Choose a minimum severity (critical, high or medium) and select Make the agent. Vulnerability watch needs a model. Each run can draft up to three fixes for exploited threats or critical threats in packages your code uses. Shadow mode previews drafts. After review, an admin can enable live drafts on the Agents page (commercial edition).
 
-The Code risk page: what to ask, the one-click agent, and this week's plan.
+Illustrated weekly plan. Review urgent changes first or create a watch agent for future findings.
 
 3. Send a change for approval. Review the draft from you or your agent, then send it to a listed approver. If the list is empty, ask an administrator to assign one.
 
-A change waiting for approval: the exact edit, the drafted pull request and ticket, and who can approve it.
+Illustrated decision. The reviewer can inspect the proposed edit and see which approvals are still needed.
 
 Nothing is sent to GitHub or ServiceNow: the pull request and change ticket are drafted in full for your teams to use.
 
@@ -1545,13 +1545,13 @@ What the vendor sees: no account, no tracking, save as you go.
 
 4. Ask the vendor to fix, or accept the risk. On the vendor’s Findings tab, tick findings and click Ask the vendor to fix. The vendor uses one link to provide a plan and date, report a fix or dispute a finding. Check the response before marking it verified. To accept a risk instead, ask for a waiver with a reason and an end date. A different approver decides it, and it reopens on its end date.
 
-Findings: open a row for the sentence it rests on, the vendor’s answer, and what you can do.
+Select a finding to inspect its evidence and decide what to do.
 
 Remediation: every request, who has the next move, and how much is done.
 
 5. Watch the suppliers behind your vendors. Suppliers lists your vendors’ own suppliers and flags the ones that many of your critical vendors, or many tier-1 services, depend on. One outage there would hit you several ways at once.
 
-Suppliers: Amazon Web Services is shared by two critical vendors and reaches three tier-1 services.
+Suppliers shows dependencies shared by your vendors.
 
 ## The vendor score
 
@@ -2669,6 +2669,8 @@ tests:
 ```
 
 ### Natural-language questions in the Ask app
+
+These screens replay the documented Alice and Bob results in the current Ask app. The SQL transcript below shows the original checks.
 
 alice asks "List each employee's name and salary". The real salaries are 98,000, 120,500 and 87,250; she gets 90,000, 120,000 and 80,000, because her grant masks salary to a band of 10,000. The mask is applied inside the gateway, so the chart and the table are consistent.
 

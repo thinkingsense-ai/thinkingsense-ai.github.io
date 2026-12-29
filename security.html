@@ -393,7 +393,7 @@
           <a href="deploy-docker.html"><b>Quick start with Docker</b><span>The free edition on your machine, then a first question</span></a>
           <a href="deploy.html"><b>Choose a deployment</b><span>Local Docker, AWS, Azure, Google Cloud or Oracle Cloud</span></a>
           <a href="demo-data.html"><b>Sample data</b><span>Data sets with approved questions, and what to ask them</span></a>
-          <a href="demo.html"><b>Product tour</b><span>45 screens from a running server, no setup</span></a>
+          <a href="demo.html"><b>Product tour</b><span>45 screens of Ask and the admin console</span></a>
         </div>
       </details>
       <details class="navdrop" name="docs-navigation">
@@ -711,6 +711,7 @@ tests:
     expect: denied</pre>
 
     <h3 style="margin:30px 0 8px">Natural-language questions in the Ask app</h3>
+    <p class="section-sub">These screens replay the documented Alice and Bob results in the current Ask app. The SQL transcript below shows the original checks.</p>
     <figure class="diagram">
       <img src="img/security-demo-alice-salary.jpg" alt="The Ask app answering 'List each employee's name and salary' for alice: a bar chart and a table showing 90,000 for Ann Lee, 120,000 for Ben Ortiz and 80,000 for Cara Wu">
       <figcaption><b>alice</b> asks "List each employee's name and salary". The real salaries are 98,000, 120,500 and 87,250; she gets 90,000, 120,000 and 80,000, because her grant masks salary to a band of 10,000. The mask is applied inside the gateway, so the chart and the table are consistent.</figcaption>

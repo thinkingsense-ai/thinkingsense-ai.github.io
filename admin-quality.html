@@ -456,7 +456,7 @@
           <a href="deploy-docker.html"><b>Quick start with Docker</b><span>The free edition on your machine, then a first question</span></a>
           <a href="deploy.html"><b>Choose a deployment</b><span>Local Docker, AWS, Azure, Google Cloud or Oracle Cloud</span></a>
           <a href="demo-data.html"><b>Sample data</b><span>Data sets with approved questions, and what to ask them</span></a>
-          <a href="demo.html"><b>Product tour</b><span>45 screens from a running server, no setup</span></a>
+          <a href="demo.html"><b>Product tour</b><span>45 screens of Ask and the admin console</span></a>
         </div>
       </details>
       <details class="navdrop current" name="docs-navigation">
@@ -571,10 +571,10 @@
 
 <section class="rule-top g-sec" id="quality-loop"><div class="wrap">
   <h2>Track reviews and test results</h2>
-  <p>A thumbs-down flags an answer. The quality loop tracks it from the original question through review, approval and later changes in accuracy. Approve trusted questions in <b>Question Bank</b> or <b>Insights</b>.</p>
+  <p>A thumbs-down flags an answer for review. Open <b>Review queue</b> to inspect it, then use <b>Trusted questions</b> to manage its approved SQL.</p>
   <p>With tests enabled, accepting a fix with a question and checked SQL adds an answer test. Open the test to compare expected and returned rows. See the <a href="evidence.html#invoice-check">invoice evidence example</a>.</p>
-  <details class="quality-screen"><summary>View the quality loop board</summary>
-    <figure class="g-fig"><img src="img/admin-quality-loop.jpg" loading="lazy" alt="Quality loop board with stages from Asked and Flagged to Fixed and trusted"><figcaption>Answer Quality → Quality loop</figcaption></figure>
+  <details class="quality-screen"><summary>View the review queue</summary>
+    <figure class="g-fig"><img src="img/admin-quality-loop.jpg" loading="lazy" alt="Review queue in the admin console"><figcaption>Open Review queue to find answers that need attention. Use Tests to check the correction.</figcaption></figure>
   </details>
 </div></section>
 
@@ -583,7 +583,7 @@
   <p>The semantic router classifies questions as <b>Fast</b>, <b>Agentic</b> or <b>Predictive</b>. When confidence in the SQL is low, it escalates to a stronger tier.</p>
   <p>In <b>Settings → Models</b>, escalation thresholds take effect immediately. Restart after changing model paths or ports. Run a YAML calibration suite against your own backends to check each tier.</p>
   <details class="quality-screen"><summary>View the model settings screen</summary>
-    <figure class="g-fig"><img src="img/admin-models.jpg" loading="lazy" alt="Model settings showing the semantic router controls"><figcaption>Settings → Models</figcaption></figure>
+    <figure class="g-fig"><img src="img/admin-models.jpg" loading="lazy" alt="Models page with routing settings"><figcaption>Org settings → Models shows the model configuration for this deployment.</figcaption></figure>
   </details>
 </div></section>
 

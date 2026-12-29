@@ -45,7 +45,7 @@ This site is the technical documentation: architecture, APIs, configuration, dep
 
 ## Optional
 
-- [Product tour](https://thinkingsense-ai.github.io/demo.html): 45 screens captured from a running server, the Ask app and the admin console.
+- [Product tour](https://thinkingsense-ai.github.io/demo.html): 45 screens of the Ask app and admin console, with illustrated answers and a sample deployment.
 - [Code risk click-through](https://thinkingsense-ai.github.io/code-risk-demo.html): 13 screens of the code risk workflow.
 - [Recorded demos](https://thinkingsense-ai.github.io/Docker/video-demo/): narrated videos of the use cases.
 - [Docker repository](https://github.com/thinkingsense-ai/Docker): compose files, upgrade and backup guides for the free edition.
