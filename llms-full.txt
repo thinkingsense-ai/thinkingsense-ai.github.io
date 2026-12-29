@@ -3064,6 +3064,107 @@ Title: APIs and protocols — ThinkingSense
 
 # APIs and protocols
 
+Start with a request below, or jump to the full API reference.
+
+## Common calls
+
+The examples use a local server and sample sales data. Use your server address and credentials when you try them.
+
+Run a SQL query `POST /api/query`
+
+Set `OMNIGATE_TOKEN` to a `sql_reader` token. Replace `sales.orders` with a table you can read. SQL result cells come back as text.
+
+Request
+
+```
+curl -sS http://localhost:8080/api/query \
+  -H "Authorization: Bearer $OMNIGATE_TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"sql":"SELECT COUNT(*) AS orders FROM sales.orders","readOnly":true}'
+```
+
+Response excerpt
+
+```
+{
+  "columns": ["orders"],
+  "rows": [["12"]]
+}
+```
+
+SQL options and row limits
+
+Ask a question `POST /api/ask`
+
+Use the sign-in example to save your Ask session cookie in `jar`. The server streams progress as it works. Read the `done` event for the answer.
+
+Request
+
+```
+curl -N -b jar http://localhost:8080/api/ask \
+  -H 'X-Requested-With: curl' \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"How many orders are there?"}'
+```
+
+Final stream event (excerpt)
+
+```
+data: {"step":"done","answer":"There are 12 orders."}
+```
+
+Ask events, cancellation and approvals
+
+Query a governed metric `POST /api/semantic/query`
+
+Use an Ask session cookie saved in `jar`. This example needs a `sales` workspace and view that define `revenue` and `region`. The caller can see only the East region.
+
+Request
+
+```
+curl -sS -b jar http://localhost:8080/api/semantic/query \
+  -H 'X-Requested-With: curl' \
+  -H 'Content-Type: application/json' \
+  -d '{"workspace":"sales","view":"sales",
+       "measures":["revenue"],"dimensions":["region"]}'
+```
+
+Response excerpt
+
+```
+{
+  "workspace": "sales",
+  "rows": [["East", "180"]]
+}
+```
+
+Metric filters, views and response fields
+
+Fetch a published answer `GET /api/v1/answers`
+
+When an admin publishes a question, the server returns an `endpoint` and an `apiKey`. Set `ANSWER_URL` and `ANSWER_KEY` to those values. Each call runs the approved question as its configured user.
+
+Request
+
+```
+curl -sS "$ANSWER_URL" \
+  -H "Authorization: Bearer $ANSWER_KEY"
+```
+
+Response excerpt
+
+```
+{
+  "columns": ["orders"],
+  "rows": [[12]],
+  "rowCount": 1
+}
+```
+
+Publish a question and get its key
+
+## Full API reference
+
 Use HTTP, MCP, SQL wire protocols, gRPC JDBC, webhooks or SCIM to connect. Every query follows the same [statement pipeline](https://thinkingsense-ai.github.io/platform.html#architecture) and access rules.
 
 The server publishes no OpenAPI document; this page is the reference. There is no dedicated health endpoint: the Kubernetes chart's readiness probe is `GET /` on port 8080.

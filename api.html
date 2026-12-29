@@ -9,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ThinkingSense documentation">
 <meta property="og:title" content="APIs and protocols — ThinkingSense">
-<meta property="og:description" content="ThinkingSense API reference: the SQL query API, Ask API, semantic layer REST and GraphQL, published answers, embed API and JavaScript SDK, workflows API, webhooks, MCP server and client, PostgreSQL, MySQL and Oracle wire protocols, the JDBC driver, SCIM and observability.">
+<meta property="og:description" content="Try common ThinkingSense API calls with short requests and sample responses. Browse the full reference for authentication, endpoints, protocols and limits.">
 <meta property="og:url" content="https://thinkingsense-ai.github.io/api.html">
 <meta name="twitter:card" content="summary">
 <link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
@@ -22,7 +22,7 @@
    "@id": "https://thinkingsense-ai.github.io/api.html#article",
    "headline": "APIs and protocols",
    "name": "APIs and protocols — ThinkingSense",
-   "description": "ThinkingSense API reference: the SQL query API, Ask API, semantic layer REST and GraphQL, published answers, embed API and JavaScript SDK, workflows API, webhooks, MCP server and client, PostgreSQL, MySQL and Oracle wire protocols, the JDBC driver, SCIM and observability.",
+   "description": "Try common ThinkingSense API calls with short requests and sample responses. Browse the full reference for authentication, endpoints, protocols and limits.",
    "url": "https://thinkingsense-ai.github.io/api.html",
    "inLanguage": "en",
    "isPartOf": {
@@ -59,7 +59,7 @@
 }
 </script>
 <!-- SITE-META:end -->
-<meta name="description" content="ThinkingSense API reference: the SQL query API, Ask API, semantic layer REST and GraphQL, published answers, embed API and JavaScript SDK, workflows API, webhooks, MCP server and client, PostgreSQL, MySQL and Oracle wire protocols, the JDBC driver, SCIM and observability.">
+<meta name="description" content="Try common ThinkingSense API calls with short requests and sample responses. Browse the full reference for authentication, endpoints, protocols and limits.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
@@ -428,6 +428,26 @@
   .hero-note{ max-width:860px; font-size:14px; color:var(--ink-dim); margin:4px 0 0; }
   .section-head h2 code{ font-size:.82em; }
   #main section pre.code{ margin-top:16px; }
+
+  main > .wrap > .hero{ padding-bottom:1rem; }
+  #common-calls{ padding-block:1rem 2.5rem; }
+  #full-reference{ padding-block:2.5rem; }
+  #ask-login-example, #main section[id], .sub-h[id]{ scroll-margin-top:5rem; }
+  .api-intro{ margin:.45rem 0 1rem; color:var(--ink-dim); }
+  .api-call{ border-top:1px solid var(--rule); }
+  .api-call:last-child{ border-bottom:1px solid var(--rule); }
+  .api-call summary{ padding:1rem 0; cursor:pointer; color:var(--accent); font-weight:650; }
+  .api-call summary code{ display:inline-block; margin-inline-start:.75rem; font-size:.85rem; font-weight:500; color:var(--ink-dim); }
+  .api-call p{ margin:0 0 .8rem; max-width:80ch; }
+  .api-pair{ display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:.75rem 1.25rem; margin-bottom:1rem; }
+  .api-pair figure{ min-width:0; margin:0; }
+  .api-pair figcaption{ color:var(--ink-dim); font-size:.83rem; margin-bottom:.35rem; }
+  #common-calls .api-pair pre{ white-space:pre-wrap; overflow-wrap:anywhere; margin:0; }
+  .api-call > a{ display:inline-block; margin-bottom:1.2rem; }
+  @media (max-width:700px){
+    .api-pair{ grid-template-columns:minmax(0,1fr); }
+    .api-call summary code{ display:block; margin:.25rem 0 0 1.05rem; }
+  }
   /* PAGE:end */
 
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
@@ -640,17 +660,104 @@
   <div class="hero">
     <span class="eyebrow">● Reference</span>
     <h1>APIs and protocols</h1>
-    <p class="lede">Use HTTP, MCP, SQL wire protocols, gRPC JDBC, webhooks or SCIM to connect. Every query follows the same <a href="platform.html#architecture">statement pipeline</a> and access rules.</p>
+    <p class="lede">Start with a request below, or jump to the <a href="#full-reference">full API reference</a>.</p>
+  </div>
+</div>
+
+<section id="common-calls" aria-labelledby="common-heading">
+  <div class="wrap">
+    <h2 id="common-heading">Common calls</h2>
+    <p class="api-intro">The examples use a local server and sample sales data. Use your server address and credentials when you try them.</p>
+    <details class="api-call" open>
+      <summary>Run a SQL query <code>POST /api/query</code></summary>
+      <p>Set <code>OMNIGATE_TOKEN</code> to a <code>sql_reader</code> token. Replace <code>sales.orders</code> with a table you can read. SQL result cells come back as text.</p>
+      <div class="api-pair">
+        <figure><figcaption>Request</figcaption>
+          <pre class="code"><code>curl -sS http://localhost:8080/api/query \
+  -H "Authorization: Bearer $OMNIGATE_TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"sql":"SELECT COUNT(*) AS orders FROM sales.orders","readOnly":true}'</code></pre>
+        </figure>
+        <figure><figcaption>Response excerpt</figcaption>
+          <pre class="code"><code>{
+  "columns": ["orders"],
+  "rows": [["12"]]
+}</code></pre>
+        </figure>
+      </div>
+      <a href="#query">SQL options and row limits</a>
+    </details>
+    <details class="api-call">
+      <summary>Ask a question <code>POST /api/ask</code></summary>
+      <p>Use the <a href="#ask-login-example">sign-in example</a> to save your Ask session cookie in <code>jar</code>. The server streams progress as it works. Read the <code>done</code> event for the answer.</p>
+      <div class="api-pair">
+        <figure><figcaption>Request</figcaption>
+          <pre class="code"><code>curl -N -b jar http://localhost:8080/api/ask \
+  -H 'X-Requested-With: curl' \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"How many orders are there?"}'</code></pre>
+        </figure>
+        <figure><figcaption>Final stream event (excerpt)</figcaption>
+          <pre class="code"><code>data: {"step":"done","answer":"There are 12 orders."}</code></pre>
+        </figure>
+      </div>
+      <a href="#ask">Ask events, cancellation and approvals</a>
+    </details>
+    <details class="api-call">
+      <summary>Query a governed metric <code>POST /api/semantic/query</code></summary>
+      <p>Use an <a href="#ask-login-example">Ask session cookie</a> saved in <code>jar</code>. This example needs a <code>sales</code> workspace and view that define <code>revenue</code> and <code>region</code>. The caller can see only the East region.</p>
+      <div class="api-pair">
+        <figure><figcaption>Request</figcaption>
+          <pre class="code"><code>curl -sS -b jar http://localhost:8080/api/semantic/query \
+  -H 'X-Requested-With: curl' \
+  -H 'Content-Type: application/json' \
+  -d '{"workspace":"sales","view":"sales",
+       "measures":["revenue"],"dimensions":["region"]}'</code></pre>
+        </figure>
+        <figure><figcaption>Response excerpt</figcaption>
+          <pre class="code"><code>{
+  "workspace": "sales",
+  "rows": [["East", "180"]]
+}</code></pre>
+        </figure>
+      </div>
+      <a href="#semantic">Metric filters, views and response fields</a>
+    </details>
+    <details class="api-call">
+      <summary>Fetch a published answer <code>GET /api/v1/answers</code></summary>
+      <p>When an admin publishes a question, the server returns an <code>endpoint</code> and an <code>apiKey</code>. Set <code>ANSWER_URL</code> and <code>ANSWER_KEY</code> to those values. Each call runs the approved question as its configured user.</p>
+      <div class="api-pair">
+        <figure><figcaption>Request</figcaption>
+          <pre class="code"><code>curl -sS "$ANSWER_URL" \
+  -H "Authorization: Bearer $ANSWER_KEY"</code></pre>
+        </figure>
+        <figure><figcaption>Response excerpt</figcaption>
+          <pre class="code"><code>{
+  "columns": ["orders"],
+  "rows": [[12]],
+  "rowCount": 1
+}</code></pre>
+        </figure>
+      </div>
+      <a href="#published-answers">Publish a question and get its key</a>
+    </details>
+  </div>
+</section>
+
+<section id="full-reference" class="rule-top" aria-labelledby="reference-heading">
+  <div class="wrap">
+    <h2 id="reference-heading">Full API reference</h2>
+    <p class="api-intro">Use HTTP, MCP, SQL wire protocols, gRPC JDBC, webhooks or SCIM to connect. Every query follows the same <a href="platform.html#architecture">statement pipeline</a> and access rules.</p>
     <p class="hero-note">The server publishes no OpenAPI document; this page is the reference. There is no dedicated health endpoint: the Kubernetes chart's readiness probe is <code>GET /</code> on port 8080.</p>
-    <nav class="toc" aria-label="On this page">
-      <span class="toc-h">On this page</span>
+    <nav class="toc" aria-label="Full reference topics">
+      <span class="toc-h">Topics</span>
       <a href="#overview">Overview</a><a href="#auth">Authentication</a><a href="#query">SQL query API</a><a href="#ask">Ask API</a>
       <a href="#semantic">Semantic layer API</a><a href="#published-answers">Published answers</a><a href="#embed">Embedding</a>
       <a href="#workflows">Workflows API</a><a href="#webhooks">Webhooks and chat events</a><a href="#mcp">MCP</a>
       <a href="#wire">SQL wire protocols</a><a href="#jdbc">gRPC and JDBC</a><a href="#scim">SCIM</a><a href="#observability">Observability</a><a href="#editions">Edition limits</a>
     </nav>
   </div>
-</div>
+</section>
 
 <section id="overview" class="rule-top">
   <div class="wrap">
@@ -761,7 +868,7 @@
         <tr><td>Read-only</td><td>Requests to change data are refused.</td></tr>
       </tbody>
     </table></div>
-    <pre class="code"><span class="k">curl</span> -s -c jar -X POST http://localhost:8080/app/login \
+    <pre class="code" id="ask-login-example"><span class="k">curl</span> -s -c jar -X POST http://localhost:8080/app/login \
   -H <span class="s">"Content-Type: application/json"</span> -H <span class="s">"X-Requested-With: curl"</span> \
   -d <span class="s">'{"username": "demo", "password": "demo"}'</span>
 <span class="k">curl</span> -N -b jar -X POST http://localhost:8080/api/ask \
