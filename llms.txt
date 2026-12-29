@@ -34,7 +34,7 @@ This site is the technical documentation: architecture, APIs, configuration, dep
 - [Governed agents](https://thinkingsense-ai.github.io/agents.html): Follow an invoice agent as it spots a possible duplicate and asks for approval. Explore the evidence, controls, decision record and agent setup.
 - [Model tuning](https://thinkingsense-ai.github.io/models.html): See how a reviewed invoice decision can train a small model, when a larger model helps, and how to evaluate the result before deployment.
 - [Security](https://thinkingsense-ai.github.io/security.html): See how the same salary question gives two people different results. Explore the policies behind sign-in, data access, AI, encryption and audit.
-- [Benchmarks and evidence](https://thinkingsense-ai.github.io/evidence.html): How ThinkingSense results are measured, the published TPC-H routing benchmark, and the walkthroughs you can run yourself.
+- [Benchmarks and evidence](https://thinkingsense-ai.github.io/evidence.html): Check an invoice answer against a known result, then explore the pilot scoring rules, TPC-H benchmark, sample data and evaluation guides.
 
 ## Reference
 

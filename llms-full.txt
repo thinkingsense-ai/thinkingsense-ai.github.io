@@ -2949,21 +2949,24 @@ Reporting and assurance
 Page: https://thinkingsense-ai.github.io/evidence.html
 Title: Evidence & resources — ThinkingSense docs
 
-● Evidence & resources · technical guide
+# Checking an answer
 
-# What we measure, and how to read the numbers
+## “Which vendor issued invoice 90017? Give its ID and name.”
 
-Use these measures to check an answer against a known result. Each benchmark lists its dataset and date.
+First, get the expected result. In this example, a checked query reads the vendor ID from the invoice header and looks up the name in the vendor master. Compare that row with the one Ask returns.
 
-How results are measured[Run it yourself](https://thinkingsense-ai.github.io/deploy-docker.html)
+| Result | Vendor ID | Vendor name |
+|---|---|---|
+| Checked query | V-142 | Northstar Components |
+| Ask | V-142 | Northstar Components |
 
-This is the technical guide. The overview for your team is at [thinkingsense.ai](https://thinkingsense.ai).
+Pass. Both the ID and name match. A different vendor would fail. Returning only `V-142` would leave the name missing, so the answer would be incomplete.
 
-Method
+How results are scored[See the invoice-to-vendor relationship](https://thinkingsense-ai.github.io/ontology.html#example)
 
 ## How a pilot scores an answer
 
-A pilot passes only when the result matches the reference. Published benchmarks have their own scoring rules. See the [methodology in ThinkingSense Labs](https://www.thinkingsense.ai/labs).
+In a pilot, an answer passes when its result matches the reference query. Published benchmarks use their own scoring rules. See the [methodology in ThinkingSense Labs](https://www.thinkingsense.ai/labs).
 
 01
 
@@ -2999,37 +3002,18 @@ With TPC-H's business terms and relationships in the semantic layer, the local 4
 
 [Read the TPC-H methodology in ThinkingSense Labs](https://www.thinkingsense.ai/labs)
 
-Approved questions
-
 ## Sample packs with checked SQL
 
-Each pack is a data model with approved questions: SQL written once and checked against the data. The data in all of them is invented. Each set and what to ask it is on the [Sample data page](https://thinkingsense-ai.github.io/demo-data.html#packs).
+Each pack includes fictional data and approved questions backed by checked SQL. Choose a dataset and a question on the [sample data page](https://thinkingsense-ai.github.io/demo-data.html#packs).
 
-Resources by need
+## Try an evaluation
 
-## Pick the one that answers your question
+- [IT risk walkthrough](https://thinkingsense-ai.github.io/it-risk.html) — follow evidence across systems to a dry-run decision.
+- [Product tour](https://thinkingsense-ai.github.io/demo.html) — explore the Ask app and admin console captured from a running server.
+- [Docker guide](https://thinkingsense-ai.github.io/deploy-docker.html) — run the free edition against an approved sample or evaluation source.
+- [Thinking Sense product overview](https://thinkingsense.ai)
 
-01
-
-### See a business workflow
-
-Follow the IT-risk example from cross-system evidence to a dry-run decision. [Read the walkthrough →](https://thinkingsense-ai.github.io/it-risk.html)
-
-02
-
-### Explore the product interface
-
-A click-through tour of the real Ask app and admin console, captured from a running server. [Take the product tour →](https://thinkingsense-ai.github.io/demo.html)
-
-03
-
-### Run a self-hosted evaluation
-
-Set up the free edition against approved sample or evaluation sources. [Read the Docker guide →](https://thinkingsense-ai.github.io/deploy-docker.html)
-
-In a pilot
-
-## What gets measured on your data
+## What to measure on your data
 
 - Reviewer time per case, against your current process
 - Agreement between the recommendation and your reviewers’ decisions

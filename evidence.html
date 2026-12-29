@@ -9,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ThinkingSense documentation">
 <meta property="og:title" content="Evidence &amp; resources — ThinkingSense docs">
-<meta property="og:description" content="How ThinkingSense results are measured, the published TPC-H routing benchmark, and the walkthroughs you can run yourself.">
+<meta property="og:description" content="Check an invoice answer against a known result, then explore the pilot scoring rules, TPC-H benchmark, sample data and evaluation guides.">
 <meta property="og:url" content="https://thinkingsense-ai.github.io/evidence.html">
 <meta name="twitter:card" content="summary">
 <link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
@@ -20,9 +20,9 @@
   {
    "@type": "TechArticle",
    "@id": "https://thinkingsense-ai.github.io/evidence.html#article",
-   "headline": "What we measure, and how to read the numbers",
+   "headline": "Checking an answer",
    "name": "Evidence & resources — ThinkingSense docs",
-   "description": "How ThinkingSense results are measured, the published TPC-H routing benchmark, and the walkthroughs you can run yourself.",
+   "description": "Check an invoice answer against a known result, then explore the pilot scoring rules, TPC-H benchmark, sample data and evaluation guides.",
    "url": "https://thinkingsense-ai.github.io/evidence.html",
    "inLanguage": "en",
    "isPartOf": {
@@ -56,7 +56,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "What we measure, and how to read the numbers",
+     "name": "Checking an answer",
      "item": "https://thinkingsense-ai.github.io/evidence.html"
     }
    ]
@@ -65,7 +65,7 @@
 }
 </script>
 <!-- SITE-META:end -->
-<meta name="description" content="How ThinkingSense results are measured, the published TPC-H routing benchmark, and the walkthroughs you can run yourself.">
+<meta name="description" content="Check an invoice answer against a known result, then explore the pilot scoring rules, TPC-H benchmark, sample data and evaluation guides.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
@@ -433,6 +433,25 @@
     .wrap{ padding-left:20px; padding-right:20px; }
   }
 
+  main#main > section[id]{ background:var(--bg); scroll-margin-top:5rem; }
+  #main > section.rule-top[id]{ border-top:1px solid var(--rule); }
+  #invoice-check{ padding-block:clamp(1.5rem,4vw,3rem); }
+  #evidence-title{ margin:0 0 1rem; font-size:clamp(2rem,3.8vw,3rem); line-height:1.1; letter-spacing:-.035em; }
+  .invoice-check{ max-width:74ch; }
+  .invoice-check h2{ margin:0 0 .5rem; font-size:clamp(1.15rem,2vw,1.45rem); }
+  .evidence-comparison{ display:table; width:100%; margin:1rem 0; border-collapse:collapse; }
+  .evidence-comparison th, .evidence-comparison td{ padding:.6rem .8rem; border-bottom:1px solid var(--rule); text-align:left; }
+  .evidence-comparison thead th{ background:var(--mist); }
+  .evidence-comparison tbody th{ font-weight:600; }
+  .invoice-verdict strong{ color:var(--accent); }
+  .evidence-links{ display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; margin:.6rem 0 0; }
+  .evaluation-resources{ padding-left:1.2rem; }
+  .evaluation-resources li + li{ margin-top:.4rem; }
+  @media (max-width:600px){
+    .evidence-comparison th, .evidence-comparison td{ padding:.5rem .35rem; }
+    .evidence-comparison td:nth-child(2){ white-space:nowrap; }
+  }
+
   /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
   :root{ color-scheme:light;
@@ -639,20 +658,29 @@
   </div>
 </nav>
 <main id="main">
-<div class="wrap">
-  <div class="hero">
-    <span class="eyebrow">● Evidence &amp; resources · technical guide</span>
-    <h1>What we measure, and how to <em>read</em> the numbers</h1>
-    <p class="lede">Use these measures to check an answer against a known result. Each benchmark lists its dataset and date.</p>
-    <div class="hero-ctas"><a class="btn primary" href="#measure">How results are measured</a><a class="btn" href="deploy-docker.html">Run it yourself</a></div>
-    <p class="up-link">This is the technical guide. The overview for your team is at <a href="https://thinkingsense.ai">thinkingsense.ai</a>.</p>
+<section id="invoice-check" aria-labelledby="evidence-title">
+  <div class="wrap">
+    <h1 id="evidence-title">Checking an answer</h1>
+    <div class="invoice-check">
+      <h2>“Which vendor issued invoice 90017? Give its ID and name.”</h2>
+      <p>First, get the expected result. In this example, a checked query reads the vendor ID from the invoice header and looks up the name in the vendor master. Compare that row with the one Ask returns.</p>
+      <table class="evidence-comparison" aria-label="Expected and returned results for the sample invoice">
+        <thead><tr><th scope="col">Result</th><th scope="col">Vendor ID</th><th scope="col">Vendor name</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Checked query</th><td>V-142</td><td>Northstar Components</td></tr>
+          <tr><th scope="row">Ask</th><td>V-142</td><td>Northstar Components</td></tr>
+        </tbody>
+      </table>
+      <p class="invoice-verdict"><strong>Pass.</strong> Both the ID and name match. A different vendor would fail. Returning only <code>V-142</code> would leave the name missing, so the answer would be incomplete.</p>
+      <p class="evidence-links"><a href="#measure">How results are scored</a><a href="ontology.html#example">See the invoice-to-vendor relationship</a></p>
+    </div>
   </div>
-</div>
+</section>
 
 <section id="measure" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">Method</div><h2>How a pilot scores an answer</h2></div>
-    <p class="section-sub">A pilot passes only when the result matches the reference. Published benchmarks have their own scoring rules. See the <a href="https://www.thinkingsense.ai/labs">methodology in ThinkingSense Labs</a>.</p>
+    <div class="section-head"><h2>How a pilot scores an answer</h2></div>
+    <p class="section-sub">In a pilot, an answer passes when its result matches the reference query. Published benchmarks use their own scoring rules. See the <a href="https://www.thinkingsense.ai/labs">methodology in ThinkingSense Labs</a>.</p>
     <div class="grid3"><div class="feature"><div class="num">01</div><h3>The query ran</h3><p>A query can run successfully and still calculate the wrong total.</p></div><div class="feature"><div class="num">02</div><h3>It returned rows</h3><p>For example, a query for June sales can return rows from May if the date filter is missing.</p></div><div class="feature"><div class="num">03</div><h3>It matches the reference</h3><p>Compare result rows with a known-good query. Round numbers to two decimals and ignore column order. Matching rows pass.</p></div></div><p style="margin-top:18px;max-width:72ch" class="section-sub">Missing reference columns count as a diagnostic result. The semantic layer must supply those columns for a full pass.</p>
   </div>
 </section>
@@ -672,23 +700,27 @@
 
 <section id="packs" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">Approved questions</div><h2>Sample packs with checked SQL</h2></div>
+    <div class="section-head"><h2>Sample packs with checked SQL</h2></div>
     
-    <p style="max-width:70ch">Each pack is a data model with approved questions: SQL written once and checked against the data. The data in all of them is invented. Each set and what to ask it is on the <a href="demo-data.html#packs">Sample data page</a>.</p>
+    <p style="max-width:70ch">Each pack includes fictional data and approved questions backed by checked SQL. Choose a dataset and a question on the <a href="demo-data.html#packs">sample data page</a>.</p>
   </div>
 </section>
 
 <section id="resources" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">Resources by need</div><h2>Pick the one that answers your question</h2></div>
-    
-    <div class="grid3"><div class="feature"><div class="num">01</div><h3>See a business workflow</h3><p>Follow the IT-risk example from cross-system evidence to a dry-run decision. <a href="it-risk.html">Read the walkthrough →</a></p></div><div class="feature"><div class="num">02</div><h3>Explore the product interface</h3><p>A click-through tour of the real Ask app and admin console, captured from a running server. <a href="demo.html">Take the product tour →</a></p></div><div class="feature"><div class="num">03</div><h3>Run a self-hosted evaluation</h3><p>Set up the free edition against approved sample or evaluation sources. <a href="deploy-docker.html">Read the Docker guide →</a></p></div></div>
+    <div class="section-head"><h2>Try an evaluation</h2></div>
+    <ul class="evaluation-resources">
+      <li><a href="it-risk.html">IT risk walkthrough</a> — follow evidence across systems to a dry-run decision.</li>
+      <li><a href="demo.html">Product tour</a> — explore the Ask app and admin console captured from a running server.</li>
+      <li><a href="deploy-docker.html">Docker guide</a> — run the free edition against an approved sample or evaluation source.</li>
+      <li><a href="https://thinkingsense.ai">Thinking Sense product overview</a></li>
+    </ul>
   </div>
 </section>
 
 <section id="pilot" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">In a pilot</div><h2>What gets measured on your data</h2></div>
+    <div class="section-head"><h2>What to measure on your data</h2></div>
     
     <ul class="linklist"><li>Reviewer time per case, against your current process</li><li>Agreement between the recommendation and your reviewers’ decisions</li><li>Evidence coverage: how many cases show every source they needed</li><li>Audit completeness of the decision record</li></ul>
   </div>
