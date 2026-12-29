@@ -53,23 +53,46 @@ body > footer {
 }
 .docs-foot-cols {
   display: grid;
-  grid-template-columns: 2fr repeat(3,1fr);
+  grid-template-columns: 1.12fr 1.9fr 2fr 1fr;
   gap: 32px;
 }
-@media (max-width: 800px) {
-  .docs-foot-cols { grid-template-columns: 1fr 1fr; }
-}
-.docs-foot-cols a.product-wordmark { display: block; white-space: normal; margin-bottom: 12px; }
+.docs-foot-cols a.product-wordmark { display: inline-flex; margin-bottom: 12px; }
 .docs-foot-cols .product-wordmark span { white-space: nowrap; }
-.docs-foot-cols p { margin: 0 0 1em; }
-.foot-group h4 {
-  margin: 0 0 12px;
+.docs-foot-cols p { margin: 0; }
+.foot-group { min-width: 0; }
+.foot-group > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
   color: #112e30;
   font: 650 .76rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
   letter-spacing: .1em;
   text-transform: uppercase;
 }
-.foot-group ul { list-style: none; padding: 0; margin: 0; }
+.foot-group > summary::-webkit-details-marker { display: none; }
+.foot-group > summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid #087969;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.foot-group[open] > summary::after { transform: rotate(225deg); }
+.foot-group ul { list-style: none; padding: 0; margin: 12px 0 0; }
+@media (min-width: 961px) {
+  .foot-group:not(:last-child) ul { columns: 2; column-gap: 24px; }
+  .foot-group li { break-inside: avoid; }
+}
+@media (max-width: 960px) {
+  .docs-foot-cols { grid-template-columns: 1fr; gap: 0; }
+  .docs-foot-cols > :first-child { margin-bottom: 32px; }
+  .foot-group { border-top: 1px solid #d8e5df; }
+  .foot-group > summary { min-height: 44px; justify-content: space-between; padding-inline-end: 4px; }
+  .foot-group ul { margin: 0 0 12px; }
+}
 .foot-group a { display: block; margin-bottom: 8px; color: inherit; text-decoration: none; }
 .docs-foot-cols a:hover { color: #087969; text-decoration: underline; text-underline-offset: 4px; }
 .foot-fine { border-top: 1px solid #d8e5df; margin-top: 40px; padding-top: 20px; font-size: .85rem; }

@@ -1,4 +1,4 @@
-/* The product homepage uses a display title. Guides use the platform page's chapter scale. */
+/* The docs homepage uses a compact title. Guides use the platform page's chapter scale. */
 :root {
   --type-body: 17px;
   --type-menu: .95rem;
@@ -8,7 +8,7 @@
   --type-section: clamp(1.5rem, 2.3vw, 2.2rem);
   --type-subheading: 1.13rem;
   --type-lead: 1.14rem;
-  --type-home-title: clamp(3.4rem, 5.6vw, 5.55rem);
+  --type-home-title: clamp(2rem, 1.6rem + 1.6vw, 3rem);
   --type-home-intro: clamp(1.1rem, 1.47vw, 1.34rem);
   --type-home-section: clamp(1.8rem, 2.9vw, 2.7rem);
   --type-footer: .9rem;
@@ -17,7 +17,6 @@
 @media (max-width: 600px) {
   :root {
     --type-body: 16px;
-    --type-home-title: clamp(2.8rem, 12vw, 3.6rem);
   }
 }
 
