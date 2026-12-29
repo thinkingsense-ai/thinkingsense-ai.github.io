@@ -59,15 +59,15 @@ NAV = [
     ]),
     ("guides", "Guides", [
         ("Use the Ask app", "ask-guide.html", "Ask, check, save and share answers"),
-        ("Administer ThinkingSense", "guide.html", "Connect sources, set access, check answers"),
-        ("Source setup", "admin-sources.html", "Connect sources and define the semantic model"),
-        ("Identity and access", "admin-access.html", "Sign-in, single sign-on and permissions"),
+        ("Admin guide", "guide.html", "Connect sources, set access, check answers"),
+        ("Data sources", "admin-sources.html", "Connect a database and check a known record"),
+        ("Users and access", "admin-access.html", "Set sign-in, workspace access and column rules"),
         ("Answer quality", "admin-quality.html", "Review, test and improve answers"),
         ("Deployment operations", "admin-operations.html", "Health, agent workflows and troubleshooting"),
         ("Admin cheat sheet", "admin-cheatsheet.html", "Every page of the admin console"),
     ]),
     ("usecases", "Use cases", [
-        ("All use cases", "solutions.html", "What each one reads, runs and needs"),
+        ("All use cases", "solutions.html", "Walkthroughs, datasets and edition requirements"),
         ("IT and operational risk", "it-risk.html", "One question across two databases, then an approved action"),
         ("Code risk", "code-risk.html", "Published vulnerabilities to approved changes"),
         ("Vendor risk", "vendor-risk.html", "Vendors, their evidence and what is still open"),
@@ -154,8 +154,24 @@ CSS = """/* SITE-NAV:start (written by tools/site_nav.py; edit there) */
   #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
   nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
   footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
   footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
   .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }

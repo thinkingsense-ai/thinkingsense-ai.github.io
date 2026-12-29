@@ -12,7 +12,7 @@ Title: ThinkingSense documentation
 
 # Thinking Sense documentation
 
-Connect your data, ask questions across systems, and send proposed actions to a reviewer.
+Start with a sample question, connect your own data or set up a review workflow.
 
 [Run with Docker](https://thinkingsense-ai.github.io/deploy-docker.html) [Take the product tour](https://thinkingsense-ai.github.io/demo.html)
 
@@ -32,9 +32,9 @@ Connect your data, ask questions across systems, and send proposed actions to a 
 ### Guides
 
 - [Use the Ask app](https://thinkingsense-ai.github.io/ask-guide.html)
-- [Administer ThinkingSense](https://thinkingsense-ai.github.io/guide.html)
-- [Source setup](https://thinkingsense-ai.github.io/admin-sources.html)
-- [Identity and access](https://thinkingsense-ai.github.io/admin-access.html)
+- [Admin guide](https://thinkingsense-ai.github.io/guide.html)
+- [Data sources](https://thinkingsense-ai.github.io/admin-sources.html)
+- [Users and access](https://thinkingsense-ai.github.io/admin-access.html)
 - [Answer quality](https://thinkingsense-ai.github.io/admin-quality.html)
 - [Deployment operations](https://thinkingsense-ai.github.io/admin-operations.html)
 - [Admin cheat sheet](https://thinkingsense-ai.github.io/admin-cheatsheet.html)
@@ -66,7 +66,7 @@ For AI tools: [llms.txt](https://thinkingsense-ai.github.io/llms.txt) maps these
 
 Quick start
 
-## Running locally in three commands
+## Run locally in three commands
 
 ```
 git clone https://github.com/thinkingsense-ai/Docker.git
@@ -94,17 +94,13 @@ Which critical services had both an outage and an open vulnerability? In this wa
 Page: https://thinkingsense-ai.github.io/deploy-docker.html
 Title: Run with Docker — ThinkingSense
 
-● Runs on your own machine
-
 # Run ThinkingSense with Docker
 
 Run ThinkingSense, a sample Postgres database and small local models on your laptop with Docker Compose.
 
 Start in five steps ↓ [View the repo on GitHub ↗](https://github.com/thinkingsense-ai/Docker)
 
-Want it on a cloud with a public address instead? See the one-click guides for [Oracle Cloud](https://thinkingsense-ai.github.io/deploy-oci.html), [AWS](https://thinkingsense-ai.github.io/deploy-aws.html), [Google Cloud](https://thinkingsense-ai.github.io/deploy-gcp.html) and [Azure](https://thinkingsense-ai.github.io/deploy-azure.html).
-
-Before you start
+For a shared cloud deployment, see [Oracle Cloud](https://thinkingsense-ai.github.io/deploy-oci.html), [AWS](https://thinkingsense-ai.github.io/deploy-aws.html), [Google Cloud](https://thinkingsense-ai.github.io/deploy-gcp.html) and [Azure](https://thinkingsense-ai.github.io/deploy-azure.html).
 
 ## What you need
 
@@ -116,15 +112,13 @@ Before you start
 | Free ports | 8080 (the app) plus the demo database ports the recipe publishes, such as 5433, 5442 and 3306. If one is taken, stop what is using it or change the left-hand number in `docker-compose.yml`. |
 | Anthropic API key | Optional for a first look; needed for plain-English questions to be answered by a cloud model |
 
-What actually happens
-
-## Five steps, ending with a first question
+## Start Docker and ask a question
 
 Upgrading? A running deployment keeps its image tag until you change it. If you change a saved source URL, enter its password again. See [what’s new](https://thinkingsense-ai.github.io/releases.html) or read the [full release notes on GitHub](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0).
 
 1
 
-### Get the recipe
+### Clone the repository
 
 The Docker repository holds the Compose file and the build recipe. It is public; no source access is needed.
 
@@ -145,7 +139,7 @@ echo "OMNIGATE_LLM_API_KEY=<your key>" > .env
 
 3
 
-### Start everything
+### Start the services
 
 This builds the images and starts ThinkingSense, a demo Postgres and the local model services. The first run is the slow one.
 
@@ -179,8 +173,6 @@ Which suppliers do we hold the most stock from?
 It is one of the five approved questions about the demo supply-chain data, so it runs SQL that was written once and checked against the data, and comes back as a list of suppliers with the units on hand from each. Open How this was answered under the answer to see the steps, the checks and the tables it read.
 
 Next: [Use the Ask app](https://thinkingsense-ai.github.io/ask-guide.html) for what else you can do with an answer, [load another sample data set](https://thinkingsense-ai.github.io/demo-data.html), or connect your own database.
-
-Next
 
 ## Connect your own database
 
@@ -233,21 +225,15 @@ Everything else is additive: set only what you need.
 
 Every supported source is in the [connector catalog](https://thinkingsense-ai.github.io/connectors.html). For a deployment others will use, see [Choose a deployment](https://thinkingsense-ai.github.io/deploy.html).
 
-Before you share it
-
-## This quick start has no admin login, on purpose
+## Enable sign-in before sharing
 
 The local Compose file sets `OMNIGATE_INSECURE=true`. Anyone who can reach `/admin` can open the console. Before sharing the port, remove that setting and configure `OMNIGATE_AUTH_USERS` as described in the repository README. Without configured sign-in, first boot logs a one-time `admin` password in `docker compose logs`. Cloud stacks require sign-in and support address restrictions. See [Security](https://thinkingsense-ai.github.io/security.html).
 
-The free edition
-
-## What the free edition includes
+## Free edition limits
 
 Up to 100 connections, 3 data sources, one question in flight at a time, 8 join threads and a single node. That is plenty for evaluating on your own data. For more, [contact us](mailto:info@thinkingsense.ai) about a commercial license, which switches a running deployment over without a rebuild.
 
-Alternative
-
-## A ready-made image for ARM machines
+## Run on ARM
 
 If you only want the application itself (for example on an ARM server or an Apple-silicon Mac) and will bring your own database, a pre-built arm64-only image is published in our public Oracle registry. It does not include the demo database or the local models, and it is not built for Intel/AMD machines.
 
@@ -261,15 +247,11 @@ Most people should use the Compose route above, which works on both architecture
 Page: https://thinkingsense-ai.github.io/deploy.html
 Title: Choose a deployment — ThinkingSense
 
-● Get started · Deploy
-
-# Choose where to run it
+# Choose a deployment
 
 Use Docker for a local trial or deploy in your cloud account. Each option starts with sample data you can query.
 
-[On your own machine Local Docker One clone and one command bring up ThinkingSense, a demo Postgres and small local models with Docker Compose. No cloud account needed. You need Docker with Compose, Git, and several GB of free disk for the first run. Docker quick start →](https://thinkingsense-ai.github.io/deploy-docker.html) [Amazon Web Services AWS A CloudFormation stack brings up a right-sized Amazon EKS cluster, a seeded Postgres demo backend and ThinkingSense, entirely from your browser. You need your own AWS account. Deploy to AWS →](https://thinkingsense-ai.github.io/deploy-aws.html) [Microsoft Azure Azure A Bicep/ARM template in the Azure Portal brings up a right-sized AKS cluster with ThinkingSense, the Ask app and a seeded Postgres demo backend. You need an Azure subscription. A free account covers the defaults, quota permitting. Deploy to Azure →](https://thinkingsense-ai.github.io/deploy-azure.html) [Google Cloud Google Cloud One guided script in Cloud Shell brings up a right-sized GKE cluster, a seeded Postgres demo backend and ThinkingSense. You need a Google Cloud project with billing enabled. Deploy to Google Cloud →](https://thinkingsense-ai.github.io/deploy-gcp.html) [Oracle Cloud Infrastructure Oracle Cloud A Resource Manager stack brings up a right-sized Oracle Kubernetes Engine cluster, a seeded Postgres demo backend and ThinkingSense, entirely from your browser. You need an OCI tenancy. Always Free sign-up is available. Deploy to Oracle Cloud →](https://thinkingsense-ai.github.io/deploy-oci.html)
-
-Which one
+[On your own machine Local Docker Run Postgres and small local models with Docker Compose. You need Docker with Compose, Git, and several GB of free disk for the first run. Docker quick start →](https://thinkingsense-ai.github.io/deploy-docker.html) [Amazon Web Services AWS Launch an EKS stack from AWS CloudFormation. You need your own AWS account. Deploy to AWS →](https://thinkingsense-ai.github.io/deploy-aws.html) [Microsoft Azure Azure Deploy the AKS stack with the Azure portal template. You need an Azure subscription. A free account covers the defaults, quota permitting. Deploy to Azure →](https://thinkingsense-ai.github.io/deploy-azure.html) [Google Cloud Google Cloud Run the GKE setup script in Cloud Shell. You need a Google Cloud project with billing enabled. Deploy to Google Cloud →](https://thinkingsense-ai.github.io/deploy-gcp.html) [Oracle Cloud Infrastructure Oracle Cloud Launch the OKE stack in OCI Resource Manager. You need an OCI tenancy. Always Free sign-up is available. Deploy to Oracle Cloud →](https://thinkingsense-ai.github.io/deploy-oci.html)
 
 ## Your own machine, or a shared deployment
 
@@ -281,8 +263,6 @@ Which one
 | Bring your own database only | [The ARM image](https://thinkingsense-ai.github.io/deploy-docker.html#arm) | The application alone, for ARM servers and Apple-silicon Macs, without the demo database or the local models. |
 
 Every option can load the [sample data sets](https://thinkingsense-ai.github.io/demo-data.html). The free edition's limits are listed on the [Docker page](https://thinkingsense-ai.github.io/deploy-docker.html#limits); a commercial licence switches a running deployment over without a rebuild ([info@thinkingsense.ai](mailto:info@thinkingsense.ai)).
-
-Once it is running
 
 ## Where to go next
 
@@ -313,15 +293,11 @@ The Infrastructure page, replicas, upgrades and backups.
 Page: https://thinkingsense-ai.github.io/demo-data.html
 Title: Demo data — ThinkingSense
 
-● Every record is invented
+# Try the sample data
 
-# Try ThinkingSense on ready-made data
+In the Treasury sample, ask which payments await approval for invoices on hold. The answer joins payments in Postgres to invoices in MariaDB. All records are fictional.
 
-Choose a sample dataset at deployment, then run one of its approved questions. Each dataset uses fictional business records.
-
-Choosing one
-
-## Five sets, one choice at deploy time
+## Choose a dataset at installation
 
 On AWS, Oracle Cloud and Azure, select Demo data. On Google Cloud, set `demo_dataset`. Choose at first install. Changing it later does not reseed the three free-edition sources. AWS defaults to All packs.
 
@@ -333,9 +309,7 @@ On AWS, Oracle Cloud and Azure, select Demo data. On Google Cloud, set `demo_dat
 | treasury | Cash, payables, hedges and debt | Postgres (`treasury`, 13 tables) and the ERP in MariaDB (`erp`, 4 tables) | 24 approved |
 | all-packs | All of the above plus manufacturing and a Smithsonian Open Access sample, with a pack picker in the Ask app | Three sources: one Postgres with five schemas, one MariaDB, and a museum directory file | 76 approved |
 
-The packs
-
-## What is in each, and what to ask
+## Questions by dataset
 
 The questions below are word for word from each set's approved list.
 
@@ -407,9 +381,7 @@ The Ask picker includes supply chain, manufacturing, IT risk, BOM, treasury and 
 
 Shows: a realistic mix of sources in one place. It is the heaviest choice and needs the most memory (on AWS the default node size ran it, with little headroom).
 
-If you just installed it
-
-## Your first ten minutes
+## Run a sample question
 
 1
 
@@ -427,7 +399,7 @@ With all packs installed, each pack is a Workspace you choose from the picker: s
 
 ### Click an approved question
 
-Approved questions are written once and checked against the data, so they are the dependable way to see what the product does. The answer shows the rows, a chart where one fits, and the sources and checks used, listed under it.
+Approved questions have been checked against the data. Look below the answer for rows, sources and checks. Some answers also include a chart.
 
 4
 
@@ -439,7 +411,7 @@ In Treasury, ask which payments waiting for approval are for invoices that are o
 
 ### Then ask in your own words
 
-This is written by the model each time, and on the multi-table packs it is less reliable than an approved question. It needs the Anthropic API key you gave at deploy time. It is the fair way to see how far it gets.
+This is written by the model each time, and on the multi-table packs it is less reliable than an approved question. It needs the Anthropic API key you gave at deploy time. Compare its answer with an approved question.
 
 6
 
@@ -447,15 +419,11 @@ This is written by the model each time, and on the multi-table packs it is less 
 
 Sign in to the admin console at `/admin` on the same address with the admin login: data sources, the approved-question bank and the ontology live there. Every record is invented, so nothing you do can touch real data.
 
-How questions work here
-
 ## Approved questions and your own
 
 Each set ships with approved questions: questions with SQL that was written once and checked against the data. In the Ask app they appear as starters. On BOM, treasury and all-packs the deployment also runs a small embedding model that matches what you type to an approved question, so asking one as written returns the saved, checked answer. On supply chain and IT risk they are starters to click.
 
 Your own wording is a different story. A question that is not an approved one is written by the model each time, and on these multi-table sets it is noticeably less reliable than an approved question, with answers that are sometimes wrong or declined. Treat approved questions as the dependable demonstration and free-form questions as a way to see how far it gets. Measured results for each set are in the READMEs linked below.
-
-Optional
 
 ## ABBA for IT Risk: risk management on the same data
 
@@ -468,8 +436,6 @@ ABBA for IT Risk is a second front end beside the Ask app, with its own address 
 
 Workflows. Sending a record for approval, the approvals inbox and the audit view run on the workflow API, which is part of the commercial edition at present. In the free edition you can read everything above but not start or approve a run. Write-back is always a dry run: nothing is sent to a real system.
 
-Free and commercial
-
 ## What the free edition includes
 
 |  | Free edition | Commercial edition |
@@ -479,8 +445,6 @@ Free and commercial
 | ABBA screens (Watch, Exposure, Priorities, Notifications, problem records) | Yes, read only | Yes |
 | Approval workflows and the audit view | Not yet | Yes |
 | Your own data and questions | Yes, within the source limit | Yes |
-
-Without a cloud account
 
 ## Run them on your own machine
 
@@ -500,17 +464,15 @@ Details, accuracy results and the data model for each: [BOM](https://github.com/
 Page: https://thinkingsense-ai.github.io/ask-guide.html
 Title: Use the Ask app — ThinkingSense
 
-● Guides · For business users
-
 # Use the Ask app
 
-Ask a question, check the evidence and save the answer. Access rules hide restricted columns and mask sensitive values, for example as `***`.
+Choose a workspace and ask “What was revenue last month?” Open the answer’s source details, then try “Break that down by region.” Your access rules hide restricted columns and can mask values as `***`.
 
 Setting it up for others? That is the [administrator's guide](https://thinkingsense-ai.github.io/guide.html).
 
 1 · Sign in
 
-## Sign in, and pick a Workspace
+## Sign in and choose a workspace
 
 Sign in at the address your administrator gave you. For the [local Docker run](https://thinkingsense-ai.github.io/deploy-docker.html), open `http://localhost:8080/` and enter `demo` for both username and password.
 
@@ -530,7 +492,7 @@ Approved questions by topic, and the composer with Quick answer, Deep analysis a
 
 3 · Check the answer
 
-## Every answer says how it was built
+## Check how the answer was built
 
 Check the label below the answer. It identifies a governed metric, a trusted question or “Not from a certified metric.” Nearby labels show the source, confidence and checks passed.
 
@@ -540,7 +502,7 @@ Open How this was answered to see the tables, checks, timing and cost. With the 
 
 4 · Keep it
 
-## Save it, watch it, or build a dashboard
+## Save or monitor an answer
 
 - Save adds the answer to one of your dashboards, or to a new one.
 - Alert me when sets a condition on the answer's figures. The server re-checks it and tells you under Alerts.
@@ -561,7 +523,7 @@ Answered from an attached `deliveries.csv`. The chips say the answer came from t
 
 6 · Bigger questions
 
-## A plan first, then the run
+## Review a deep analysis plan
 
 In Deep analysis, review the plan before any step runs. Approve, revise or dismiss it. The results can show which measures move together. Establishing a cause takes more evidence.
 
@@ -622,19 +584,17 @@ Want to see all of this on a running server first? [Take the product tour](https
 ---
 
 Page: https://thinkingsense-ai.github.io/guide.html
-Title: Administer ThinkingSense — ThinkingSense
+Title: Admin guide — ThinkingSense
 
-Guides
-
-# Administer ThinkingSense
+# Admin guide
 
 Use the admin console (`/admin`) to connect your data, manage access and keep answers reliable.
 
-## What do you want to do?
+## Choose an admin task
 
-### [Source setup](https://thinkingsense-ai.github.io/admin-sources.html)
+### [Data sources](https://thinkingsense-ai.github.io/admin-sources.html)
 
-Connect data sources and define the metrics, terms and relationships that give the data meaning.
+Connect the billing database and check a known invoice.
 
 Browse topics in source setup
 
@@ -646,9 +606,9 @@ Browse topics in source setup
 - [Definitions from your other tools, Teams and cost limits](https://thinkingsense-ai.github.io/admin-sources.html#semantic-interop)
 - [Workspaces: schemas and their own context](https://thinkingsense-ai.github.io/admin-sources.html#workspace-context)
 
-### [Identity and access](https://thinkingsense-ai.github.io/admin-access.html)
+### [Users and access](https://thinkingsense-ai.github.io/admin-access.html)
 
-Set up sign-in, connect your identity provider and control which data each user or agent can reach.
+Give an analyst invoice access and protect bank details.
 
 Browse topics in identity and access
 
@@ -667,7 +627,7 @@ Browse topics in identity and access
 
 ### [Answer quality](https://thinkingsense-ai.github.io/admin-quality.html)
 
-Review answers, correct recurring mistakes and test how models and generated SQL behave.
+Correct a wrong vendor ID and test the answer before publishing.
 
 Browse topics in answer quality
 
@@ -679,7 +639,7 @@ Browse topics in answer quality
 
 ### [Deployment operations](https://thinkingsense-ai.github.io/admin-operations.html)
 
-Check deployment health, run agent workflows and troubleshoot problems in production.
+Find a failing replica, check slow queries or troubleshoot a workflow.
 
 Browse topics in deployment operations
 
@@ -1059,26 +1019,19 @@ Title: Deployment operations — ThinkingSense
 
 # Deployment operations
 
-Check deployment health, run agent workflows and troubleshoot problems in production.
+If an answer is slow, open Org settings → Infrastructure. A slow data source points to the connection. High query latency across sources points to the query engine.
 
-Operations
+## Check deployment health
 
-## Deployment operations
+For a slow join, check the query engine and its memory limits.
 
-If service is slow or unavailable, open Infrastructure first.
+### Read the infrastructure status
 
-- [Upgrading guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md): moving a running deployment to a new version, and what to watch while it happens.
-- [Backup and restore](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md): what to keep, and how to bring it back.
-- Each cloud guide's last sections cover checking on a stack, upgrading it and taking it down: [AWS](https://thinkingsense-ai.github.io/deploy-aws.html#examine), [Azure](https://thinkingsense-ai.github.io/deploy-azure.html#manage), [Google Cloud](https://thinkingsense-ai.github.io/deploy-gcp.html#manage), [Oracle Cloud](https://thinkingsense-ai.github.io/deploy-oci.html#manage).
-- [Release notes](https://thinkingsense-ai.github.io/releases.html): what changed in each version.
+Open Org settings → Infrastructure. This read-only admin page refreshes every five seconds. Look for Healthy, Needs attention or Problem, then read the reason. For example, “1 of 2 replicas have joined the cluster” points to a replica issue. “AI model: key rejected (HTTP 401)” points to credentials.
 
-Use the health page to find the failing component. For slow joins, check the query engine and its memory limits.
+Healthy deployment
 
-### Infrastructure: is this deployment healthy?
-
-Open Operations → Infrastructure. This read-only admin page refreshes every five seconds. Look for Healthy, Needs attention or Problem, then read the reason. For example, “1 of 2 replicas have joined the cluster” points to a replica issue. “AI model: key rejected (HTTP 401)” points to credentials.
-
-Operations → Infrastructure on a healthy deployment: status, version and uptime, licence, certificate, the replica with its last five minutes.
+Org settings → Infrastructure on a healthy deployment: status, version and uptime, licence, certificate, the replica with its last five minutes.
 
 | Section | What it shows |
 |---|---|
@@ -1090,17 +1043,23 @@ Operations → Infrastructure on a healthy deployment: status, version and uptim
 | Recent events | What changed, newest first and merged across replicas: a replica started, joined or left; the licence changed state; the AI model's key was rejected or recovered; the certificate is close to expiry; a data source became unreachable or came back. |
 | Kubernetes | What the cluster says about this deployment's own pods: the rollout, each pod with the cluster's own reason when it is not running (an image that cannot be pulled and the tag it tried, an init step, no node with room, a memory kill), which nodes and zones the replicas run on, what a node drain may do (the disruption budget), the data volume, the load balancer address and the warnings of the last hour. |
 
+Warnings and their causes
+
 The same page when something is off: the status turns to Needs attention and lists each reason in plain words (here a pod that restarted and two replicas on one node).
+
+Kubernetes workload and pods
 
 The Kubernetes section: the workload and its rollout, the load balancer address, the data volume, and each pod with its node, zone, image tag and restarts.
 
 - During an upgrade. It is served by a replica that is up, so it can say what is wrong with the others: the second replica starting, a bad image tag on one replica while the other keeps serving, a node being drained. The measured walk-through is in the [upgrading guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md#watching-it-happen-the-infrastructure-page-app-v01010-and-later). If every replica is down there is no page to open: use your cloud console or `kubectl get pods`.
 - Kubernetes access. The cloud stacks give the app a read-only role for its own namespace (pods, events, volume claims, services, workloads and disruption budgets) and a read of node state. No secrets, logs, exec or write access of any kind. Turn the whole view off with `observability.kubernetes.enabled=false`, or only the node read with `observability.kubernetes.nodes=false`, in the Helm values. Older stacks omit the Kubernetes section if the read-only role is missing. See [supported stack releases](https://thinkingsense-ai.github.io/releases.html#kubernetes-status-versions).
-- What it is not. It shows the current state and the last few minutes, kept in memory; they start again when a replica restarts. It is not saved history, an alerting system or a replacement for your cloud's own monitoring. Prometheus metrics at `/metrics` remain the way to feed those.
+- History and alerts. The page keeps recent readings in memory until the replica restarts. Use Prometheus at `/metrics` for saved history, monitoring and alerts.
 
 ### Joins across sources
 
-The planner reads source catalog counts every six hours. Set `OMNIGATE_STATS_REFRESH_INTERVAL_MINUTES` to change the interval. It sends filters and column lists to S3, REST and Iceberg. It pushes same-source joins down when one join key is unique. For a cross-source aggregate, it samples up to 200,000 rows of two columns per source and groups locally if that saves transfer time. Allow a fresh database connection per signed-in parallel read so session policies apply.
+- Planning. Catalog counts refresh every six hours. Change the interval with `OMNIGATE_STATS_REFRESH_INTERVAL_MINUTES`.
+- Data transfer. The planner sends filters and column lists to S3, REST and Iceberg. It sends a join to a single source when one join key is unique. For cross-source aggregates, it samples up to 200,000 rows of two columns per source and groups locally if that saves transfer time.
+- Sessions. Allow a fresh database connection for each signed-in parallel read so session policies apply.
 
 ### The DuckDB engine
 
@@ -1114,7 +1073,7 @@ The server log says which engine ran each statement ("executed via the DuckDB en
 
 ### Large joins and memory
 
-Aggregates over a join are folded in as rows stream past, in memory and in disk-spill mode, so a join of millions of rows no longer holds the joined rows. A plain join stops reading once it has the rows that can be returned. The disk-spill threshold scales with the heap, and the heap guard now also stops a runaway `/api/query` statement. Set `OMNIGATE_PARALLEL_JOIN_STREAM_AGGREGATE=false` to restore the previous behaviour.
+The engine aggregates rows as they arrive, both in memory and when spilling to disk. A plain join stops after reading enough rows for the result. The spill threshold scales with the heap. The heap guard also stops runaway `/api/query` statements. Set `OMNIGATE_PARALLEL_JOIN_STREAM_AGGREGATE=false` to restore the previous behavior.
 
 ### Resuming a federated question
 
@@ -1126,6 +1085,13 @@ A different user, different sources or an expired checkpoint starts a fresh run.
 ### Timestamps in results
 
 Single-source JSON results show time-zone-aware values in UTC, for example `2026-11-20T08:15:00Z` for PostgreSQL `timestamptz`. Read a zone-less `timestamp` in its original zone. This applies to `/api/query`, Ask, conversations and embeds. Multi-source results omit the offset. Wire protocols keep their existing formats.
+
+### Upgrade, back up or restore
+
+- [Upgrading guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md): moving a running deployment to a new version, and what to watch while it happens.
+- [Backup and restore](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md): what to keep, and how to bring it back.
+- Each cloud guide's last sections cover checking on a stack, upgrading it and taking it down: [AWS](https://thinkingsense-ai.github.io/deploy-aws.html#examine), [Azure](https://thinkingsense-ai.github.io/deploy-azure.html#manage), [Google Cloud](https://thinkingsense-ai.github.io/deploy-gcp.html#manage), [Oracle Cloud](https://thinkingsense-ai.github.io/deploy-oci.html#manage).
+- [Release notes](https://thinkingsense-ai.github.io/releases.html): what changed in each version.
 
 Agents
 
@@ -1224,7 +1190,7 @@ The full guide is `docs/VENDOR_RISK_GUIDE.md`.
 
 Troubleshooting
 
-## Common problems, and what to do
+## Troubleshoot common problems
 
 | What you see | Why, and what to do |
 |---|---|
@@ -1252,94 +1218,15 @@ Still stuck? Write to [info@thinkingsense.ai](mailto:info@thinkingsense.ai). To 
 Page: https://thinkingsense-ai.github.io/admin-cheatsheet.html
 Title: Admin cheat sheet — ThinkingSense
 
-Reference
-
 # Admin console cheat sheet
 
 In `/admin`, press ⌘K or Ctrl K and type a name. Try “Data sources” to open that page. You can also find saved questions, terms, groups, skills and dashboards.
 
-Using an older console? Earlier layouts group the pages as Data Sources, Business Catalog, Answer Quality, Automation, Operations and Settings: see [Admin console areas](https://thinkingsense-ai.github.io/admin-access.html#console-areas) in the administrator's guide. Upgrading? Edits made in the console now go to a draft and reach users when you Publish; the [console upgrade notes](https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.23) list every change.
+Edits reach users after you Publish. For earlier layouts, see [admin console areas](https://thinkingsense-ai.github.io/admin-access.html#console-areas) and the [console upgrade notes](https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.23).
 
-### On every page
+## Common tasks
 
-| Part | What it does | Know this |
-|---|---|---|
-| 🏠 Home `/admin` | What needs you now (suggested fixes, failed questions) and four status cards: trusted questions, tests passing, questions in the last 7 days, dashboards. Then data sources and models. | Home and Conversations count the same way: questions asked by people in the last 7 days, test runs and alerts left out, a deep analysis counted once. |
-| Workspace switcher | The breadcrumb's first step (`Org / Default`) picks the workspace every page edits. | Each workspace has its own context, tests and versions. |
-| Version bar | Under the top bar: the draft (Draft · N changes or No unpublished changes), the live version and its tests (v4 live · 12/12 tests), Save version and Publish. | Edits land in the draft; business users keep getting the live version until you publish. Save version runs the tests first. Click the live pill for the full history and roll-back. Read-only admins see the state without the buttons. |
-| 🔔 Bell | Everything waiting on an admin: failed questions, thumbs-down votes, open help requests, data-model decisions, MCP tools awaiting a decision, and data sources with a failed step. | Click it for the list; each item opens its page. |
-| More (in each group) | Less-used pages of that group, with a badge summing theirs. | Everything is also in ⌘K. |
-| ⚙️ Org settings | The foot of the sidebar: settings shared by every workspace. | Badge sums the settings pages' badges. See Org settings. |
-| 💬 Open Ask | Opens the business users' Ask app. | To see what a particular person would get, use Playground instead. |
-
-### Context what your data means
-
-| Page | What it is for | Know this |
-|---|---|---|
-| 🗺️ Data model `/admin/ontology` | Which tables and columns the agent may use, what they mean, how tables relate, and which inferred relationships you approved. Tabs: Tables, Entities & terms, Relationships, Review. | Test access as shows the model as a given user sees it. Undescribed tables? Let Builder draft the descriptions. |
-| 📖 Business terms `/admin/context-builder` | The glossary every answer uses: what “revenue at risk” means in your data, with its formula and definition. | A term is applied only when a question uses it; Playground's What it used shows which terms an answer used. |
-| 📐 Metrics `/admin/metrics` | Named, governed measures; dbt import; an ad-hoc metric query runner. | Metrics can be watched by Alerts. |
-| ⭐ Trusted questions `/admin/question-bank` | Approved question-to-SQL pairs. A matching question is answered directly from its approved SQL. | Every trusted question is also a test (see Tests). Answers that matched one show “Matches a trusted question” in Ask. |
-| 📜 Instructions `/admin/instructions` | Plain-language rules every answer in the workspace follows, such as “Fiscal year starts in April”. | Apply to every answer in the workspace. |
-| 📚 Knowledge More `/admin/knowledge` | Documents answers can cite (policies, runbooks, contracts, notes), who may read each one, and the facts and preferences the system remembers. | Cited documents show as a chip under the answer in Ask. |
-| 📏 Rules More `/admin/domain-rules` | Mechanically verified facts about your data: NOT NULL, UNIQUE, allowed values, ranges. | Verified against the data, not typed in by hand. |
-| 🗂️ Versions `/admin/versions` | The draft, every saved version with its test results, and which one is live. | Reached from the version bar's live pill (not in the sidebar). Publish or roll back from here. |
-
-### Develop make answers right before people rely on them
-
-| Page | What it is for | Know this |
-|---|---|---|
-| 🧪 Tests `/admin/tests` | Trusted questions asked through Ask the way a business user asks them, and checked against their known right answer, row by row. | Shows the score of the latest run and the run history; open a test to see expected rows next to the answer. |
-| 🛠️ Improvements `/admin/improvements` | Wrong, corrected and failed answers turned into suggested fixes. | Accept a fix to apply it to the draft, add a test, and see the answer before and after. |
-| 🛝 Playground `/admin/explore` | Ask a question and see exactly how it is answered: business meaning, data used, SQL and execution plan. | Asking as a user applies their access rules; What it used lists the tables, terms, filters and model. |
-| 🧱 Builder `/admin/builder` | An agent that reads your tables and proposes business terms, metrics, descriptions, join keys and trusted questions. | Nothing is saved until you accept each proposal. |
-
-### Monitor what people asked and how it went
-
-| Page | What it is for | Know this |
-|---|---|---|
-| 💬 Conversations `/admin/query-intelligence` | Every question asked. Sessions shows one row per conversation; Answers one row per question. Each row: outcome, feedback (with the “Not right” reason), where it was asked, the version, time and cost. | A deep analysis is one session (“🔬 Deep analysis · N steps”); open it for its steps. Where defaults to Asked by people: choose Anywhere, with tests and alerts to include test runs. Columns and CSV export in the toolbar. |
-| 📝 Review queue `/admin/review` | Answers people marked “Not right” and requests for help, each with a drafted correction. | The reason the person picked (wrong data, wrong numbers, misread question, wrong period, presentation) shows on the case. |
-| 📈 Usage `/admin/usage` | Who asks what; answer and no-answer rates; thumbs; latency; model cost by tier, workspace and entry point. | Counts each deep-analysis step as its own question. |
-| 🚨 Failing questions More `/admin/needs-attention` | Questions that failed, each classified as fixable here or a backend problem. | Its badge counts all time; Home's failed count is the last 7 days. |
-| 🔔 Alerts More `/admin/alerts` | Trusted questions, metrics and questions checked on a schedule, as a chosen person, telling people when a condition is met. | Business users can also set one from an answer's ⋯ → Alert me when…. |
-
-### Ship get answers to people and systems
-
-| Page | What it is for | Know this |
-|---|---|---|
-| 📊 Dashboards `/admin/dashboards` | Saved collections of approved questions, re-run live each time they open. | Users add answers with Save on the answer card. |
-| 🧩 Skills `/admin/skills` | Named shortcuts to a saved question that business users type as `/name` in Ask. | Indexed by ⌘K as `/name`. |
-| 🔌 Embed, API & MCP `/admin/developers` | The MCP endpoints and embedding SDK this deployment exposes, with copy-paste client config. | See [Securing /mcp/agent](https://thinkingsense-ai.github.io/admin-access.html#agent-mcp). |
-| 📮 Destinations More `/admin/destinations` | Where answers are sent (Slack, webhooks and APIs, email), the hosts they may reach, and a log of every send. | Alerts and Send to… deliver through these. |
-| 🚀 Deploy More `/admin/deploy` | Publish a trusted question as an API endpoint or embeddable card, computed as the person you choose. | The endpoint runs with that person's access rules. |
-| 📡 Change watch More `/admin/insights` | Approved questions watched on a schedule, flagging material changes and broken queries. | Shown when insights are enabled. |
-| 🔀 Workflows More `/admin/workflows` | AI decision workflows started from Ask: definitions, recent runs and the tamper-evident decision record (read-only). | Shown when the workflow engine is on (commercial licence). Runs are started and approved in Ask. |
-
-### Org settings shared by every workspace · `/admin/settings`
-
-| Page | What it is for | Know this |
-|---|---|---|
-| Data |
-| 🗄️ Data sources `/admin/sources` | Register and manage the databases, APIs and files questions are answered from. | Connection health is also on Infrastructure. |
-| 📤 Uploads `/admin/csv-uploads` | Upload a CSV and query it like any other source. | Business users can also drop a file into Ask if allowed to. |
-| 🧾 Documents `/admin/pdf-extract` | Pull structured fields out of a PDF with the configured model. |  |
-| ☁️ SaaS apps `/admin/oauth-connectors` | Connect SaaS sources with one click instead of pasting a token. | Shown when OAuth connectors are enabled. |
-| 🔗 MCP servers `/admin/mcp-servers` | External MCP tools a question may call, discovered from each server and approved by you. | Configure with `OMNIGATE_MCP_SERVERS`; only approved or read-only tools run. |
-| Models |
-| 🧠 Models `/admin/llm-settings` | Which models answer questions, their live status and today's traffic split. | Local first with escalation to a stronger model when unsure is one of the modes. |
-| People & access |
-| 🔑 Users & access `/admin/users` | Admin and business-user accounts and their roles; whether a user may see SQL, see source names, upload files. | A user who may not see sources gets “Sources hidden” in Ask. |
-| 👥 Groups `/admin/groups` | Which data sources and members each group can see and query. | With single sign-on, workspaces can follow your provider's groups; see [Workspaces from provider groups](https://thinkingsense-ai.github.io/admin-access.html#sso-workspaces). |
-| 🛡️ Security `/admin/security` | What is switched on, column classification (tags), and review of access-policy changes. | See [column tags and policy history](https://thinkingsense-ai.github.io/admin-access.html#security-page). |
-| System |
-| ⚡ Rollups `/admin/rollups` | Pre-aggregated tables that speed up common queries. |  |
-| 🏗️ Infrastructure `/admin/infrastructure` | Version, uptime, licence, certificate, source connectivity, query engine and model health. | First stop when something is slow or down. See [Infrastructure](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure). |
-| 🔎 Audit log `/admin/audit` | Every query and admin action taken on this deployment. |  |
-
-### I want to…
-
-| I want to… | Go to |
+| Common tasks | Go to |
 |---|---|
 | Connect a database, API or file | Org settings → Data sources (or Uploads) |
 | Hide a table or column from the agent, or describe it | Context → Data model |
@@ -1362,21 +1249,92 @@ Using an older console? Earlier layouts group the pages as Data Sources, Busines
 | Check the deployment is healthy | Org settings → Infrastructure |
 | See who did what | Org settings → Audit log |
 
+## On every page
+
+| Part | What it does | Know this |
+|---|---|---|
+| 🏠 Home `/admin` | What needs you now (suggested fixes, failed questions) and four status cards: trusted questions, tests passing, questions in the last 7 days, dashboards. Then data sources and models. | Home and Conversations count the same way: questions asked by people in the last 7 days, test runs and alerts left out, a deep analysis counted once. |
+| Workspace switcher | The breadcrumb's first step (`Org / Default`) picks the workspace every page edits. | Each workspace has its own context, tests and versions. |
+| Version bar | Under the top bar: the draft (Draft · N changes or No unpublished changes), the live version and its tests (v4 live · 12/12 tests), Save version and Publish. | Edits land in the draft; business users keep getting the live version until you publish. Save version runs the tests first. Click the live pill for the full history and roll-back. Read-only admins see the state without the buttons. |
+| 🔔 Bell | Everything waiting on an admin: failed questions, thumbs-down votes, open help requests, data-model decisions, MCP tools awaiting a decision, and data sources with a failed step. | Click it for the list; each item opens its page. |
+| More (in each group) | Less-used pages of that group, with a badge summing theirs. | Everything is also in ⌘K. |
+| ⚙️ Org settings | The foot of the sidebar: settings shared by every workspace. | Badge sums the settings pages' badges. See Org settings. |
+| 💬 Open Ask | Opens the business users' Ask app. | To see what a particular person would get, use Playground instead. |
+
+## Context what your data means
+
+| Page | Use it to | Know this |
+|---|---|---|
+| 🗺️ Data model `/admin/ontology` | Which tables and columns the agent may use, what they mean, how tables relate, and which inferred relationships you approved. Tabs: Tables, Entities & terms, Relationships, Review. | Test access as shows the model as a given user sees it. Undescribed tables? Let Builder draft the descriptions. |
+| 📖 Business terms `/admin/context-builder` | The glossary every answer uses: what “revenue at risk” means in your data, with its formula and definition. | A term is applied only when a question uses it; Playground's What it used shows which terms an answer used. |
+| 📐 Metrics `/admin/metrics` | Named, governed measures; dbt import; an ad-hoc metric query runner. | Metrics can be watched by Alerts. |
+| ⭐ Trusted questions `/admin/question-bank` | Approved question-to-SQL pairs. A matching question is answered directly from its approved SQL. | Every trusted question is also a test (see Tests). Answers that matched one show “Matches a trusted question” in Ask. |
+| 📜 Instructions `/admin/instructions` | Plain-language rules every answer in the workspace follows, such as “Fiscal year starts in April”. | Apply to every answer in the workspace. |
+| 📚 Knowledge More `/admin/knowledge` | Documents answers can cite (policies, runbooks, contracts, notes), who may read each one, and the facts and preferences the system remembers. | Cited documents show as a chip under the answer in Ask. |
+| 📏 Rules More `/admin/domain-rules` | Mechanically verified facts about your data: NOT NULL, UNIQUE, allowed values, ranges. | Verified against the data, not typed in by hand. |
+| 🗂️ Versions `/admin/versions` | The draft, every saved version with its test results, and which one is live. | Reached from the version bar's live pill (not in the sidebar). Publish or roll back from here. |
+
+## Develop make answers right before people rely on them
+
+| Page | Use it to | Know this |
+|---|---|---|
+| 🧪 Tests `/admin/tests` | Trusted questions asked through Ask the way a business user asks them, and checked against their known right answer, row by row. | Shows the score of the latest run and the run history; open a test to see expected rows next to the answer. |
+| 🛠️ Improvements `/admin/improvements` | Wrong, corrected and failed answers turned into suggested fixes. | Accept a fix to apply it to the draft, add a test, and see the answer before and after. |
+| 🛝 Playground `/admin/explore` | Ask a question and see exactly how it is answered: business meaning, data used, SQL and execution plan. | Asking as a user applies their access rules; What it used lists the tables, terms, filters and model. |
+| 🧱 Builder `/admin/builder` | An agent that reads your tables and proposes business terms, metrics, descriptions, join keys and trusted questions. | Nothing is saved until you accept each proposal. |
+
+## Monitor what people asked and how it went
+
+| Page | Use it to | Know this |
+|---|---|---|
+| 💬 Conversations `/admin/query-intelligence` | Every question asked. Sessions shows one row per conversation; Answers one row per question. Each row: outcome, feedback (with the “Not right” reason), where it was asked, the version, time and cost. | A deep analysis is one session (“🔬 Deep analysis · N steps”); open it for its steps. Where defaults to Asked by people: choose Anywhere, with tests and alerts to include test runs. Columns and CSV export in the toolbar. |
+| 📝 Review queue `/admin/review` | Answers people marked “Not right” and requests for help, each with a drafted correction. | The reason the person picked (wrong data, wrong numbers, misread question, wrong period, presentation) shows on the case. |
+| 📈 Usage `/admin/usage` | Who asks what; answer and no-answer rates; thumbs; latency; model cost by tier, workspace and entry point. | Counts each deep-analysis step as its own question. |
+| 🚨 Failing questions More `/admin/needs-attention` | Questions that failed, each classified as fixable here or a backend problem. | Its badge counts all time; Home's failed count is the last 7 days. |
+| 🔔 Alerts More `/admin/alerts` | Trusted questions, metrics and questions checked on a schedule, as a chosen person, telling people when a condition is met. | Business users can also set one from an answer's ⋯ → Alert me when…. |
+
+## Ship get answers to people and systems
+
+| Page | Use it to | Know this |
+|---|---|---|
+| 📊 Dashboards `/admin/dashboards` | Saved collections of approved questions, re-run live each time they open. | Users add answers with Save on the answer card. |
+| 🧩 Skills `/admin/skills` | Named shortcuts to a saved question that business users type as `/name` in Ask. | Indexed by ⌘K as `/name`. |
+| 🔌 Embed, API & MCP `/admin/developers` | The MCP endpoints and embedding SDK this deployment exposes, with copy-paste client config. | See [Securing /mcp/agent](https://thinkingsense-ai.github.io/admin-access.html#agent-mcp). |
+| 📮 Destinations More `/admin/destinations` | Where answers are sent (Slack, webhooks and APIs, email), the hosts they may reach, and a log of every send. | Alerts and Send to… deliver through these. |
+| 🚀 Deploy More `/admin/deploy` | Publish a trusted question as an API endpoint or embeddable card, computed as the person you choose. | The endpoint runs with that person's access rules. |
+| 📡 Change watch More `/admin/insights` | Approved questions watched on a schedule, flagging material changes and broken queries. | Shown when insights are enabled. |
+| 🔀 Workflows More `/admin/workflows` | AI decision workflows started from Ask: definitions, recent runs and the tamper-evident decision record (read-only). | Shown when the workflow engine is on (commercial licence). Runs are started and approved in Ask. |
+
+## Org settings shared by every workspace · `/admin/settings`
+
+| Page | Use it to | Know this |
+|---|---|---|
+| Data |
+| 🗄️ Data sources `/admin/sources` | Register and manage the databases, APIs and files questions are answered from. | Connection health is also on Infrastructure. |
+| 📤 Uploads `/admin/csv-uploads` | Upload a CSV and query it like any other source. | Business users can also drop a file into Ask if allowed to. |
+| 🧾 Documents `/admin/pdf-extract` | Pull structured fields out of a PDF with the configured model. |  |
+| ☁️ SaaS apps `/admin/oauth-connectors` | Connect SaaS sources with one click instead of pasting a token. | Shown when OAuth connectors are enabled. |
+| 🔗 MCP servers `/admin/mcp-servers` | External MCP tools a question may call, discovered from each server and approved by you. | Configure with `OMNIGATE_MCP_SERVERS`; only approved or read-only tools run. |
+| Models |
+| 🧠 Models `/admin/llm-settings` | Which models answer questions, their live status and today's traffic split. | Local first with escalation to a stronger model when unsure is one of the modes. |
+| People & access |
+| 🔑 Users & access `/admin/users` | Admin and business-user accounts and their roles; whether a user may see SQL, see source names, upload files. | A user who may not see sources gets “Sources hidden” in Ask. |
+| 👥 Groups `/admin/groups` | Which data sources and members each group can see and query. | With single sign-on, workspaces can follow your provider's groups; see [Workspaces from provider groups](https://thinkingsense-ai.github.io/admin-access.html#sso-workspaces). |
+| 🛡️ Security `/admin/security` | What is switched on, column classification (tags), and review of access-policy changes. | See [column tags and policy history](https://thinkingsense-ai.github.io/admin-access.html#security-page). |
+| System |
+| ⚡ Rollups `/admin/rollups` | Pre-aggregated tables that speed up common queries. |  |
+| 🏗️ Infrastructure `/admin/infrastructure` | Version, uptime, licence, certificate, source connectivity, query engine and model health. | First stop when something is slow or down. See [Infrastructure](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure). |
+| 🔎 Audit log `/admin/audit` | Every query and admin action taken on this deployment. |  |
+
 
 ---
 
 Page: https://thinkingsense-ai.github.io/solutions.html
 Title: Use cases — ThinkingSense
 
-● Use cases
+# Use cases
 
-# Use cases: what each one reads, runs and needs
-
-Choose a walkthrough or load its sample data. Each use case lists the sources, the steps you can run and any commercial features it needs.
-
-Walkthroughstep by step, with screens from a running server Sample dataa data set with approved questions, loaded by Docker Compose Commercial editionthe parts that use agents or the workflow API
-
-Risk and control
+Follow a risk review or run an approved question on sample data in Docker Compose. Each guide lists its sources and the steps that require the commercial edition.
 
 ## Use cases with a walkthrough
 
@@ -1415,8 +1373,6 @@ Keep the vendor register, read SOC 2 reports and questionnaire answers into find
 
 Video: [where should a bank focus its DORA review?](https://thinkingsense-ai.github.io/Docker/video-demo/#vendor-risk-dora)
 
-Finance and operations
-
 ## Use cases with sample data
 
 ### Treasury and cash
@@ -1440,8 +1396,6 @@ Suppliers, stock, purchase orders and shipments read together; bills of material
 
 Also in the sample data: a sample of the Smithsonian Open Access collection, where one question reads a database and a file together. [All sample data sets and what to ask them](https://thinkingsense-ai.github.io/demo-data.html). Invoice exceptions and order-to-cash credit holds appear only as illustrations in [Governed agents](https://thinkingsense-ai.github.io/agents.html#record); they have no sample set. More recorded demos are on the [demo page](https://thinkingsense-ai.github.io/Docker/video-demo/).
 
-Shared by every use case
-
 ## Three properties every use case shares
 
 Where the data stays
@@ -1464,17 +1418,13 @@ Workflows are part of the commercial edition. Approved questions are the dependa
 Page: https://thinkingsense-ai.github.io/it-risk.html
 Title: IT and operational risk — ThinkingSense
 
-● Use cases · IT and operational risk
-
-# Ask a question. Take an informed action.
+# Investigate an IT outage
 
 An outage is in one database. Open vulnerabilities are in another. Join them to find services affected by both, then send the proposed action to a reviewer.
 
 Read the six steps ↓ Try it on the sample data
 
-The walkthrough
-
-## Six steps, from one question to a recorded decision
+## From outage to approved action
 
 "Which tier-1 services have both an open critical vulnerability and an outage in the last 90 days?"
 
@@ -1524,8 +1474,6 @@ About this example. The data is invented and the figures come from the IT and op
 
 How the step 1 query reaches both databases, and where each person's permissions are applied, is on the [architecture overview](https://thinkingsense-ai.github.io/platform.html#it-risk-workflow). How agents gather evidence and wait for a reviewer is on [Governed agents](https://thinkingsense-ai.github.io/agents.html).
 
-Try it yourself
-
 ## Load the IT risk sample data
 
 The question in step 1 is one of the set's 12 approved questions: SQL written once and checked against the data. In the free edition you can ask all of them, and your own; starting and approving a workflow needs the commercial edition.
@@ -1563,8 +1511,6 @@ The 12 approved questions
 - Which tier-1 services have both an open critical vulnerability and an outage in the last 90 days?
 - How much revenue was at risk from outages in the last 12 months, by business service?
 
-Related
-
 ## More on the same data
 
 ### ABBA for IT Risk
@@ -1593,17 +1539,15 @@ The same risk team often owns the software inventory and the vendor register.
 Page: https://thinkingsense-ai.github.io/code-risk.html
 Title: Code risk: start here — ThinkingSense
 
-Code risk
-
-# Start here: Code risk in three steps
+# Review code risk
 
 Find which repositories use a vulnerable package, then send the proposed fix for approval. An admin sets up Code risk. Analysts use it in Ask.
 
-Prefer to click through it? [Open the click-through demo](https://thinkingsense-ai.github.io/code-risk-demo.html): 13 real screens, from the administrator's setup to the analyst's questions and agent to the approver's approval, about three minutes.
+[Take the code risk tour](https://thinkingsense-ai.github.io/code-risk-demo.html) to see setup, review and approval in 13 screens.
 
 Who you need. Two people are enough for most changes: an analyst and an approver. One analyst alone can see the threats, ask about them, make agents and raise changes. A second person is needed to approve a change, because nobody approves a change they raised. Changes to tier-1 software and emergency changes need two approvals, so a third person.
 
-### For the administrator: one page, about five minutes
+## Set up code risk
 
 Open the admin console and go to Ship → More → Code risk. The page has a checklist that ticks itself off.
 
@@ -1617,9 +1561,9 @@ The repositories being watched, a Git sign-in for private ones (the token is nev
 
 The administrator can add and change software but can never approve a change. Approvals stay with the business users you made approvers.
 
-### For the IT risk analyst: ask, then let an agent watch
+## Review findings and monitor changes
 
-1. Ask in plain words. In the Ask app, type a question the way you would ask a colleague. The answer comes straight from Code risk's own records, with no AI model guessing, and has an Open Code risk button.
+1. Ask in plain words. Ask “What should we patch this week?” The answer comes directly from the Code risk records. Select Open Code risk to review the findings.
 
 | Ask | You get |
 |---|---|
@@ -1635,13 +1579,13 @@ The administrator can add and change software but can never approve a change. Ap
 
 The Code risk page: what to ask, the one-click agent, and this week's plan.
 
-3. Send a change for approval. Open a change drafted by you or your agent, check it and send it. The change says who can approve it. If nobody can yet, it says so: ask your administrator to make someone an approver.
+3. Send a change for approval. Review the draft from you or your agent, then send it to a listed approver. If the list is empty, ask an administrator to assign one.
 
 A change waiting for approval: the exact edit, the drafted pull request and ticket, and who can approve it.
 
 Nothing is sent to GitHub or ServiceNow: the pull request and change ticket are drafted in full for your teams to use.
 
-### Common questions
+## Common questions
 
 - I don't see Code risk in the Ask app. You have no role yet. Ask your administrator to give you one (Ship → More → Code risk → People).
 - "Nobody can approve this change yet". Only the person who raised it holds the approver role. The administrator makes someone else an approver.
@@ -1656,15 +1600,13 @@ More detail, including inventory from a CMDB, logs and documents, the planning r
 Page: https://thinkingsense-ai.github.io/vendor-risk.html
 Title: Vendor risk: start here — ThinkingSense
 
-Vendor risk
-
-# Start here: Vendor risk
+# Review vendor risk
 
 Which critical vendors rely on the same supplier? Vendor risk connects your register to vendor evidence and the services each vendor supports. Track each finding to a fix or a second person’s acceptance.
 
-Who you need. Two people are enough: an analyst and an approver. An analyst can do everything except accept a risk. That needs a second person, because nobody decides a waiver they asked for.
+Who you need. An analyst investigates the finding. A separate approver decides whether to accept the risk.
 
-### For the administrator: one page, about two minutes
+## Set up vendor risk
 
 Open Ship → More → Vendor risk in the admin console. The checklist shows what still needs setup.
 
@@ -1685,7 +1627,7 @@ The rules: when a shared supplier is flagged, how often each tier is reviewed, h
 
 The same page loads licensed questionnaire templates such as SIG, as CSV or JSON, and lists the vendor lists the team reads from data. An administrator never takes a vendor decision: adding vendors, deciding findings and waivers stay with the team.
 
-### For the third-party risk team: in the Ask app
+## Review vendors in Ask
 
 1. Add vendors. In Ask, open Vendor risk → Vendors. Enter a vendor or select Read from data and paste a SELECT over your GRC or procurement list. The query uses your access. Rerun it when the list changes. Set each vendor’s tier and supported services.
 
@@ -1693,7 +1635,7 @@ The Overview: open findings by severity, vendors by risk band, the average score
 
 Vendors: filter by tier or by assessment (not assessed, review overdue, due soon), and sort by score, findings or review date.
 
-2. Upload their SOC 2 report. On a vendor’s page, under Evidence, upload the report as a PDF. It is read in seconds. Each of these becomes a finding that quotes the report:
+2. Upload their SOC 2 report. On a vendor’s page, under Evidence, upload the report as a PDF. Each finding quotes the relevant passage. Review these items:
 
 - the auditor’s opinion;
 - the period it covers, and so when it expires;
@@ -1707,7 +1649,7 @@ A vendor: its score and what moved it, open findings by severity, and a card for
 
 What the vendor sees: no account, no tracking, save as you go.
 
-4. Ask the vendor to fix, or accept the risk. On the vendor’s Findings tab, tick findings and click Ask the vendor to fix. The vendor answers each one through one link: a plan and a date, fixed, or disputed. When they answer, you check and mark it verified. To accept a risk instead, ask for a waiver with a reason and an end date. A different approver decides it, and it reopens on its end date.
+4. Ask the vendor to fix, or accept the risk. On the vendor’s Findings tab, tick findings and click Ask the vendor to fix. The vendor uses one link to provide a plan and date, report a fix or dispute a finding. Check the response before marking it verified. To accept a risk instead, ask for a waiver with a reason and an end date. A different approver decides it, and it reopens on its end date.
 
 Findings: open a row for the sentence it rests on, the vendor’s answer, and what you can do.
 
@@ -1717,7 +1659,7 @@ Remediation: every request, who has the next move, and how much is done.
 
 Suppliers: Amazon Web Services is shared by two critical vendors and reaches three tier-1 services.
 
-### The vendor score
+## The vendor score
 
 Each vendor gets a score from 0 to 100; higher is better. It is made of four parts, and each part is shown with its reason:
 
@@ -1728,7 +1670,7 @@ Each vendor gets a score from 0 to 100; higher is better. It is made of four par
 
 A part with nothing to go on is left out. When the score falls 10 points or more, the vendor’s owner and the approvers are told.
 
-### Common questions
+## Common questions
 
 - I don’t see Vendor risk in the Ask app. You have no role yet. Ask your administrator (Ship → Vendor risk → People).
 - “Making it active without that needs a person who may approve”. A tier 1 or 2 vendor becomes active only with a current SOC 2 report, ISO 27001 certificate or reviewed questionnaire. An approver can make it active anyway, with a reason that goes into the record.
@@ -2121,8 +2063,6 @@ Other relationships for this invoice
 
 The invoice references a purchase order. A payment settles the invoice, and an approval rule governs its review. The workflow confirms the vendor’s identity before comparing payment records.
 
-What it holds
-
 ## What the ontology and graph hold
 
 You can review a term, join or access rule independently.
@@ -2150,8 +2090,6 @@ The knowledge graph points at specific records in your sources and reads them at
 ### Policy
 
 Sources are classified L0 (public) to L4 (confidential). Row and column rules are written against user attributes, and apply to people and AI alike.
-
-How it is learned
 
 ## How ThinkingSense finds relationships
 
@@ -2224,8 +2162,6 @@ Use source statistics and measured timings to decide where each part runs. Join 
 #### Check and answer
 
 Whatever the model writes is checked again before it runs. The answer names its sources and the checks it passed.
-
-Go deeper
 
 ## Reference
 
@@ -2481,8 +2417,6 @@ Each agent’s page shows how often people agreed with it, its false positives a
 - [Agent controls and scorecards](https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.28)
 - [Agent swarms](https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.27)
 - [Event-driven agents](https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.26)
-
-On a schedule
 
 ## Agents that run without being asked
 
@@ -3069,8 +3003,6 @@ Each pack includes fictional data and approved questions backed by checked SQL. 
 Page: https://thinkingsense-ai.github.io/api.html
 Title: APIs and protocols — ThinkingSense
 
-● Reference
-
 # APIs and protocols
 
 Start with a request below, or jump to the full API reference.
@@ -3177,8 +3109,6 @@ Publish a question and get its key
 Use HTTP, MCP, SQL wire protocols, gRPC JDBC, webhooks or SCIM to connect. Every query follows the same [statement pipeline](https://thinkingsense-ai.github.io/platform.html#architecture) and access rules.
 
 The server publishes no OpenAPI document; this page is the reference. There is no dedicated health endpoint: the Kubernetes chart's readiness probe is `GET /` on port 8080.
-
-Overview
 
 ## Interfaces at a glance
 
@@ -3479,8 +3409,6 @@ Every setting named on this page, with its default: [Configuration](https://thin
 
 Page: https://thinkingsense-ai.github.io/configuration.html
 Title: Configuration — ThinkingSense
-
-● Reference
 
 # Configuration
 
@@ -4610,11 +4538,11 @@ For an authenticated JSON API, use the REST connector directly.
 Page: https://thinkingsense-ai.github.io/releases.html
 Title: What’s new — ThinkingSense
 
-● Guides · Release notes
-
 # What’s new
 
 Select a release for its notes or jump to deployment commands and build defaults. Before updating a running deployment, read the [upgrading guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
+
+Jump to a release
 
 New in 1.1.0: ThinkingSense reads your platforms, BI tools and code, and your stewards decide what it becomes. The release reads what your warehouses, databases, BI tools, pipelines and Git repositories already record: who runs which statements, what each table is built from, the reports on top, each tool’s metrics and the SQL and rules in application code. All of it arrives as proposals for the people who own the data. Around it sits a trust layer: stewards, owners and review tasks; search and a page for every asset; a lineage explorer with impact; table health with incidents, and a note on any answer that read an unhealthy table; ODCS data contracts; change notices; access requests and policies pushed to the warehouse; data products; comments and follows; Ask in Slack; and a curation agent that proposes owners and descriptions against your standards. SAML sign-in, SCIM groups and deprovisioning complete single sign-on. An account or token given a role word that is not a role is now a reader, never an admin. The floating image tag moves from `:0.10` to `:1.1`. [Release notes](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0)
 
@@ -4761,27 +4689,25 @@ curl -sL -o omnigateokestack.zip \
 Page: https://thinkingsense-ai.github.io/deploy-aws.html
 Title: Deploy to AWS — ThinkingSense
 
-● Runs in your own AWS account
-
-# Deploy ThinkingSense to AWS, no local tools required
+# Deploy to AWS
 
 In AWS CloudFormation, launch one stack to run ThinkingSense on Amazon EKS with a sample Postgres database. The stack builds the deploy helper in your account.
 
 [Launch Stack →](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https%3A%2F%2Fthinkingsense-cfn-templates.s3.amazonaws.com%2Feks-stack-v1.0.45%2Ftemplate.yaml&stackName=omnigate-eks) [View the template ↓](https://github.com/thinkingsense-ai/Docker/releases/tag/eks-stack-v1.0.45)
 
-Opens the AWS Console's Create Stack wizard, pre-loaded from our published CloudFormation template. You'll need your own AWS account — [sign up](https://aws.amazon.com/free/) if you don't have one yet.
+Use an AWS account to open the CloudFormation wizard. [Create an AWS account](https://aws.amazon.com/free/).
 
-What gets deployed
+## Account prerequisites
 
-## One request, three hops
+| Resource | Needed | Where to check |
+|---|---|---|
+| VPC / EKS | A fresh VPC, an EKS cluster, and a managed node group — standard default quotas for a new account | Service Quotas console, services `vpc` and `eks` |
+| CodeBuild | 1 project, used once at deploy time to build the stack's deploy-helper image into your own ECR | Service Quotas console, service `codebuild` |
+| IAM | Permission to create roles, policies, an ECR repo, and a CodeBuild project | The deploying principal needs broad-ish IAM, not just EKS access |
 
-An Ask App request hits a public AWS Network Load Balancer, which routes into the EKS cluster to the `omnigate` pod. `omnigate` in turn queries the seeded `postgres` pod over JDBC — that's the whole federated-query path.
+Node instance type and group size are adjustable stack parameters if your account has more headroom — or less.
 
-Both pods run in the same EKS node group (Graviton/arm64, matching the arm64-only omnigate image) and each mount their own PVC on the gp3 StorageClass (AWS EBS CSI driver).
-
-What actually happens
-
-## Six steps, all in the browser
+## Deploy from the console
 
 No Docker, eksctl, or kubectl on your machine for this path — CloudFormation and a CodeBuild project it creates do all the provisioning inside your own AWS account.
 
@@ -4821,7 +4747,7 @@ Roughly 15–20 minutes: the EKS cluster (~10 min), the node group (~3 min), a C
 
 The stack's Outputs tab shows `AskAppUrl` — open it, sign in with the login you set in step 3, and ask a real question.
 
-It opens on HTTPS. The first time, your browser will say the certificate is not trusted, because the stack makes its own: choose Advanced, then continue to the site. The connection is encrypted either way; to remove the warning, give the stack your own certificate in the deploy form (Your own certificate).
+The stack uses a self-signed certificate by default. For a trusted connection, configure your own certificate.
 
 Upgrading? A running deployment keeps its image tag until you change it. If you change a saved source URL, enter its password again. See [what’s new](https://thinkingsense-ai.github.io/releases.html) or read the [full release notes on GitHub](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0).
 
@@ -4829,33 +4755,21 @@ Choose the demo data. A new install is seeded with `all-packs` by default: every
 
 Add ABBA for IT Risk (optional). Set Install ABBA for IT Risk beside the Ask app (`InstallABBA`) to `true` in the ABBA (second front end, optional) group. ABBA is a second front end for risk management that sits beside the Ask app, with its own address and the same logins. It adds the IT-risk investigation data and needs about 1 GiB more memory, so set Node instance type to `m7g.large` (8 GiB); the default `t4g.medium` is too small once ABBA is on. Three more switches, all off by default: `ABBAWorkflows` (the approval workflows: commercial edition only, with your licence and the Admin API token; nothing is ever sent to a real system, write-back is a dry run), `ABBAFeed` (a small pod reads 12 public news and advisory feeds every 30 minutes and lists matching stories on the Watch screen: headlines and links only; the publishers' reuse terms have not been reviewed, so it is your call) and `ABBATour` (a Quickstart tour button for the screens that only read; it starts no workflow run). The stack's Outputs tab does not list ABBA's address yet. Once the stack is complete, run `kubectl get svc omnigate-abba` (see Look inside the cluster) and open `https://<EXTERNAL-IP>:8097/`; the certificate is the stack's own, so your browser will warn once, as it does for the Ask app. A two-person approval needs a second login: `scripts/abba-users.py` in the Docker repository adds one. We deployed this release on AWS (us-east-1, all packs, one `m7g.large` node, ABBA with workflows and the feed, commercial edition): every pod ran and the stack's own checks passed. Starting and approving a workflow through the screens was not part of that check. [What ABBA adds.](https://thinkingsense-ai.github.io/demo-data.html#abba)
 
-Before you share the link
+## How a request reaches EKS
 
-## Signing in, and who can reach it
+An Ask App request hits a public AWS Network Load Balancer, which routes into the EKS cluster to the `omnigate` pod. `omnigate` in turn queries the seeded `postgres` pod over JDBC — that's the whole federated-query path.
+
+Both pods run in the same EKS node group (Graviton/arm64, matching the arm64-only omnigate image) and each mount their own PVC on the gp3 StorageClass (AWS EBS CSI driver).
+
+## Set sign-in and network access
 
 Keep separate accounts for Ask and admin. The console (`/admin`) and admin API use `admin`. A blank Admin console password reuses the Ask password. In Restrict access to these addresses, enter comma-separated CIDRs. For one address, use a value like `203.0.113.7/32`.
 
 Leave the address list blank for a first try-out and the app is reachable from anywhere. Once you connect real data, set it to your own address or network (Search for your public IP and enter it followed by `/32`.): the Ask app's agent endpoint answers questions without a login using your Anthropic key, and we are fixing that in the app itself.
 
-HTTPS is on by default and plain HTTP is closed, so passwords and answers are encrypted in transit. With no certificate supplied the stack makes a self-signed one (hence the browser warning above); to use your own, paste a PKCS12 file (base64) and its password into the deploy form and the warning goes away, provided you open the site by the name the certificate is for. A certificate too big for the form (CloudFormation limits a field to 4096 characters) can be kept in AWS Secrets Manager instead; the [AWS README](https://github.com/thinkingsense-ai/Docker/blob/main/resource-manager/omnigateeksstack/README.md) shows how.
+The stack serves HTTPS and closes plain HTTP. To use a trusted certificate, enter a base64-encoded PKCS12 file and its password under Your own certificate. Open the hostname on the certificate.
 
-Before you create the stack
-
-## Account prerequisites
-
-Confirmed live while building this stack — worth checking first if you're on a fresh or tightly-scoped account.
-
-| Resource | Needed | Where to check |
-|---|---|---|
-| VPC / EKS | A fresh VPC, an EKS cluster, and a managed node group — standard default quotas for a new account | Service Quotas console, services `vpc` and `eks` |
-| CodeBuild | 1 project, used once at deploy time to build the stack's deploy-helper image into your own ECR | Service Quotas console, service `codebuild` |
-| IAM | Permission to create roles, policies, an ECR repo, and a CodeBuild project | The deploying principal needs broad-ish IAM, not just EKS access |
-
-Node instance type and group size are adjustable stack parameters if your account has more headroom — or less.
-
-Prefer the CLI
-
-## Same stack, from your terminal
+## Deploy from the terminal
 
 Useful for scripting a deploy, or if you'd rather review the template before Console ever gets involved.
 
@@ -4879,8 +4793,6 @@ aws cloudformation wait stack-create-complete \
 ```
 
 Ask-app login: just pass a plain username and password as parameters — `OmnigateAppPassword` is hashed automatically during deploy, using the deployed image's own hashing utility. No local Docker, no manual hash generation. Full details in the [stack's README](https://github.com/thinkingsense-ai/Docker/blob/main/resource-manager/omnigateeksstack/README.md).
-
-After it's running
 
 ## Look inside the cluster
 
@@ -4910,8 +4822,6 @@ kubectl get pods -n default -o wide
 
 Common follow-ups: `kubectl logs deployment/omnigate-omnigate -n default` for app logs if a question is failing; `kubectl exec -it omnigate-postgres-0 -n default -- psql -U postgres -d postgres -c "\dn"` to confirm the seeded `suppliers`/`inventory`/`procurement` schemas are there.
 
-When you're done
-
 ## Destroy the stack
 
 Tears down everything CloudFormation created — the cluster, node group, VPC, load balancer, and the CodeBuild-built deploy-helper image. Do this from the Console (CloudFormation → Stacks → select `omnigate-eks` → Delete) or the CLI:
@@ -4923,8 +4833,6 @@ aws cloudformation wait stack-delete-complete --stack-name omnigate-eks
 
 Billing note: deleting the stack stops the EKS cluster, node group, and load balancer charges. If you deployed an older release than [the volume cleanup fix](https://github.com/thinkingsense-ai/Docker/releases/tag/eks-stack-v1.0.18), the delete may leave one orphaned EBS volume behind (a since-fixed bug where deleting the Helm release didn't reclaim the Postgres data volume before the cluster went away) — check with `aws ec2 describe-volumes --filters Name=status,Values=available` and clean up anything unattached with `aws ec2 delete-volume --volume-id <id>`.
 
-Later
-
 ## Upgrading
 
 Back up first using the [backup guide](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md). In CloudFormation, choose Update stack, select the new template, keep the parameters and review the change set. Choose a target that supports [in-place upgrades](https://github.com/thinkingsense-ai/Docker/releases/tag/eks-stack-v1.0.18). The upgrade preserves data, settings and licence. Watch replica versions and pod status in [Operations → Infrastructure](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure). For recovery or rollback, see the [upgrade guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
@@ -4935,27 +4843,30 @@ Back up first using the [backup guide](https://github.com/thinkingsense-ai/Docke
 Page: https://thinkingsense-ai.github.io/deploy-azure.html
 Title: Deploy to Azure — ThinkingSense
 
-● Runs in your own Azure subscription
-
-# Deploy ThinkingSense to Microsoft Azure, no local tools required
+# Deploy to Azure
 
 Deploy ThinkingSense and a sample Postgres database on AKS using the Bicep/ARM template in the Azure portal.
 
-[Download the template ↓](https://github.com/thinkingsense-ai/Docker/releases/tag/aks-stack-v1.0.35)
+[Deploy to Azure](https://portal.azure.com/#blade/Microsoft_Azure_CreateUIDef/CustomDeploymentBlade/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fthinkingsense-ai%2FDocker%2Faks-stack-v1.0.35%2Fresource-manager%2Fomnigateaksstack%2Fazuredeploy.json/createUIDefinitionUri/https%3A%2F%2Fraw.githubusercontent.com%2Fthinkingsense-ai%2FDocker%2Faks-stack-v1.0.35%2Fresource-manager%2Fomnigateaksstack%2FcreateUiDefinition.json) [Download the template ↓](https://github.com/thinkingsense-ai/Docker/releases/tag/aks-stack-v1.0.35)
 
-Opens the Azure Portal's Custom Deployment wizard, pre-loaded from our published Bicep/ARM template. You'll need your own Azure subscription — a [free account](https://azure.microsoft.com/free/) covers everything this stack defaults to (Ampere Altra quota permitting — see Prerequisites).
+Check your subscription’s regional Ampere Altra quota, including when using a [free account](https://azure.microsoft.com/free/).
 
-What gets deployed
+## Subscription prerequisites
 
-## One request, three hops
+Check quota in the region you plan to use.
 
-An Ask App request hits a public Azure Load Balancer, which routes into the AKS cluster to the `omnigate` pod. `omnigate` in turn queries the seeded `postgres` pod over JDBC — that's the whole federated-query path.
+| Resource | Needed | Where to check |
+|---|---|---|
+| AKS node VM | Ampere Altra (arm64) quota, e.g. `Standard_D2ps_v5` | Confirmed live: `westus2` has clean, unrestricted availability; `eastus`, `eastus2`, and `westeurope` currently have none. Recheck with `az vm list-skus --size Standard_D2ps_v5 --location <region> -o table` before picking a different region. |
+| AKS cluster | Standard-SKU LoadBalancer support | Default on all current AKS versions |
 
-Both pods run in the same AKS node pool (Standard_D2ps_v5, Ampere Altra/arm64) and each mount their own PVC on the managed-csi StorageClass.
+New subscription? A new Azure subscription often starts with zero quota for the Ampere (ARM) VM families, and the deployment then stops at Azure's pre-check with `InsufficientVCPUQuota` before anything is created. Before you deploy, check with `az vm list-usage --location <region> --query "[?name.value=='standardDPSv5Family']" -o table`. If the limit is under 4, request an increase for Standard DPSv5 Family vCPUs in your region (Portal: Subscriptions, Usage + quotas). It is free; approval can take longer if it goes through a support request.
 
-What actually happens
+Node count and storage sizes are all adjustable in the wizard if your subscription has more headroom — or less.
 
-## Five steps, all in the browser
+Clean-room validated end to end on a real Azure subscription (`westus2`) — live traffic in, real questions answered out. Full engineering changelog, including everything found and fixed along the way, is in the [stack's README](https://github.com/thinkingsense-ai/Docker/blob/main/resource-manager/omnigateaksstack/README.md).
+
+## Deploy from the portal
 
 No Terraform, Docker, or kubectl on your machine for this path — Azure Resource Manager runs the provisioning inside Azure-managed infrastructure, including the Helm install itself (via a deployment script, ARM's answer to a Lambda-backed custom resource).
 
@@ -4989,7 +4900,7 @@ The real provisioning step. Takes roughly 15–20 minutes: the AKS cluster domin
 
 The deployment's Outputs tab shows `askAppUrl` — open it, sign in with the login you set in step 3, and ask a real question.
 
-It opens on HTTPS. The first time, your browser will say the certificate is not trusted, because the stack makes its own: choose Advanced, then continue to the site. The connection is encrypted either way; to remove the warning, give the stack your own certificate in the deploy form (Your own certificate).
+The stack uses a self-signed certificate by default. For a trusted connection, configure your own certificate.
 
 Upgrading? A running deployment keeps its image tag until you change it. If you change a saved source URL, enter its password again. See [what’s new](https://thinkingsense-ai.github.io/releases.html) or read the [full release notes on GitHub](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0).
 
@@ -4997,36 +4908,21 @@ Choose the demo data. A new install is seeded with `all-packs` by default: every
 
 Add ABBA for IT Risk (optional). Tick Install ABBA for IT Risk beside the Ask app on the Advanced step (`installAbba` in Bicep); its address is the `abbaUrl` output. ABBA for IT Risk is a second front end for risk management that sits beside the Ask app, with its own address and the same logins. It adds the IT-risk investigation data and needs about 1 GiB more memory, so use nodes of 8 GiB or more. The live news feed and a read-only Quickstart tour are separate options, and all are off by default. The approval workflows need the commercial edition. ABBA on Azure has been rendered and checked, but not yet deployed to a real Azure account. [What ABBA adds.](https://thinkingsense-ai.github.io/demo-data.html#abba)
 
-Before you share the link
+## How a request reaches AKS
 
-## Signing in, and who can reach it
+An Ask App request hits a public Azure Load Balancer, which routes into the AKS cluster to the `omnigate` pod. `omnigate` in turn queries the seeded `postgres` pod over JDBC — that's the whole federated-query path.
+
+Both pods run in the same AKS node pool (Standard_D2ps_v5, Ampere Altra/arm64) and each mount their own PVC on the managed-csi StorageClass.
+
+## Set sign-in and network access
 
 Keep separate accounts for Ask and admin. The console (`/admin`) and admin API use `admin`. A blank Admin console password reuses the Ask password. In Restrict access to these addresses, enter comma-separated CIDRs. For one address, use a value like `203.0.113.7/32`.
 
 Leave the address list blank for a first try-out and the app is reachable from anywhere. Once you connect real data, set it to your own address or network (Search for your public IP and enter it followed by `/32`.): the Ask app's agent endpoint answers questions without a login using your Anthropic key, and we are fixing that in the app itself.
 
-HTTPS is on by default and plain HTTP is closed, so passwords and answers are encrypted in transit. With no certificate supplied the stack makes a self-signed one (hence the browser warning above); to use your own, paste a PKCS12 file (base64) and its password into the deploy form and the warning goes away, provided you open the site by the name the certificate is for.
+The stack serves HTTPS and closes plain HTTP. To use a trusted certificate, enter a base64-encoded PKCS12 file and its password under Your own certificate. Open the hostname on the certificate.
 
-Before you click Create
-
-## Subscription prerequisites
-
-This stack has one real regional constraint, worth checking before you pick a region in the wizard.
-
-| Resource | Needed | Where to check |
-|---|---|---|
-| AKS node VM | Ampere Altra (arm64) quota, e.g. `Standard_D2ps_v5` | Confirmed live: `westus2` has clean, unrestricted availability; `eastus`, `eastus2`, and `westeurope` currently have none. Recheck with `az vm list-skus --size Standard_D2ps_v5 --location <region> -o table` before picking a different region. |
-| AKS cluster | Standard-SKU LoadBalancer support | Default on all current AKS versions |
-
-New subscription? A new Azure subscription often starts with zero quota for the Ampere (ARM) VM families, and the deployment then stops at Azure's pre-check with `InsufficientVCPUQuota` before anything is created. Before you deploy, check with `az vm list-usage --location <region> --query "[?name.value=='standardDPSv5Family']" -o table`. If the limit is under 4, request an increase for Standard DPSv5 Family vCPUs in your region (Portal: Subscriptions, Usage + quotas). It is free; approval can take longer if it goes through a support request.
-
-Node count and storage sizes are all adjustable in the wizard if your subscription has more headroom — or less.
-
-Clean-room validated end to end on a real Azure subscription (`westus2`) — live traffic in, real questions answered out. Full engineering changelog, including everything found and fixed along the way, is in the [stack's README](https://github.com/thinkingsense-ai/Docker/blob/main/resource-manager/omnigateaksstack/README.md).
-
-Prefer the CLI
-
-## Same stack, from your terminal
+## Deploy from the terminal
 
 Useful for scripting a deploy, or if you'd rather review the template before Portal ever gets involved.
 
@@ -5052,9 +4948,7 @@ Pulls the same published Bicep/ARM template.
 
 Ask-app login: just type a plain username and password in the wizard — `appPassword` is hashed automatically during deployment, using the deployed image's own hashing utility. No local Docker, no manual hash generation. Full details in the [stack's README](https://github.com/thinkingsense-ai/Docker/blob/main/resource-manager/omnigateaksstack/README.md).
 
-After it's deployed
-
-## Check on it, or take it down
+## Inspect or remove the stack
 
 The deployment keeps its resources in one resource group. To use the two helper scripts below, download the [omnigateaksstack](https://github.com/thinkingsense-ai/Docker/tree/main/resource-manager/omnigateaksstack) directory.
 
@@ -5082,8 +4976,6 @@ Lists what's in the resource group, asks you to type `destroy` to confirm, then 
 
 Or by hand: `az group delete --name <your-rg> --yes --no-wait`. Full details in the [README's Cleanup section](https://github.com/thinkingsense-ai/Docker/blob/main/resource-manager/omnigateaksstack/README.md#cleanup).
 
-Later
-
 ## Upgrading
 
 Back up first using the [backup guide](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md). Deploy the new template into the same resource group with the same parameters. The upgrade preserves data, settings and licence. Watch replica versions and pod status in [Operations → Infrastructure](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure). For recovery or rollback, see the [upgrade guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
@@ -5094,27 +4986,25 @@ Back up first using the [backup guide](https://github.com/thinkingsense-ai/Docke
 Page: https://thinkingsense-ai.github.io/deploy-gcp.html
 Title: Deploy to Google Cloud — ThinkingSense
 
-● Runs in your own GCP project
-
-# Deploy ThinkingSense to Google Cloud, no local tools required
+# Deploy to Google Cloud
 
 Run the Cloud Shell script to deploy ThinkingSense and a sample Postgres database on GKE. The cluster uses Ampere arm64 nodes for the published image.
 
-[View the stack ↓](https://github.com/thinkingsense-ai/Docker/tree/main/resource-manager/omnigategkestack)
+[Open in Google Cloud Shell](https://ssh.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2Fthinkingsense-ai%2FDocker&cloudshell_git_branch=main&cloudshell_working_dir=resource-manager%2Fomnigategkestack&cloudshell_tutorial=tutorial.md) [View the stack ↓](https://github.com/thinkingsense-ai/Docker/tree/main/resource-manager/omnigategkestack)
 
-Opens Cloud Shell with the repo pre-cloned and the deploy tutorial already queued up. You'll need your own GCP project with billing enabled — [start a free trial](https://console.cloud.google.com/freetrial) if you don't have one yet.
+Use a project with billing enabled. Cloud Shell opens the repository and tutorial. You can also [start a free trial](https://console.cloud.google.com/freetrial).
 
-What gets deployed
+## Project prerequisites
 
-## One request, three hops
+| Resource | Needed | Where to check |
+|---|---|---|
+| Billing | A billing account linked to the project | `gcloud billing projects describe <project>` |
+| APIs | Kubernetes Engine, Compute Engine, Artifact Registry | `setup.sh` enables these for you automatically |
+| Compute | T2A (Ampere/arm64) — 2 vCPU / 8GB by default | Service `compute.googleapis.com`, quota metric `T2A_CPUS` in your target region |
 
-An Ask App request hits a public GCP Network Load Balancer, which routes into the GKE cluster to the `omnigate` pod. `omnigate` in turn queries the seeded `postgres` pod over JDBC — that's the whole federated-query path.
+Node count and machine type are adjustable in `terraform.tfvars` if your project has more headroom — or less. The published image is arm64-only, so any replacement machine type needs to stay on an arm64 (T2A) family.
 
-Both pods run in the same GKE node pool (Ampere/arm64, matching the arm64-only omnigate image) and each mount their own PVC on the standard-rwo StorageClass (GCP Persistent Disk).
-
-What actually happens
-
-## One script, all in the browser
+## Deploy from Cloud Shell
 
 No Terraform, Docker, or kubectl on your machine for this path — Cloud Shell already has all of them, and a single guided script drives the whole deploy.
 
@@ -5154,7 +5044,7 @@ Roughly 10–15 minutes: the GKE cluster and node pool, then the ThinkingSense +
 
 The script prints the `kubectl` credentials command at the end. Run `kubectl get svc omnigate-omnigate-http`, open `https://<that IP>/`, and sign in with the login you set in step 3.
 
-It opens on HTTPS. The first time, your browser will say the certificate is not trusted, because the stack makes its own: choose Advanced, then continue to the site. The connection is encrypted either way; to remove the warning, give the stack your own certificate in the deploy form (Your own certificate).
+The stack uses a self-signed certificate by default. For a trusted connection, configure your own certificate.
 
 Upgrading? A running deployment keeps its image tag until you change it. If you change a saved source URL, enter its password again. See [what’s new](https://thinkingsense-ai.github.io/releases.html) or read the [full release notes on GitHub](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0).
 
@@ -5162,33 +5052,21 @@ Choose the demo data. A new install is seeded with an invented supply-chain data
 
 Add ABBA for IT Risk (optional). ABBA for IT Risk is a second front end for risk management that sits beside the Ask app, with its own address (port 8097) and the same logins. Set `install_abba = true` in `terraform.tfvars` before the script applies it. It adds the IT-risk investigation data and a Workspace per pack, and needs about 1 GiB more memory, so use a node with 16 GB: set `node_machine_type = "t2a-standard-4"`. We ran all packs with the add-on (then called Agency), workflows and the feed on one `t2a-standard-4` node, using under a third of its memory requests. Three more switches, all off by default and all needing `install_abba`: `abba_workflows` (the approval workflows: commercial edition only, with your licence and the admin API token; nothing is ever sent to a real system, write-back is a dry run), `abba_feed` (a small pod reads 12 public news and advisory feeds every 30 minutes and lists matching stories on the Watch screen: headlines and links only, no article text; the publishers' reuse terms have not been reviewed, so it is your call) and `abba_tour` (a Quickstart tour button for the screens that only read; it signs in nobody else and starts no workflow run). An earlier release of the add-on, then called Agency, had one live GCP deploy with the settings above; this release's ABBA names have not been deployed on GCP yet.
 
-Before you share the link
+## How a request reaches GKE
 
-## Signing in, and who can reach it
+An Ask App request hits a public GCP Network Load Balancer, which routes into the GKE cluster to the `omnigate` pod. `omnigate` in turn queries the seeded `postgres` pod over JDBC — that's the whole federated-query path.
+
+Both pods run in the same GKE node pool (Ampere/arm64, matching the arm64-only omnigate image) and each mount their own PVC on the standard-rwo StorageClass (GCP Persistent Disk).
+
+## Set sign-in and network access
 
 Keep separate accounts for Ask and admin. The console (`/admin`) and admin API use `admin`. In `terraform.tfvars`, a blank `omnigate_admin_password` reuses the Ask password. To allow one client address, set `allowed_client_cidrs = "203.0.113.7/32"` and rerun `terraform apply`.
 
 Leave the address list blank for a first try-out and the app is reachable from anywhere. Once you connect real data, set it to your own address or network (Search for your public IP and enter it followed by `/32`.): the Ask app's agent endpoint answers questions without a login using your Anthropic key, and we are fixing that in the app itself.
 
-HTTPS is on by default and plain HTTP is closed, so passwords and answers are encrypted in transit. With no certificate supplied the stack makes a self-signed one (hence the browser warning above); to use your own, paste a PKCS12 file (base64) and its password into the deploy form and the warning goes away, provided you open the site by the name the certificate is for.
+The stack serves HTTPS and closes plain HTTP. To use a trusted certificate, enter a base64-encoded PKCS12 file and its password under Your own certificate. Open the hostname on the certificate.
 
-Before you run the script
-
-## Project prerequisites
-
-Confirmed live while building this stack — worth checking first, especially on a fresh project.
-
-| Resource | Needed | Where to check |
-|---|---|---|
-| Billing | A billing account linked to the project | `gcloud billing projects describe <project>` |
-| APIs | Kubernetes Engine, Compute Engine, Artifact Registry | `setup.sh` enables these for you automatically |
-| Compute | T2A (Ampere/arm64) — 2 vCPU / 8GB by default | Service `compute.googleapis.com`, quota metric `T2A_CPUS` in your target region |
-
-Node count and machine type are adjustable in `terraform.tfvars` if your project has more headroom — or less. The published image is arm64-only, so any replacement machine type needs to stay on an arm64 (T2A) family.
-
-Prefer the CLI
-
-## Same stack, from your terminal
+## Deploy from the terminal
 
 Useful for scripting a deploy, or if you'd rather review the plan yourself before anything gets created. Needs `gcloud`, `terraform`, `curl`, `python3`, and a JRE installed locally.
 
@@ -5221,8 +5099,6 @@ terraform init && terraform apply
 ```
 
 Ask-app login: just type a plain username and password when prompted — `omnigate_app_password` is hashed automatically during apply, using the deployed image's own hashing utility. No local Docker, no manual hash generation. Full details in the [stack's README](https://github.com/thinkingsense-ai/Docker/blob/main/resource-manager/omnigategkestack/README.md).
-
-Prefer the Console
 
 ## Deploy with Infrastructure Manager
 
@@ -5271,9 +5147,7 @@ kubectl get svc omnigate-omnigate-http
 
 Two things to know. Infrastructure Manager shows the values you typed, including the password and API key, to anyone who can view the deployment in the project, so give that access only to people who may see them. And a cluster created this way is deleted from the same page: choose Delete on the deployment and it removes the cluster, the network, the load balancer and the data disks. To change a setting or move to a new release, edit the deployment, change the values or the Ref, and update it.
 
-After it's deployed
-
-## Check on it, or take it down
+## Inspect or remove the stack
 
 Check the GKE cluster from the Cloud Shell directory used for deployment, or use an authenticated `gcloud`/`kubectl` session.
 
@@ -5309,8 +5183,6 @@ Runs `terraform destroy` when this directory has real state; otherwise offers a 
 
 Lost your Cloud Shell session? Your files usually aren't gone — Cloud Shell's home directory persists across sessions even though the VM itself is ephemeral. Reopen Cloud Shell directly (not the deploy button above) and look in `~/cloudshell_open/` for the `Docker-N` clone you were actually using; that's where your `terraform.tfstate` is. Full details in the README's ["Reconnecting to an existing deployment"](https://github.com/thinkingsense-ai/Docker/blob/main/resource-manager/omnigategkestack/README.md#reconnecting-to-an-existing-deployment-cloud-shell) section.
 
-Later
-
 ## Upgrading
 
 Back up first using the [backup guide](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md). In your clone, run `git pull`, review `terraform plan`, then run `terraform apply`. The upgrade preserves data, settings and licence. Watch replica versions and pod status in [Operations → Infrastructure](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure). For recovery or rollback, see the [upgrade guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
@@ -5321,27 +5193,27 @@ Back up first using the [backup guide](https://github.com/thinkingsense-ai/Docke
 Page: https://thinkingsense-ai.github.io/deploy-oci.html
 Title: Deploy to Oracle Cloud — ThinkingSense
 
-● Runs in your own OCI tenancy
-
-# Deploy ThinkingSense to Oracle Cloud, no local tools required
+# Deploy to Oracle Cloud
 
 Launch the OCI Resource Manager stack to run ThinkingSense on Oracle Kubernetes Engine with a sample Postgres database.
 
-[Download the zip ↓](https://github.com/thinkingsense-ai/Docker/releases/tag/oke-stack-v1.1.38)
+[Deploy to Oracle Cloud](https://cloud.oracle.com/resourcemanager/stacks/create?zipUrl=https%3A%2F%2Fgithub.com%2Fthinkingsense-ai%2FDocker%2Freleases%2Fdownload%2Foke-stack-v1.1.38%2Fomnigateokestack-v1.1.38.zip) [Download the zip ↓](https://github.com/thinkingsense-ai/Docker/releases/tag/oke-stack-v1.1.38)
 
-Opens the OCI Console's Create Stack wizard, pre-loaded from our published Resource Manager stack. You'll need your own OCI tenancy — [sign up for Always Free](https://signup.oraclecloud.com/) if you don't have one yet.
+Use your OCI tenancy or [sign up for Always Free](https://signup.oraclecloud.com/). The wizard opens with the stack preloaded.
 
-What gets deployed
+## Tenancy prerequisites
 
-## One request, three hops
+Check your tenancy limits under Governance & Administration → Limits, Quotas and Usage first, especially on a fresh or Always-Free tenancy.
 
-An Ask App request hits a public OCI Network Load Balancer, which routes into the OKE cluster to the `omnigate` pod. `omnigate` in turn queries the seeded `postgres` pod over JDBC — that's the whole federated-query path.
+| Resource | Needed | Where to check |
+|---|---|---|
+| OKE cluster | 1 basic cluster of quota headroom | Service `container-engine`, limit `cluster-count` |
+| Network Load Balancer | 1 flexible NLB (2 if you enable wire-protocol exposure) | Service `lbaas`, limit `max-nlb-flexible-count` |
+| Compute | Ampere A1.Flex — 2 OCPU / 12GB by default | Always Free allocation, or your paid quota |
 
-Both pods run in the same OKE node pool (Ampere A1/arm64, Always Free tier) and each mount their own PVC on the oci-bv StorageClass (OCI Block Volume). OKE is the only stack today with a real path to more than one `omnigate` replica — see the stack's README.
+Node count, OCPUs, memory, and storage sizes are all adjustable in the wizard if your tenancy has more headroom — or less.
 
-What actually happens
-
-## Six steps, all in the browser
+## Deploy from the console
 
 No Terraform, Docker, or kubectl on your machine for this path — Resource Manager runs the provisioning inside Oracle-managed infrastructure.
 
@@ -5381,7 +5253,7 @@ The real provisioning step. Takes roughly 12–15 minutes: the OKE cluster (~8 m
 
 The stack's Outputs tab shows `ask_app_url` — open it, sign in with the login you set in step 3, and ask a real question.
 
-It opens on HTTPS. The first time, your browser will say the certificate is not trusted, because the stack makes its own: choose Advanced, then continue to the site. The connection is encrypted either way; to remove the warning, give the stack your own certificate in the deploy form (Your own certificate).
+The stack uses a self-signed certificate by default. For a trusted connection, configure your own certificate.
 
 OCI's LoadBalancer IP assignment is asynchronous, so on a slow provision `ask_app_url` can still show `<pending-lb-ip>` a few minutes after Apply finishes. If so, open Cloud Shell (top-right of the Console) and run this, using the `cluster_id` and `region` from the same Outputs tab:
 
@@ -5398,33 +5270,21 @@ Choose the demo data. A new install is seeded with `all-packs` by default: every
 
 Add ABBA for IT Risk (optional). Tick Install ABBA for IT Risk beside the Ask app in the wizard's ABBA (optional) section (`install_abba` on the CLI). ABBA for IT Risk is a second front end for risk management that sits beside the Ask app, with its own address and the same logins. It adds the IT-risk investigation data and needs about 1 GiB more memory, so use nodes of 8 GiB or more. The live news feed and a read-only Quickstart tour are separate options, and all are off by default. The approval workflows need the commercial edition. ABBA on Oracle Cloud has been rendered and checked, but not yet deployed to a real Oracle Cloud account. [What ABBA adds.](https://thinkingsense-ai.github.io/demo-data.html#abba)
 
-Before you share the link
+## How a request reaches OKE
 
-## Signing in, and who can reach it
+An Ask App request hits a public OCI Network Load Balancer, which routes into the OKE cluster to the `omnigate` pod. `omnigate` in turn queries the seeded `postgres` pod over JDBC — that's the whole federated-query path.
+
+Both pods run in the same OKE node pool (Ampere A1/arm64, Always Free tier) and each mount their own PVC on the oci-bv StorageClass (OCI Block Volume). OKE is the only stack today with a real path to more than one `omnigate` replica — see the stack's README.
+
+## Set sign-in and network access
 
 Keep separate accounts for Ask and admin. The console (`/admin`) and admin API use `admin`. A blank Admin console password reuses the Ask password. In Restrict access to these addresses, enter comma-separated CIDRs. For one address, use a value like `203.0.113.7/32`.
 
 Leave the address list blank for a first try-out and the app is reachable from anywhere. Once you connect real data, set it to your own address or network (Google your public IP and enter it followed by `/32`.): the Ask app's agent endpoint answers questions without a login using your Anthropic key, and we are fixing that in the app itself.
 
-HTTPS is on by default and plain HTTP is closed, so passwords and answers are encrypted in transit. With no certificate supplied the stack makes a self-signed one (hence the browser warning above); to use your own, paste a PKCS12 file (base64) and its password into the deploy form and the warning goes away, provided you open the site by the name the certificate is for.
+The stack serves HTTPS and closes plain HTTP. To use a trusted certificate, enter a base64-encoded PKCS12 file and its password under Your own certificate. Open the hostname on the certificate.
 
-Before you click Apply
-
-## Tenancy prerequisites
-
-Confirmed live while building this stack — worth checking under Governance & Administration → Limits, Quotas and Usage first, especially on a fresh or Always-Free tenancy.
-
-| Resource | Needed | Where to check |
-|---|---|---|
-| OKE cluster | 1 basic cluster of quota headroom | Service `container-engine`, limit `cluster-count` |
-| Network Load Balancer | 1 flexible NLB (2 if you enable wire-protocol exposure) | Service `lbaas`, limit `max-nlb-flexible-count` |
-| Compute | Ampere A1.Flex — 2 OCPU / 12GB by default | Always Free allocation, or your paid quota |
-
-Node count, OCPUs, memory, and storage sizes are all adjustable in the wizard if your tenancy has more headroom — or less.
-
-Prefer the CLI
-
-## Same stack, from your terminal
+## Deploy from the terminal
 
 Useful for scripting a deploy, or if you'd rather review the plan before Console ever gets involved.
 
@@ -5459,9 +5319,7 @@ oci resource-manager job create-apply-job \
 
 Ask-app login: just type a plain username and password in the wizard — `omnigate_app_password` is hashed automatically during Apply, using the deployed image's own hashing utility. No local Docker, no manual hash generation. Full details in the [stack's README](https://github.com/thinkingsense-ai/Docker/blob/main/resource-manager/omnigateokestack/README.md).
 
-After it's deployed
-
-## Check on it, or take it down
+## Inspect or remove the stack
 
 There's no need to hunt for individual resources here — a Resource Manager stack tracks everything it created (cluster, node pool, network, Helm release) the same way a CloudFormation stack does on AWS. Both commands below need the stack's own `cluster_id` and OCID from its Outputs tab.
 
@@ -5498,8 +5356,6 @@ oci resource-manager stack delete \
 ```
 
 Wait for the destroy job to reach `SUCCEEDED` before deleting the stack record — `oci resource-manager job get --job-id <job-ocid>` polls it.
-
-Later
 
 ## Upgrading
 

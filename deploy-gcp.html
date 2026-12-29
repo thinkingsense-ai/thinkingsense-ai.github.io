@@ -20,7 +20,7 @@
   {
    "@type": "TechArticle",
    "@id": "https://thinkingsense-ai.github.io/deploy-gcp.html#article",
-   "headline": "Deploy ThinkingSense to Google Cloud, no local tools required",
+   "headline": "Deploy to Google Cloud",
    "name": "Deploy to Google Cloud — ThinkingSense",
    "description": "Deploy ThinkingSense onto a new Google Kubernetes Engine cluster in your own GCP project — one guided script in Cloud Shell, no local tools required.",
    "url": "https://thinkingsense-ai.github.io/deploy-gcp.html",
@@ -56,7 +56,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Deploy ThinkingSense to Google Cloud, no local tools required",
+     "name": "Deploy to Google Cloud",
      "item": "https://thinkingsense-ai.github.io/deploy-gcp.html"
     }
    ]
@@ -272,8 +272,24 @@
   #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
   nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
   footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
   footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
   .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
@@ -368,9 +384,9 @@
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-guides">
           <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-sources.html"><b>Source setup</b><span>Connect sources and define the semantic model</span></a>
-          <a href="admin-access.html"><b>Identity and access</b><span>Sign-in, single sign-on and permissions</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
           <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
           <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
           <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
@@ -379,7 +395,7 @@
       <div class="navdrop">
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
           <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
           <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
           <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
@@ -418,9 +434,9 @@
           </details>
           <details class="mn-group"><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-sources.html">Source setup</a>
-            <a href="admin-access.html">Identity and access</a>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
             <a href="admin-quality.html">Answer quality</a>
             <a href="admin-operations.html">Deployment operations</a>
             <a href="admin-cheatsheet.html">Admin cheat sheet</a>
@@ -456,44 +472,41 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <span class="eyebrow">● Runs in your own GCP project</span>
-    <h1>Deploy ThinkingSense to <span style="color:var(--accent)">Google Cloud</span>, no local tools required</h1>
+    <h1>Deploy to Google Cloud</h1>
     <p class="lede">Run the Cloud Shell script to deploy ThinkingSense and a sample Postgres database on GKE. The cluster uses Ampere arm64 nodes for the published image.</p>
     <div class="hero-ctas" id="deploy">
-      <a href="https://ssh.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2Fthinkingsense-ai%2FDocker&cloudshell_git_branch=main&cloudshell_working_dir=resource-manager%2Fomnigategkestack&cloudshell_tutorial=tutorial.md" target="_blank" rel="noopener">
-        <img src="https://gstatic.com/cloudssh/images/open-btn.svg" alt="Open in Google Cloud Shell">
-      </a>
+      <a class="btn large primary" href="https://ssh.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2Fthinkingsense-ai%2FDocker&cloudshell_git_branch=main&cloudshell_working_dir=resource-manager%2Fomnigategkestack&cloudshell_tutorial=tutorial.md" target="_blank" rel="noopener">Open in Google Cloud Shell</a>
       <a class="btn large" href="https://github.com/thinkingsense-ai/Docker/tree/main/resource-manager/omnigategkestack" target="_blank" rel="noopener">View the stack ↓</a>
     </div>
-    <p class="hero-note">Opens Cloud Shell with the repo pre-cloned and the deploy tutorial already
-      queued up. You'll need your own GCP project with billing enabled —
-      <a href="https://console.cloud.google.com/freetrial" target="_blank" rel="noopener">start a free trial</a>
-      if you don't have one yet.</p>
+    <p class="hero-note">Use a project with billing enabled. Cloud Shell opens the repository and tutorial. You can also <a href="https://console.cloud.google.com/freetrial" target="_blank" rel="noopener">start a free trial</a>.</p>
   </div>
 </div>
 
-<section class="rule-top" id="architecture">
+<section class="rule-top" id="prereqs">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">What gets deployed</div>
-      <h2>One request, three hops</h2>
+      <h2>Project prerequisites</h2>
     </div>
-    <p class="section-sub">An Ask App request hits a public GCP Network Load Balancer, which
-      routes into the GKE cluster to the <code>omnigate</code> pod. <code>omnigate</code> in turn
-      queries the seeded <code>postgres</code> pod over JDBC — that's the whole federated-query
-      path.</p>
-    <figure class="diagram">
-      <img src="gcp-architecture.svg" alt="An Ask App user sends an HTTPS request to a GCP external passthrough Network Load Balancer, which routes into the GKE cluster to the omnigate Deployment pod. The omnigate pod queries the postgres StatefulSet pod over JDBC on port 5432 across the suppliers, inventory, and procurement schemas. Both pods have their own persistent volume claim on the standard-rwo StorageClass.">
-      <figcaption>Both pods run in the same GKE node pool (Ampere/arm64, matching the arm64-only omnigate image) and each mount their own PVC on the standard-rwo StorageClass (GCP Persistent Disk).</figcaption>
-    </figure>
+
+
+    <div class="table-scroll">
+      <table class="cfg-table requirements" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Resource</th><th scope="col" role="columnheader">Needed</th><th scope="col" role="columnheader">Where to check</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Billing</td><td role="cell"><span class="req-label" aria-hidden="true">Needed</span>A billing account linked to the project</td><td role="cell"><span class="req-label" aria-hidden="true">Where to check</span><code>gcloud billing projects describe &lt;project&gt;</code></td></tr>
+          <tr role="row"><td role="cell">APIs</td><td role="cell"><span class="req-label" aria-hidden="true">Needed</span>Kubernetes Engine, Compute Engine, Artifact Registry</td><td role="cell"><span class="req-label" aria-hidden="true">Where to check</span><code>setup.sh</code> enables these for you automatically</td></tr>
+          <tr role="row"><td role="cell">Compute</td><td role="cell"><span class="req-label" aria-hidden="true">Needed</span>T2A (Ampere/arm64) — 2 vCPU / 8GB by default</td><td role="cell"><span class="req-label" aria-hidden="true">Where to check</span>Service <code>compute.googleapis.com</code>, quota metric <code>T2A_CPUS</code> in your target region</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px; color:var(--ink-faint); margin-top:14px">Node count and machine type are adjustable in <code>terraform.tfvars</code> if your project has more headroom — or less. The published image is arm64-only, so any replacement machine type needs to stay on an arm64 (T2A) family.</p>
   </div>
 </section>
 
 <section class="rule-top" id="steps">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">What actually happens</div>
-      <h2>One script, all in the browser</h2>
+      <h2>Deploy from Cloud Shell</h2>
     </div>
     <p class="section-sub">No Terraform, Docker, or kubectl on your machine for this path — Cloud
       Shell already has all of them, and a single guided script drives the whole deploy.</p>
@@ -521,7 +534,7 @@
       </div>
       <div class="stepcard">
         <div class="n">6</div>
-        <div><h3>Open the Ask app</h3><p>The script prints the <code>kubectl</code> credentials command at the end. Run <code>kubectl get svc omnigate-omnigate-http</code>, open <code>https://&lt;that IP&gt;/</code>, and sign in with the login you set in step 3.</p><p>It opens on HTTPS. The first time, your browser will say the certificate is not trusted, because the stack makes its own: choose <b>Advanced</b>, then continue to the site. The connection is encrypted either way; to remove the warning, give the stack your own certificate in the deploy form (<b>Your own certificate</b>).</p></div>
+        <div><h3>Open the Ask app</h3><p>The script prints the <code>kubectl</code> credentials command at the end. Run <code>kubectl get svc omnigate-omnigate-http</code>, open <code>https://&lt;that IP&gt;/</code>, and sign in with the login you set in step 3.</p><p>The stack uses a self-signed certificate by default. For a trusted connection, configure <a href="#access">your own certificate</a>.</p></div>
       </div>
     </div>
     <div class="callout" style="margin-top:22px">
@@ -544,47 +557,42 @@
   </div>
 </section>
 
+<section class="rule-top" id="architecture">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How a request reaches GKE</h2>
+    </div>
+    <p class="section-sub">An Ask App request hits a public GCP Network Load Balancer, which
+      routes into the GKE cluster to the <code>omnigate</code> pod. <code>omnigate</code> in turn
+      queries the seeded <code>postgres</code> pod over JDBC — that's the whole federated-query
+      path.</p>
+    <figure class="diagram">
+      <img src="gcp-architecture.svg" alt="An Ask App user sends an HTTPS request to a GCP external passthrough Network Load Balancer, which routes into the GKE cluster to the omnigate Deployment pod. The omnigate pod queries the postgres StatefulSet pod over JDBC on port 5432 across the suppliers, inventory, and procurement schemas. Both pods have their own persistent volume claim on the standard-rwo StorageClass.">
+      <figcaption>Both pods run in the same GKE node pool (Ampere/arm64, matching the arm64-only omnigate image) and each mount their own PVC on the standard-rwo StorageClass (GCP Persistent Disk).</figcaption>
+    </figure>
+  </div>
+</section>
+
+
+
 <section class="rule-top" id="access">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Before you share the link</div>
-      <h2>Signing in, and who can reach it</h2>
+      <h2>Set sign-in and network access</h2>
     </div>
     <p class="section-sub">Keep separate accounts for Ask and admin. The console (<code>/admin</code>) and admin API use <code>admin</code>. In <code>terraform.tfvars</code>, a blank <code>omnigate_admin_password</code> reuses the Ask password. To allow one client address, set <code>allowed_client_cidrs = "203.0.113.7/32"</code> and rerun <code>terraform apply</code>.</p>
     <p class="section-sub">Leave the address list blank for a first try-out and the app is reachable from anywhere. Once you connect real data, set it to your
       own address or network (Search for your public IP and enter it followed by <code>/32</code>.): the Ask app's agent endpoint answers questions without a login using your Anthropic key, and we are fixing that in the app itself.</p>
-    <p class="section-sub"><b>HTTPS is on by default</b> and plain HTTP is closed, so passwords and answers are encrypted in transit. With no certificate supplied the stack makes a self-signed one (hence the browser warning above); to use your own, paste a PKCS12 file (base64) and its password into the deploy form and the warning goes away, provided you open the site by the name the certificate is for.</p>
+    <p class="section-sub">The stack serves HTTPS and closes plain HTTP. To use a trusted certificate, enter a base64-encoded PKCS12 file and its password under <b>Your own certificate</b>. Open the hostname on the certificate.</p>
   </div>
 </section>
 
-<section class="rule-top" id="prereqs">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Before you run the script</div>
-      <h2>Project prerequisites</h2>
-    </div>
-    <p class="section-sub">Confirmed live while building this stack — worth checking first,
-      especially on a fresh project.</p>
 
-    <div class="table-scroll">
-      <table class="cfg-table">
-        <thead><tr><th>Resource</th><th>Needed</th><th>Where to check</th></tr></thead>
-        <tbody>
-          <tr><td>Billing</td><td>A billing account linked to the project</td><td><code>gcloud billing projects describe &lt;project&gt;</code></td></tr>
-          <tr><td>APIs</td><td>Kubernetes Engine, Compute Engine, Artifact Registry</td><td><code>setup.sh</code> enables these for you automatically</td></tr>
-          <tr><td>Compute</td><td>T2A (Ampere/arm64) — 2 vCPU / 8GB by default</td><td>Service <code>compute.googleapis.com</code>, quota metric <code>T2A_CPUS</code> in your target region</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="font-size:13px; color:var(--ink-faint); margin-top:14px">Node count and machine type are adjustable in <code>terraform.tfvars</code> if your project has more headroom — or less. The published image is arm64-only, so any replacement machine type needs to stay on an arm64 (T2A) family.</p>
-  </div>
-</section>
 
 <section class="rule-top" id="cli">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Prefer the CLI</div>
-      <h2>Same stack, from your terminal</h2>
+      <h2>Deploy from the terminal</h2>
     </div>
     <p class="section-sub">Useful for scripting a deploy, or if you'd rather review the plan
       yourself before anything gets created. Needs <code>gcloud</code>, <code>terraform</code>,
@@ -627,7 +635,6 @@
 <section class="rule-top" id="infra-manager">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Prefer the Console</div>
       <h2>Deploy with Infrastructure Manager</h2>
     </div>
     <p class="section-sub">Google's Infrastructure Manager runs the same Terraform for you, keeps the state, and lets you update or
@@ -686,8 +693,7 @@
 <section class="rule-top" id="manage">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">After it's deployed</div>
-      <h2>Check on it, or take it down</h2>
+      <h2>Inspect or remove the stack</h2>
     </div>
     <p class="section-sub">Check the GKE cluster from the Cloud Shell directory used for deployment, or use an authenticated <code>gcloud</code>/<code>kubectl</code> session.</p>
 
@@ -730,7 +736,6 @@
 <section class="rule-top" id="upgrading">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Later</div>
       <h2>Upgrading</h2>
     </div>
     <p class="section-sub">Back up first using the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md" target="_blank" rel="noopener">backup guide</a>. In your clone, run <code>git pull</code>, review <code>terraform plan</code>, then run <code>terraform apply</code>. The upgrade preserves data, settings and licence. Watch replica versions and pod status in <a href="admin-operations.html#infrastructure">Operations → Infrastructure</a>. For recovery or rollback, see the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md" target="_blank" rel="noopener">upgrade guide</a>.</p>
@@ -760,9 +765,9 @@
         <h4>Guides</h4>
         <ul>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-sources.html">Source setup</a></li>
-          <li><a href="admin-access.html">Identity and access</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
           <li><a href="admin-quality.html">Answer quality</a></li>
           <li><a href="admin-operations.html">Deployment operations</a></li>
           <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>

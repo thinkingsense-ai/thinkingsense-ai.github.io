@@ -20,7 +20,7 @@
   {
    "@type": "TechArticle",
    "@id": "https://thinkingsense-ai.github.io/demo-data.html#article",
-   "headline": "Try ThinkingSense on ready-made data",
+   "headline": "Try the sample data",
    "name": "Demo data — ThinkingSense",
    "description": "The ready-made demo data you can choose when you deploy ThinkingSense: supply chain, IT and operational risk, BOM and sourcing, treasury, or all of them at once, with example questions for each.",
    "url": "https://thinkingsense-ai.github.io/demo-data.html",
@@ -56,7 +56,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Try ThinkingSense on ready-made data",
+     "name": "Try the sample data",
      "item": "https://thinkingsense-ai.github.io/demo-data.html"
     }
    ]
@@ -281,8 +281,24 @@
   #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
   nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
   footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
   footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
   .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
@@ -377,9 +393,9 @@
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-guides">
           <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-sources.html"><b>Source setup</b><span>Connect sources and define the semantic model</span></a>
-          <a href="admin-access.html"><b>Identity and access</b><span>Sign-in, single sign-on and permissions</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
           <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
           <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
           <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
@@ -388,7 +404,7 @@
       <div class="navdrop">
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
           <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
           <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
           <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
@@ -427,9 +443,9 @@
           </details>
           <details class="mn-group"><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-sources.html">Source setup</a>
-            <a href="admin-access.html">Identity and access</a>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
             <a href="admin-quality.html">Answer quality</a>
             <a href="admin-operations.html">Deployment operations</a>
             <a href="admin-cheatsheet.html">Admin cheat sheet</a>
@@ -465,17 +481,15 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <span class="eyebrow">● Every record is invented</span>
-    <h1>Try ThinkingSense on <span style="color:var(--accent)">ready-made data</span></h1>
-    <p class="lede">Choose a sample dataset at deployment, then run one of its approved questions. Each dataset uses fictional business records.</p>
+    <h1>Try the sample data</h1>
+    <p class="lede">In the Treasury sample, ask which payments await approval for invoices on hold. The answer joins payments in Postgres to invoices in MariaDB. All records are fictional.</p>
   </div>
 </div>
 
 <section class="rule-top" id="choose">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Choosing one</div>
-      <h2>Five sets, one choice at deploy time</h2>
+      <h2>Choose a dataset at installation</h2>
     </div>
     <p class="section-sub">On AWS, Oracle Cloud and Azure, select <b>Demo data</b>. On Google Cloud, set <code>demo_dataset</code>. Choose at first install. Changing it later does not reseed the three free-edition sources. AWS defaults to <b>All packs</b>.</p>
     <div class="table-scroll">
@@ -494,8 +508,7 @@
 <section class="rule-top" id="packs">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">The packs</div>
-      <h2>What is in each, and what to ask</h2>
+      <h2>Questions by dataset</h2>
     </div>
     <p class="section-sub">The questions below are word for word from each set's approved list.</p>
 
@@ -544,15 +557,14 @@
 <section class="rule-top" id="first">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">If you just installed it</div>
-      <h2>Your first ten minutes</h2>
+      <h2>Run a sample question</h2>
     </div>
     <div class="steps">
       <div class="stepcard"><div class="n">1</div><div><h3>Open the Ask app and sign in</h3><p>Use the address from your deployment's outputs (<code>AskAppUrl</code> on AWS) and the login you chose at deploy time. Your browser will warn about the certificate the first time, because the stack makes its own; continue past it.</p></div></div>
       <div class="stepcard"><div class="n">2</div><div><h3>Pick a pack</h3><p>With all packs installed, each pack is a Workspace you choose from the picker: supply chain, manufacturing, IT and operational risk, BOM, Treasury and the Smithsonian sample. The Workspace decides which data a question can use.</p></div></div>
-      <div class="stepcard"><div class="n">3</div><div><h3>Click an approved question</h3><p>Approved questions are written once and checked against the data, so they are the dependable way to see what the product does. The answer shows the rows, a chart where one fits, and the sources and checks used, listed under it.</p></div></div>
+      <div class="stepcard"><div class="n">3</div><div><h3>Click an approved question</h3><p>Approved questions have been checked against the data. Look below the answer for rows, sources and checks. Some answers also include a chart.</p></div></div>
       <div class="stepcard"><div class="n">4</div><div><h3>Try a question that reads two systems</h3><p>In Treasury, ask which payments waiting for approval are for invoices that are on hold. It joins a Postgres database to the ERP in MariaDB, which a single-database tool cannot do.</p></div></div>
-      <div class="stepcard"><div class="n">5</div><div><h3>Then ask in your own words</h3><p>This is written by the model each time, and on the multi-table packs it is less reliable than an approved question. It needs the Anthropic API key you gave at deploy time. It is the fair way to see how far it gets.</p></div></div>
+      <div class="stepcard"><div class="n">5</div><div><h3>Then ask in your own words</h3><p>This is written by the model each time, and on the multi-table packs it is less reliable than an approved question. It needs the Anthropic API key you gave at deploy time. Compare its answer with an approved question.</p></div></div>
       <div class="stepcard"><div class="n">6</div><div><h3>Look behind the answer</h3><p>Sign in to the admin console at <code>/admin</code> on the same address with the admin login: data sources, the approved-question bank and the ontology live there. Every record is invented, so nothing you do can touch real data.</p></div></div>
     </div>
   </div>
@@ -561,7 +573,6 @@
 <section class="rule-top" id="asking">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">How questions work here</div>
       <h2>Approved questions and your own</h2>
     </div>
     <p class="section-sub">Each set ships with <b>approved questions</b>: questions with SQL that was written once and checked against the data. In the Ask app they appear as starters.
@@ -577,7 +588,6 @@
 <section class="rule-top" id="abba">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Optional</div>
       <h2>ABBA for IT Risk: risk management on the same data</h2>
     </div>
     <p class="section-sub">ABBA for IT Risk is a second front end beside the Ask app, with its own address and the same logins. Turn it on in the deploy form (<b>Install ABBA for IT Risk beside the Ask app</b>). It adds the IT-risk investigation data and needs about 1 GiB more memory, so use nodes of 8 GiB or more.</p>
@@ -596,7 +606,6 @@
 <section class="rule-top" id="editions">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Free and commercial</div>
       <h2>What the free edition includes</h2>
     </div>
     <div class="table-scroll">
@@ -615,7 +624,6 @@
 <section class="rule-top" id="local">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Without a cloud account</div>
       <h2>Run them on your own machine</h2>
     </div>
     <p class="section-sub">Each set also runs with Docker, from a clone of the <a href="https://github.com/thinkingsense-ai/Docker" target="_blank" rel="noopener">Docker repository</a>; you need your own Anthropic API key. The default (supply chain) is the repository's <code>docker-compose.yml</code>. The others:</p>
@@ -653,9 +661,9 @@
         <h4>Guides</h4>
         <ul>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-sources.html">Source setup</a></li>
-          <li><a href="admin-access.html">Identity and access</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
           <li><a href="admin-quality.html">Answer quality</a></li>
           <li><a href="admin-operations.html">Deployment operations</a></li>
           <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>

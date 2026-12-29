@@ -283,8 +283,24 @@
   #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
   nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
   footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
   footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
   .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
@@ -379,9 +395,9 @@
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-guides">
           <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-sources.html"><b>Source setup</b><span>Connect sources and define the semantic model</span></a>
-          <a href="admin-access.html"><b>Identity and access</b><span>Sign-in, single sign-on and permissions</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
           <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
           <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
           <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
@@ -390,7 +406,7 @@
       <div class="navdrop">
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
           <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
           <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
           <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
@@ -429,9 +445,9 @@
           </details>
           <details class="mn-group"><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-sources.html">Source setup</a>
-            <a href="admin-access.html">Identity and access</a>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
             <a href="admin-quality.html">Answer quality</a>
             <a href="admin-operations.html">Deployment operations</a>
             <a href="admin-cheatsheet.html">Admin cheat sheet</a>
@@ -467,14 +483,13 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <span class="eyebrow">● Runs on your own machine</span>
     <h1>Run ThinkingSense with <span style="color:var(--accent)">Docker</span></h1>
     <p class="lede">Run ThinkingSense, a sample Postgres database and small local models on your laptop with Docker Compose.</p>
     <div class="hero-ctas" id="deploy">
       <a class="btn large primary" href="#steps">Start in five steps ↓</a>
       <a class="btn large" href="https://github.com/thinkingsense-ai/Docker" target="_blank" rel="noopener">View the repo on GitHub ↗</a>
     </div>
-    <p class="hero-note">Want it on a cloud with a public address instead? See the one-click guides for
+    <p class="hero-note">For a shared cloud deployment, see
       <a href="deploy-oci.html">Oracle Cloud</a>, <a href="deploy-aws.html">AWS</a>, <a href="deploy-gcp.html">Google Cloud</a> and <a href="deploy-azure.html">Azure</a>.</p>
   </div>
 </div>
@@ -482,7 +497,6 @@
 <section class="rule-top" id="prereqs">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Before you start</div>
       <h2>What you need</h2>
     </div>
     <div class="table-scroll">
@@ -503,8 +517,7 @@
 <section class="rule-top" id="steps">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">What actually happens</div>
-      <h2>Five steps, ending with a first question</h2>
+      <h2>Start Docker and ask a question</h2>
     </div>
 
     <div class="callout" style="margin:0 0 22px">
@@ -514,7 +527,7 @@
     <div class="steplist">
       <div class="stepcard">
         <div class="n">1</div>
-        <div><h3>Get the recipe</h3><p>The Docker repository holds the Compose file and the build recipe. It is public; no source access is needed.</p>
+        <div><h3>Clone the repository</h3><p>The Docker repository holds the Compose file and the build recipe. It is public; no source access is needed.</p>
         <pre class="code"><span class="k">git clone</span> https://github.com/thinkingsense-ai/Docker.git
 <span class="k">cd</span> Docker</pre></div>
       </div>
@@ -525,7 +538,7 @@
       </div>
       <div class="stepcard">
         <div class="n">3</div>
-        <div><h3>Start everything</h3><p>This builds the images and starts ThinkingSense, a demo Postgres and the local model services. The first run is the slow one.</p>
+        <div><h3>Start the services</h3><p>This builds the images and starts ThinkingSense, a demo Postgres and the local model services. The first run is the slow one.</p>
         <pre class="code">docker compose up --build</pre></div>
       </div>
       <div class="stepcard">
@@ -552,7 +565,6 @@ open http://localhost:8080/admin</pre>
 <section class="rule-top" id="own-database">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Next</div>
       <h2>Connect your own database</h2>
     </div>
     <p class="section-sub">Add a source on the admin console's <b>Data sources</b> page (see <a href="admin-sources.html#connect">Connect a source</a>), or set it in the Compose file before you start.</p>
@@ -606,8 +618,7 @@ open http://localhost:8080/admin</pre>
 <section class="rule-top" id="secure">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Before you share it</div>
-      <h2>This quick start has no admin login, on purpose</h2>
+      <h2>Enable sign-in before sharing</h2>
     </div>
     <p class="section-sub">The local Compose file sets <code>OMNIGATE_INSECURE=true</code>. Anyone who can reach <code>/admin</code> can open the console. <b>Before sharing the port</b>, remove that setting and configure <code>OMNIGATE_AUTH_USERS</code> as described in the repository README. Without configured sign-in, first boot logs a one-time <code>admin</code> password in <code>docker compose logs</code>. Cloud stacks require sign-in and support address restrictions. See <a href="security.html">Security</a>.</p>
   </div>
@@ -616,8 +627,7 @@ open http://localhost:8080/admin</pre>
 <section class="rule-top" id="limits">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">The free edition</div>
-      <h2>What the free edition includes</h2>
+      <h2>Free edition limits</h2>
     </div>
     <p class="section-sub">Up to 100 connections, 3 data sources, one question in flight at a time, 8 join threads and a single node.
       That is plenty for evaluating on your own data. For more, <a href="mailto:info@thinkingsense.ai">contact us</a> about a commercial license, which
@@ -628,8 +638,7 @@ open http://localhost:8080/admin</pre>
 <section class="rule-top" id="arm">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Alternative</div>
-      <h2>A ready-made image for ARM machines</h2>
+      <h2>Run on ARM</h2>
     </div>
     <p class="section-sub">If you only want the application itself (for example on an ARM server or an Apple-silicon Mac) and will bring your own database,
       a pre-built <b>arm64-only</b> image is published in our public Oracle registry. It does not include the demo database or the local models, and it is not built for Intel/AMD machines.</p>
@@ -661,9 +670,9 @@ open http://localhost:8080/admin</pre>
         <h4>Guides</h4>
         <ul>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-sources.html">Source setup</a></li>
-          <li><a href="admin-access.html">Identity and access</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
           <li><a href="admin-quality.html">Answer quality</a></li>
           <li><a href="admin-operations.html">Deployment operations</a></li>
           <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>

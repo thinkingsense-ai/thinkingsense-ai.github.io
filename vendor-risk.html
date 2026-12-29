@@ -20,7 +20,7 @@
   {
    "@type": "TechArticle",
    "@id": "https://thinkingsense-ai.github.io/vendor-risk.html#article",
-   "headline": "Start here: Vendor risk",
+   "headline": "Review vendor risk",
    "name": "Vendor risk: start here — ThinkingSense",
    "description": "Set up Vendor risk: an administrator gives the third-party risk team their roles and sets the rules; the team keeps the vendor register, reads SOC 2 reports, sends questionnaires vendors answer without an account, and tracks every finding to a fix or an approved waiver.",
    "url": "https://thinkingsense-ai.github.io/vendor-risk.html",
@@ -56,7 +56,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Start here: Vendor risk",
+     "name": "Review vendor risk",
      "item": "https://thinkingsense-ai.github.io/vendor-risk.html"
     }
    ]
@@ -364,8 +364,24 @@
   #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
   nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
   footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
   footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
   .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
@@ -460,9 +476,9 @@
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-guides">
           <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-sources.html"><b>Source setup</b><span>Connect sources and define the semantic model</span></a>
-          <a href="admin-access.html"><b>Identity and access</b><span>Sign-in, single sign-on and permissions</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
           <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
           <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
           <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
@@ -471,7 +487,7 @@
       <div class="navdrop current">
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
           <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
           <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
           <a href="vendor-risk.html" aria-current="page"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
@@ -510,9 +526,9 @@
           </details>
           <details class="mn-group"><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-sources.html">Source setup</a>
-            <a href="admin-access.html">Identity and access</a>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
             <a href="admin-quality.html">Answer quality</a>
             <a href="admin-operations.html">Deployment operations</a>
             <a href="admin-cheatsheet.html">Admin cheat sheet</a>
@@ -547,12 +563,12 @@
 </nav>
 <main id="main">
 <section class="rule-top g-sec"><div class="wrap">
- <div class="section-head"><span class="eyebrow">Vendor risk</span><h1>Start here: Vendor risk</h1></div>
+ <div class="section-head"><h1>Review vendor risk</h1></div>
  <p class="section-sub">Which critical vendors rely on the same supplier? Vendor risk connects your register to vendor evidence and the services each vendor supports. Track each finding to a fix or a second person’s acceptance.</p>
 
- <div class="callout" style="margin:0 0 16px;max-width:760px"><b>Who you need.</b> Two people are enough: an <b>analyst</b> and an <b>approver</b>. An analyst can do everything except accept a risk. That needs a second person, because nobody decides a waiver they asked for.</div>
+ <div class="callout" style="margin:0 0 16px;max-width:760px"><b>Who you need.</b> An <b>analyst</b> investigates the finding. A separate <b>approver</b> decides whether to accept the risk.</div>
 
- <h3 id="admin">For the administrator: one page, about two minutes</h3>
+ <h2 id="admin">Set up vendor risk</h2>
  <p>Open <strong>Ship → More → Vendor risk</strong> in the admin console. The checklist shows what still needs setup.</p>
  <ol>
   <li><strong>Give people a role.</strong> Under People, pick a role for each business user:
@@ -570,12 +586,12 @@
  <figure class="g-fig"><img src="img/vendorrisk-admin-rules.jpg" alt="The rules: concentration thresholds, review intervals per tier and how long a vendor's link lasts, and the questionnaire templates"><figcaption>The rules: when a shared supplier is flagged, how often each tier is reviewed, how long a vendor&rsquo;s link lasts; and the questionnaire templates.</figcaption></figure>
  <p>The same page loads licensed questionnaire templates such as SIG, as CSV or JSON, and lists the vendor lists the team reads from data. An administrator never takes a vendor decision: adding vendors, deciding findings and waivers stay with the team.</p>
 
- <h3 id="team">For the third-party risk team: in the Ask app</h3>
+ <h2 id="team">Review vendors in Ask</h2>
  <p><strong>1. Add vendors.</strong> In Ask, open <b>Vendor risk → Vendors</b>. Enter a vendor or select <em>Read from data</em> and paste a SELECT over your GRC or procurement list. The query uses your access. Rerun it when the list changes. Set each vendor’s tier and supported services.</p>
  <figure class="g-fig"><img src="img/vendorrisk-overview.jpg" alt="The Vendor risk overview: open findings by severity, vendors by risk band, the average score and a waiting-on-us queue"><figcaption>The Overview: open findings by severity, vendors by risk band, the average score, and what waits on you.</figcaption></figure>
  <figure class="g-fig"><img src="img/vendorrisk-vendors.jpg" alt="The vendor list with tier and assessment filters, score rings, findings by severity, assurance and review dates"><figcaption>Vendors: filter by tier or by assessment (not assessed, review overdue, due soon), and sort by score, findings or review date.</figcaption></figure>
 
- <p><strong>2. Upload their SOC 2 report.</strong> On a vendor&rsquo;s page, under <em>Evidence</em>, upload the report as a PDF. It is read in seconds. Each of these becomes a finding that quotes the report:</p>
+ <p><strong>2. Upload their SOC 2 report.</strong> On a vendor&rsquo;s page, under <em>Evidence</em>, upload the report as a PDF. Each finding quotes the relevant passage. Review these items:</p>
  <ul>
   <li>the auditor&rsquo;s opinion;</li>
   <li>the period it covers, and so when it expires;</li>
@@ -588,14 +604,14 @@
  <p><strong>3. Send a questionnaire.</strong> Pick a template and click <em>Make the link</em>. Three are built in: a core security baseline, a DORA ICT third-party template and one aligned to NIST CSF 2.0. Send the link to your contact; they answer on a plain page with no account, save as they go and submit. <em>Review and score</em> turns each answer that falls short into a finding.</p>
  <figure class="g-fig"><img src="img/vendorrisk-vendor-portal.jpg" alt="The page a vendor sees: the DORA questionnaire with yes, no and not applicable answers and a comment for each"><figcaption>What the vendor sees: no account, no tracking, save as you go.</figcaption></figure>
 
- <p><strong>4. Ask the vendor to fix, or accept the risk.</strong> On the vendor&rsquo;s <em>Findings</em> tab, tick findings and click <em>Ask the vendor to fix</em>. The vendor answers each one through one link: a plan and a date, fixed, or disputed. When they answer, you check and mark it verified. To accept a risk instead, ask for a waiver with a reason and an end date. A different approver decides it, and it reopens on its end date.</p>
+ <p><strong>4. Ask the vendor to fix, or accept the risk.</strong> On the vendor&rsquo;s <em>Findings</em> tab, tick findings and click <em>Ask the vendor to fix</em>. The vendor uses one link to provide a plan and date, report a fix or dispute a finding. Check the response before marking it verified. To accept a risk instead, ask for a waiver with a reason and an end date. A different approver decides it, and it reopens on its end date.</p>
  <figure class="g-fig"><img src="img/vendorrisk-findings.jpg" alt="The findings table with one row opened to show the quoted exception from the SOC 2 report and the vendor's plan"><figcaption>Findings: open a row for the sentence it rests on, the vendor&rsquo;s answer, and what you can do.</figcaption></figure>
  <figure class="g-fig"><img src="img/vendorrisk-remediation.jpg" alt="Remediation requests across vendors with who has the next move and how much is done"><figcaption>Remediation: every request, who has the next move, and how much is done.</figcaption></figure>
 
  <p><strong>5. Watch the suppliers behind your vendors.</strong> <em>Suppliers</em> lists your vendors&rsquo; own suppliers and flags the ones that many of your critical vendors, or many tier-1 services, depend on. One outage there would hit you several ways at once.</p>
  <figure class="g-fig"><img src="img/vendorrisk-suppliers.jpg" alt="Suppliers behind the vendors with how many critical vendors and tier-1 services depend on each, and why one is flagged"><figcaption>Suppliers: Amazon Web Services is shared by two critical vendors and reaches three tier-1 services.</figcaption></figure>
 
- <h3 id="score">The vendor score</h3>
+ <h2 id="score">The vendor score</h2>
  <p>Each vendor gets a score from 0 to 100; higher is better. It is made of four parts, and each part is shown with its reason:</p>
  <ul>
   <li><strong>External rating</strong> (weight 30), when you have one.</li>
@@ -605,7 +621,7 @@
  </ul>
  <p>A part with nothing to go on is left out. When the score falls 10 points or more, the vendor&rsquo;s owner and the approvers are told.</p>
 
- <h3 id="faq">Common questions</h3>
+ <h2 id="faq">Common questions</h2>
  <ul>
   <li><strong>I don&rsquo;t see Vendor risk in the Ask app.</strong> You have no role yet. Ask your administrator (Ship &rarr; Vendor risk &rarr; People).</li>
   <li><strong>&ldquo;Making it active without that needs a person who may approve&rdquo;.</strong> A tier 1 or 2 vendor becomes active only with a current SOC 2 report, ISO 27001 certificate or reviewed questionnaire. An approver can make it active anyway, with a reason that goes into the record.</li>
@@ -639,9 +655,9 @@
         <h4>Guides</h4>
         <ul>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-sources.html">Source setup</a></li>
-          <li><a href="admin-access.html">Identity and access</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
           <li><a href="admin-quality.html">Answer quality</a></li>
           <li><a href="admin-operations.html">Deployment operations</a></li>
           <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>

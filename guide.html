@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Administer ThinkingSense — ThinkingSense</title>
+<title>Admin guide — ThinkingSense</title>
 <!-- SITE-META:start (written by tools/site_nav.py) -->
 <link rel="canonical" href="https://thinkingsense-ai.github.io/guide.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ThinkingSense documentation">
-<meta property="og:title" content="Administer ThinkingSense — ThinkingSense">
-<meta property="og:description" content="Task guides for source setup, identity and access, answer quality and deployment operations.">
+<meta property="og:title" content="Admin guide — ThinkingSense">
+<meta property="og:description" content="Connect data, manage user access, review answers and check a deployment.">
 <meta property="og:url" content="https://thinkingsense-ai.github.io/guide.html">
 <meta name="twitter:card" content="summary">
 <link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
@@ -20,9 +20,9 @@
   {
    "@type": "TechArticle",
    "@id": "https://thinkingsense-ai.github.io/guide.html#article",
-   "headline": "Administer ThinkingSense",
-   "name": "Administer ThinkingSense — ThinkingSense",
-   "description": "Task guides for source setup, identity and access, answer quality and deployment operations.",
+   "headline": "Admin guide",
+   "name": "Admin guide — ThinkingSense",
+   "description": "Connect data, manage user access, review answers and check a deployment.",
    "url": "https://thinkingsense-ai.github.io/guide.html",
    "inLanguage": "en",
    "isPartOf": {
@@ -50,7 +50,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Administer ThinkingSense",
+     "name": "Admin guide",
      "item": "https://thinkingsense-ai.github.io/guide.html"
     }
    ]
@@ -59,7 +59,7 @@
 }
 </script>
 <!-- SITE-META:end -->
-<meta name="description" content="Task guides for source setup, identity and access, answer quality and deployment operations.">
+<meta name="description" content="Connect data, manage user access, review answers and check a deployment.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
@@ -376,8 +376,24 @@
   #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
   nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
   footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
   footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
   .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
@@ -473,9 +489,9 @@
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-guides">
           <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html" aria-current="page"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-sources.html"><b>Source setup</b><span>Connect sources and define the semantic model</span></a>
-          <a href="admin-access.html"><b>Identity and access</b><span>Sign-in, single sign-on and permissions</span></a>
+          <a href="guide.html" aria-current="page"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
           <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
           <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
           <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
@@ -484,7 +500,7 @@
       <div class="navdrop">
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
           <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
           <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
           <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
@@ -523,9 +539,9 @@
           </details>
           <details class="mn-group" open><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
-            <a href="guide.html" aria-current="page">Administer ThinkingSense</a>
-            <a href="admin-sources.html">Source setup</a>
-            <a href="admin-access.html">Identity and access</a>
+            <a href="guide.html" aria-current="page">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
             <a href="admin-quality.html">Answer quality</a>
             <a href="admin-operations.html">Deployment operations</a>
             <a href="admin-cheatsheet.html">Admin cheat sheet</a>
@@ -561,17 +577,17 @@
 <main id="main">
 <div class="wrap">
   <header class="hero admin-intro">
-    <div class="kicker">Guides</div>
-    <h1>Administer ThinkingSense</h1>
+
+    <h1>Admin guide</h1>
     <p class="lede">Use the admin console (<code>/admin</code>) to connect your data, manage access and keep answers reliable.</p>
   </header>
 </div>
 <section id="tasks" class="wrap admin-tasks" aria-labelledby="task-heading">
-  <h2 id="task-heading">What do you want to do?</h2>
+  <h2 id="task-heading">Choose an admin task</h2>
   <div class="admin-grid">
     <article class="admin-card">
-      <h3><a href="admin-sources.html">Source setup</a></h3>
-      <p>Connect data sources and define the metrics, terms and relationships that give the data meaning.</p>
+      <h3><a href="admin-sources.html">Data sources</a></h3>
+      <p>Connect the billing database and check a known invoice.</p>
       <details>
         <summary>Browse topics<span class="visually-hidden"> in source setup</span></summary>
         <ul>
@@ -586,8 +602,8 @@
       </details>
     </article>
     <article class="admin-card">
-      <h3><a href="admin-access.html">Identity and access</a></h3>
-      <p>Set up sign-in, connect your identity provider and control which data each user or agent can reach.</p>
+      <h3><a href="admin-access.html">Users and access</a></h3>
+      <p>Give an analyst invoice access and protect bank details.</p>
       <details>
         <summary>Browse topics<span class="visually-hidden"> in identity and access</span></summary>
         <ul>
@@ -608,7 +624,7 @@
     </article>
     <article class="admin-card">
       <h3><a href="admin-quality.html">Answer quality</a></h3>
-      <p>Review answers, correct recurring mistakes and test how models and generated SQL behave.</p>
+      <p>Correct a wrong vendor ID and test the answer before publishing.</p>
       <details>
         <summary>Browse topics<span class="visually-hidden"> in answer quality</span></summary>
         <ul>
@@ -622,7 +638,7 @@
     </article>
     <article class="admin-card">
       <h3><a href="admin-operations.html">Deployment operations</a></h3>
-      <p>Check deployment health, run agent workflows and troubleshoot problems in production.</p>
+      <p>Find a failing replica, check slow queries or troubleshoot a workflow.</p>
       <details>
         <summary>Browse topics<span class="visually-hidden"> in deployment operations</span></summary>
         <ul>
@@ -689,9 +705,9 @@
         <h4>Guides</h4>
         <ul>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
-          <li><a href="guide.html" aria-current="page">Administer ThinkingSense</a></li>
-          <li><a href="admin-sources.html">Source setup</a></li>
-          <li><a href="admin-access.html">Identity and access</a></li>
+          <li><a href="guide.html" aria-current="page">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
           <li><a href="admin-quality.html">Answer quality</a></li>
           <li><a href="admin-operations.html">Deployment operations</a></li>
           <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>

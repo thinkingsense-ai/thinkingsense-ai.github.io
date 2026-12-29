@@ -20,7 +20,7 @@
   {
    "@type": "TechArticle",
    "@id": "https://thinkingsense-ai.github.io/code-risk.html#article",
-   "headline": "Start here: Code risk in three steps",
+   "headline": "Review code risk",
    "name": "Code risk: start here — ThinkingSense",
    "description": "Set up Code risk in three steps: an administrator adds the repositories you run, Git sign-ins and roles; IT risk analysts ask about vulnerabilities in Ask and make an agent that drafts the fixes.",
    "url": "https://thinkingsense-ai.github.io/code-risk.html",
@@ -56,7 +56,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Start here: Code risk in three steps",
+     "name": "Review code risk",
      "item": "https://thinkingsense-ai.github.io/code-risk.html"
     }
    ]
@@ -364,8 +364,24 @@
   #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
   nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
   footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
   footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
   .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
@@ -460,9 +476,9 @@
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-guides">
           <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-sources.html"><b>Source setup</b><span>Connect sources and define the semantic model</span></a>
-          <a href="admin-access.html"><b>Identity and access</b><span>Sign-in, single sign-on and permissions</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
           <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
           <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
           <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
@@ -471,7 +487,7 @@
       <div class="navdrop current">
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
           <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
           <a href="code-risk.html" aria-current="page"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
           <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
@@ -510,9 +526,9 @@
           </details>
           <details class="mn-group"><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-sources.html">Source setup</a>
-            <a href="admin-access.html">Identity and access</a>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
             <a href="admin-quality.html">Answer quality</a>
             <a href="admin-operations.html">Deployment operations</a>
             <a href="admin-cheatsheet.html">Admin cheat sheet</a>
@@ -547,13 +563,13 @@
 </nav>
 <main id="main">
 <section class="rule-top g-sec"><div class="wrap">
- <div class="section-head"><span class="eyebrow">Code risk</span><h1>Start here: Code risk in three steps</h1></div>
+ <div class="section-head"><h1>Review code risk</h1></div>
  <p class="section-sub">Find which repositories use a vulnerable package, then send the proposed fix for approval. An admin sets up Code risk. Analysts use it in Ask.</p>
 
- <div class="callout" style="margin:0 0 16px;max-width:760px"><b>Prefer to click through it?</b> <a href="code-risk-demo.html">Open the click-through demo</a>: 13 real screens, from the administrator's setup to the analyst's questions and agent to the approver's approval, about three minutes.</div>
+ <div class="callout" style="margin:0 0 16px;max-width:760px"><a href="code-risk-demo.html">Take the code risk tour</a> to see setup, review and approval in 13 screens.</div>
  <div class="callout" style="margin:0 0 16px;max-width:760px"><b>Who you need.</b> Two people are enough for most changes: an <b>analyst</b> and an <b>approver</b>. One analyst alone can see the threats, ask about them, make agents and raise changes. A second person is needed to approve a change, because nobody approves a change they raised. Changes to tier-1 software and emergency changes need two approvals, so a third person.</div>
 
- <h3 id="admin">For the administrator: one page, about five minutes</h3>
+ <h2 id="admin">Set up code risk</h2>
  <p>Open the admin console and go to <strong>Ship &rarr; More &rarr; Code risk</strong>. The page has a checklist that ticks itself off.</p>
  <ol>
   <li><strong>Add the repositories you run.</strong> Paste their https addresses, or the name of a GitHub organisation to add up to 20 of its public repositories (the most recently pushed; no forks or archived ones). Pick a tier (1 is most critical) and say whether each one faces the internet. Code risk copies each repository read-only, reads its package lists in the background, and runs nothing from it.</li>
@@ -564,8 +580,8 @@
  <figure class="g-fig"><img src="img/coderisk-admin-signins-people.jpg" alt="Repositories with their vulnerability counts, the Git sign-ins form, and the People list with a role for each person"><figcaption>The repositories being watched, a Git sign-in for private ones (the token is never shown), and one role per person.</figcaption></figure>
  <p>The administrator can add and change software but can never approve a change. Approvals stay with the business users you made approvers.</p>
 
- <h3 id="analyst">For the IT risk analyst: ask, then let an agent watch</h3>
- <p><strong>1. Ask in plain words.</strong> In the Ask app, type a question the way you would ask a colleague. The answer comes straight from Code risk's own records, with no AI model guessing, and has an <strong>Open Code risk</strong> button.</p>
+ <h2 id="analyst">Review findings and monitor changes</h2>
+ <p><strong>1. Ask in plain words.</strong> Ask “What should we patch this week?” The answer comes directly from the Code risk records. Select <strong>Open Code risk</strong> to review the findings.</p>
  <table class="g-table"><thead><tr><th>Ask</th><th>You get</th></tr></thead><tbody>
   <tr><td>Are we exposed to CVE-2021-44228?</td><td>Where the vulnerability is, which version, whether our code uses the package, and the fixed version.</td></tr>
   <tr><td>What should we patch this week?</td><td>Emergencies first, then the changes planned into each team's change window, most urgent first.</td></tr>
@@ -578,11 +594,11 @@
  <p><strong>2. Make the agent.</strong> Choose a minimum severity (critical, high or medium) and select <strong>Make the agent</strong>. <em>Vulnerability watch</em> needs a model. Each run can draft up to three fixes for exploited threats or critical threats in packages your code uses. Shadow mode previews drafts. After review, an admin can enable live drafts on the Agents page (commercial edition).</p>
  <figure class="g-fig"><img src="img/coderisk-ask-page.jpg" alt="The Code risk page in the Ask app with tips for asking and a Make the agent button"><figcaption>The Code risk page: what to ask, the one-click agent, and this week's plan.</figcaption></figure>
 
- <p><strong>3. Send a change for approval.</strong> Open a change drafted by you or your agent, check it and send it. The change says who can approve it. If nobody can yet, it says so: ask your administrator to make someone an approver.</p>
+ <p><strong>3. Send a change for approval.</strong> Review the draft from you or your agent, then send it to a listed approver. If the list is empty, ask an administrator to assign one.</p>
  <figure class="g-fig"><img src="img/coderisk-ask-approvers.jpg" alt="A drafted change showing the file edit, the draft pull request and change ticket, and who can approve it"><figcaption>A change waiting for approval: the exact edit, the drafted pull request and ticket, and who can approve it.</figcaption></figure>
  <p>Nothing is sent to GitHub or ServiceNow: the pull request and change ticket are drafted in full for your teams to use.</p>
 
- <h3 id="faq">Common questions</h3>
+ <h2 id="faq">Common questions</h2>
  <ul>
   <li><strong>I don't see Code risk in the Ask app.</strong> You have no role yet. Ask your administrator to give you one (Ship &rarr; More &rarr; Code risk &rarr; People).</li>
   <li><strong>"Nobody can approve this change yet".</strong> Only the person who raised it holds the approver role. The administrator makes someone else an approver.</li>
@@ -615,9 +631,9 @@
         <h4>Guides</h4>
         <ul>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-sources.html">Source setup</a></li>
-          <li><a href="admin-access.html">Identity and access</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
           <li><a href="admin-quality.html">Answer quality</a></li>
           <li><a href="admin-operations.html">Deployment operations</a></li>
           <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>

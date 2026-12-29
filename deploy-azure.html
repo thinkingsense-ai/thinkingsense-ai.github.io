@@ -20,7 +20,7 @@
   {
    "@type": "TechArticle",
    "@id": "https://thinkingsense-ai.github.io/deploy-azure.html#article",
-   "headline": "Deploy ThinkingSense to Microsoft Azure, no local tools required",
+   "headline": "Deploy to Azure",
    "name": "Deploy to Azure — ThinkingSense",
    "description": "Deploy ThinkingSense, a governed ontology platform with a federated query engine, onto a new AKS cluster in your own Azure subscription — a form-driven Bicep/ARM stack, no local tools required.",
    "url": "https://thinkingsense-ai.github.io/deploy-azure.html",
@@ -56,7 +56,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Deploy ThinkingSense to Microsoft Azure, no local tools required",
+     "name": "Deploy to Azure",
      "item": "https://thinkingsense-ai.github.io/deploy-azure.html"
     }
    ]
@@ -273,8 +273,24 @@
   #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
   nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
   footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
   footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
   .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
@@ -369,9 +385,9 @@
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-guides">
           <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-sources.html"><b>Source setup</b><span>Connect sources and define the semantic model</span></a>
-          <a href="admin-access.html"><b>Identity and access</b><span>Sign-in, single sign-on and permissions</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
           <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
           <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
           <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
@@ -380,7 +396,7 @@
       <div class="navdrop">
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
           <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
           <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
           <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
@@ -419,9 +435,9 @@
           </details>
           <details class="mn-group"><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-sources.html">Source setup</a>
-            <a href="admin-access.html">Identity and access</a>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
             <a href="admin-quality.html">Answer quality</a>
             <a href="admin-operations.html">Deployment operations</a>
             <a href="admin-cheatsheet.html">Admin cheat sheet</a>
@@ -457,43 +473,48 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <span class="eyebrow">● Runs in your own Azure subscription</span>
-    <h1>Deploy ThinkingSense to <span style="color:var(--accent)">Microsoft Azure</span>, no local tools required</h1>
+    <h1>Deploy to Azure</h1>
     <p class="lede">Deploy ThinkingSense and a sample Postgres database on AKS using the Bicep/ARM template in the Azure portal.</p>
     <div class="hero-ctas" id="deploy">
-      <a href="https://portal.azure.com/#blade/Microsoft_Azure_CreateUIDef/CustomDeploymentBlade/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fthinkingsense-ai%2FDocker%2Faks-stack-v1.0.35%2Fresource-manager%2Fomnigateaksstack%2Fazuredeploy.json/createUIDefinitionUri/https%3A%2F%2Fraw.githubusercontent.com%2Fthinkingsense-ai%2FDocker%2Faks-stack-v1.0.35%2Fresource-manager%2Fomnigateaksstack%2FcreateUiDefinition.json" target="_blank" rel="noopener">
-        <img src="https://aka.ms/deploytoazurebutton" alt="Deploy to Azure">
-      </a>
+      <a class="btn large primary" href="https://portal.azure.com/#blade/Microsoft_Azure_CreateUIDef/CustomDeploymentBlade/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fthinkingsense-ai%2FDocker%2Faks-stack-v1.0.35%2Fresource-manager%2Fomnigateaksstack%2Fazuredeploy.json/createUIDefinitionUri/https%3A%2F%2Fraw.githubusercontent.com%2Fthinkingsense-ai%2FDocker%2Faks-stack-v1.0.35%2Fresource-manager%2Fomnigateaksstack%2FcreateUiDefinition.json" target="_blank" rel="noopener">Deploy to Azure</a>
       <a class="btn large" href="https://github.com/thinkingsense-ai/Docker/releases/tag/aks-stack-v1.0.35" target="_blank" rel="noopener">Download the template ↓</a>
     </div>
-    <p class="hero-note">Opens the Azure Portal's Custom Deployment wizard, pre-loaded from our
-      published Bicep/ARM template. You'll need your own Azure subscription — a
-      <a href="https://azure.microsoft.com/free/" target="_blank" rel="noopener">free account</a>
-      covers everything this stack defaults to (Ampere Altra quota permitting — see Prerequisites).</p>
+    <p class="hero-note">Check your subscription’s regional Ampere Altra quota, including when using a <a href="https://azure.microsoft.com/free/" target="_blank" rel="noopener">free account</a>.</p>
   </div>
 </div>
 
-<section class="rule-top" id="architecture">
+<section class="rule-top" id="prereqs">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">What gets deployed</div>
-      <h2>One request, three hops</h2>
+      <h2>Subscription prerequisites</h2>
     </div>
-    <p class="section-sub">An Ask App request hits a public Azure Load Balancer, which routes
-      into the AKS cluster to the <code>omnigate</code> pod. <code>omnigate</code> in turn queries
-      the seeded <code>postgres</code> pod over JDBC — that's the whole federated-query path.</p>
-    <figure class="diagram">
-      <img src="azure-architecture.svg" alt="An Ask App user sends an HTTPS request to an Azure Load Balancer, which routes into the AKS cluster to the omnigate Deployment pod. The omnigate pod queries the postgres StatefulSet pod over JDBC on port 5432 across the suppliers, inventory, and procurement schemas. Both pods have their own persistent volume claim on the managed-csi StorageClass.">
-      <figcaption>Both pods run in the same AKS node pool (Standard_D2ps_v5, Ampere Altra/arm64) and each mount their own PVC on the managed-csi StorageClass.</figcaption>
-    </figure>
+    <p class="section-sub">Check quota in the region you plan to use.</p>
+
+    <div class="table-scroll">
+      <table class="cfg-table requirements" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Resource</th><th scope="col" role="columnheader">Needed</th><th scope="col" role="columnheader">Where to check</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">AKS node VM</td><td role="cell"><span class="req-label" aria-hidden="true">Needed</span>Ampere Altra (arm64) quota, e.g. <code>Standard_D2ps_v5</code></td><td role="cell"><span class="req-label" aria-hidden="true">Where to check</span>Confirmed live: <code>westus2</code> has clean, unrestricted availability; <code>eastus</code>, <code>eastus2</code>, and <code>westeurope</code> currently have none. Recheck with <code>az vm list-skus --size Standard_D2ps_v5 --location &lt;region&gt; -o table</code> before picking a different region.</td></tr>
+          <tr role="row"><td role="cell">AKS cluster</td><td role="cell"><span class="req-label" aria-hidden="true">Needed</span>Standard-SKU LoadBalancer support</td><td role="cell"><span class="req-label" aria-hidden="true">Where to check</span>Default on all current AKS versions</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:14px; margin-top:14px"><b>New subscription?</b> A new Azure subscription often starts with <b>zero</b> quota for the Ampere (ARM) VM families, and the deployment then stops at Azure's pre-check with <code>InsufficientVCPUQuota</code> before anything is created. Before you deploy, check with <code>az vm list-usage --location &lt;region&gt; --query "[?name.value=='standardDPSv5Family']" -o table</code>. If the limit is under 4, request an increase for <i>Standard DPSv5 Family vCPUs</i> in your region (Portal: Subscriptions, Usage + quotas). It is free; approval can take longer if it goes through a support request.</p>
+    <p style="font-size:13px; color:var(--ink-faint); margin-top:14px">Node count and storage sizes are all adjustable in the wizard if your subscription has more headroom — or less.</p>
+
+    <div class="callout" style="margin-top:24px">
+      <b>Clean-room validated end to end on a real Azure subscription</b> (<code>westus2</code>) —
+      live traffic in, real questions answered out. Full engineering changelog, including
+      everything found and fixed along the way, is in the
+      <a href="https://github.com/thinkingsense-ai/Docker/blob/main/resource-manager/omnigateaksstack/README.md" target="_blank" rel="noopener">stack's README</a>.
+    </div>
   </div>
 </section>
 
 <section class="rule-top" id="steps">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">What actually happens</div>
-      <h2>Five steps, all in the browser</h2>
+      <h2>Deploy from the portal</h2>
     </div>
     <p class="section-sub">No Terraform, Docker, or kubectl on your machine for this path — Azure
       Resource Manager runs the provisioning inside Azure-managed infrastructure, including the
@@ -519,7 +540,7 @@
       </div>
       <div class="stepcard">
         <div class="n">5</div>
-        <div><h3>Open the Ask app</h3><p>The deployment's <b>Outputs</b> tab shows <code>askAppUrl</code> — open it, sign in with the login you set in step 3, and ask a real question.</p><p>It opens on HTTPS. The first time, your browser will say the certificate is not trusted, because the stack makes its own: choose <b>Advanced</b>, then continue to the site. The connection is encrypted either way; to remove the warning, give the stack your own certificate in the deploy form (<b>Your own certificate</b>).</p></div>
+        <div><h3>Open the Ask app</h3><p>The deployment's <b>Outputs</b> tab shows <code>askAppUrl</code> — open it, sign in with the login you set in step 3, and ask a real question.</p><p>The stack uses a self-signed certificate by default. For a trusted connection, configure <a href="#access">your own certificate</a>.</p></div>
       </div>
     </div>
     <div class="callout" style="margin-top:22px">
@@ -540,54 +561,41 @@
   </div>
 </section>
 
+<section class="rule-top" id="architecture">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How a request reaches AKS</h2>
+    </div>
+    <p class="section-sub">An Ask App request hits a public Azure Load Balancer, which routes
+      into the AKS cluster to the <code>omnigate</code> pod. <code>omnigate</code> in turn queries
+      the seeded <code>postgres</code> pod over JDBC — that's the whole federated-query path.</p>
+    <figure class="diagram">
+      <img src="azure-architecture.svg" alt="An Ask App user sends an HTTPS request to an Azure Load Balancer, which routes into the AKS cluster to the omnigate Deployment pod. The omnigate pod queries the postgres StatefulSet pod over JDBC on port 5432 across the suppliers, inventory, and procurement schemas. Both pods have their own persistent volume claim on the managed-csi StorageClass.">
+      <figcaption>Both pods run in the same AKS node pool (Standard_D2ps_v5, Ampere Altra/arm64) and each mount their own PVC on the managed-csi StorageClass.</figcaption>
+    </figure>
+  </div>
+</section>
+
+
+
 <section class="rule-top" id="access">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Before you share the link</div>
-      <h2>Signing in, and who can reach it</h2>
+      <h2>Set sign-in and network access</h2>
     </div>
     <p class="section-sub">Keep separate accounts for Ask and admin. The console (<code>/admin</code>) and admin API use <code>admin</code>. A blank <b>Admin console password</b> reuses the Ask password. In <b>Restrict access to these addresses</b>, enter comma-separated CIDRs. For one address, use a value like <code>203.0.113.7/32</code>.</p>
     <p class="section-sub">Leave the address list blank for a first try-out and the app is reachable from anywhere. Once you connect real data, set it to your
       own address or network (Search for your public IP and enter it followed by <code>/32</code>.): the Ask app's agent endpoint answers questions without a login using your Anthropic key, and we are fixing that in the app itself.</p>
-    <p class="section-sub"><b>HTTPS is on by default</b> and plain HTTP is closed, so passwords and answers are encrypted in transit. With no certificate supplied the stack makes a self-signed one (hence the browser warning above); to use your own, paste a PKCS12 file (base64) and its password into the deploy form and the warning goes away, provided you open the site by the name the certificate is for.</p>
+    <p class="section-sub">The stack serves HTTPS and closes plain HTTP. To use a trusted certificate, enter a base64-encoded PKCS12 file and its password under <b>Your own certificate</b>. Open the hostname on the certificate.</p>
   </div>
 </section>
 
-<section class="rule-top" id="prereqs">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Before you click Create</div>
-      <h2>Subscription prerequisites</h2>
-    </div>
-    <p class="section-sub">This stack has one real regional constraint, worth checking before you
-      pick a region in the wizard.</p>
 
-    <div class="table-scroll">
-      <table class="cfg-table">
-        <thead><tr><th>Resource</th><th>Needed</th><th>Where to check</th></tr></thead>
-        <tbody>
-          <tr><td>AKS node VM</td><td>Ampere Altra (arm64) quota, e.g. <code>Standard_D2ps_v5</code></td><td>Confirmed live: <code>westus2</code> has clean, unrestricted availability; <code>eastus</code>, <code>eastus2</code>, and <code>westeurope</code> currently have none. Recheck with <code>az vm list-skus --size Standard_D2ps_v5 --location &lt;region&gt; -o table</code> before picking a different region.</td></tr>
-          <tr><td>AKS cluster</td><td>Standard-SKU LoadBalancer support</td><td>Default on all current AKS versions</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="font-size:14px; margin-top:14px"><b>New subscription?</b> A new Azure subscription often starts with <b>zero</b> quota for the Ampere (ARM) VM families, and the deployment then stops at Azure's pre-check with <code>InsufficientVCPUQuota</code> before anything is created. Before you deploy, check with <code>az vm list-usage --location &lt;region&gt; --query "[?name.value=='standardDPSv5Family']" -o table</code>. If the limit is under 4, request an increase for <i>Standard DPSv5 Family vCPUs</i> in your region (Portal: Subscriptions, Usage + quotas). It is free; approval can take longer if it goes through a support request.</p>
-    <p style="font-size:13px; color:var(--ink-faint); margin-top:14px">Node count and storage sizes are all adjustable in the wizard if your subscription has more headroom — or less.</p>
-
-    <div class="callout" style="margin-top:24px">
-      <b>Clean-room validated end to end on a real Azure subscription</b> (<code>westus2</code>) —
-      live traffic in, real questions answered out. Full engineering changelog, including
-      everything found and fixed along the way, is in the
-      <a href="https://github.com/thinkingsense-ai/Docker/blob/main/resource-manager/omnigateaksstack/README.md" target="_blank" rel="noopener">stack's README</a>.
-    </div>
-  </div>
-</section>
 
 <section class="rule-top" id="cli">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Prefer the CLI</div>
-      <h2>Same stack, from your terminal</h2>
+      <h2>Deploy from the terminal</h2>
     </div>
     <p class="section-sub">Useful for scripting a deploy, or if you'd rather review the template
       before Portal ever gets involved.</p>
@@ -623,8 +631,7 @@
 <section class="rule-top" id="manage">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">After it's deployed</div>
-      <h2>Check on it, or take it down</h2>
+      <h2>Inspect or remove the stack</h2>
     </div>
     <p class="section-sub">The deployment keeps its resources in one resource group. To use the two helper scripts below, download the <a href="https://github.com/thinkingsense-ai/Docker/tree/main/resource-manager/omnigateaksstack" target="_blank" rel="noopener">omnigateaksstack</a> directory.</p>
 
@@ -652,7 +659,6 @@
 <section class="rule-top" id="upgrading">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Later</div>
       <h2>Upgrading</h2>
     </div>
     <p class="section-sub">Back up first using the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md" target="_blank" rel="noopener">backup guide</a>. Deploy the new template into the same resource group with the same parameters. The upgrade preserves data, settings and licence. Watch replica versions and pod status in <a href="admin-operations.html#infrastructure">Operations → Infrastructure</a>. For recovery or rollback, see the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md" target="_blank" rel="noopener">upgrade guide</a>.</p>
@@ -682,9 +688,9 @@
         <h4>Guides</h4>
         <ul>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-sources.html">Source setup</a></li>
-          <li><a href="admin-access.html">Identity and access</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
           <li><a href="admin-quality.html">Answer quality</a></li>
           <li><a href="admin-operations.html">Deployment operations</a></li>
           <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>

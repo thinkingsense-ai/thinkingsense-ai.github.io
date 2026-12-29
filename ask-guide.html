@@ -474,8 +474,24 @@
   #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
   nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
   footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
   footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
   .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
@@ -570,9 +586,9 @@
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-guides">
           <a href="ask-guide.html" aria-current="page"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-sources.html"><b>Source setup</b><span>Connect sources and define the semantic model</span></a>
-          <a href="admin-access.html"><b>Identity and access</b><span>Sign-in, single sign-on and permissions</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
           <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
           <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
           <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
@@ -581,7 +597,7 @@
       <div class="navdrop">
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
           <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
           <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
           <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
@@ -620,9 +636,9 @@
           </details>
           <details class="mn-group" open><summary>Guides</summary>
             <a href="ask-guide.html" aria-current="page">Use the Ask app</a>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-sources.html">Source setup</a>
-            <a href="admin-access.html">Identity and access</a>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
             <a href="admin-quality.html">Answer quality</a>
             <a href="admin-operations.html">Deployment operations</a>
             <a href="admin-cheatsheet.html">Admin cheat sheet</a>
@@ -658,9 +674,8 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <span class="eyebrow">● Guides · For business users</span>
     <h1>Use the Ask app</h1>
-    <p class="lede">Ask a question, check the evidence and save the answer. Access rules hide restricted columns and mask sensitive values, for example as <code>***</code>.</p>
+    <p class="lede">Choose a workspace and ask “What was revenue last month?” Open the answer’s source details, then try “Break that down by region.” Your access rules hide restricted columns and can mask values as <code>***</code>.</p>
     <nav class="capjump" aria-label="On this page">
       <a href="#sign-in">Sign in</a><a href="#ask">Ask</a><a href="#check">Check the answer</a><a href="#keep">Keep it</a>
       <a href="#files">Your own files</a><a href="#bigger">Bigger questions</a><a href="#shortcuts">Shortcuts</a>
@@ -674,7 +689,7 @@
   <div class="wrap ag-row">
     <div>
       <div class="kicker">1 · Sign in</div>
-      <h2>Sign in, and pick a Workspace</h2>
+      <h2>Sign in and choose a workspace</h2>
       <p>Sign in at the address your administrator gave you. For the <a href="deploy-docker.html">local Docker run</a>, open <code>http://localhost:8080/</code> and enter <code>demo</code> for both username and password.</p>
       <p>Choose your Workspace. It sets which data and approved questions you can use.</p>
     </div>
@@ -698,7 +713,7 @@
   <div class="wrap ag-row">
     <div>
       <div class="kicker">3 · Check the answer</div>
-      <h2>Every answer says how it was built</h2>
+      <h2>Check how the answer was built</h2>
       <p>Check the label below the answer. It identifies a governed metric, a trusted question or “Not from a certified metric.” Nearby labels show the source, confidence and checks passed.</p>
       <p>Open <b>How this was answered</b> to see the tables, checks, timing and cost. With the SQL grant, you can also see the query.</p>
     </div>
@@ -710,7 +725,7 @@
   <div class="wrap ag-row">
     <div>
       <div class="kicker">4 · Keep it</div>
-      <h2>Save it, watch it, or build a dashboard</h2>
+      <h2>Save or monitor an answer</h2>
       <ul class="ag-list">
         <li><b>Save</b> adds the answer to one of your dashboards, or to a new one.</li>
         <li><b>Alert me when</b> sets a condition on the answer's figures. The server re-checks it and tells you under Alerts.</li>
@@ -738,7 +753,7 @@
   <div class="wrap ag-row">
     <div>
       <div class="kicker">6 · Bigger questions</div>
-      <h2>A plan first, then the run</h2>
+      <h2>Review a deep analysis plan</h2>
       <p>In <b>Deep analysis</b>, review the plan before any step runs. Approve, revise or dismiss it. The results can show which measures move together. Establishing a cause takes more evidence.</p>
       <p>If a detail is missing, Ask may clarify it first, for example “Which quarter?” If enabled, <b>Include the web</b> sends only the search terms and cites its sources. Python analysis runs forecasts and statistics in an isolated container using data you can access.</p>
     </div>
@@ -818,9 +833,9 @@
         <h4>Guides</h4>
         <ul>
           <li><a href="ask-guide.html" aria-current="page">Use the Ask app</a></li>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-sources.html">Source setup</a></li>
-          <li><a href="admin-access.html">Identity and access</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
           <li><a href="admin-quality.html">Answer quality</a></li>
           <li><a href="admin-operations.html">Deployment operations</a></li>
           <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>

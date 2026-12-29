@@ -20,7 +20,7 @@
   {
    "@type": "TechArticle",
    "@id": "https://thinkingsense-ai.github.io/deploy-oci.html#article",
-   "headline": "Deploy ThinkingSense to Oracle Cloud, no local tools required",
+   "headline": "Deploy to Oracle Cloud",
    "name": "Deploy to Oracle Cloud — ThinkingSense",
    "description": "Deploy ThinkingSense onto a new Oracle Kubernetes Engine cluster in your own OCI tenancy — a schema-driven Resource Manager stack, no local tools required.",
    "url": "https://thinkingsense-ai.github.io/deploy-oci.html",
@@ -56,7 +56,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Deploy ThinkingSense to Oracle Cloud, no local tools required",
+     "name": "Deploy to Oracle Cloud",
      "item": "https://thinkingsense-ai.github.io/deploy-oci.html"
     }
    ]
@@ -273,8 +273,24 @@
   #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
   nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
   footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
   footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
   .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
@@ -369,9 +385,9 @@
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-guides">
           <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-sources.html"><b>Source setup</b><span>Connect sources and define the semantic model</span></a>
-          <a href="admin-access.html"><b>Identity and access</b><span>Sign-in, single sign-on and permissions</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
           <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
           <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
           <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
@@ -380,7 +396,7 @@
       <div class="navdrop">
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
           <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
           <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
           <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
@@ -419,9 +435,9 @@
           </details>
           <details class="mn-group"><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-sources.html">Source setup</a>
-            <a href="admin-access.html">Identity and access</a>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
             <a href="admin-quality.html">Answer quality</a>
             <a href="admin-operations.html">Deployment operations</a>
             <a href="admin-cheatsheet.html">Admin cheat sheet</a>
@@ -457,43 +473,43 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <span class="eyebrow">● Runs in your own OCI tenancy</span>
-    <h1>Deploy ThinkingSense to <span style="color:var(--accent)">Oracle Cloud</span>, no local tools required</h1>
+    <h1>Deploy to Oracle Cloud</h1>
     <p class="lede">Launch the OCI Resource Manager stack to run ThinkingSense on Oracle Kubernetes Engine with a sample Postgres database.</p>
     <div class="hero-ctas" id="deploy">
-      <a href="https://cloud.oracle.com/resourcemanager/stacks/create?zipUrl=https%3A%2F%2Fgithub.com%2Fthinkingsense-ai%2FDocker%2Freleases%2Fdownload%2Foke-stack-v1.1.38%2Fomnigateokestack-v1.1.38.zip" target="_blank" rel="noopener">
-        <img src="https://oci-resourcemanager-plugin.plugins.oci.oraclecloud.com/latest/deploy-to-oracle-cloud.svg" alt="Deploy to Oracle Cloud">
-      </a>
+      <a class="btn large primary" href="https://cloud.oracle.com/resourcemanager/stacks/create?zipUrl=https%3A%2F%2Fgithub.com%2Fthinkingsense-ai%2FDocker%2Freleases%2Fdownload%2Foke-stack-v1.1.38%2Fomnigateokestack-v1.1.38.zip" target="_blank" rel="noopener">Deploy to Oracle Cloud</a>
       <a class="btn large" href="https://github.com/thinkingsense-ai/Docker/releases/tag/oke-stack-v1.1.38" target="_blank" rel="noopener">Download the zip ↓</a>
     </div>
-    <p class="hero-note">Opens the OCI Console's Create Stack wizard, pre-loaded from our published
-      Resource Manager stack. You'll need your own OCI tenancy — <a href="https://signup.oraclecloud.com/" target="_blank" rel="noopener">sign up for Always Free</a>
-      if you don't have one yet.</p>
+    <p class="hero-note">Use your OCI tenancy or <a href="https://signup.oraclecloud.com/" target="_blank" rel="noopener">sign up for Always Free</a>. The wizard opens with the stack preloaded.</p>
   </div>
 </div>
 
-<section class="rule-top" id="architecture">
+<section class="rule-top" id="prereqs">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">What gets deployed</div>
-      <h2>One request, three hops</h2>
+      <h2>Tenancy prerequisites</h2>
     </div>
-    <p class="section-sub">An Ask App request hits a public OCI Network Load Balancer, which
-      routes into the OKE cluster to the <code>omnigate</code> pod. <code>omnigate</code> in turn
-      queries the seeded <code>postgres</code> pod over JDBC — that's the whole federated-query
-      path.</p>
-    <figure class="diagram">
-      <img src="oci-architecture.svg" alt="An Ask App user sends an HTTPS request to an OCI Network Load Balancer, which routes into the OKE cluster to the omnigate Deployment pod. The omnigate pod queries the postgres StatefulSet pod over JDBC on port 5432 across the suppliers, inventory, and procurement schemas. Both pods have their own persistent volume claim on the oci-bv StorageClass.">
-      <figcaption>Both pods run in the same OKE node pool (Ampere A1/arm64, Always Free tier) and each mount their own PVC on the oci-bv StorageClass (OCI Block Volume). OKE is the only stack today with a real path to more than one <code>omnigate</code> replica — see the stack's README.</figcaption>
-    </figure>
+    <p class="section-sub">Check your tenancy limits under
+      <b>Governance &amp; Administration → Limits, Quotas and Usage</b> first, especially on a
+      fresh or Always-Free tenancy.</p>
+
+    <div class="table-scroll">
+      <table class="cfg-table requirements" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Resource</th><th scope="col" role="columnheader">Needed</th><th scope="col" role="columnheader">Where to check</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">OKE cluster</td><td role="cell"><span class="req-label" aria-hidden="true">Needed</span>1 basic cluster of quota headroom</td><td role="cell"><span class="req-label" aria-hidden="true">Where to check</span>Service <code>container-engine</code>, limit <code>cluster-count</code></td></tr>
+          <tr role="row"><td role="cell">Network Load Balancer</td><td role="cell"><span class="req-label" aria-hidden="true">Needed</span>1 flexible NLB (2 if you enable wire-protocol exposure)</td><td role="cell"><span class="req-label" aria-hidden="true">Where to check</span>Service <code>lbaas</code>, limit <code>max-nlb-flexible-count</code></td></tr>
+          <tr role="row"><td role="cell">Compute</td><td role="cell"><span class="req-label" aria-hidden="true">Needed</span>Ampere A1.Flex — 2 OCPU / 12GB by default</td><td role="cell"><span class="req-label" aria-hidden="true">Where to check</span>Always Free allocation, or your paid quota</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px; color:var(--ink-faint); margin-top:14px">Node count, OCPUs, memory, and storage sizes are all adjustable in the wizard if your tenancy has more headroom — or less.</p>
   </div>
 </section>
 
 <section class="rule-top" id="steps">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">What actually happens</div>
-      <h2>Six steps, all in the browser</h2>
+      <h2>Deploy from the console</h2>
     </div>
     <p class="section-sub">No Terraform, Docker, or kubectl on your machine for this path — Resource
       Manager runs the provisioning inside Oracle-managed infrastructure.</p>
@@ -521,7 +537,7 @@
       </div>
       <div class="stepcard">
         <div class="n">6</div>
-        <div><h3>Open the Ask app</h3><p>The stack's <b>Outputs</b> tab shows <code>ask_app_url</code> — open it, sign in with the login you set in step 3, and ask a real question.</p><p>It opens on HTTPS. The first time, your browser will say the certificate is not trusted, because the stack makes its own: choose <b>Advanced</b>, then continue to the site. The connection is encrypted either way; to remove the warning, give the stack your own certificate in the deploy form (<b>Your own certificate</b>).</p>
+        <div><h3>Open the Ask app</h3><p>The stack's <b>Outputs</b> tab shows <code>ask_app_url</code> — open it, sign in with the login you set in step 3, and ask a real question.</p><p>The stack uses a self-signed certificate by default. For a trusted connection, configure <a href="#access">your own certificate</a>.</p>
         <p>OCI's LoadBalancer IP assignment is asynchronous, so on a slow provision <code>ask_app_url</code> can still show <code>&lt;pending-lb-ip&gt;</code> a few minutes after Apply finishes. If so, open <b>Cloud Shell</b> (top-right of the Console) and run this, using the <code>cluster_id</code> and <code>region</code> from the same Outputs tab:</p>
         <pre class="code"><span class="k">oci ce cluster create-kubeconfig</span> <span class="k">--cluster-id</span> <span class="s">&lt;cluster_id&gt;</span> <span class="k">--region</span> <span class="s">&lt;region&gt;</span> <span class="k">--file</span> <span class="s">$HOME/.kube/config</span> <span class="k">--token-version</span> <span class="s">2.0.0</span> &amp;&amp; \
 <span class="k">kubectl get svc</span> omnigate-omnigate-http -n default -o json | <span class="k">jq</span> -r <span class="s">'.status.loadBalancer.ingress[]?.ip'</span> | <span class="k">grep</span> -Ev <span class="s">'^(10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.|192\.168\.)'</span></pre>
@@ -547,48 +563,42 @@
   </div>
 </section>
 
+<section class="rule-top" id="architecture">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How a request reaches OKE</h2>
+    </div>
+    <p class="section-sub">An Ask App request hits a public OCI Network Load Balancer, which
+      routes into the OKE cluster to the <code>omnigate</code> pod. <code>omnigate</code> in turn
+      queries the seeded <code>postgres</code> pod over JDBC — that's the whole federated-query
+      path.</p>
+    <figure class="diagram">
+      <img src="oci-architecture.svg" alt="An Ask App user sends an HTTPS request to an OCI Network Load Balancer, which routes into the OKE cluster to the omnigate Deployment pod. The omnigate pod queries the postgres StatefulSet pod over JDBC on port 5432 across the suppliers, inventory, and procurement schemas. Both pods have their own persistent volume claim on the oci-bv StorageClass.">
+      <figcaption>Both pods run in the same OKE node pool (Ampere A1/arm64, Always Free tier) and each mount their own PVC on the oci-bv StorageClass (OCI Block Volume). OKE is the only stack today with a real path to more than one <code>omnigate</code> replica — see the stack's README.</figcaption>
+    </figure>
+  </div>
+</section>
+
+
+
 <section class="rule-top" id="access">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Before you share the link</div>
-      <h2>Signing in, and who can reach it</h2>
+      <h2>Set sign-in and network access</h2>
     </div>
     <p class="section-sub">Keep separate accounts for Ask and admin. The console (<code>/admin</code>) and admin API use <code>admin</code>. A blank <b>Admin console password</b> reuses the Ask password. In <b>Restrict access to these addresses</b>, enter comma-separated CIDRs. For one address, use a value like <code>203.0.113.7/32</code>.</p>
     <p class="section-sub">Leave the address list blank for a first try-out and the app is reachable from anywhere. Once you connect real data, set it to your
       own address or network (Google your public IP and enter it followed by <code>/32</code>.): the Ask app's agent endpoint answers questions without a login using your Anthropic key, and we are fixing that in the app itself.</p>
-    <p class="section-sub"><b>HTTPS is on by default</b> and plain HTTP is closed, so passwords and answers are encrypted in transit. With no certificate supplied the stack makes a self-signed one (hence the browser warning above); to use your own, paste a PKCS12 file (base64) and its password into the deploy form and the warning goes away, provided you open the site by the name the certificate is for.</p>
+    <p class="section-sub">The stack serves HTTPS and closes plain HTTP. To use a trusted certificate, enter a base64-encoded PKCS12 file and its password under <b>Your own certificate</b>. Open the hostname on the certificate.</p>
   </div>
 </section>
 
-<section class="rule-top" id="prereqs">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Before you click Apply</div>
-      <h2>Tenancy prerequisites</h2>
-    </div>
-    <p class="section-sub">Confirmed live while building this stack — worth checking under
-      <b>Governance &amp; Administration → Limits, Quotas and Usage</b> first, especially on a
-      fresh or Always-Free tenancy.</p>
 
-    <div class="table-scroll">
-      <table class="cfg-table">
-        <thead><tr><th>Resource</th><th>Needed</th><th>Where to check</th></tr></thead>
-        <tbody>
-          <tr><td>OKE cluster</td><td>1 basic cluster of quota headroom</td><td>Service <code>container-engine</code>, limit <code>cluster-count</code></td></tr>
-          <tr><td>Network Load Balancer</td><td>1 flexible NLB (2 if you enable wire-protocol exposure)</td><td>Service <code>lbaas</code>, limit <code>max-nlb-flexible-count</code></td></tr>
-          <tr><td>Compute</td><td>Ampere A1.Flex — 2 OCPU / 12GB by default</td><td>Always Free allocation, or your paid quota</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="font-size:13px; color:var(--ink-faint); margin-top:14px">Node count, OCPUs, memory, and storage sizes are all adjustable in the wizard if your tenancy has more headroom — or less.</p>
-  </div>
-</section>
 
 <section class="rule-top" id="cli">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Prefer the CLI</div>
-      <h2>Same stack, from your terminal</h2>
+      <h2>Deploy from the terminal</h2>
     </div>
     <p class="section-sub">Useful for scripting a deploy, or if you'd rather review the plan before
       Console ever gets involved.</p>
@@ -630,8 +640,7 @@
 <section class="rule-top" id="manage">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">After it's deployed</div>
-      <h2>Check on it, or take it down</h2>
+      <h2>Inspect or remove the stack</h2>
     </div>
     <p class="section-sub">There's no need to hunt for individual resources here — a Resource
       Manager stack tracks everything it created (cluster, node pool, network, Helm release) the
@@ -672,7 +681,6 @@
 <section class="rule-top" id="upgrading">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Later</div>
       <h2>Upgrading</h2>
     </div>
     <p class="section-sub">Back up first using the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md" target="_blank" rel="noopener">backup guide</a>. Edit the stack to use the new release, review the plan and apply it. The cluster stays in place. The upgrade preserves data, settings and licence. Watch replica versions and pod status in <a href="admin-operations.html#infrastructure">Operations → Infrastructure</a>. For recovery or rollback, see the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md" target="_blank" rel="noopener">upgrade guide</a>.</p>
@@ -702,9 +710,9 @@
         <h4>Guides</h4>
         <ul>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-sources.html">Source setup</a></li>
-          <li><a href="admin-access.html">Identity and access</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
           <li><a href="admin-quality.html">Answer quality</a></li>
           <li><a href="admin-operations.html">Deployment operations</a></li>
           <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>

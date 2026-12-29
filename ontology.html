@@ -480,8 +480,24 @@
   #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
   nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
   footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
   footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
   .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
@@ -576,9 +592,9 @@
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-guides">
           <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-sources.html"><b>Source setup</b><span>Connect sources and define the semantic model</span></a>
-          <a href="admin-access.html"><b>Identity and access</b><span>Sign-in, single sign-on and permissions</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
           <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
           <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
           <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
@@ -587,7 +603,7 @@
       <div class="navdrop">
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
           <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
           <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
           <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
@@ -626,9 +642,9 @@
           </details>
           <details class="mn-group"><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-sources.html">Source setup</a>
-            <a href="admin-access.html">Identity and access</a>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
             <a href="admin-quality.html">Answer quality</a>
             <a href="admin-operations.html">Deployment operations</a>
             <a href="admin-cheatsheet.html">Admin cheat sheet</a>
@@ -695,7 +711,7 @@
 
 <section id="holds" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">What it holds</div><h2>What the ontology and graph hold</h2></div>
+    <div class="section-head"><h2>What the ontology and graph hold</h2></div>
     <p class="section-sub">You can review a term, join or access rule independently.</p>
     <div class="grid4"><div class="feature"><div class="num">01</div><h3>Definitions</h3><p>Entities, metrics and computed terms a schema cannot express: “revenue” means quantity × price, a credit policy’s threshold becomes a queryable term.</p></div><div class="feature"><div class="num">02</div><h3>Relationships</h3><p>Every foreign key becomes a relationship. A detected junction table becomes a many-to-many edge. Joins no key declares are proposed from value overlap and query history.</p></div><div class="feature"><div class="num">03</div><h3>Records</h3><p>The knowledge graph points at specific records in your sources and reads them at question time. Nothing is copied into a new store.</p></div><div class="feature"><div class="num">04</div><h3>Policy</h3><p>Sources are classified L0 (public) to L4 (confidential). Row and column rules are written against user attributes, and apply to people and AI alike.</p></div></div>
   </div>
@@ -703,7 +719,7 @@
 
 <section id="learned" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">How it is learned</div><h2>How ThinkingSense finds relationships</h2></div>
+    <div class="section-head"><h2>How ThinkingSense finds relationships</h2></div>
     <p class="section-sub">Four signals suggest terms and relationships for review.</p>
     <div class="grid4"><div class="feature"><div class="num">01 · immediate</div><h3>Schema metadata</h3><p>Mechanical, with no model call. Foreign keys and junction tables become relationships the moment the backend is registered.</p></div><div class="feature"><div class="num">02 · async</div><h3>Row data</h3><p>Samples real column values to find joins no key declares, and flags PII-typed columns for access policy.</p></div><div class="feature"><div class="num">03 · continuous</div><h3>Query logs</h3><p>Mines the audit log of executed statements. A join analysts use repeatedly is stronger evidence than a schema guess.</p></div><div class="feature"><div class="num">04 · on upload</div><h3>Policy and reference documents</h3><p>Extracts business terms and threshold clauses from documents you upload.</p></div></div>
   </div>
@@ -727,7 +743,7 @@
 
 <section id="next" class="rule-top">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">Go deeper</div><h2>Reference</h2></div>
+    <div class="section-head"><h2>Reference</h2></div>
     
     <ul class="linklist"><li><a href="platform.html#ontology-generation">Ontology generation, in detail</a></li><li><a href="platform.html#architecture">How every request flows through one pipeline</a></li><li><a href="connectors.html">Connectors</a></li><li><a href="admin-sources.html#meaning">Administer ThinkingSense: the semantic model and definitions</a></li><li><a href="agents.html">How agents use the graph</a></li><li><a href="https://thinkingsense.ai">Thinking Sense product overview</a></li></ul>
   </div>
@@ -756,9 +772,9 @@
         <h4>Guides</h4>
         <ul>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-sources.html">Source setup</a></li>
-          <li><a href="admin-access.html">Identity and access</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
           <li><a href="admin-quality.html">Answer quality</a></li>
           <li><a href="admin-operations.html">Deployment operations</a></li>
           <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>

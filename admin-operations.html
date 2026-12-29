@@ -382,8 +382,24 @@
   #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
   nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
   footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
   footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
   .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
@@ -479,9 +495,9 @@
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-guides">
           <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-sources.html"><b>Source setup</b><span>Connect sources and define the semantic model</span></a>
-          <a href="admin-access.html"><b>Identity and access</b><span>Sign-in, single sign-on and permissions</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
           <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
           <a href="admin-operations.html" aria-current="page"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
           <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
@@ -490,7 +506,7 @@
       <div class="navdrop">
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
           <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
           <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
           <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
@@ -529,9 +545,9 @@
           </details>
           <details class="mn-group" open><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-sources.html">Source setup</a>
-            <a href="admin-access.html">Identity and access</a>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
             <a href="admin-quality.html">Answer quality</a>
             <a href="admin-operations.html" aria-current="page">Deployment operations</a>
             <a href="admin-cheatsheet.html">Admin cheat sheet</a>
@@ -569,9 +585,9 @@
   <header class="hero">
     <a class="guide-back" href="guide.html">← Admin guide</a>
     <h1>Deployment operations</h1>
-    <p class="lede">Check deployment health, run agent workflows and troubleshoot problems in production.</p>
+    <p class="lede">If an answer is slow, open <b>Org settings → Infrastructure</b>. A slow data source points to the connection. High query latency across sources points to the query engine.</p>
     <nav class="toc" aria-label="On this page"><span class="toc-h">On this page</span>
-      <a href="#operate">Deployment operations</a>
+      <a href="#operate">Deployment health</a>
       <a href="#agents">Agents and risk workflows</a>
       <a href="#troubleshooting">Troubleshooting</a>
     </nav>
@@ -579,20 +595,14 @@
 </div>
 
 <section class="rule-top g-sec" id="operate"><div class="wrap">
- <div class="kicker">Operations</div>
- <h2>Deployment operations</h2>
- <p class="section-sub">If service is slow or unavailable, open <b>Infrastructure</b> first.</p>
- <ul class="ops-links">
-  <li><a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md">Upgrading guide</a>: moving a running deployment to a new version, and what to watch while it happens.</li>
-  <li><a href="https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md">Backup and restore</a>: what to keep, and how to bring it back.</li>
-  <li>Each cloud guide's last sections cover checking on a stack, upgrading it and taking it down: <a href="deploy-aws.html#examine">AWS</a>, <a href="deploy-azure.html#manage">Azure</a>, <a href="deploy-gcp.html#manage">Google Cloud</a>, <a href="deploy-oci.html#manage">Oracle Cloud</a>.</li>
-  <li><a href="releases.html">Release notes</a>: what changed in each version.</li>
- </ul>
- <p class="section-sub">Use the health page to find the failing component. For slow joins, check the query engine and its memory limits.</p>
+ <h2>Check deployment health</h2>
 
- <h3 id="infrastructure">Infrastructure: is this deployment healthy?</h3>
- <p>Open <b>Operations → Infrastructure</b>. This read-only admin page refreshes every five seconds. Look for <em>Healthy</em>, <em>Needs attention</em> or <em>Problem</em>, then read the reason. For example, “1 of 2 replicas have joined the cluster” points to a replica issue. “AI model: key rejected (HTTP 401)” points to credentials.</p>
- <figure class="g-fig"><img src="img/admin-infrastructure.jpg" alt="Infrastructure page showing a healthy status, the deployment's version, licence and certificate, and the replica"><figcaption>Operations → Infrastructure on a healthy deployment: status, version and uptime, licence, certificate, the replica with its last five minutes.</figcaption></figure>
+
+ <p class="section-sub">For a slow join, check the query engine and its memory limits.</p>
+
+ <h3 id="infrastructure">Read the infrastructure status</h3>
+ <p>Open <b>Org settings → Infrastructure</b>. This read-only admin page refreshes every five seconds. Look for <em>Healthy</em>, <em>Needs attention</em> or <em>Problem</em>, then read the reason. For example, “1 of 2 replicas have joined the cluster” points to a replica issue. “AI model: key rejected (HTTP 401)” points to credentials.</p>
+ <details class="reference-screen"><summary>Healthy deployment</summary><figure class="g-fig"><img src="img/admin-infrastructure.jpg" alt="Infrastructure page showing a healthy status, the deployment's version, licence and certificate, and the replica"><figcaption>Org settings → Infrastructure on a healthy deployment: status, version and uptime, licence, certificate, the replica with its last five minutes.</figcaption></figure></details>
  <table class="g-table"><thead><tr><th>Section</th><th>What it shows</th></tr></thead><tbody>
   <tr><td>Deployment</td><td>App version and uptime, edition and licence (with days left), the HTTPS certificate (self-signed or your own, and when it expires), where settings are stored, and replicas joined out of replicas expected.</td></tr>
   <tr><td>Replicas</td><td>One row per replica: version, uptime, memory, CPU, questions in flight, statements per second, free space on its data volume and the last five minutes as a small line. A replica that has joined the cluster but cannot answer is listed with the reason.</td></tr>
@@ -602,16 +612,20 @@
   <tr><td>Recent events</td><td>What changed, newest first and merged across replicas: a replica started, joined or left; the licence changed state; the AI model's key was rejected or recovered; the certificate is close to expiry; a data source became unreachable or came back.</td></tr>
   <tr><td>Kubernetes</td><td>What the cluster says about this deployment's own pods: the rollout, each pod with the cluster's own reason when it is not running (an image that cannot be pulled and the tag it tried, an init step, no node with room, a memory kill), which nodes and zones the replicas run on, what a node drain may do (the disruption budget), the data volume, the load balancer address and the warnings of the last hour.</td></tr>
  </tbody></table>
- <figure class="g-fig"><img src="img/admin-infrastructure-attention.jpg" alt="Infrastructure page with a Needs attention status listing two warnings"><figcaption>The same page when something is off: the status turns to <em>Needs attention</em> and lists each reason in plain words (here a pod that restarted and two replicas on one node).</figcaption></figure>
- <figure class="g-fig"><img src="img/admin-infrastructure-kubernetes.jpg" alt="Kubernetes section with the workload, load balancer, volume and a table of pods"><figcaption>The Kubernetes section: the workload and its rollout, the load balancer address, the data volume, and each pod with its node, zone, image tag and restarts.</figcaption></figure>
+ <details class="reference-screen"><summary>Warnings and their causes</summary><figure class="g-fig"><img src="img/admin-infrastructure-attention.jpg" alt="Infrastructure page with a Needs attention status listing two warnings"><figcaption>The same page when something is off: the status turns to <em>Needs attention</em> and lists each reason in plain words (here a pod that restarted and two replicas on one node).</figcaption></figure></details>
+ <details class="reference-screen"><summary>Kubernetes workload and pods</summary><figure class="g-fig"><img src="img/admin-infrastructure-kubernetes.jpg" alt="Kubernetes section with the workload, load balancer, volume and a table of pods"><figcaption>The Kubernetes section: the workload and its rollout, the load balancer address, the data volume, and each pod with its node, zone, image tag and restarts.</figcaption></figure></details>
  <ul>
   <li><strong>During an upgrade.</strong> It is served by a replica that is up, so it can say what is wrong with the others: the second replica starting, a bad image tag on one replica while the other keeps serving, a node being drained. The measured walk-through is in the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md#watching-it-happen-the-infrastructure-page-app-v01010-and-later" target="_blank" rel="noopener">upgrading guide</a>. If every replica is down there is no page to open: use your cloud console or <code>kubectl get pods</code>.</li>
   <li><strong>Kubernetes access.</strong> The cloud stacks give the app a read-only role for its own namespace (pods, events, volume claims, services, workloads and disruption budgets) and a read of node state. No secrets, logs, exec or write access of any kind. Turn the whole view off with <code>observability.kubernetes.enabled=false</code>, or only the node read with <code>observability.kubernetes.nodes=false</code>, in the Helm values. Older stacks omit the Kubernetes section if the read-only role is missing. See <a href="releases.html#kubernetes-status-versions">supported stack releases</a>.</li>
-  <li><strong>What it is not.</strong> It shows the current state and the last few minutes, kept in memory; they start again when a replica restarts. It is not saved history, an alerting system or a replacement for your cloud's own monitoring. Prometheus metrics at <code>/metrics</code> remain the way to feed those.</li>
+  <li><strong>History and alerts.</strong> The page keeps recent readings in memory until the replica restarts. Use Prometheus at <code>/metrics</code> for saved history, monitoring and alerts.</li>
  </ul>
 
 <h3 id="cross-source">Joins across sources</h3>
-<p>The planner reads source catalog counts every six hours. Set <code>OMNIGATE_STATS_REFRESH_INTERVAL_MINUTES</code> to change the interval. It sends filters and column lists to S3, REST and Iceberg. It pushes same-source joins down when one join key is unique. For a cross-source aggregate, it samples up to 200,000 rows of two columns per source and groups locally if that saves transfer time. Allow a fresh database connection per signed-in parallel read so session policies apply.</p>
+<ul>
+  <li><b>Planning.</b> Catalog counts refresh every six hours. Change the interval with <code>OMNIGATE_STATS_REFRESH_INTERVAL_MINUTES</code>.</li>
+  <li><b>Data transfer.</b> The planner sends filters and column lists to S3, REST and Iceberg. It sends a join to a single source when one join key is unique. For cross-source aggregates, it samples up to 200,000 rows of two columns per source and groups locally if that saves transfer time.</li>
+  <li><b>Sessions.</b> Allow a fresh database connection for each signed-in parallel read so session policies apply.</li>
+ </ul>
 
 <h3 id="duckdb-engine">The DuckDB engine</h3>
 <p>DuckDB joins and aggregates rows on the replica that received the query. Sources return only rows that can join, including REST, S3/Parquet and MCP-artifact tables. Unsupported queries or failures fall back to the standard engines. Set <code>OMNIGATE_FEDERATION_ENGINE=standard</code> on every replica to use only those engines.</p>
@@ -623,13 +637,20 @@
 <p>The server log says which engine ran each statement ("executed via the DuckDB engine", or the previous engine's name). Averages of decimal columns now keep at least six decimals on every path.</p>
 
 <h3 id="large-joins">Large joins and memory</h3>
-<p>Aggregates over a join are folded in as rows stream past, in memory and in disk-spill mode, so a join of millions of rows no longer holds the joined rows. A plain join stops reading once it has the rows that can be returned. The disk-spill threshold scales with the heap, and the heap guard now also stops a runaway <code>/api/query</code> statement. Set <code>OMNIGATE_PARALLEL_JOIN_STREAM_AGGREGATE=false</code> to restore the previous behaviour.</p>
+<p>The engine aggregates rows as they arrive, both in memory and when spilling to disk. A plain join stops after reading enough rows for the result. The spill threshold scales with the heap. The heap guard also stops runaway <code>/api/query</code> statements. Set <code>OMNIGATE_PARALLEL_JOIN_STREAM_AGGREGATE=false</code> to restore the previous behavior.</p>
 
 <h3 id="resume">Resuming a federated question</h3>
 <ol><li>Set <code>OMNIGATE_FEDERATION_CHECKPOINT_DIR</code> to a private, persistent directory. Set <code>OMNIGATE_FEDERATION_CHECKPOINT_POLICY_VERSION</code> to your permissions revision and update it when upstream permissions change.</li><li>If a source fails, Ask names the incomplete input. Retry the same question with the trace’s <code>federationRunId</code> to reuse completed inputs.</li></ol><p>A different user, different sources or an expired checkpoint starts a fresh run. Checkpoints expire after one hour by default.</p>
 
 <h3 id="timestamps">Timestamps in results</h3>
 <p>Single-source JSON results show time-zone-aware values in UTC, for example <code>2026-11-20T08:15:00Z</code> for PostgreSQL <code>timestamptz</code>. Read a zone-less <code>timestamp</code> in its original zone. This applies to <code>/api/query</code>, Ask, conversations and embeds. Multi-source results omit the offset. Wire protocols keep their existing formats.</p>
+<h3>Upgrade, back up or restore</h3>
+ <ul class="ops-links">
+  <li><a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md">Upgrading guide</a>: moving a running deployment to a new version, and what to watch while it happens.</li>
+  <li><a href="https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md">Backup and restore</a>: what to keep, and how to bring it back.</li>
+  <li>Each cloud guide's last sections cover checking on a stack, upgrading it and taking it down: <a href="deploy-aws.html#examine">AWS</a>, <a href="deploy-azure.html#manage">Azure</a>, <a href="deploy-gcp.html#manage">Google Cloud</a>, <a href="deploy-oci.html#manage">Oracle Cloud</a>.</li>
+  <li><a href="releases.html">Release notes</a>: what changed in each version.</li>
+ </ul>
 </div></section>
 
 <section class="rule-top g-sec" id="agents"><div class="wrap">
@@ -718,7 +739,7 @@
 
 <section class="rule-top g-sec" id="troubleshooting"><div class="wrap">
  <div class="kicker">Troubleshooting</div>
- <h2>Common problems, and what to do</h2>
+ <h2>Troubleshoot common problems</h2>
  <div class="table-scroll"><table class="g-table ts">
   <thead><tr><th>What you see</th><th>Why, and what to do</th></tr></thead>
   <tbody>
@@ -765,9 +786,9 @@
         <h4>Guides</h4>
         <ul>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-sources.html">Source setup</a></li>
-          <li><a href="admin-access.html">Identity and access</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
           <li><a href="admin-quality.html">Answer quality</a></li>
           <li><a href="admin-operations.html" aria-current="page">Deployment operations</a></li>
           <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>

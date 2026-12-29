@@ -20,7 +20,7 @@
   {
    "@type": "TechArticle",
    "@id": "https://thinkingsense-ai.github.io/it-risk.html#article",
-   "headline": "Ask a question. Take an informed action.",
+   "headline": "Investigate an IT outage",
    "name": "IT and operational risk — ThinkingSense",
    "description": "A six-step walkthrough: one question across Postgres and MariaDB, the evidence, the rules, a named approver and a tamper-evident record.",
    "url": "https://thinkingsense-ai.github.io/it-risk.html",
@@ -56,7 +56,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Ask a question. Take an informed action.",
+     "name": "Investigate an IT outage",
      "item": "https://thinkingsense-ai.github.io/it-risk.html"
     }
    ]
@@ -490,8 +490,24 @@
   #main .btn, #main .btn.large{ border-radius:8px; }
   nav.top .btn{ border-radius:8px; }
   nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #main > section:nth-of-type(even){ background:var(--mist); }
-  #main > section.rule-top{ border-top:0; }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
   footer{ background:var(--panel); color:var(--ink-dim); border-top:1px solid var(--rule); }
   footer .brand span, .footer-grid.site-footer h4{ color:var(--ink); }
   .footer-grid.site-footer a, .footer-blurb{ color:var(--ink-dim); }
@@ -586,9 +602,9 @@
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-guides">Guides <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-guides">
           <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
-          <a href="guide.html"><b>Administer ThinkingSense</b><span>Connect sources, set access, check answers</span></a>
-          <a href="admin-sources.html"><b>Source setup</b><span>Connect sources and define the semantic model</span></a>
-          <a href="admin-access.html"><b>Identity and access</b><span>Sign-in, single sign-on and permissions</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
           <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
           <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
           <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
@@ -597,7 +613,7 @@
       <div class="navdrop current">
         <button class="navdrop-trigger" type="button" aria-expanded="false" aria-controls="sitenav-usecases">Use cases <span class="caret" aria-hidden="true">▾</span></button>
         <div class="navdrop-menu" id="sitenav-usecases">
-          <a href="solutions.html"><b>All use cases</b><span>What each one reads, runs and needs</span></a>
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
           <a href="it-risk.html" aria-current="page"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
           <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
           <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
@@ -636,9 +652,9 @@
           </details>
           <details class="mn-group"><summary>Guides</summary>
             <a href="ask-guide.html">Use the Ask app</a>
-            <a href="guide.html">Administer ThinkingSense</a>
-            <a href="admin-sources.html">Source setup</a>
-            <a href="admin-access.html">Identity and access</a>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="admin-access.html">Users and access</a>
             <a href="admin-quality.html">Answer quality</a>
             <a href="admin-operations.html">Deployment operations</a>
             <a href="admin-cheatsheet.html">Admin cheat sheet</a>
@@ -674,8 +690,7 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <span class="eyebrow">● Use cases · IT and operational risk</span>
-    <h1>Ask a question. Take an <em>informed</em> action.</h1>
+    <h1>Investigate an IT outage</h1>
     <p class="lede">An outage is in one database. Open vulnerabilities are in another. Join them to find services affected by both, then send the proposed action to a reviewer.</p>
     <div class="hero-ctas">
       <a class="btn primary" href="#walkthrough">Read the six steps ↓</a>
@@ -687,8 +702,7 @@
 <section class="rule-top" id="walkthrough">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">The walkthrough</div>
-      <h2>Six steps, from one question to a recorded decision</h2>
+      <h2>From outage to approved action</h2>
     </div>
 
     <div class="wf">
@@ -734,7 +748,6 @@
 <section class="rule-top" id="try">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Try it yourself</div>
       <h2>Load the IT risk sample data</h2>
     </div>
     <p class="section-sub">The question in step 1 is one of the set's 12 approved questions: SQL written once and checked against the data. In the free edition you can ask all of them, and your own; starting and approving a workflow needs the commercial edition.</p>
@@ -770,7 +783,7 @@
 
 <section class="rule-top" id="related">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">Related</div><h2>More on the same data</h2></div>
+    <div class="section-head"><h2>More on the same data</h2></div>
     <div class="grid3">
       <div class="start-card"><h3>ABBA for IT Risk</h3><p>A second front end beside the Ask app for risk management on the same data, turned on in the deploy form.</p><ul class="start-links"><li><a href="demo-data.html#abba">How to turn it on →</a></li></ul></div>
       <div class="start-card"><h3>A swarm investigates an outage</h3><p>Four agents trace a payment outage to the vendors and tier-1 services it reaches, and propose a problem record for a person to approve.</p><ul class="start-links"><li><a href="https://thinkingsense-ai.github.io/Docker/video-demo/#agent-swarm">Watch the narrated demo →</a></li><li><a href="agents.html#abba">How agents work →</a></li></ul></div>
@@ -802,9 +815,9 @@
         <h4>Guides</h4>
         <ul>
           <li><a href="ask-guide.html">Use the Ask app</a></li>
-          <li><a href="guide.html">Administer ThinkingSense</a></li>
-          <li><a href="admin-sources.html">Source setup</a></li>
-          <li><a href="admin-access.html">Identity and access</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
           <li><a href="admin-quality.html">Answer quality</a></li>
           <li><a href="admin-operations.html">Deployment operations</a></li>
           <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
