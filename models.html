@@ -638,7 +638,7 @@
   <div class="hero">
     <span class="eyebrow">● Small-model tuning · technical guide</span>
     <h1>Train for the task you <em>repeat</em></h1>
-    <p class="lede">Evaluate a small language model on one stable task, such as classifying exceptions, and compare it with your current model path before routing routine work to it. This page describes the pipeline and how a decision to promote is made.</p>
+    <p class="lede">Can a small model classify an invoice exception as accurately as your current model? Test both on the same reviewed cases before changing how you route work.</p>
     <div class="hero-ctas"><a class="btn primary" href="#loop">See the pipeline</a><a class="btn" href="evidence.html#measure">How results are scored</a></div>
     <p class="up-link">This is the technical guide. The overview for your team is at <a href="https://thinkingsense.ai">thinkingsense.ai</a>.</p>
   </div>
@@ -646,8 +646,7 @@
 
 <div class="wrap"><div class="problem-callout" style="margin-top:0">
   <div class="pc-label">Status, stated plainly</div>
-  <p>The pieces on this page exist in the product: step capture, LoRA training scripts, conversion to GGUF, a local model server and a promotion gate. A tuned model has not yet been promoted in production,
-  and the project has not published a measured gain from tuning. A design-partner trial is how that gets tested on your task, with your baseline.</p>
+  <p>The product includes step capture, LoRA scripts, GGUF conversion, local serving and a promotion check. Production promotion and measured tuning gains are still unproven. A pilot tests your task against your baseline.</p>
 </div></div>
 
 <section id="loop" class="rule-top">
@@ -670,7 +669,7 @@
   <div class="wrap">
     <div class="section-head"><div class="kicker">Routing</div><h2>Local first, with escalation</h2></div>
     
-    <p style="max-width:70ch">In local-first mode, which the Docker quick start uses, the small local model answers first and a larger cloud model is consulted when the answer scores low, fails its checks or comes back empty. Which models are allowed is a setting, <span class="mono">OMNIGATE_LLM_MODE</span>: cloud-first (the server's default), local-first, local-only or customer-model-only. Cloud spend is held to a budget guard. A tuned adapter would slot in as the local model, so routing, permissions and escalation work the same way.</p>
+    <p style="max-width:70ch">Docker uses local-first routing. A low score, failed check or empty answer triggers a cloud fallback within budget. Set <code>OMNIGATE_LLM_MODE</code> to cloud-first (server default), local-first, local-only or customer-model-only. A tuned adapter uses the same routing and access rules as the local model.</p>
   </div>
 </section>
 

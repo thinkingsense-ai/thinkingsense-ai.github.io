@@ -581,17 +581,17 @@
 <section class="rule-top g-sec" id="operate"><div class="wrap">
  <div class="kicker">Operations</div>
  <h2>Deployment operations</h2>
- <p class="section-sub">The <b>Infrastructure</b> page is the first stop when something is slow or down. For the rest:</p>
+ <p class="section-sub">If service is slow or unavailable, open <b>Infrastructure</b> first.</p>
  <ul class="ops-links">
   <li><a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md">Upgrading guide</a>: moving a running deployment to a new version, and what to watch while it happens.</li>
   <li><a href="https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md">Backup and restore</a>: what to keep, and how to bring it back.</li>
   <li>Each cloud guide's last sections cover checking on a stack, upgrading it and taking it down: <a href="deploy-aws.html#examine">AWS</a>, <a href="deploy-azure.html#manage">Azure</a>, <a href="deploy-gcp.html#manage">Google Cloud</a>, <a href="deploy-oci.html#manage">Oracle Cloud</a>.</li>
   <li><a href="releases.html">Release notes</a>: what changed in each version.</li>
  </ul>
- <p class="section-sub">The sections below cover the deployment's health page and how questions that join several sources use memory and disk.</p>
+ <p class="section-sub">Use the health page to find the failing component. For slow joins, check the query engine and its memory limits.</p>
 
  <h3 id="infrastructure">Infrastructure: is this deployment healthy?</h3>
- <p><strong>Operations → Infrastructure</strong> (app v0.10.10 and later) answers one question on one page: is this deployment healthy, and if not, why? It refreshes every five seconds, is read-only and is for admins only. At the top, a status line reads <em>Healthy</em>, <em>Needs attention</em> or <em>Problem</em> and lists the reasons in plain words, for example &ldquo;1 of 2 replicas have joined the cluster&rdquo;, &ldquo;Pod omnigate-1 is not ready: ErrImagePull (image tag v9.9.9)&rdquo;, &ldquo;AI model: key rejected (HTTP 401)&rdquo;, a licence in its grace period, a certificate close to expiry or a data source that does not answer.</p>
+ <p>Open <b>Operations → Infrastructure</b> (0.10.10+). This read-only admin page refreshes every five seconds. Look for <em>Healthy</em>, <em>Needs attention</em> or <em>Problem</em>, then read the reason. For example, “1 of 2 replicas have joined the cluster” points to a replica issue. “AI model: key rejected (HTTP 401)” points to credentials.</p>
  <figure class="g-fig"><img src="img/admin-infrastructure.jpg" alt="Infrastructure page showing a healthy status, the deployment's version, licence and certificate, and the replica"><figcaption>Operations → Infrastructure on a healthy deployment: status, version and uptime, licence, certificate, the replica with its last five minutes.</figcaption></figure>
  <table class="g-table"><thead><tr><th>Section</th><th>What it shows</th></tr></thead><tbody>
   <tr><td>Deployment</td><td>App version and uptime, edition and licence (with days left), the HTTPS certificate (self-signed or your own, and when it expires), where settings are stored, and replicas joined out of replicas expected.</td></tr>
@@ -611,10 +611,10 @@
  </ul>
 
 <h3 id="cross-source">Joins across sources</h3>
-<p>The planner sizes joins from stored statistics, which are now collected by default: every 6 hours it reads each source's own catalog counts, without scanning tables (<code>OMNIGATE_STATS_REFRESH_INTERVAL_MINUTES</code> changes the interval). Filters and column lists reach S3, REST and Iceberg tables. Tables of one source that join each other are joined inside that source when one join column is known to be unique (from 0.10.29; before, a join on a shared non-unique column such as a nation key could send tens of millions of rows). The first time a query needs it, the planner measures each source's link, reading up to 200,000 rows of two columns. It then groups a side of a cross-source aggregate inside its source only when sending the rows would be slower. Signed-in users get the parallel engines with their database session policy applied, so each of their reads opens a fresh database session: plan connection limits for that. Changed in 0.10.24.</p>
+<p>The planner reads source catalog counts every six hours. Set <code>OMNIGATE_STATS_REFRESH_INTERVAL_MINUTES</code> to change the interval. It sends filters and column lists to S3, REST and Iceberg. Since 0.10.29 it pushes same-source joins down when one join key is unique. For a cross-source aggregate, it samples up to 200,000 rows of two columns per source and groups locally if that saves transfer time. Allow a fresh database connection per signed-in parallel read so session policies apply.</p>
 
 <h3 id="duckdb-engine">The DuckDB engine (from 0.10.29)</h3>
-<p>A question that joins tables from two or more sources has its join and aggregate step run in an embedded DuckDB, after each source returns only the rows that can join. This covers REST, S3/Parquet and MCP-artifact tables as well as databases, and clusters as well as single servers: each statement runs on the replica that received it. Anything DuckDB does not take (a sub-query, integer division, a failure) runs on the previous engines, so a question that worked keeps working. Set <code>OMNIGATE_FEDERATION_ENGINE=standard</code> on every replica to use the previous engines only.</p>
+<p>DuckDB joins and aggregates rows on the replica that received the query. Sources return only rows that can join, including REST, S3/Parquet and MCP-artifact tables. Unsupported queries or failures fall back to the standard engines. Set <code>OMNIGATE_FEDERATION_ENGINE=standard</code> on every replica to use only those engines.</p>
 <ul>
  <li><strong>Memory.</strong> DuckDB's memory is outside the Java heap. Each statement gets half of the memory the heap leaves free, divided by <code>OMNIGATE_MAX_CONCURRENT_HEAVY_QUERIES</code> (default 10), between 256MB and 4GB; <code>OMNIGATE_DUCKDB_MEMORY_LIMIT</code> sets it.</li>
  <li><strong>Spill.</strong> Past that limit DuckDB writes to <code>OMNIGATE_DUCKDB_TEMP_DIRECTORY</code> (<code>/tmp/omnigate-duckdb</code> in the images), up to <code>OMNIGATE_DUCKDB_MAX_TEMP_SIZE</code> per statement (default: half of that disk's free space, divided by the heavy-query slots, at least 1GB). A statement that needs more runs on the previous engines. On Kubernetes, mount an <code>emptyDir</code> with a <code>sizeLimit</code> at the spill directory and set the pod's <code>ephemeral-storage</code> limit.</li>
@@ -626,10 +626,10 @@
 <p>Aggregates over a join are folded in as rows stream past, in memory and in disk-spill mode, so a join of millions of rows no longer holds the joined rows. A plain join stops reading once it has the rows that can be returned. The disk-spill threshold scales with the heap, and the heap guard now also stops a runaway <code>/api/query</code> statement. Set <code>OMNIGATE_PARALLEL_JOIN_STREAM_AGGREGATE=false</code> to restore the previous behaviour. Changed in 0.10.5.</p>
 
 <h3 id="resume">Resuming a federated question</h3>
-<p>A question that joins MCP tools and databases can pick up after a source fails. Set <code>OMNIGATE_FEDERATION_CHECKPOINT_DIR</code> to a private, persistent directory and <code>OMNIGATE_FEDERATION_CHECKPOINT_POLICY_VERSION</code> to your current permissions revision (change it whenever upstream permissions change). Sending the <code>federationRunId</code> from the trace with the same question reuses the inputs that completed. A run that has expired (after one hour by default), belongs to someone else or chose different sources starts afresh. Ask says which input was incomplete rather than answering from part of the data. Changed in 0.10.24.</p>
+<ol><li>Set <code>OMNIGATE_FEDERATION_CHECKPOINT_DIR</code> to a private, persistent directory. Set <code>OMNIGATE_FEDERATION_CHECKPOINT_POLICY_VERSION</code> to your permissions revision and update it when upstream permissions change.</li><li>If a source fails, Ask names the incomplete input. Retry the same question with the trace’s <code>federationRunId</code> to reuse completed inputs.</li></ol><p>A different user, different sources or an expired checkpoint starts a fresh run. Checkpoints expire after one hour by default (0.10.24).</p>
 
 <h3 id="timestamps">Timestamps in results</h3>
-<p>In the JSON of <code>/api/query</code>, Ask answers, conversations and embeds, a time-zone-aware value (PostgreSQL <code>timestamptz</code>) read from a single source is written in UTC with its offset, for example <code>2026-11-20T08:15:00Z</code>. A zone-less <code>timestamp</code> is written as stored, so read it in the zone the data was recorded in. Results across several sources do not carry the offset yet, and the PostgreSQL, MySQL and JDBC wire protocols are unchanged. Changed in 0.10.25.</p>
+<p>Single-source JSON results show time-zone-aware values in UTC, for example <code>2026-11-20T08:15:00Z</code> for PostgreSQL <code>timestamptz</code>. Read a zone-less <code>timestamp</code> in its original zone. This applies to <code>/api/query</code>, Ask, conversations and embeds. Multi-source results omit the offset. Wire protocols keep their existing formats (0.10.25).</p>
 </div></section>
 
 <section class="rule-top g-sec" id="agents"><div class="wrap">
@@ -647,7 +647,7 @@
 </ol>
 <p>The pause switch on Ship › Agents stops every agent at once, on every replica, and <code>OMNIGATE_AGENTS=off</code> switches the feature off. Event payloads and finished runs' text are kept for <code>OMNIGATE_AGENTS_RETENTION_DAYS</code> (default 30), with secrets and personal data redacted. The free edition holds one agent per installation running on its own, plus swarms (from 0.10.28), all in shadow only.</p>
 <h4 id="abba-swarms">Swarms (from 0.10.27)</h4>
-<p>On the Agents page, a person groups their agents into a swarm and gives each a role; Ship › Agents lets an administrator make a swarm of several people's agents. A template (IT risk, cash risk, supply chain) makes four draft agents and their swarm in one step and lists what is left to give them: a trigger, a write target or destination. Each swarm's limits (hand-offs per run and per case, a cooldown, runs and tokens per day) and today's use are on its panel, and pausing it stops its hand-offs and the runs they started.</p>
+<p>Group your agents into a swarm on the Agents page. Admins can combine different owners’ agents in <b>Ship → Agents</b>. An IT risk, cash risk or supply chain template creates four draft agents and lists missing triggers or destinations. The swarm panel shows usage, hand-off limits, cooldown and daily run and token budgets. Pausing stops hand-offs and the runs they started.</p>
 <h4 id="abba-controls">Rules checks, auditors and the scorecard (from 0.10.28)</h4>
 <ul>
  <li><strong>A rules check.</strong> On Ship › Agents, register your rules service: an https URL on the allowed-hosts list, the kinds of action it judges, optionally the swarms, a timeout and a bearer token (kept, never shown again). It receives each proposal with its case and what the agents read, in the <code>thinkingsense.rules-check.v1</code> format, and answers <code>pass</code> or <code>block</code> with reasons, a rating and, if it wants more, a number of approvals. It is asked when the proposal is made, after an edit and at the last approval; a block is final, and a service that cannot be reached blocks.</li>
@@ -665,7 +665,7 @@
 <p>From 0.10.32, a run whose model fails can be handed once to a stronger one (<a href="#code-risk-agents">hand-over</a>).</p>
 
 <h3 id="code-risk">Code risk: from published vulnerabilities to approved changes (from 0.10.31)</h3>
-<p><strong>Code risk</strong> in the Ask sidebar is for IT risk analysts, code owners and second-line risk. It lists the published vulnerabilities that affect the software you run and how your code uses each affected package. It then plans the week's changes into each team's change windows and takes each change through a build check and approvals into the decision record.</p>
+<p>Use <b>Code risk</b> in Ask to find vulnerable packages your code uses. Analysts schedule fixes in team change windows, then track build checks, approvals and the decision record.</p>
 <ul>
  <li><strong>Who sees it.</strong> It uses the grants on <em>Users &amp; access</em> and adds none. <em>Audit agents</em> reads it. <em>Create agents</em> also adds software and raises changes. <em>Approve workflows</em> also approves changes and accepts risk. Without one of the three, there is no menu item and the API is refused.</li>
  <li><strong>What you run.</strong> Software can come from Git repositories on any host (GitHub, GitLab, Bitbucket, Azure DevOps, self-hosted), server folders, CycloneDX or SPDX SBOMs, a CMDB table, access and API logs (server headers and outside traffic), and documents such as Confluence pages. Versions found in documents count only once a person confirms them.</li>
@@ -678,7 +678,7 @@
 <p>The full guide is <code>docs/CODE_RISK_GUIDE.md</code> in the server repository. Not yet built: code fixes written by a model, sending the pull request and ticket, and Gradle, Go, Cargo and NuGet manifests (upload an SBOM for these meanwhile). New in 0.10.31.</p>
 <h4 id="code-risk-start">Start here: an administrator sets it up, analysts ask (from 0.10.35)</h4>
 <p>Step by step with screenshots: <a href="code-risk.html">Code risk: start here</a>, or the <a href="code-risk-demo.html">click-through demo</a>.</p>
-<p>Two people are enough to use all of it: an analyst and an approver. One analyst alone can see the threats, ask about them, make agents and raise changes; a second person is needed only to approve a change, because nobody approves a change they raised.</p>
+<p>An analyst can investigate threats, create agents and propose changes. A second person must approve each change.</p>
 <ul>
  <li><strong>Administrator: Ship &rarr; Code risk on the admin console.</strong> Add the repositories you run (https addresses, or a GitHub organisation for all its public ones), a read-only token for each private Git host or organisation (kept encrypted or as a vault reference, used at once, never shown again), and a role for each person: analyst, approver, or auditor. The administrator never approves a change.</li>
  <li><strong>Analyst: ask in Ask.</strong> "Are we exposed to CVE-2021-44228?", "what should we patch this week?", "which repositories does code risk watch?", "which code risk changes are waiting for approval?" The answer comes from Code risk's own facts, with no model, and opens the Code risk page in one click.</li>
@@ -686,7 +686,7 @@
  <li><strong>Approvals.</strong> Each change lists who can approve it, and says when nobody can yet.</li>
 </ul>
 <h4 id="code-risk-agents">An agent that runs Code risk on its own (from 0.10.32)</h4>
-<p>An agent can keep the repositories you depend on under watch, wake when a new threat lands in them, and draft the fix, with no person starting it. A drafted change still waits for a person to send it for approval.</p>
+<p>A watch agent can draft a change when a new threat affects a repository. A person submits the draft for approval.</p>
 <ul>
  <li><strong><code>watch_repositories</code>.</strong> Makes Code risk watch https repositories, or every public repository of a GitHub user or organisation (at most 20, no forks or archived ones). Repositories already watched are scanned again. It needs an owner with <em>Create agents</em> or <em>Approve workflows</em>.</li>
  <li><strong>When Code risk finds new threats.</strong> A new trigger: each scan or advisory check that finds new threats wakes listening agents once per piece of software, with the threats as facts and no advisory text. Choose the least severity to wake for, exploited only, or software named. An exploited threat always wakes the agent.</li>
@@ -696,7 +696,7 @@
 <p>Section 6 of <code>docs/CODE_RISK_GUIDE.md</code> has a worked example. New in 0.10.32.</p>
 
 <h3 id="vendor-risk">Vendor risk: vendors, their evidence and what is still open (from 0.10.45)</h3>
-<p>Vendor risk gives a third-party risk team one place for the companies they rely on. It reads what vendors send, what your own data says about them, and which of your services depend on them. <a href="vendor-risk.html">Start here</a> has the setup and screenshots.</p>
+<p>Track vendor evidence and the services that depend on each vendor. Follow the <a href="vendor-risk.html">Vendor risk walkthrough</a> for setup and screenshots.</p>
 <ul>
  <li><strong>Admin console, Ship &rarr; Vendor risk.</strong> Holds:
   <ul>

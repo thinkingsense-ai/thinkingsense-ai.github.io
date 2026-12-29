@@ -677,9 +677,7 @@
   <div class="hero">
     <span class="eyebrow">● How it works · Connectors</span>
     <h1>Connectors</h1>
-    <p class="lede">Every source below ships with the product and is read where it lives, in its own protocol: named JDBC presets for
-      the major databases, lakehouse table formats read with their real metadata, NoSQL stores, Kafka, a generic REST connector that
-      reaches any authenticated JSON API, and object storage. Anything else can be added through the connector SDK, with no core rebuild.</p>
+    <p class="lede">Find the system you want to query. ThinkingSense reads it in place, using its native protocol.</p>
     <div class="hero-ctas">
       <a class="btn primary" href="admin-sources.html#connect">Connect a source</a>
       <a class="btn" href="platform.html#it-risk-workflow">How a query reaches two sources</a>
@@ -693,16 +691,7 @@
       <div class="kicker">Connectors</div>
       <h2>50+ data sources, extensible without rebuilding the server</h2>
     </div>
-    <p class="section-sub">
-      Named JDBC presets for every major database including SAP HANA, real lakehouse table-format
-      readers for Iceberg, Delta Lake, Apache Hudi, and Delta Sharing (the open protocol behind SAP
-      Business Data Cloud and Databricks Marketplace — schema evolution, partition pruning, and
-      snapshot metadata, not just flat files), NoSQL connectors for MongoDB/Cassandra/DynamoDB, a
-      real bounded-snapshot Kafka connector, a generic REST connector that reaches any authenticated
-      JSON API, object-storage connectors for S3/Azure Blob, and a dynamic
-      <code>ConnectorProvider</code> SPI — drop a connector JAR in a directory, no restart, no
-      rebuild, to register a new source.
-    </p>
+    <p class="section-sub">Choose a connector below. For example, use a JDBC preset for PostgreSQL, the Iceberg reader for a lakehouse table, or REST for an authenticated JSON API.</p>
 
     <h3 id="databases" style="font-family:'Inter'; font-size:14.5px; margin-bottom:12px">Databases — named JDBC presets, cost-based federated planning</h3>
     <div class="conn-grid" style="margin-bottom:32px">
@@ -729,7 +718,7 @@
     </div>
 
     <h3 id="lakehouse" style="font-family:'Inter'; font-size:14.5px; margin-bottom:6px">Lakehouse table formats — real schema evolution and partition pruning, not flat files</h3>
-    <p style="font-size:12.6px; color:var(--ink-faint); margin-bottom:12px">Beyond flat Parquet/CSV objects: real table metadata, snapshots, and schema evolution, read directly — no separate query engine required.</p>
+    <p style="font-size:12.6px; color:var(--ink-faint); margin-bottom:12px">Read table metadata, snapshots and schema changes directly.</p>
     <div class="conn-grid" style="margin-bottom:32px">
       <div class="conn-tile"><div class="conn-badge">Ic</div><div class="conn-label">Apache Iceberg</div></div>
       <div class="conn-tile"><div class="conn-badge">De</div><div class="conn-label">Delta Lake</div></div>
@@ -745,13 +734,13 @@
     </div>
 
     <h3 id="streaming" style="font-family:'Inter'; font-size:14.5px; margin-bottom:6px">Streaming</h3>
-    <p style="font-size:12.6px; color:var(--ink-faint); margin-bottom:12px">A real bounded-snapshot scan per query — each partition's watermark captured once, same semantics Trino's own Kafka connector uses.</p>
+    <p style="font-size:12.6px; color:var(--ink-faint); margin-bottom:12px">Each query captures a watermark for each Kafka partition, so the scan has a fixed end.</p>
     <div class="conn-grid" style="margin-bottom:32px">
       <div class="conn-tile"><div class="conn-badge">Ka</div><div class="conn-label">Apache Kafka</div></div>
     </div>
 
     <h3 id="saas" style="font-family:'Inter'; font-size:14.5px; margin-bottom:6px">SaaS &amp; productivity — via the generic REST connector</h3>
-    <p style="font-size:12.6px; color:var(--ink-faint); margin-bottom:12px">One connector reaches any authenticated JSON API — these are real, working examples, not a fixed list.</p>
+    <p style="font-size:12.6px; color:var(--ink-faint); margin-bottom:12px">Use REST for any authenticated JSON API. The entries below are examples.</p>
     <div class="conn-grid" style="margin-bottom:32px">
       <div class="conn-tile"><div class="conn-badge">SF</div><div class="conn-label">Salesforce</div></div>
       <div class="conn-tile"><div class="conn-badge">Hu</div><div class="conn-label">HubSpot</div></div>
@@ -785,16 +774,8 @@
 
     <div class="problem-callout" style="margin-top:32px">
       <div class="pc-label">Don't see your source? Add it — no core rebuild</div>
-      <p>Every connector above ships with the product. When one genuinely doesn't exist yet, a
-        <code class="mono" style="font-size:12.6px">ConnectorProvider</code> implementation dropped
-        into a directory (<code class="mono" style="font-size:12.6px">OMNIGATE_CONNECTORS_DIR</code>)
-        is picked up at startup with no ThinkingSense rebuild and no core product change — the same
-        mechanism the built-in connectors themselves are written against, not a separate, lesser
-        extension API.</p>
-      <p>Honestly scoped: this is a real engineering task — implement a small interface, package it
-        as a jar — for your own team or a partner, not a no-code upload button in the admin console.
-        For most new sources, the generic REST connector already reaches them with zero code at all;
-        this path exists for the genuine exceptions.</p>
+      <p>For a custom source, implement <code>ConnectorProvider</code>, package it as a JAR and place it in <code>OMNIGATE_CONNECTORS_DIR</code>. The server discovers it without a core rebuild.</p>
+      <p>If the source already exposes an authenticated JSON API, use the REST connector without writing code.</p>
     </div>
   </div>
 </section>

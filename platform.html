@@ -628,12 +628,7 @@
   <div class="hero">
     <span class="eyebrow">● Architecture</span>
     <h1>Architecture overview</h1>
-    <p class="lede">
-      One governed layer in front of every system. It resolves business meaning, enforces identity and
-      policy before anything executes, and speaks each backend's native protocol underneath, reaching
-      50+ data sources without moving your data. Below: the components and ports, the statement pipeline, how cross-source queries run, where permissions are enforced, and one question followed
-      from the Ask app to two databases.
-    </p>
+    <p class="lede">Ask one question across your systems. ThinkingSense resolves business terms, checks the caller’s permissions and sends each part of the query to the source that holds the data.</p>
     <div class="hero-ctas">
       <a class="btn primary" href="#overview">Start with the overview ↓</a>
       <a class="btn" href="#it-risk-workflow">Follow one query</a>
@@ -662,10 +657,7 @@
       <div class="kicker">Overview</div>
       <h2>One governed layer between every question and every system</h2>
     </div>
-    <p class="section-sub">
-      People and AI agents come in at the top. Your systems sit at the bottom. In the middle, ThinkingSense holds what the
-      business means and who may see what, and applies it before anything runs.
-    </p>
+    <p class="section-sub">Follow a question from the person or agent at the top to the systems it needs below.</p>
     <div class="layer-wrap">
       <svg class="layer-svg" viewBox="0 0 1000 680" role="img" aria-labelledby="ly-t ly-d" xmlns="http://www.w3.org/2000/svg">
 <title id="ly-t">One governed layer between every question and every system</title>
@@ -834,7 +826,7 @@
       <div style="height:10px"></div>
       <div class="ls-tier ls-a"><h4>Where decisions land · after a person approves</h4><div class="ls-chips"><span>ServiceNow</span><span>Jira</span><span>Slack</span><span>Email</span><span>NetSuite</span><span>Your APIs</span></div></div>
     </div>
-      <p class="layer-note">Illustration. The object names come from the invented IT-risk and finance-risk sample sets, and the systems shown are examples of what can be connected. Actions run through the workflow API (commercial edition), and the systems shown at the bottom right are examples.</p>
+      <p class="layer-note">The diagram uses invented IT and finance risk data. The systems shown are examples. Actions use the commercial workflow API.</p>
     </div>
     <div class="parts-grid">
       <a class="part" href="ontology.html">
@@ -872,9 +864,7 @@
       <div class="kicker">What runs</div>
       <h2>One server process, with models and stores beside it</h2>
     </div>
-    <p class="section-sub">A single Java 17 server does the work: the wire-protocol frontends, HTTP (the Ask app, the admin console, the REST API and MCP),
-      the statement pipeline, cross-source planning and execution, the semantic layer, the ontology, agents and workflows.
-      Calcite, DuckDB and, on a cluster, Apache Ignite are libraries inside that process, not separate services. Language models run beside it.</p>
+    <p class="section-sub">One Java 17 process serves the apps, APIs and wire protocols. It checks permissions, plans queries and runs agents and workflows. Calcite, DuckDB and clustered Apache Ignite run inside that process. Language models run separately.</p>
     <div class="tablewrap"><table class="cfg-table plain">
       <thead><tr><th>Component</th><th>Runs as</th><th>What it does</th><th>Default</th></tr></thead>
       <tbody>
@@ -918,9 +908,7 @@
       <div class="kicker">Statement pipeline</div>
       <h2>Every request becomes one statement, run through one pipeline</h2>
     </div>
-    <p class="section-sub">Every frontend turns a request into one <code>Statement</code> record that carries the caller's identity: the PostgreSQL, MySQL and Oracle
-      wire protocols, gRPC, and the HTTP paths (Ask, <code>/api/query</code> and MCP's <code>run_query</code>). Each statement runs through the same ordered chain of stages.
-      A stage may rewrite the statement, wrap the call, or answer it without calling the next stage. This is the order the server builds:</p>
+    <p class="section-sub">Each frontend builds a <code>Statement</code> with the caller’s identity. SQL clients, gRPC, Ask, <code>/api/query</code> and MCP’s <code>run_query</code> follow the same stages. Each stage can rewrite, wrap or answer the request.</p>
     <div class="tablewrap"><table class="cfg-table plain stages">
       <thead><tr><th>#</th><th>Stage</th><th>What it does</th><th>Present when</th></tr></thead>
       <tbody>
@@ -1007,30 +995,26 @@
       <div class="kicker">One query, end to end</div>
       <h2>How one question reaches Postgres and MariaDB</h2>
     </div>
-    <p class="section-sub">
-      The question from the <a href="it-risk.html">IT and operational risk walkthrough</a>, followed from the Ask app to both
-      databases and back. Services, applications and incidents are in Postgres; vendors and vulnerabilities are in MariaDB.
-      The steps marked <span class="perm">Permissions</span> are where each person's access is enforced.
-    </p>
+    <p class="section-sub">In the <a href="it-risk.html">IT and operational risk walkthrough</a>, Postgres holds services and incidents. MariaDB holds vendors and vulnerabilities. Follow the query below. <span class="perm">Permissions</span> marks an access check.</p>
 
     <div class="qp">
       <p class="wf-q">"Which tier-1 services have both an open critical vulnerability and an outage in the last 90 days?"</p>
       <ol class="qp-steps">
         <li><span class="qp-n">1</span><div>
           <h4>Who is asking <span class="perm">Permissions</span></h4>
-          <p>The analyst signs in to the Ask app with single sign-on or a local account. Their user, roles and attributes (team, region, clearance) travel with every statement the question produces.</p>
+          <p>The analyst signs in with SSO or a local account. Every statement carries their user, roles and attributes, such as region.</p>
         </div></li>
         <li><span class="qp-n">2</span><div>
           <h4>From words to one SQL statement <span class="perm">Permissions</span></h4>
-          <p>Picked from the starters, the question runs its approved SQL, written once and checked against the data. Asked in other words, the model writes the SQL, and the schema it is shown leaves out every column this person may not read.</p>
+          <p>A starter question runs approved SQL. For a new question, the model writes SQL using only columns the analyst may see.</p>
         </div></li>
         <li><span class="qp-n">3</span><div>
           <h4>Checked before it runs <span class="perm">Permissions</span></h4>
-          <p>The statement must be a single read-only query. Row and column rules from the policy file are applied to every table it reads, including inside joins and subqueries. A rule that cannot be applied refuses the statement; it never lets it through unfiltered.</p>
+          <p>The gateway accepts one read-only query and applies row and column rules inside joins and subqueries. If a rule cannot be applied, it refuses the query.</p>
         </div></li>
         <li><span class="qp-n">4</span><div>
           <h4>Split by source</h4>
-          <p>The planner sends the services and incidents part to Postgres and the vendors and vulnerabilities part to MariaDB, each in its own SQL dialect, with the filters pushed down. Small reads load whole; a large read is narrowed with the join keys already loaded, so it returns only rows that can join.</p>
+          <p>Postgres filters services and incidents. MariaDB filters vendors and vulnerabilities. For a large read, the planner sends join keys from the smaller result so the source returns only matching rows.</p>
           <div class="qp-src"><span class="sys-pill">Postgres · services, applications, incidents</span><span class="sys-pill">MariaDB · vendors, vulnerabilities</span></div>
         </div></li>
         <li><span class="qp-n">5</span><div>
@@ -1039,7 +1023,7 @@
         </div></li>
         <li><span class="qp-n">6</span><div>
           <h4>Joined, then answered</h4>
-          <p>The two result sets are joined inside ThinkingSense, by default in an embedded DuckDB; nothing is copied into a new store. Masked columns come back masked, the answer names both sources, and the audit log records who asked.</p>
+          <p>DuckDB joins the results in ThinkingSense by default. The answer keeps the masks and names both sources. The audit log records who asked.</p>
         </div></li>
       </ol>
     </div>
@@ -1122,8 +1106,7 @@ SELECT o.id, o.total FROM (SELECT * FROM orders WHERE tenant_id = ?) AS o</pre><
       <div class="kicker">Ontology generation</div>
       <h2>What happens when you register a source</h2>
     </div>
-    <p class="section-sub">The ontology holds one entity per table, the relationships between them, and terms. Registering a source starts five independent,
-      asynchronous stages. The ontology is kept in memory (or in the cluster's caches); only its changes from the schema-built graph are saved to the configuration store.</p>
+    <p class="section-sub">Each table becomes an ontology entity. Registering a source starts five background tasks to find relationships and terms. The graph lives in memory or cluster caches. The configuration store saves changes to the schema-derived graph.</p>
     <div class="onb-grid">
       <div class="feature"><div class="num">01 · metadata</div><h3>Schema</h3><p>No model call. Every foreign key becomes a relationship, and a junction table becomes a many-to-many edge.</p></div>
       <div class="feature"><div class="num">02 · opt-in</div><h3>Row samples</h3><p>Value-overlap joins and PII candidates for review. Needs a profiling service and <code>OMNIGATE_ONTOLOGY_PROFILE_JOINS</code> or <code>_PII</code>.</p></div>
@@ -1244,11 +1227,7 @@ SELECT o.id, o.total FROM (SELECT * FROM orders WHERE tenant_id = ?) AS o</pre><
       <div class="kicker">Connectors</div>
       <h2>Every source read where it lives</h2>
     </div>
-    <p class="section-sub">
-      Named JDBC presets for the major databases, lakehouse table formats (Iceberg, Delta Lake, Hudi, Delta Sharing), MongoDB,
-      Cassandra and DynamoDB, a bounded-snapshot Kafka connector, a generic REST connector for any authenticated JSON API,
-      object storage, and a <code>ConnectorProvider</code> SDK for anything else, loaded with no core rebuild.
-    </p>
+    <p class="section-sub">For example, join incident records in PostgreSQL to an inventory exposed by a REST API. The catalog lists supported sources and explains how to add one with <code>ConnectorProvider</code>.</p>
     <p><a class="btn primary" href="connectors.html">Open the connector catalog →</a></p>
   </div>
 </section>

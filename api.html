@@ -640,8 +640,7 @@
   <div class="hero">
     <span class="eyebrow">● Reference</span>
     <h1>APIs and protocols</h1>
-    <p class="lede">Every way a program reaches ThinkingSense: the HTTP APIs, MCP, the PostgreSQL, MySQL and Oracle wire protocols, the gRPC JDBC driver, webhooks and SCIM.
-      Statements from all of them run through the same <a href="platform.html#architecture">statement pipeline</a> and the same access rules.</p>
+    <p class="lede">Use HTTP, MCP, SQL wire protocols, gRPC JDBC, webhooks or SCIM to connect. Every query follows the same <a href="platform.html#architecture">statement pipeline</a> and access rules.</p>
     <p class="hero-note">The server publishes no OpenAPI document; this page is the reference. There is no dedicated health endpoint: the Kubernetes chart's readiness probe is <code>GET /</code> on port 8080.</p>
     <nav class="toc" aria-label="On this page">
       <span class="toc-h">On this page</span>
@@ -677,10 +676,7 @@
         <tr><td><a href="#observability">Observability</a></td><td><code>/metrics</code>, <code>/api/metrics.json</code>, audit and OTLP export</td><td>Reader role, or push from the server</td><td>Free and commercial</td></tr>
       </tbody>
     </table></div>
-    <p class="section-sub" style="margin-top:18px">All HTTP interfaces are on port 8080 by default (<code>OMNIGATE_HTTP_PORT</code>), and on 8443 (<code>OMNIGATE_HTTPS_PORT</code>) when
-      <code>OMNIGATE_TLS_KEYSTORE</code> is set. With <code>OMNIGATE_ASK_PORT</code> set it is a hard split: the main and HTTPS ports serve the admin console and its APIs, and the Ask port
-      serves the Ask app (its pages, <code>/app/*</code> and <code>/api/ask</code>); each refuses the other's routes with a 404. Embedded answers
-      (<code>/api/embed/*</code>), public dashboards (<code>/api/pub/*</code>), inbound agent webhooks and <code>/mcp/groups</code> answer on both. Every port: <a href="platform.html#ports">Architecture → Ports</a>.</p>
+    <p class="section-sub" style="margin-top:18px">HTTP defaults to 8080 (<code>OMNIGATE_HTTP_PORT</code>). Setting <code>OMNIGATE_TLS_KEYSTORE</code> enables HTTPS on 8443 (<code>OMNIGATE_HTTPS_PORT</code>). Set <code>OMNIGATE_ASK_PORT</code> to separate Ask pages, <code>/app/*</code> and <code>/api/ask</code> from admin routes. The wrong port returns 404. Both sides serve <code>/api/embed/*</code>, <code>/api/pub/*</code>, inbound agent webhooks and <code>/mcp/groups</code>. See <a href="platform.html#ports">Architecture → Ports</a>.</p>
   </div>
 </section>
 
@@ -755,8 +751,7 @@
 <section id="ask" class="rule-top">
   <div class="wrap">
     <div class="section-head"><div class="kicker">Ask API</div><h2><code>POST /api/ask</code></h2></div>
-    <p class="section-sub">Answers a question in plain English, as the signed-in person, and streams each step as Server-Sent Events (<code>text/event-stream</code>, one <code>data: &lt;json&gt;</code> frame per step).
-      It takes the Ask app's session cookie, not a token; for programs, the MCP tools <code>ask_omnigate</code> and <code>ask_question</code> give the same answers (<a href="#mcp">MCP</a>).</p>
+    <p class="section-sub">Send the signed-in user’s question with the Ask session cookie. The response streams one <code>data: &lt;json&gt;</code> frame per step as <code>text/event-stream</code>. For programmatic access, use <code>ask_omnigate</code> or <code>ask_question</code> over <a href="#mcp">MCP</a>.</p>
     <div class="tablewrap"><table class="cfg-table plain">
       <tbody>
         <tr><td>Request</td><td><code>question</code>, <code>workspaceId</code> (the session's workspace wins), <code>conversationId</code>, <code>uploadId</code>, <code>carryUpload</code></td></tr>

@@ -469,8 +469,7 @@
   <div class="hero">
     <span class="eyebrow">● Runs on your own machine</span>
     <h1>Run ThinkingSense with <span style="color:var(--accent)">Docker</span></h1>
-    <p class="lede">The fastest way to try the free edition: clone the public recipe, run one command, and Docker Compose
-      brings up ThinkingSense, a demo Postgres and the small local models together. No cloud account needed.</p>
+    <p class="lede">Run ThinkingSense, a sample Postgres database and small local models on your laptop with Docker Compose.</p>
     <div class="hero-ctas" id="deploy">
       <a class="btn large primary" href="#steps">Start in five steps ↓</a>
       <a class="btn large" href="https://github.com/thinkingsense-ai/Docker" target="_blank" rel="noopener">View the repo on GitHub ↗</a>
@@ -615,11 +614,7 @@ open http://localhost:8080/admin</pre>
       <div class="kicker">Before you share it</div>
       <h2>This quick start has no admin login, on purpose</h2>
     </div>
-    <p class="section-sub">The Compose file is a try-it-on-your-laptop configuration: it sets <code>OMNIGATE_INSECURE=true</code>, so the admin console at <code>/admin</code> opens without a login.
-      That is fine on your own machine. <b>Do not expose the port to a network or the internet</b> until you set admin logins with
-      <code>OMNIGATE_AUTH_USERS</code> (see the repository README) and remove that line. Without it, ThinkingSense does not run open: on first start it creates an <code>admin</code> account
-      with a random password and shows it once in the container log (<code>docker compose logs</code>). The one-click cloud stacks are secure by default and can also limit which addresses can reach them,
-      so they are the better choice for anything shared. See <a href="security.html">Security</a> for everything that can be switched on.</p>
+    <p class="section-sub">The local Compose file sets <code>OMNIGATE_INSECURE=true</code>. Anyone who can reach <code>/admin</code> can open the console. <b>Before sharing the port</b>, remove that setting and configure <code>OMNIGATE_AUTH_USERS</code> as described in the repository README. Without configured sign-in, first boot logs a one-time <code>admin</code> password in <code>docker compose logs</code>. Cloud stacks require sign-in and support address restrictions. See <a href="security.html">Security</a>.</p>
   </div>
 </section>
 

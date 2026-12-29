@@ -548,12 +548,12 @@
 <main id="main">
 <section class="rule-top g-sec"><div class="wrap">
  <div class="section-head"><span class="eyebrow">Vendor risk</span><h1>Start here: Vendor risk</h1></div>
- <p class="section-sub">Vendor risk is third-party risk management built from the inside. It works from what your vendors send you, what your own systems say about them, and which of your services depend on them. It keeps the vendor register, reads SOC 2 reports and questionnaire answers into findings that quote their source, and tracks each finding until it is fixed or a second person accepts the risk. It also flags the suppliers that many of your critical vendors share. An administrator sets it up on one page; the team works in the Ask app. Every screenshot below is from a running build (0.10.45).</p>
+ <p class="section-sub">Which critical vendors rely on the same supplier? Vendor risk connects your register to vendor evidence and the services each vendor supports. Track each finding to a fix or a second person’s acceptance. The walkthrough uses release 0.10.45.</p>
 
  <div class="callout" style="margin:0 0 16px;max-width:760px"><b>Who you need.</b> Two people are enough: an <b>analyst</b> and an <b>approver</b>. An analyst can do everything except accept a risk. That needs a second person, because nobody decides a waiver they asked for.</div>
 
  <h3 id="admin">For the administrator: one page, about two minutes</h3>
- <p>Open the admin console and go to <strong>Ship &rarr; More &rarr; Vendor risk</strong>. The page has a checklist that ticks itself off, and a status table showing what is set up and what is open.</p>
+ <p>Open <strong>Ship → More → Vendor risk</strong> in the admin console. The checklist shows what still needs setup.</p>
  <ol>
   <li><strong>Give people a role.</strong> Under People, pick a role for each business user:
    <ul>
@@ -571,7 +571,7 @@
  <p>The same page loads licensed questionnaire templates such as SIG, as CSV or JSON, and lists the vendor lists the team reads from data. An administrator never takes a vendor decision: adding vendors, deciding findings and waivers stay with the team.</p>
 
  <h3 id="team">For the third-party risk team: in the Ask app</h3>
- <p><strong>1. Bring in your vendors.</strong> Open <strong>Vendor risk</strong> in the Ask sidebar. Under <em>Vendors</em>, either add vendors one at a time, or <em>Read from data</em>: paste a SELECT over the vendor list you already keep, in a GRC tool or a procurement system. It runs as you, and you can read it again whenever the list changes. Give each vendor its tier and the services it supports.</p>
+ <p><strong>1. Add vendors.</strong> In Ask, open <b>Vendor risk → Vendors</b>. Enter a vendor or select <em>Read from data</em> and paste a SELECT over your GRC or procurement list. The query uses your access. Rerun it when the list changes. Set each vendor’s tier and supported services.</p>
  <figure class="g-fig"><img src="img/vendorrisk-overview.jpg" alt="The Vendor risk overview: open findings by severity, vendors by risk band, the average score and a waiting-on-us queue"><figcaption>The Overview: open findings by severity, vendors by risk band, the average score, and what waits on you.</figcaption></figure>
  <figure class="g-fig"><img src="img/vendorrisk-vendors.jpg" alt="The vendor list with tier and assessment filters, score rings, findings by severity, assurance and review dates"><figcaption>Vendors: filter by tier or by assessment (not assessed, review overdue, due soon), and sort by score, findings or review date.</figcaption></figure>
 

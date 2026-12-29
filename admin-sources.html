@@ -580,22 +580,18 @@
 <section class="rule-top g-sec" id="connect"><div class="wrap">
  <div class="kicker">Data</div>
  <h2>Connect a source</h2>
- <p class="section-sub">Sources are added on <b>Org settings → Data sources</b> (<code>/admin/sources</code>): databases, REST and SaaS APIs,
-  object storage and files. <b>Uploads</b> takes a CSV to query like any other source, and <b>SaaS apps</b> connects a SaaS source in
-  one click when OAuth connectors are enabled. <b>Test connection</b> checks a source's set-up, and connecting a source drafts
-  its data model for a steward to review. The free edition reads up to three data sources. Every supported source is in the
-  <a href="connectors.html">connector catalog</a>.</p>
+ <p class="section-sub">In <b>Org settings → Data sources</b> (<code>/admin/sources</code>), choose your source and select <b>Test connection</b>. For a CSV, choose <b>Uploads</b>. For an OAuth-enabled service, choose <b>SaaS apps</b>. A new connection creates a draft data model for review. The free edition reads up to three sources. See the <a href="connectors.html">connector catalog</a>.</p>
  <div class="callout" style="margin:0 0 8px;max-width:760px"><b>From configuration instead.</b> Sources can also be set at start-up with
   <code>OMNIGATE_BACKENDS</code>: named connections, <code>name=jdbcUrl|user|pass</code>, separated by semicolons. The
   <a href="deploy-docker.html#own-database">Docker quick start</a> shows where to put it. Give each connection a <code>SELECT</code>-only
   database account.</div>
 
  <h3 id="mcp-servers">MCP servers: approve what a question may call</h3>
- <p>External MCP tools are discovered from the servers you configure. Only tools you approve (or that declare themselves read-only) are invoked automatically, and you can deny any tool at any time without a restart.</p>
+ <p>ThinkingSense discovers tools on your MCP servers. Only approved tools and tools marked read-only can run automatically. Deny a tool at any time without restarting.</p>
  <figure class="g-fig"><img src="img/admin-mcp.jpg" alt="MCP servers page with the empty state explaining how to configure servers"><figcaption>Data Sources → MCP servers. Configure with <code>OMNIGATE_MCP_SERVERS</code>.</figcaption></figure>
 
 <h3 id="attached-files">Files attached in Ask (from 0.10.37)</h3>
- <p>A person allowed to upload can attach a CSV, TSV, Excel (every sheet), Parquet or JSON file to a question. It becomes tables the answer queries with SQL, every row with real types, and can join to the Workspace's data ("budget vs actual revenue by region last quarter"). The Sources line names the file and sheet.</p>
+ <p>Users with upload access can attach CSV, TSV, Excel, Parquet or JSON data. Ask queries all rows as typed tables, one per Excel sheet. For example, join a budget sheet to actual sales by region. The answer names the file and sheet.</p>
  <ul>
   <li><strong>Only theirs.</strong> Only the person who attached it can use it, in that conversation; nobody else, no other route and no admin can query its contents. Row filters and column rules still apply to the warehouse side of a join.</li>
   <li><strong>Kept safely.</strong> Encrypted at rest in the control database, a directory, S3 or Azure Blob Storage (<code>OMNIGATE_ATTACHMENTS_STORE</code>), usable after a restart and on every replica, and deleted when the Workspace's retention (7 days unless set) runs out. Every upload, use and deletion is in the audit log.</li>
@@ -606,7 +602,7 @@
 <section class="rule-top g-sec" id="meaning"><div class="wrap">
  <div class="kicker">Meaning</div>
  <h2>Define what the data means</h2>
- <p class="section-sub">Metrics, business terms and the semantic model that Ask answers from, definitions read from your other tools, and Workspaces that keep each team's context apart.</p>
+ <p class="section-sub">Give a term like “revenue” one definition for everyone in a Workspace.</p>
 
  <h3 id="semantic-model">The semantic model and governed Ask (from 0.10.37)</h3>
  <p>Metrics belong to a business model declared in the metrics YAML: <code>entities</code> (a table, typed dimensions with synonyms, segments such as "enterprise customers", joins with their cardinality, drill hierarchies), <code>views</code> (the members a question may use, with one join path) and a <code>calendar</code> (week start, fiscal year, custom periods). Existing metric files keep working: each metric's entity is implied.</p>
@@ -619,7 +615,7 @@
  </ul>
 
 <h3 id="semantic-interop">Definitions from your other tools, Teams and cost limits (from 0.10.34)</h3>
-<p>Most estates already define their metrics somewhere: in dbt, in Power BI, in MicroStrategy, in a catalog. From 0.10.34 ThinkingSense reads those definitions instead of asking you to write them again, and keeps one meaning for each name across every tool that asks.</p>
+<p>Since 0.10.34 you can import existing definitions from dbt, Power BI, MicroStrategy or a catalog. Every tool can then use the same metric.</p>
 <ul>
  <li><strong>Sources of meaning</strong> (Context &rarr; More). Each import is a proposal. New items are proposed as added, an item changed at its source as drift, and an item gone from its source is deprecated, not deleted. Anything that could not be read is listed with the reason.</li>
  <li><strong>Checked by running.</strong> Every imported metric runs through the gateway before approval, and is compared with the source tool's own answer where it can give one (Power BI <code>executeQueries</code>, Snowflake <code>SEMANTIC_VIEW(...)</code>, a MicroStrategy report). A failed or mismatched check needs a stated reason to approve. The same name defined two ways becomes a conflict for a steward to settle.</li>
@@ -634,7 +630,7 @@
 <p>The readers and Teams have been tested against each vendor's documented examples and stand-in services; each has a live check (<code>scripts/*_check/check.py</code>) that runs against a real account when you give it one. New in 0.10.34.</p>
 
 <h3 id="workspace-context">Workspaces: schemas and their own context</h3>
-<p>From 0.10.27 a Workspace is a namespace for the whole semantic layer. In Settings → Groups, a Workspace can name schemas and tables of a data source, as well as whole data sources:</p>
+<p>Since 0.10.27, <b>Settings → Groups</b> lets you give a Workspace access to whole sources, individual schemas or specific tables.</p>
 <pre><code>namespaces:
   - id: treasury
     name: Treasury
@@ -644,7 +640,7 @@
     schemas: ["pg.bom"]
     tables: ["pg.treasury.accounts"]</code></pre>
 <p>A statement that reads a table outside the Workspace is refused, and a table name that two schemas hold must be written with its schema. The model sees only the Workspace's tables. The Default workspace still reads every schema of a source no Workspace names whole. This is enforced by ThinkingSense, not by the database: for strict isolation, give each Workspace its own database role.</p>
-<p>Choose a Workspace in the admin console's top bar, and the Context pages edit its own context: business terms, metrics, table settings, instructions, approved questions, and now its part of the ontology (entity descriptions, terms, relationships), join keys, value labels and data assets. Edits go into the Workspace's draft; publish them on the Versions page, where <em>Export context</em> and <em>Import into draft</em> move a Workspace's whole context as one file. Change sets on the ontology's Changes tab still change the shared ontology, from the Default workspace. In the Ask app, starter questions and suggestions follow the Workspace a person picks, and a question they save goes to that Workspace's draft.</p>
+<p>Choose a Workspace in the top bar. Its Context pages let you edit terms, metrics, table settings, instructions, approved questions, ontology entries, join keys, value labels and data assets. Publish the draft on <b>Versions</b>, or move it with <em>Export context</em> and <em>Import into draft</em>. Edit the shared ontology from the Default workspace’s Changes tab. Ask shows starters for the selected Workspace and saves questions to its draft.</p>
 </div></section>
 </main>
 

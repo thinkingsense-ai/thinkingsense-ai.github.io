@@ -459,10 +459,7 @@
   <div class="hero">
     <span class="eyebrow">● Runs in your own OCI tenancy</span>
     <h1>Deploy ThinkingSense to <span style="color:var(--accent)">Oracle Cloud</span>, no local tools required</h1>
-    <p class="lede">A schema-driven OCI Resource Manager stack brings up a right-sized Oracle Kubernetes
-      Engine cluster, a seeded Postgres demo backend, and ThinkingSense itself — entirely from your
-      browser. Nothing to build, nothing to push: the stack pulls a pre-built image from our own
-      public registry.</p>
+    <p class="lede">Launch the OCI Resource Manager stack to run ThinkingSense on Oracle Kubernetes Engine with a sample Postgres database.</p>
     <div class="hero-ctas" id="deploy">
       <a href="https://cloud.oracle.com/resourcemanager/stacks/create?zipUrl=https%3A%2F%2Fgithub.com%2Fthinkingsense-ai%2FDocker%2Freleases%2Fdownload%2Foke-stack-v1.1.38%2Fomnigateokestack-v1.1.38.zip" target="_blank" rel="noopener">
         <img src="https://oci-resourcemanager-plugin.plugins.oci.oraclecloud.com/latest/deploy-to-oracle-cloud.svg" alt="Deploy to Oracle Cloud">
@@ -561,9 +558,7 @@
       <div class="kicker">Before you share the link</div>
       <h2>Signing in, and who can reach it</h2>
     </div>
-    <p class="section-sub">Two logins, both set at deploy time. Business users sign in to the Ask app with the login you chose. The
-      admin console (<code>/admin</code>) and the admin API need a separate <b>admin login</b> (user <code>admin</code>), so they are never open to the internet.
-      In the wizard, <b>Admin console password</b> is optional (leave it blank to use the Ask-app password) and <b>Restrict access to these addresses</b> takes a comma-separated list such as <code>203.0.113.7/32</code>.</p>
+    <p class="section-sub">Keep separate accounts for Ask and admin. The console (<code>/admin</code>) and admin API use <code>admin</code>. A blank <b>Admin console password</b> reuses the Ask password. In <b>Restrict access to these addresses</b>, enter comma-separated CIDRs. For one address, use a value like <code>203.0.113.7/32</code>.</p>
     <p class="section-sub">Leave the address list blank for a first try-out and the app is reachable from anywhere. Once you connect real data, set it to your
       own address or network (Google your public IP and enter it followed by <code>/32</code>.): the Ask app's agent endpoint answers questions without a login using your Anthropic key, and we are fixing that in the app itself.</p>
     <p class="section-sub"><b>HTTPS is on by default</b> and plain HTTP is closed, so passwords and answers are encrypted in transit. With no certificate supplied the stack makes a self-signed one (hence the browser warning above); to use your own, paste a PKCS12 file (base64) and its password into the deploy form and the warning goes away, provided you open the site by the name the certificate is for.</p>
@@ -687,7 +682,7 @@
       <div class="kicker">Later</div>
       <h2>Upgrading</h2>
     </div>
-    <p class="section-sub">New releases are linked on this page. To move a running deployment to one, edit the stack to use the new release, check the plan, then apply. It takes a couple of minutes and the cluster is not replaced. Your data, settings and licence are kept. Take a backup first (the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md" target="_blank" rel="noopener">backup guide</a> has two scripts, tested end to end), and see the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md" target="_blank" rel="noopener">upgrade guide</a> for how to go back and what to do if an upgrade fails. From app v0.10.10, <b>Operations → Infrastructure</b> in the admin console shows the replicas, their versions and, for each pod, what the cluster says about it, so you can watch an upgrade (see the <a href="admin-operations.html#infrastructure">guide</a>).</p>
+    <p class="section-sub">Back up first using the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md" target="_blank" rel="noopener">backup guide</a>. Edit the stack to use the new release, review the plan and apply it. The cluster stays in place. The upgrade preserves data, settings and licence. Watch replica versions and pod status in <a href="admin-operations.html#infrastructure">Operations → Infrastructure</a> (app 0.10.10+). For recovery or rollback, see the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md" target="_blank" rel="noopener">upgrade guide</a>.</p>
   </div>
 </section>
 </main>

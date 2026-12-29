@@ -459,11 +459,7 @@
   <div class="hero">
     <span class="eyebrow">● Runs in your own Azure subscription</span>
     <h1>Deploy ThinkingSense to <span style="color:var(--accent)">Microsoft Azure</span>, no local tools required</h1>
-    <p class="lede">ThinkingSense is a governed ontology platform for the enterprise. A form-driven
-      Bicep/ARM template brings up a right-sized AKS cluster running ThinkingSense, with its
-      federated query engine, the Ask App, and a seeded Postgres demo backend, entirely from your
-      browser. Nothing to build, nothing to push: the stack pulls a pre-built image from our own
-      public registry.</p>
+    <p class="lede">Deploy ThinkingSense and a sample Postgres database on AKS using the Bicep/ARM template in the Azure portal.</p>
     <div class="hero-ctas" id="deploy">
       <a href="https://portal.azure.com/#blade/Microsoft_Azure_CreateUIDef/CustomDeploymentBlade/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fthinkingsense-ai%2FDocker%2Faks-stack-v1.0.35%2Fresource-manager%2Fomnigateaksstack%2Fazuredeploy.json/createUIDefinitionUri/https%3A%2F%2Fraw.githubusercontent.com%2Fthinkingsense-ai%2FDocker%2Faks-stack-v1.0.35%2Fresource-manager%2Fomnigateaksstack%2FcreateUiDefinition.json" target="_blank" rel="noopener">
         <img src="https://aka.ms/deploytoazurebutton" alt="Deploy to Azure">
@@ -515,7 +511,7 @@
       </div>
       <div class="stepcard">
         <div class="n">3</div>
-        <div><h3>Fill in the wizard</h3><p>A guided form, not a raw parameters JSON — name a new resource group (the wizard requires "Create new," so this deployment can never end up sharing a resource group with anything else), pick a region, an Ask-app login, and an Anthropic API key. That key is technically optional (the stack deploys fine without one), but the Ask app can't answer any question until it's set, so grab a free key from <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> before you start. You can also change it later in the app's Admin console under <b>Models</b>.</p></div>
+        <div><h3>Fill in the wizard</h3><p>Choose <b>Create new</b> for the resource group, then select a region and an Ask login. Ask needs an Anthropic API key to answer questions. Get one from <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> and enter it now or later under <b>Models</b> in the admin console.</p></div>
       </div>
       <div class="stepcard">
         <div class="n">4</div>
@@ -555,9 +551,7 @@
       <div class="kicker">Before you share the link</div>
       <h2>Signing in, and who can reach it</h2>
     </div>
-    <p class="section-sub">Two logins, both set at deploy time. Business users sign in to the Ask app with the login you chose. The
-      admin console (<code>/admin</code>) and the admin API need a separate <b>admin login</b> (user <code>admin</code>), so they are never open to the internet.
-      In the wizard, <b>Admin console password</b> is optional (blank = the Ask-app password) and <b>Restrict access to these addresses</b> takes a comma-separated list such as <code>203.0.113.7/32</code>.</p>
+    <p class="section-sub">Keep separate accounts for Ask and admin. The console (<code>/admin</code>) and admin API use <code>admin</code>. A blank <b>Admin console password</b> reuses the Ask password. In <b>Restrict access to these addresses</b>, enter comma-separated CIDRs. For one address, use a value like <code>203.0.113.7/32</code>.</p>
     <p class="section-sub">Leave the address list blank for a first try-out and the app is reachable from anywhere. Once you connect real data, set it to your
       own address or network (Search for your public IP and enter it followed by <code>/32</code>.): the Ask app's agent endpoint answers questions without a login using your Anthropic key, and we are fixing that in the app itself.</p>
     <p class="section-sub"><b>HTTPS is on by default</b> and plain HTTP is closed, so passwords and answers are encrypted in transit. With no certificate supplied the stack makes a self-signed one (hence the browser warning above); to use your own, paste a PKCS12 file (base64) and its password into the deploy form and the warning goes away, provided you open the site by the name the certificate is for.</p>
@@ -640,12 +634,7 @@
       <div class="kicker">After it's deployed</div>
       <h2>Check on it, or take it down</h2>
     </div>
-    <p class="section-sub">There's no need to hunt for individual resources here — an ARM
-      deployment tracks everything it created as one resource group, the same way a
-      CloudFormation stack or an OCI Resource Manager stack does. Two guided scripts in the
-      stack's repo wrap the commands below; clone or download the
-      <a href="https://github.com/thinkingsense-ai/Docker/tree/main/resource-manager/omnigateaksstack" target="_blank" rel="noopener">omnigateaksstack</a>
-      directory to use them.</p>
+    <p class="section-sub">The deployment keeps its resources in one resource group. To use the two helper scripts below, download the <a href="https://github.com/thinkingsense-ai/Docker/tree/main/resource-manager/omnigateaksstack" target="_blank" rel="noopener">omnigateaksstack</a> directory.</p>
 
     <div class="grid2">
       <div>
@@ -674,7 +663,7 @@
       <div class="kicker">Later</div>
       <h2>Upgrading</h2>
     </div>
-    <p class="section-sub">New releases are linked on this page. To move a running deployment to one, deploy the new release's template into the same resource group with the same parameters. It takes about six minutes. Your data, settings and licence are kept. Take a backup first (the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md" target="_blank" rel="noopener">backup guide</a> has two scripts, tested end to end), and see the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md" target="_blank" rel="noopener">upgrade guide</a> for how to go back and what to do if an upgrade fails. From app v0.10.10, <b>Operations → Infrastructure</b> in the admin console shows the replicas, their versions and, for each pod, what the cluster says about it, so you can watch an upgrade (see the <a href="admin-operations.html#infrastructure">guide</a>).</p>
+    <p class="section-sub">Back up first using the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md" target="_blank" rel="noopener">backup guide</a>. Deploy the new template into the same resource group with the same parameters. The upgrade preserves data, settings and licence. Watch replica versions and pod status in <a href="admin-operations.html#infrastructure">Operations → Infrastructure</a> (app 0.10.10+). For recovery or rollback, see the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md" target="_blank" rel="noopener">upgrade guide</a>.</p>
   </div>
 </section>
 </main>

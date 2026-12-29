@@ -582,13 +582,10 @@
 <section class="rule-top g-sec" id="quality"><div class="wrap">
  <div class="kicker">Quality</div>
  <h2>Check answer quality</h2>
- <p class="section-sub">Find answers people said were wrong on <b>Monitor → Review queue</b>, fix them on <b>Develop → Improvements</b>
-  (accept the suggested fix and add a test), and check that answers are still right after a change on <b>Develop → Tests</b>.
-  <b>Develop → Playground</b> shows what a particular person would get. Edits go to a draft and reach business users when you
-  publish them from the version bar. The sections below explain the parts underneath.</p>
+ <ol><li>Open a flagged answer in <b>Monitor → Review queue</b>.</li><li>In <b>Develop → Improvements</b>, review the suggested fix and add a test. For example, if “last quarter” included this month, test the quarter’s end date.</li><li>Run <b>Develop → Tests</b>. Use <b>Develop → Playground</b> to check what the user sees.</li><li>Publish from the version bar when the draft passes.</li></ol>
 
  <h3 id="quality-loop">Answer quality loop</h3>
- <p>Every question the gateway knows about, grouped by where it stands: asked, flagged by a thumbs-down, under review, approved and trusted, or monitored for drift. It is computed live; approvals still happen on the Question Bank and Insights pages.</p>
+ <p>Track questions from first use through review, approval and drift monitoring. A thumbs-down flags an answer for review. Approve questions in Question Bank or Insights.</p>
  <figure class="g-fig"><img src="img/admin-quality-loop.jpg" alt="Answer quality loop board with columns Asked, Flagged, Under review, Fixed and trusted"><figcaption>Answer Quality → Quality loop.</figcaption></figure>
 
 <h3 id="models-router">Models and the semantic router</h3>
@@ -596,7 +593,7 @@
  <figure class="g-fig"><img src="img/admin-models.jpg" alt="LLM settings page with the semantic router card"><figcaption>Settings → Models.</figcaption></figure>
 
 <h3 id="sql-validation">Generated SQL is checked before it runs</h3>
-<p>Before a generated query runs, the engine that will run it checks it: a single-source query is prepared by its own database, and a cross-source query is validated by the federation planner. A rejected query is repaired using facts from the schema: which table actually has a missing column, similar names, and the columns of the tables it uses. Deterministic fixes come first (a column on the wrong table is moved and the join added), then the model, with the last of <code>OMNIGATE_NL2SQL_REPAIR_ATTEMPTS</code> (default 2) going to the cloud model when one is configured behind a local one. Nothing is refused at this step. The trace shows the repaired SQL and a "SQL validation" check. <code>OMNIGATE_NL2SQL_VALIDATE_GATE=false</code> turns it off. Changed in 0.10.25.</p>
+<p>The source database checks single-source SQL. The federation planner checks cross-source SQL. For example, if a column belongs to another table, ThinkingSense can move it and add the join. It tries schema-based repairs before asking the model. <code>OMNIGATE_NL2SQL_REPAIR_ATTEMPTS</code> defaults to 2. The last attempt can use the configured cloud fallback. This check records repairs in the trace and does not itself block execution. Set <code>OMNIGATE_NL2SQL_VALIDATE_GATE=false</code> to disable it (0.10.25).</p>
 
 <h3 id="local-model-ask">Ask on a local model (from 0.10.30)</h3>
 <p>With a small local model answering (<code>OMNIGATE_LLM_MODE</code> local only or local first), Ask does more of the work itself:</p>
@@ -606,7 +603,7 @@
  <li><strong>An optional reviewer.</strong> <code>OMNIGATE_NL2SQL_LOCAL_REVIEW_PORT</code> names a second local model server on the same machine, for example a 14B model, that reviews the small model's draft and may correct it or ask for a missing detail. <code>OMNIGATE_NL2SQL_LOCAL_REVIEW_VERSION</code> labels its answers in the audit trail.</li>
  <li><strong>Ties.</strong> "Including ties", "ties included" and "include every tie" all return every tied winner, and a winners question shows only the fields it asked for.</li>
 </ul>
-<p>With DuckDB as the engine, a question over many tables from several sources now runs as one statement in DuckDB instead of being split into per-source steps first. A cross-source ranking over a computed total (<code>RANK() OVER (ORDER BY total DESC)</code>) now ranks by the total; in 0.10.29 it could rank every row first. Changed in 0.10.30.</p>
+<p>Since 0.10.30, DuckDB can run a multi-source question as one statement. For example, <code>RANK() OVER (ORDER BY total DESC)</code> ranks by the computed total. In 0.10.29, every row could rank first.</p>
 </div></section>
 </main>
 

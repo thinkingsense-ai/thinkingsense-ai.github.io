@@ -669,8 +669,7 @@
   <div class="hero">
     <span class="eyebrow">● Reference</span>
     <h1>Configuration</h1>
-    <p class="lede">Every environment variable an operator sets to run ThinkingSense: what it changes, and what the server does when it is unset.
-      Defaults were read from the server code in December 2026 (release 1.1.0).</p>
+    <p class="lede">Look up a setting, its effect and its default. Defaults match the 1.1.0 server code (December 2026).</p>
     <div class="cfg-filter" role="search">
       <label for="cfg-q">Filter settings</label>
       <input id="cfg-q" type="search" placeholder="A name, a default or a word, such as PORT, OIDC or DuckDB" autocomplete="off" spellcheck="false">
@@ -909,7 +908,7 @@
       </tbody>
     </table></div>
     <h3 class="sub-h" id="allowed-hosts-for-sign-in-catalog-bi-and-semantic-imports">Allowed hosts for sign-in, catalog, BI and semantic imports</h3>
-    <p class="cfg-note">Every <code>*_HOSTS</code> variable below except <code>OMNIGATE_AWS_STS_HOSTS</code> works the same way: the saved source URL is the only address called, over <code>https</code>, checked when it is saved and before every call. Public hosts need no entry; an address on your own network (RFC 1918, carrier-grade NAT, IPv6 unique local) is called only when its host is listed; cloud metadata addresses are always refused; a listed loopback <code>host:port</code> may use plain <code>http</code> (for tests).</p>
+    <p class="cfg-note">For <code>*_HOSTS</code> except <code>OMNIGATE_AWS_STS_HOSTS</code>, the server checks the saved source URL on save and before each call. Public HTTPS hosts need no entry. List each private host (RFC 1918, carrier-grade NAT or IPv6 unique local). Cloud metadata addresses are blocked. Tests can use <code>http</code> for a listed loopback <code>host:port</code>.</p>
     <div class="tablewrap"><table class="cfg-table vars">
       <thead><tr><th>Variable</th><th>Default</th><th>What it does</th></tr></thead>
       <tbody>
@@ -1280,7 +1279,7 @@
       </tbody>
     </table></div>
     <h3 class="sub-h" id="single-sign-on-oidc-and-provisioning">Single sign-on (OIDC and SAML) and provisioning</h3>
-    <p class="cfg-note">The admin console reads <code>OMNIGATE_AUTH_OIDC_*</code>. The Ask app reads <code>OMNIGATE_APP_OIDC_*</code> and falls back, field by field, to the <code>OMNIGATE_AUTH_OIDC_*</code> value, so one app registration with both redirect URIs (<code>/auth/oidc/callback</code> and <code>/app/oidc/callback</code>) serves both. The admin-only settings (<code>_ADMIN_USERS</code>, <code>_ADMIN_GROUPS</code>, <code>_ALLOWED_GROUPS</code>) never apply to the Ask app, where a person must already exist as a single-sign-on business user or, with SCIM on, be an active person SCIM provisioned.</p>
+    <p class="cfg-note">The console uses <code>OMNIGATE_AUTH_OIDC_*</code>. Ask uses <code>OMNIGATE_APP_OIDC_*</code> and inherits missing fields from the console. For one registration, add both <code>/auth/oidc/callback</code> and <code>/app/oidc/callback</code>. <code>_ADMIN_USERS</code>, <code>_ADMIN_GROUPS</code> and <code>_ALLOWED_GROUPS</code> apply only to the console. Ask requires an existing SSO business user or an active SCIM-provisioned user.</p>
     <div class="tablewrap"><table class="cfg-table vars">
       <thead><tr><th>Variable</th><th>Default</th><th>What it does</th></tr></thead>
       <tbody>

@@ -458,10 +458,7 @@
   <div class="hero">
     <span class="eyebrow">● Runs in your own GCP project</span>
     <h1>Deploy ThinkingSense to <span style="color:var(--accent)">Google Cloud</span>, no local tools required</h1>
-    <p class="lede">One guided script in Cloud Shell brings up a right-sized Google Kubernetes
-      Engine cluster (Ampere/arm64 nodes, matching the published image), a seeded Postgres demo
-      backend, and ThinkingSense itself. Nothing to build, nothing to push: the stack pulls a pre-built
-      image from our own public registry.</p>
+    <p class="lede">Run the Cloud Shell script to deploy ThinkingSense and a sample Postgres database on GKE. The cluster uses Ampere arm64 nodes for the published image.</p>
     <div class="hero-ctas" id="deploy">
       <a href="https://ssh.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2Fthinkingsense-ai%2FDocker&cloudshell_git_branch=main&cloudshell_working_dir=resource-manager%2Fomnigategkestack&cloudshell_tutorial=tutorial.md" target="_blank" rel="noopener">
         <img src="https://gstatic.com/cloudssh/images/open-btn.svg" alt="Open in Google Cloud Shell">
@@ -504,7 +501,7 @@
     <div class="steplist">
       <div class="stepcard">
         <div class="n">1</div>
-        <div><h3>Sign in to your project</h3><p>The button opens Cloud Shell with the repo already cloned, and prompts you to pick a GCP project if one isn't set yet — use an existing project with billing already linked, or <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">create one</a> and link billing to it before starting (a brand-new project from the picker won't have billing linked yet, and the setup script checks for that). You'll need the project's <b>Project ID</b>, not its Project Name — GCP allows these to differ.</p></div>
+        <div><h3>Sign in to your project</h3><p>Choose a project with billing enabled or <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">create a project</a> and link billing first. In Cloud Shell, enter the <b>Project ID</b>. The display name may differ.</p></div>
       </div>
       <div class="stepcard">
         <div class="n">2</div>
@@ -558,9 +555,7 @@
       <div class="kicker">Before you share the link</div>
       <h2>Signing in, and who can reach it</h2>
     </div>
-    <p class="section-sub">Two logins, both set at deploy time. Business users sign in to the Ask app with the login you chose. The
-      admin console (<code>/admin</code>) and the admin API need a separate <b>admin login</b> (user <code>admin</code>), so they are never open to the internet.
-      In <code>terraform.tfvars</code>, <code>omnigate_admin_password</code> is optional (blank = the Ask-app password) and <code>allowed_client_cidrs = "203.0.113.7/32"</code> limits who can connect; run <code>terraform apply</code> again after changing it.</p>
+    <p class="section-sub">Keep separate accounts for Ask and admin. The console (<code>/admin</code>) and admin API use <code>admin</code>. In <code>terraform.tfvars</code>, a blank <code>omnigate_admin_password</code> reuses the Ask password. To allow one client address, set <code>allowed_client_cidrs = "203.0.113.7/32"</code> and rerun <code>terraform apply</code>.</p>
     <p class="section-sub">Leave the address list blank for a first try-out and the app is reachable from anywhere. Once you connect real data, set it to your
       own address or network (Search for your public IP and enter it followed by <code>/32</code>.): the Ask app's agent endpoint answers questions without a login using your Anthropic key, and we are fixing that in the app itself.</p>
     <p class="section-sub"><b>HTTPS is on by default</b> and plain HTTP is closed, so passwords and answers are encrypted in transit. With no certificate supplied the stack makes a self-signed one (hence the browser warning above); to use your own, paste a PKCS12 file (base64) and its password into the deploy form and the warning goes away, provided you open the site by the name the certificate is for.</p>
@@ -701,11 +696,7 @@
       <div class="kicker">After it's deployed</div>
       <h2>Check on it, or take it down</h2>
     </div>
-    <p class="section-sub">There's no single "stack" object to look up here the way there is on
-      AWS or OCI — GCP has no equivalent of a CloudFormation stack's Outputs tab or an OCI
-      Resource Manager stack's Outputs group. Checking on (or tearing down) this deployment means
-      talking to the actual GKE cluster directly, from the same Cloud Shell directory (or any
-      other authenticated <code>gcloud</code>/<code>kubectl</code> session) you deployed from.</p>
+    <p class="section-sub">Check the GKE cluster from the Cloud Shell directory used for deployment, or use an authenticated <code>gcloud</code>/<code>kubectl</code> session.</p>
 
     <div class="grid2">
       <div>
@@ -749,7 +740,7 @@
       <div class="kicker">Later</div>
       <h2>Upgrading</h2>
     </div>
-    <p class="section-sub">New releases are linked on this page. To move a running deployment to one, run <code>git pull</code> in your clone, then <code>terraform plan</code> and <code>terraform apply</code>. Your data, settings and licence are kept. Take a backup first (the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md" target="_blank" rel="noopener">backup guide</a> has two scripts, tested end to end), and see the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md" target="_blank" rel="noopener">upgrade guide</a> for how to go back and what to do if an upgrade fails. From app v0.10.10, <b>Operations → Infrastructure</b> in the admin console shows the replicas, their versions and, for each pod, what the cluster says about it, so you can watch an upgrade (see the <a href="admin-operations.html#infrastructure">guide</a>).</p>
+    <p class="section-sub">Back up first using the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md" target="_blank" rel="noopener">backup guide</a>. In your clone, run <code>git pull</code>, review <code>terraform plan</code>, then run <code>terraform apply</code>. The upgrade preserves data, settings and licence. Watch replica versions and pod status in <a href="admin-operations.html#infrastructure">Operations → Infrastructure</a> (app 0.10.10+). For recovery or rollback, see the <a href="https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md" target="_blank" rel="noopener">upgrade guide</a>.</p>
   </div>
 </section>
 </main>

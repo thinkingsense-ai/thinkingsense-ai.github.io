@@ -643,7 +643,7 @@
   <div class="hero">
     <span class="eyebrow">● Evidence &amp; resources · technical guide</span>
     <h1>What we measure, and how to <em>read</em> the numbers</h1>
-    <p class="lede">A result is only useful if you know what it counts. This page defines the measures, shows the recorded results with their dates, and points to the walkthroughs you can run yourself.</p>
+    <p class="lede">Use these measures to check an answer against a known result. Each benchmark lists its dataset and date.</p>
     <div class="hero-ctas"><a class="btn primary" href="#measure">How results are measured</a><a class="btn" href="deploy-docker.html">Run it yourself</a></div>
     <p class="up-link">This is the technical guide. The overview for your team is at <a href="https://thinkingsense.ai">thinkingsense.ai</a>.</p>
   </div>
@@ -652,8 +652,8 @@
 <section id="measure" class="rule-top">
   <div class="wrap">
     <div class="section-head"><div class="kicker">Method</div><h2>How a pilot scores an answer</h2></div>
-    <p class="section-sub">Three things can be measured about a generated query. In a pilot on your own workflow, only the third counts as a pass. The published benchmark counts below describe that benchmark's own setup; the <a href="https://www.thinkingsense.ai/labs">methodology in ThinkingSense Labs</a> says how they were scored.</p>
-    <div class="grid3"><div class="feature"><div class="num">01</div><h3>The query ran</h3><p>The weakest signal. A wrong answer can run perfectly. In a pilot this is not a pass.</p></div><div class="feature"><div class="num">02</div><h3>It returned rows</h3><p>Better, but an unfiltered or wrongly joined query also returns rows.</p></div><div class="feature"><div class="num">03</div><h3>It matches the reference</h3><p>Result rows compared with a known-good query, never the SQL text. Numbers are rounded to two decimals and column order is ignored. This is the pilot pass.</p></div></div><p style="margin-top:18px;max-width:72ch" class="section-sub">Right rows with fewer columns than the reference are tracked as a diagnostic and are not a pilot pass. When the reference needs columns a question never asked for, the semantic layer supplies them. The scorer is not loosened to hide that.</p>
+    <p class="section-sub">A pilot passes only when the result matches the reference. Published benchmarks have their own scoring rules. See the <a href="https://www.thinkingsense.ai/labs">methodology in ThinkingSense Labs</a>.</p>
+    <div class="grid3"><div class="feature"><div class="num">01</div><h3>The query ran</h3><p>A query can run successfully and still calculate the wrong total.</p></div><div class="feature"><div class="num">02</div><h3>It returned rows</h3><p>For example, a query for June sales can return rows from May if the date filter is missing.</p></div><div class="feature"><div class="num">03</div><h3>It matches the reference</h3><p>Compare result rows with a known-good query. Round numbers to two decimals and ignore column order. Matching rows pass.</p></div></div><p style="margin-top:18px;max-width:72ch" class="section-sub">Missing reference columns count as a diagnostic result. The semantic layer must supply those columns for a full pass.</p>
   </div>
 </section>
 

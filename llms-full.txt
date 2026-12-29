@@ -98,7 +98,7 @@ Title: Run with Docker — ThinkingSense
 
 # Run ThinkingSense with Docker
 
-The fastest way to try the free edition: clone the public recipe, run one command, and Docker Compose brings up ThinkingSense, a demo Postgres and the small local models together. No cloud account needed.
+Run ThinkingSense, a sample Postgres database and small local models on your laptop with Docker Compose.
 
 Start in five steps ↓ [View the repo on GitHub ↗](https://github.com/thinkingsense-ai/Docker)
 
@@ -237,7 +237,7 @@ Before you share it
 
 ## This quick start has no admin login, on purpose
 
-The Compose file is a try-it-on-your-laptop configuration: it sets `OMNIGATE_INSECURE=true`, so the admin console at `/admin` opens without a login. That is fine on your own machine. Do not expose the port to a network or the internet until you set admin logins with `OMNIGATE_AUTH_USERS` (see the repository README) and remove that line. Without it, ThinkingSense does not run open: on first start it creates an `admin` account with a random password and shows it once in the container log (`docker compose logs`). The one-click cloud stacks are secure by default and can also limit which addresses can reach them, so they are the better choice for anything shared. See [Security](https://thinkingsense-ai.github.io/security.html) for everything that can be switched on.
+The local Compose file sets `OMNIGATE_INSECURE=true`. Anyone who can reach `/admin` can open the console. Before sharing the port, remove that setting and configure `OMNIGATE_AUTH_USERS` as described in the repository README. Without configured sign-in, first boot logs a one-time `admin` password in `docker compose logs`. Cloud stacks require sign-in and support address restrictions. See [Security](https://thinkingsense-ai.github.io/security.html).
 
 The free edition
 
@@ -267,7 +267,7 @@ Title: Choose a deployment — ThinkingSense
 
 # Choose where to run it
 
-Try it on your own machine with Docker, or bring it up in your own cloud account with a one-click stack. Every option starts with a seeded demo database, so there is something to ask straight away.
+Use Docker for a local trial or deploy in your cloud account. Each option starts with sample data you can query.
 
 [On your own machine Local Docker One clone and one command bring up ThinkingSense, a demo Postgres and small local models with Docker Compose. No cloud account needed. You need Docker with Compose, Git, and several GB of free disk for the first run. Docker quick start →](https://thinkingsense-ai.github.io/deploy-docker.html) [Amazon Web Services AWS A CloudFormation stack brings up a right-sized Amazon EKS cluster, a seeded Postgres demo backend and ThinkingSense, entirely from your browser. You need your own AWS account. Deploy to AWS →](https://thinkingsense-ai.github.io/deploy-aws.html) [Microsoft Azure Azure A Bicep/ARM template in the Azure Portal brings up a right-sized AKS cluster with ThinkingSense, the Ask app and a seeded Postgres demo backend. You need an Azure subscription. A free account covers the defaults, quota permitting. Deploy to Azure →](https://thinkingsense-ai.github.io/deploy-azure.html) [Google Cloud Google Cloud One guided script in Cloud Shell brings up a right-sized GKE cluster, a seeded Postgres demo backend and ThinkingSense. You need a Google Cloud project with billing enabled. Deploy to Google Cloud →](https://thinkingsense-ai.github.io/deploy-gcp.html) [Oracle Cloud Infrastructure Oracle Cloud A Resource Manager stack brings up a right-sized Oracle Kubernetes Engine cluster, a seeded Postgres demo backend and ThinkingSense, entirely from your browser. You need an OCI tenancy. Always Free sign-up is available. Deploy to Oracle Cloud →](https://thinkingsense-ai.github.io/deploy-oci.html)
 
@@ -319,13 +319,13 @@ Title: Demo data — ThinkingSense
 
 # Try ThinkingSense on ready-made data
 
-A new deployment comes with demo data and approved questions, so you can ask a real question in the first minute. Pick one of five sets when you deploy. Each is a small, made-up business spread over more than one system, so the questions show how ThinkingSense reads across them.
+Choose a sample dataset at deployment, then run one of its approved questions. Each dataset uses fictional business records.
 
 Choosing one
 
 ## Five sets, one choice at deploy time
 
-The choice is the Demo data setting on the AWS, Oracle Cloud and Azure forms, and `demo_dataset` on Google Cloud. The sets replace each other (the free edition allows three data sources), and the choice is read on a fresh install only, so changing it later does not reseed. All packs is the default on AWS; pick one pack on the form if you want a lighter start.
+On AWS, Oracle Cloud and Azure, select Demo data. On Google Cloud, set `demo_dataset`. Choose at first install. Changing it later does not reseed the three free-edition sources. AWS defaults to All packs.
 
 | Setting | What it is | Where the data lives | Questions |
 |---|---|---|---|
@@ -401,7 +401,7 @@ Shows: one view of cash and obligations that normally sits in separate systems, 
 
 `all-packs` · six packs at once · a picker in the Ask app
 
-Supply chain, manufacturing, IT and operational risk, BOM and sourcing, treasury, and a sample of the Smithsonian Open Access collection (records, with images where they exist) in one deployment, behind the free edition's three data sources. The Ask app offers the packs as a picker so each starts from its own questions.
+The Ask picker includes supply chain, manufacturing, IT risk, BOM, treasury and Smithsonian Open Access records and images. All six packs share the free edition’s three sources.
 
 - Show me what the Smithsonian has about the Civil War
 - Which museums have the most records with no image?
@@ -506,7 +506,7 @@ Title: Use the Ask app — ThinkingSense
 
 # Use the Ask app
 
-Ask a question in plain words, check how the answer was built, and keep what you find. You only ever see what your access allows: a column you may not read is left out, and a masked one shows as `***`, part of the value or a band.
+Ask a question, check the evidence and save the answer. Access rules hide restricted columns and mask sensitive values, for example as `***`.
 
 Setting it up for others? That is the [administrator's guide](https://thinkingsense-ai.github.io/guide.html).
 
@@ -514,9 +514,9 @@ Setting it up for others? That is the [administrator's guide](https://thinkingse
 
 ## Sign in, and pick a Workspace
 
-Open the Ask app at the address your administrator gives you, and sign in with single sign-on or your own account. On a [local Docker run](https://thinkingsense-ai.github.io/deploy-docker.html) it is `http://localhost:8080/`, user `demo`, password `demo`.
+Sign in at the address your administrator gave you. For the [local Docker run](https://thinkingsense-ai.github.io/deploy-docker.html), open `http://localhost:8080/` and enter `demo` for both username and password.
 
-If you can use more than one Workspace, choose one. The Workspace decides which data a question can use and which approved questions you are offered.
+Choose your Workspace. It sets which data and approved questions you can use.
 
 The sign-in page, with the single sign-on button above the local form.
 
@@ -524,9 +524,9 @@ The sign-in page, with the single sign-on button above the local form.
 
 ## Ask in plain words
 
-The first screen offers questions an administrator approved for your Workspace, by topic. Click one, or type your own the way you would ask a colleague. An approved question runs SQL that was written once and checked against the data, so it is the dependable choice; a question in your own words is written by the model each time.
+Pick a starter question to run SQL your administrator has checked. Or type your own, such as “What was revenue last month?” Ask generates SQL for that question.
 
-The composer offers Quick answer for a direct question, Deep analysis for a bigger one, and Attach file. Follow-ups such as "now break that down by month" build on the question before.
+Choose Quick answer for a single question or Deep analysis for several steps. Use Attach file to add data. Try a follow-up like “Break that down by region.”
 
 Approved questions by topic, and the composer with Quick answer, Deep analysis and Attach file.
 
@@ -534,9 +534,9 @@ Approved questions by topic, and the composer with Quick answer, Deep analysis a
 
 ## Every answer says how it was built
 
-The steps line shows what happened. The chips under the answer say where it came from: a governed metric as it is defined, a trusted question an administrator approved, or neither ("Not from a certified metric"), plus the data source, how confident it is and how many checks passed.
+Check the label below the answer. It identifies a governed metric, a trusted question or “Not from a certified metric.” Nearby labels show the source, confidence and checks passed.
 
-How this was answered opens the record of the answer: the steps with their times, the checks and their results, the sources and tables it read, and what it cost. The SQL that ran is there too if you have the SQL grant.
+Open How this was answered to see the tables, checks, timing and cost. With the SQL grant, you can also see the query.
 
 "Revenue by territory last quarter": built from the governed revenue metric, from the shop database, with all checks passed.
 
@@ -555,9 +555,9 @@ A dashboard built from one request, from governed metrics, with a region filter 
 
 ## Ask about a file you attach
 
-If your administrator allows uploads, attach a CSV, Excel, Parquet or JSON file and ask about it. It becomes tables the answer can join to your Workspace's data ("budget vs actual revenue by region last quarter"). A PDF, Word, PowerPoint, text or image file is answered from its own text, with each statement citing the page, slide or heading it came from.
+With upload access, attach a budget spreadsheet and ask “Which regions went over budget last quarter?” Ask can join CSV, Excel, Parquet or JSON data to Workspace tables. For PDFs, Word files, slides, text or images, it cites the page, slide or heading.
 
-The file is yours, in that conversation only: nobody else can use or see it. It is kept, encrypted, until the Workspace's retention runs out (7 days unless your administrator sets otherwise), or until you remove it.
+Only you can use the file, in this conversation. It stays encrypted until you remove it or Workspace retention expires (default 7 days).
 
 Answered from an attached `deliveries.csv`. The chips say the answer came from the file, not from a certified metric.
 
@@ -565,9 +565,9 @@ Answered from an attached `deliveries.csv`. The chips say the answer came from t
 
 ## A plan first, then the run
 
-In Deep analysis, Ask proposes a plan of steps, each calculated from live data, and runs nothing until you approve it, ask for a change or dismiss it. The plan says plainly that its steps can show what moved together, not prove a cause.
+In Deep analysis, review the plan before any step runs. Approve, revise or dismiss it. The results can show which measures move together. Establishing a cause takes more evidence.
 
-If your question leaves out something it needs, such as which period, Ask may ask one short question first and then answers your original question. Two more options appear only when an administrator turns them on for you: Include the web, which answers beside your data with numbered sources and sends out only the search words, and Python analysis for forecasts and statistics, which runs in a locked-down container on data you may already see.
+If a detail is missing, Ask may clarify it first, for example “Which quarter?” If enabled, Include the web sends only the search terms and cites its sources. Python analysis runs forecasts and statistics in an isolated container using data you can access.
 
 A Deep analysis plan: nothing runs until you approve it.
 
@@ -587,7 +587,7 @@ Typing `/` lists the commands.
 
 ### Agents
 
-Describe an agent in plain words. It reads data with your own access, runs in shadow first so you can see what it would do, and goes live only when you say so. Its proposals wait in your inbox for a person to approve.
+Describe what your agent should watch. It uses your access and previews its actions in shadow mode. You decide when it goes live. A person reviews its proposals in the inbox.
 
 - [How agents work →](https://thinkingsense-ai.github.io/agents.html)
 
@@ -721,19 +721,19 @@ Data
 
 ## Connect a source
 
-Sources are added on Org settings → Data sources (`/admin/sources`): databases, REST and SaaS APIs, object storage and files. Uploads takes a CSV to query like any other source, and SaaS apps connects a SaaS source in one click when OAuth connectors are enabled. Test connection checks a source's set-up, and connecting a source drafts its data model for a steward to review. The free edition reads up to three data sources. Every supported source is in the [connector catalog](https://thinkingsense-ai.github.io/connectors.html).
+In Org settings → Data sources (`/admin/sources`), choose your source and select Test connection. For a CSV, choose Uploads. For an OAuth-enabled service, choose SaaS apps. A new connection creates a draft data model for review. The free edition reads up to three sources. See the [connector catalog](https://thinkingsense-ai.github.io/connectors.html).
 
 From configuration instead. Sources can also be set at start-up with `OMNIGATE_BACKENDS`: named connections, `name=jdbcUrl|user|pass`, separated by semicolons. The [Docker quick start](https://thinkingsense-ai.github.io/deploy-docker.html#own-database) shows where to put it. Give each connection a `SELECT`-only database account.
 
 ### MCP servers: approve what a question may call
 
-External MCP tools are discovered from the servers you configure. Only tools you approve (or that declare themselves read-only) are invoked automatically, and you can deny any tool at any time without a restart.
+ThinkingSense discovers tools on your MCP servers. Only approved tools and tools marked read-only can run automatically. Deny a tool at any time without restarting.
 
 Data Sources → MCP servers. Configure with `OMNIGATE_MCP_SERVERS`.
 
 ### Files attached in Ask (from 0.10.37)
 
-A person allowed to upload can attach a CSV, TSV, Excel (every sheet), Parquet or JSON file to a question. It becomes tables the answer queries with SQL, every row with real types, and can join to the Workspace's data ("budget vs actual revenue by region last quarter"). The Sources line names the file and sheet.
+Users with upload access can attach CSV, TSV, Excel, Parquet or JSON data. Ask queries all rows as typed tables, one per Excel sheet. For example, join a budget sheet to actual sales by region. The answer names the file and sheet.
 
 - Only theirs. Only the person who attached it can use it, in that conversation; nobody else, no other route and no admin can query its contents. Row filters and column rules still apply to the warehouse side of a join.
 - Kept safely. Encrypted at rest in the control database, a directory, S3 or Azure Blob Storage (`OMNIGATE_ATTACHMENTS_STORE`), usable after a restart and on every replica, and deleted when the Workspace's retention (7 days unless set) runs out. Every upload, use and deletion is in the audit log.
@@ -743,7 +743,7 @@ Meaning
 
 ## Define what the data means
 
-Metrics, business terms and the semantic model that Ask answers from, definitions read from your other tools, and Workspaces that keep each team's context apart.
+Give a term like “revenue” one definition for everyone in a Workspace.
 
 ### The semantic model and governed Ask (from 0.10.37)
 
@@ -757,7 +757,7 @@ Metrics belong to a business model declared in the metrics YAML: `entities` (a t
 
 ### Definitions from your other tools, Teams and cost limits (from 0.10.34)
 
-Most estates already define their metrics somewhere: in dbt, in Power BI, in MicroStrategy, in a catalog. From 0.10.34 ThinkingSense reads those definitions instead of asking you to write them again, and keeps one meaning for each name across every tool that asks.
+Since 0.10.34 you can import existing definitions from dbt, Power BI, MicroStrategy or a catalog. Every tool can then use the same metric.
 
 - Sources of meaning (Context → More). Each import is a proposal. New items are proposed as added, an item changed at its source as drift, and an item gone from its source is deprecated, not deleted. Anything that could not be read is listed with the reason.
 - Checked by running. Every imported metric runs through the gateway before approval, and is compared with the source tool's own answer where it can give one (Power BI `executeQueries`, Snowflake `SEMANTIC_VIEW(...)`, a MicroStrategy report). A failed or mismatched check needs a stated reason to approve. The same name defined two ways becomes a conflict for a steward to settle.
@@ -773,7 +773,7 @@ The readers and Teams have been tested against each vendor's documented examples
 
 ### Workspaces: schemas and their own context
 
-From 0.10.27 a Workspace is a namespace for the whole semantic layer. In Settings → Groups, a Workspace can name schemas and tables of a data source, as well as whole data sources:
+Since 0.10.27, Settings → Groups lets you give a Workspace access to whole sources, individual schemas or specific tables.
 
 ```
 namespaces:
@@ -788,7 +788,7 @@ namespaces:
 
 A statement that reads a table outside the Workspace is refused, and a table name that two schemas hold must be written with its schema. The model sees only the Workspace's tables. The Default workspace still reads every schema of a source no Workspace names whole. This is enforced by ThinkingSense, not by the database: for strict isolation, give each Workspace its own database role.
 
-Choose a Workspace in the admin console's top bar, and the Context pages edit its own context: business terms, metrics, table settings, instructions, approved questions, and now its part of the ontology (entity descriptions, terms, relationships), join keys, value labels and data assets. Edits go into the Workspace's draft; publish them on the Versions page, where Export context and Import into draft move a Workspace's whole context as one file. Change sets on the ontology's Changes tab still change the shared ontology, from the Default workspace. In the Ask app, starter questions and suggestions follow the Workspace a person picks, and a question they save goes to that Workspace's draft.
+Choose a Workspace in the top bar. Its Context pages let you edit terms, metrics, table settings, instructions, approved questions, ontology entries, join keys, value labels and data assets. Publish the draft on Versions, or move it with Export context and Import into draft. Edit the shared ontology from the Default workspace’s Changes tab. Ask shows starters for the selected Workspace and saves questions to its draft.
 
 
 ---
@@ -806,11 +806,14 @@ Sign in
 
 ## Sign in and find your way
 
-The first sign-in, the console's layout, single sign-on for administrators and business users, and the licence.
+Start with a local account or connect your identity provider.
 
 ### Signing in for the first time
 
-The first time ThinkingSense starts with no sign-in configured, it does not run open. It creates an `admin` account with a random password and prints it once in the log, for example `docker logs <container>` or `kubectl logs deploy/<name>`. Only a salted hash is kept, in `bootstrap-admin` in the data directory, so the password is not shown again. Open `/admin`, sign in as `admin`, and set up your own sign-in (`OMNIGATE_AUTH_USERS`, API tokens or single sign-on); the generated account stops being used as soon as you do. The one-click cloud stacks ask for the admin password while you deploy, so they never use it. For a local trial only, `OMNIGATE_INSECURE=true` runs without a login, and the console shows a banner for as long as it does.
+- On first boot without configured sign-in, read the one-time `admin` password with `docker logs <container>` or `kubectl logs deploy/<name>`. Only its salted hash is stored in `bootstrap-admin`.
+- Open `/admin`. Configure `OMNIGATE_AUTH_USERS`, API tokens or single sign-on to retire the generated account.
+
+One-click cloud stacks use the password set during deployment. For a local trial only, `OMNIGATE_INSECURE=true` allows access without sign-in and displays a banner.
 
 ### Admin console areas
 
@@ -916,15 +919,15 @@ OMNIGATE_AUTH_OIDC_ADMIN_USERS=alice@example.com
 
 #### Checking it worked
 
-Open `/admin/login`: there should be a "Continue with <provider>" button above the local form. If sign-in returns to the login page with an error, check that the issuer matches the provider's `issuer` value exactly, both redirect URIs are registered, and the client secret is current.
+Open `/admin/login` and choose “Continue with <provider>.” If login fails, check the exact `issuer`, both redirect URIs and the client secret.
 
 ### Running several replicas
 
-An in-flight sign-in is carried in a signed browser cookie, so the provider's redirect can return to any replica and no sticky load balancing is needed. Set the same `OMNIGATE_OIDC_STATE_SECRET` (any long random string) on every replica; without it each replica signs with its own key and a login that returns to a different replica fails. A single node needs no setting. Fixed in 0.10.4.
+Set the same long random `OMNIGATE_OIDC_STATE_SECRET` on every replica. Any replica can then verify the sign-in cookie when the provider redirects the browser. Different keys cause intermittent login failures. A single replica needs no setting (0.10.4).
 
 ### Workspaces from provider groups
 
-The groups your provider sends in the ID token (the `groups` claim, or the claim named by `OMNIGATE_APP_OIDC_GROUPS_CLAIM`, for example `cognito:groups`) become the user's roles at sign-in. In Settings → Groups, a workspace can then admit everyone in a provider group with a role rule such as `access: { roles: ["Sales-Analysts"] }`. Member lists still work, and either is enough. The user must still be created as a single sign-on business user, and role changes in the provider apply the next time they sign in. A session without a Workspace starts in the first one listed in the configuration (from 0.10.25; before, the order could change between restarts).
+Create the person as an SSO business user. At sign-in, the ID token’s `groups` claim supplies roles. To read a different claim, set `OMNIGATE_APP_OIDC_GROUPS_CLAIM`, for example to `cognito:groups`. In Settings → Groups, `access: { roles: ["Sales-Analysts"] }` admits that group. Explicit members also have access. Group changes apply at next sign-in. Since 0.10.25, sessions without a selected Workspace start in the first configured one.
 
 ### Licence for the free image
 
@@ -934,11 +937,13 @@ Access
 
 ## Control who sees what
 
-Accounts and their grants (see SQL, see source names, upload files) are on Org settings → Users & access, which data each group can query is on Groups, and column tags and the history of the access policy are on Security. The [Security page](https://thinkingsense-ai.github.io/security.html) describes every control: sign-in, row and column rules, what a model is shown, the database's own rules and the audit log.
+Set user grants in Org settings → Users & access, data access in Groups, and column tags in Security. See the [Security page](https://thinkingsense-ai.github.io/security.html) for enforcement and auditing.
 
 ### Security: column tags and policy history
 
-Settings → Security has two parts. Column tags classify columns (`pii.email`, `financial`, `secret`): choose Suggest tags and ThinkingSense proposes tags from column names and sample values; nothing is enforced until you Approve a tag, and you can add one by hand. A policy rule written against a tag (`tag: pii`) then covers every approved column with that tag, so a newly tagged column is protected without editing the policy. Policy history lists every version of the access policy with its author and reviewer; Review shows what a change alters and whether the tests kept in the policy file pass, and Approve, Reject and Roll back to this do what they say. With `OMNIGATE_POLICY_REVIEW=required` a second administrator must approve a change. The same page opens with What is actually on: each control as On, Partly or Off with how to turn it on, and for every data source its classification, whether the database receives the end user, and what a model may be sent. An installation is not shown as production ready while a critical control is missing. The [Security page](https://thinkingsense-ai.github.io/security.html) describes every control and setting.
+- Column tags. In Settings → Security, choose Suggest tags or add one yourself. Approve a suggested tag to apply the matching policy. For example, a `tag: pii` rule covers a newly approved `pii.email` column.
+- Policy history. Review changes, test results, authors and reviewers. Approve, reject or roll back a version. `OMNIGATE_POLICY_REVIEW=required` requires a second administrator’s approval.
+- What is actually on. Check each control’s status and each source’s classification, identity forwarding and model access. Missing critical controls block a production-ready rating. See [Security page](https://thinkingsense-ai.github.io/security.html).
 
 ### Read-only API tokens for add-ons (from 0.10.36)
 
@@ -949,7 +954,7 @@ Settings → Security has two parts. Column tags classify columns (`pii.email`, 
 - Audit. When an administrator's `/api/query` statement can change data, the audit log records it as `ADMIN_SQL_WRITE`, with who ran it and the outcome.
 - Cloud stacks. The charts make a `sql_reader` token from your admin token (or use `omnigate.sqlReaderApiToken`) and give it to the ABBA and payment workflow pods, which no longer get the admin token.
 
-Keep connecting each data source with a `SELECT`-only database account: the database's own permissions are the one control nothing can talk its way past.
+Use a `SELECT`-only database account for each source so the database also enforces read-only access.
 
 ### Securing /mcp/agent
 
@@ -971,11 +976,14 @@ Quality
 
 ## Check answer quality
 
-Find answers people said were wrong on Monitor → Review queue, fix them on Develop → Improvements (accept the suggested fix and add a test), and check that answers are still right after a change on Develop → Tests. Develop → Playground shows what a particular person would get. Edits go to a draft and reach business users when you publish them from the version bar. The sections below explain the parts underneath.
+- Open a flagged answer in Monitor → Review queue.
+- In Develop → Improvements, review the suggested fix and add a test. For example, if “last quarter” included this month, test the quarter’s end date.
+- Run Develop → Tests. Use Develop → Playground to check what the user sees.
+- Publish from the version bar when the draft passes.
 
 ### Answer quality loop
 
-Every question the gateway knows about, grouped by where it stands: asked, flagged by a thumbs-down, under review, approved and trusted, or monitored for drift. It is computed live; approvals still happen on the Question Bank and Insights pages.
+Track questions from first use through review, approval and drift monitoring. A thumbs-down flags an answer for review. Approve questions in Question Bank or Insights.
 
 Answer Quality → Quality loop.
 
@@ -987,7 +995,7 @@ Settings → Models.
 
 ### Generated SQL is checked before it runs
 
-Before a generated query runs, the engine that will run it checks it: a single-source query is prepared by its own database, and a cross-source query is validated by the federation planner. A rejected query is repaired using facts from the schema: which table actually has a missing column, similar names, and the columns of the tables it uses. Deterministic fixes come first (a column on the wrong table is moved and the join added), then the model, with the last of `OMNIGATE_NL2SQL_REPAIR_ATTEMPTS` (default 2) going to the cloud model when one is configured behind a local one. Nothing is refused at this step. The trace shows the repaired SQL and a "SQL validation" check. `OMNIGATE_NL2SQL_VALIDATE_GATE=false` turns it off. Changed in 0.10.25.
+The source database checks single-source SQL. The federation planner checks cross-source SQL. For example, if a column belongs to another table, ThinkingSense can move it and add the join. It tries schema-based repairs before asking the model. `OMNIGATE_NL2SQL_REPAIR_ATTEMPTS` defaults to 2. The last attempt can use the configured cloud fallback. This check records repairs in the trace and does not itself block execution. Set `OMNIGATE_NL2SQL_VALIDATE_GATE=false` to disable it (0.10.25).
 
 ### Ask on a local model (from 0.10.30)
 
@@ -998,7 +1006,7 @@ With a small local model answering (`OMNIGATE_LLM_MODE` local only or local firs
 - An optional reviewer. `OMNIGATE_NL2SQL_LOCAL_REVIEW_PORT` names a second local model server on the same machine, for example a 14B model, that reviews the small model's draft and may correct it or ask for a missing detail. `OMNIGATE_NL2SQL_LOCAL_REVIEW_VERSION` labels its answers in the audit trail.
 - Ties. "Including ties", "ties included" and "include every tie" all return every tied winner, and a winners question shows only the fields it asked for.
 
-With DuckDB as the engine, a question over many tables from several sources now runs as one statement in DuckDB instead of being split into per-source steps first. A cross-source ranking over a computed total (`RANK() OVER (ORDER BY total DESC)`) now ranks by the total; in 0.10.29 it could rank every row first. Changed in 0.10.30.
+Since 0.10.30, DuckDB can run a multi-source question as one statement. For example, `RANK() OVER (ORDER BY total DESC)` ranks by the computed total. In 0.10.29, every row could rank first.
 
 
 ---
@@ -1016,18 +1024,18 @@ Operations
 
 ## Deployment operations
 
-The Infrastructure page is the first stop when something is slow or down. For the rest:
+If service is slow or unavailable, open Infrastructure first.
 
 - [Upgrading guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md): moving a running deployment to a new version, and what to watch while it happens.
 - [Backup and restore](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md): what to keep, and how to bring it back.
 - Each cloud guide's last sections cover checking on a stack, upgrading it and taking it down: [AWS](https://thinkingsense-ai.github.io/deploy-aws.html#examine), [Azure](https://thinkingsense-ai.github.io/deploy-azure.html#manage), [Google Cloud](https://thinkingsense-ai.github.io/deploy-gcp.html#manage), [Oracle Cloud](https://thinkingsense-ai.github.io/deploy-oci.html#manage).
 - [Release notes](https://thinkingsense-ai.github.io/releases.html): what changed in each version.
 
-The sections below cover the deployment's health page and how questions that join several sources use memory and disk.
+Use the health page to find the failing component. For slow joins, check the query engine and its memory limits.
 
 ### Infrastructure: is this deployment healthy?
 
-Operations → Infrastructure (app v0.10.10 and later) answers one question on one page: is this deployment healthy, and if not, why? It refreshes every five seconds, is read-only and is for admins only. At the top, a status line reads Healthy, Needs attention or Problem and lists the reasons in plain words, for example “1 of 2 replicas have joined the cluster”, “Pod omnigate-1 is not ready: ErrImagePull (image tag v9.9.9)”, “AI model: key rejected (HTTP 401)”, a licence in its grace period, a certificate close to expiry or a data source that does not answer.
+Open Operations → Infrastructure (0.10.10+). This read-only admin page refreshes every five seconds. Look for Healthy, Needs attention or Problem, then read the reason. For example, “1 of 2 replicas have joined the cluster” points to a replica issue. “AI model: key rejected (HTTP 401)” points to credentials.
 
 Operations → Infrastructure on a healthy deployment: status, version and uptime, licence, certificate, the replica with its last five minutes.
 
@@ -1051,11 +1059,11 @@ The Kubernetes section: the workload and its rollout, the load balancer address,
 
 ### Joins across sources
 
-The planner sizes joins from stored statistics, which are now collected by default: every 6 hours it reads each source's own catalog counts, without scanning tables (`OMNIGATE_STATS_REFRESH_INTERVAL_MINUTES` changes the interval). Filters and column lists reach S3, REST and Iceberg tables. Tables of one source that join each other are joined inside that source when one join column is known to be unique (from 0.10.29; before, a join on a shared non-unique column such as a nation key could send tens of millions of rows). The first time a query needs it, the planner measures each source's link, reading up to 200,000 rows of two columns. It then groups a side of a cross-source aggregate inside its source only when sending the rows would be slower. Signed-in users get the parallel engines with their database session policy applied, so each of their reads opens a fresh database session: plan connection limits for that. Changed in 0.10.24.
+The planner reads source catalog counts every six hours. Set `OMNIGATE_STATS_REFRESH_INTERVAL_MINUTES` to change the interval. It sends filters and column lists to S3, REST and Iceberg. Since 0.10.29 it pushes same-source joins down when one join key is unique. For a cross-source aggregate, it samples up to 200,000 rows of two columns per source and groups locally if that saves transfer time. Allow a fresh database connection per signed-in parallel read so session policies apply.
 
 ### The DuckDB engine (from 0.10.29)
 
-A question that joins tables from two or more sources has its join and aggregate step run in an embedded DuckDB, after each source returns only the rows that can join. This covers REST, S3/Parquet and MCP-artifact tables as well as databases, and clusters as well as single servers: each statement runs on the replica that received it. Anything DuckDB does not take (a sub-query, integer division, a failure) runs on the previous engines, so a question that worked keeps working. Set `OMNIGATE_FEDERATION_ENGINE=standard` on every replica to use the previous engines only.
+DuckDB joins and aggregates rows on the replica that received the query. Sources return only rows that can join, including REST, S3/Parquet and MCP-artifact tables. Unsupported queries or failures fall back to the standard engines. Set `OMNIGATE_FEDERATION_ENGINE=standard` on every replica to use only those engines.
 
 - Memory. DuckDB's memory is outside the Java heap. Each statement gets half of the memory the heap leaves free, divided by `OMNIGATE_MAX_CONCURRENT_HEAVY_QUERIES` (default 10), between 256MB and 4GB; `OMNIGATE_DUCKDB_MEMORY_LIMIT` sets it.
 - Spill. Past that limit DuckDB writes to `OMNIGATE_DUCKDB_TEMP_DIRECTORY` (`/tmp/omnigate-duckdb` in the images), up to `OMNIGATE_DUCKDB_MAX_TEMP_SIZE` per statement (default: half of that disk's free space, divided by the heavy-query slots, at least 1GB). A statement that needs more runs on the previous engines. On Kubernetes, mount an `emptyDir` with a `sizeLimit` at the spill directory and set the pod's `ephemeral-storage` limit.
@@ -1069,11 +1077,14 @@ Aggregates over a join are folded in as rows stream past, in memory and in disk-
 
 ### Resuming a federated question
 
-A question that joins MCP tools and databases can pick up after a source fails. Set `OMNIGATE_FEDERATION_CHECKPOINT_DIR` to a private, persistent directory and `OMNIGATE_FEDERATION_CHECKPOINT_POLICY_VERSION` to your current permissions revision (change it whenever upstream permissions change). Sending the `federationRunId` from the trace with the same question reuses the inputs that completed. A run that has expired (after one hour by default), belongs to someone else or chose different sources starts afresh. Ask says which input was incomplete rather than answering from part of the data. Changed in 0.10.24.
+- Set `OMNIGATE_FEDERATION_CHECKPOINT_DIR` to a private, persistent directory. Set `OMNIGATE_FEDERATION_CHECKPOINT_POLICY_VERSION` to your permissions revision and update it when upstream permissions change.
+- If a source fails, Ask names the incomplete input. Retry the same question with the trace’s `federationRunId` to reuse completed inputs.
+
+A different user, different sources or an expired checkpoint starts a fresh run. Checkpoints expire after one hour by default (0.10.24).
 
 ### Timestamps in results
 
-In the JSON of `/api/query`, Ask answers, conversations and embeds, a time-zone-aware value (PostgreSQL `timestamptz`) read from a single source is written in UTC with its offset, for example `2026-11-20T08:15:00Z`. A zone-less `timestamp` is written as stored, so read it in the zone the data was recorded in. Results across several sources do not carry the offset yet, and the PostgreSQL, MySQL and JDBC wire protocols are unchanged. Changed in 0.10.25.
+Single-source JSON results show time-zone-aware values in UTC, for example `2026-11-20T08:15:00Z` for PostgreSQL `timestamptz`. Read a zone-less `timestamp` in its original zone. This applies to `/api/query`, Ask, conversations and embeds. Multi-source results omit the offset. Wire protocols keep their existing formats (0.10.25).
 
 Agents
 
@@ -1094,7 +1105,7 @@ The pause switch on Ship › Agents stops every agent at once, on every replica,
 
 #### Swarms (from 0.10.27)
 
-On the Agents page, a person groups their agents into a swarm and gives each a role; Ship › Agents lets an administrator make a swarm of several people's agents. A template (IT risk, cash risk, supply chain) makes four draft agents and their swarm in one step and lists what is left to give them: a trigger, a write target or destination. Each swarm's limits (hand-offs per run and per case, a cooldown, runs and tokens per day) and today's use are on its panel, and pausing it stops its hand-offs and the runs they started.
+Group your agents into a swarm on the Agents page. Admins can combine different owners’ agents in Ship → Agents. An IT risk, cash risk or supply chain template creates four draft agents and lists missing triggers or destinations. The swarm panel shows usage, hand-off limits, cooldown and daily run and token budgets. Pausing stops hand-offs and the runs they started.
 
 #### Rules checks, auditors and the scorecard (from 0.10.28)
 
@@ -1115,7 +1126,7 @@ From 0.10.32, a run whose model fails can be handed once to a stronger one (hand
 
 ### Code risk: from published vulnerabilities to approved changes (from 0.10.31)
 
-Code risk in the Ask sidebar is for IT risk analysts, code owners and second-line risk. It lists the published vulnerabilities that affect the software you run and how your code uses each affected package. It then plans the week's changes into each team's change windows and takes each change through a build check and approvals into the decision record.
+Use Code risk in Ask to find vulnerable packages your code uses. Analysts schedule fixes in team change windows, then track build checks, approvals and the decision record.
 
 - Who sees it. It uses the grants on Users & access and adds none. Audit agents reads it. Create agents also adds software and raises changes. Approve workflows also approves changes and accepts risk. Without one of the three, there is no menu item and the API is refused.
 - What you run. Software can come from Git repositories on any host (GitHub, GitLab, Bitbucket, Azure DevOps, self-hosted), server folders, CycloneDX or SPDX SBOMs, a CMDB table, access and API logs (server headers and outside traffic), and documents such as Confluence pages. Versions found in documents count only once a person confirms them.
@@ -1131,7 +1142,7 @@ The full guide is `docs/CODE_RISK_GUIDE.md` in the server repository. Not yet bu
 
 Step by step with screenshots: [Code risk: start here](https://thinkingsense-ai.github.io/code-risk.html), or the [click-through demo](https://thinkingsense-ai.github.io/code-risk-demo.html).
 
-Two people are enough to use all of it: an analyst and an approver. One analyst alone can see the threats, ask about them, make agents and raise changes; a second person is needed only to approve a change, because nobody approves a change they raised.
+An analyst can investigate threats, create agents and propose changes. A second person must approve each change.
 
 - Administrator: Ship → Code risk on the admin console. Add the repositories you run (https addresses, or a GitHub organisation for all its public ones), a read-only token for each private Git host or organisation (kept encrypted or as a vault reference, used at once, never shown again), and a role for each person: analyst, approver, or auditor. The administrator never approves a change.
 - Analyst: ask in Ask. "Are we exposed to CVE-2021-44228?", "what should we patch this week?", "which repositories does code risk watch?", "which code risk changes are waiting for approval?" The answer comes from Code risk's own facts, with no model, and opens the Code risk page in one click.
@@ -1140,7 +1151,7 @@ Two people are enough to use all of it: an analyst and an approver. One analyst 
 
 #### An agent that runs Code risk on its own (from 0.10.32)
 
-An agent can keep the repositories you depend on under watch, wake when a new threat lands in them, and draft the fix, with no person starting it. A drafted change still waits for a person to send it for approval.
+A watch agent can draft a change when a new threat affects a repository. A person submits the draft for approval.
 
 - `watch_repositories`. Makes Code risk watch https repositories, or every public repository of a GitHub user or organisation (at most 20, no forks or archived ones). Repositories already watched are scanned again. It needs an owner with Create agents or Approve workflows.
 - When Code risk finds new threats. A new trigger: each scan or advisory check that finds new threats wakes listening agents once per piece of software, with the threats as facts and no advisory text. Choose the least severity to wake for, exploited only, or software named. An exploited threat always wakes the agent.
@@ -1151,7 +1162,7 @@ Section 6 of `docs/CODE_RISK_GUIDE.md` has a worked example. New in 0.10.32.
 
 ### Vendor risk: vendors, their evidence and what is still open (from 0.10.45)
 
-Vendor risk gives a third-party risk team one place for the companies they rely on. It reads what vendors send, what your own data says about them, and which of your services depend on them. [Start here](https://thinkingsense-ai.github.io/vendor-risk.html) has the setup and screenshots.
+Track vendor evidence and the services that depend on each vendor. Follow the [Vendor risk walkthrough](https://thinkingsense-ai.github.io/vendor-risk.html) for setup and screenshots.
 
 - Admin console, Ship → Vendor risk. Holds:
 
@@ -1204,7 +1215,7 @@ Reference
 
 # Admin console cheat sheet
 
-Every page of the admin console (`/admin`) on one page: where it is, what it is for, and the one thing to know. Press ⌘K (Ctrl K) anywhere in the console to jump to any page, data source, trusted question, term, group, skill or dashboard by name.
+In `/admin`, press ⌘K or Ctrl K and type a name. Try “Data sources” to open that page. You can also find saved questions, terms, groups, skills and dashboards.
 
 Which release? This is the console from 0.10.23. In 0.10.22 and earlier the same pages are grouped as Data Sources, Business Catalog, Answer Quality, Automation, Operations and Settings: see [Admin console areas](https://thinkingsense-ai.github.io/admin-access.html#console-areas) in the administrator's guide. Upgrading? Edits made in the console now go to a draft and reach users when you Publish; the [0.10.23 upgrade notes](https://github.com/thinkingsense-ai/Docker/releases/tag/v0.10.23) list every change.
 
@@ -1320,7 +1331,7 @@ Title: Use cases — ThinkingSense
 
 # Use cases: what each one reads, runs and needs
 
-Each use case below is built from the same parts: sources queried where they live, approved questions, agents, and the workflow API. Each entry lists the sources it reads, what runs, and which parts need the commercial edition. Every one has a walkthrough or a sample data set you can load.
+Choose a walkthrough or load its sample data. Each use case lists the sources, the steps you can run and any commercial features it needs.
 
 Walkthroughstep by step, with screens from a running server Sample dataa data set with approved questions, loaded by Docker Compose Commercial editionthe parts that use agents or the workflow API
 
@@ -1416,7 +1427,7 @@ Title: IT and operational risk — ThinkingSense
 
 # Ask a question. Take an informed action.
 
-A risk team's data sits in more than one system: incidents, services and the risk register in one database, vendors and vulnerabilities in another. ThinkingSense reads both where they are, applies each person's access, and carries the answer into a governed workflow. A person decides, and every step is recorded.
+An outage is in one database. Open vulnerabilities are in another. Join them to find services affected by both, then send the proposed action to a reviewer.
 
 Read the six steps ↓ Try it on the sample data
 
@@ -1432,7 +1443,7 @@ Postgres · services, applications, incidents, risk register MariaDB · vendors,
 
 #### Ask in plain language Free edition
 
-One question, answered by a single query that joins the two systems at the time you ask. It runs with your permissions, so you see only what you are allowed to see.
+Run one query across the two sources. Your permissions apply to both.
 
 Payments Processing · 2 critical open · 178 min of outageOnline Banking · 1 · 238 minTreasury Management · 1 · 79 min
 
@@ -1545,7 +1556,7 @@ Code risk
 
 # Start here: Code risk in three steps
 
-Code risk finds the published vulnerabilities in the software you run, tells you which ones matter this week, and takes each fix through approval. An administrator sets it up once; IT risk analysts then work in the Ask app. Every screenshot below is from a running build (0.10.35).
+Find which repositories use a vulnerable package, then send the proposed fix for approval. An admin sets up Code risk. Analysts use it in Ask. Screenshots show 0.10.35.
 
 Prefer to click through it? [Open the click-through demo](https://thinkingsense-ai.github.io/code-risk-demo.html): 13 real screens, from the administrator's setup to the analyst's questions and agent to the approver's approval, about three minutes.
 
@@ -1579,7 +1590,7 @@ The administrator can add and change software but can never approve a change. Ap
 
 "What should we patch this week?" answered in Ask, with the button that opens Code risk.
 
-2. Make the agent. On the Code risk page, pick how serious a threat must be (critical, high or medium) and click Make the agent. You get a Vulnerability watch agent that wakes whenever Code risk finds new threats in your repositories, and drafts fixes for up to three threats each time: those that are exploited, or critical with your code using the package. It needs a model to run. It starts in shadow: it shows what it would draft and drafts nothing. When its runs look right, an administrator can move it to live on the Agents page; live agents need the commercial edition.
+2. Make the agent. Choose a minimum severity (critical, high or medium) and select Make the agent. Vulnerability watch needs a model. Each run can draft up to three fixes for exploited threats or critical threats in packages your code uses. Shadow mode previews drafts. After review, an admin can enable live drafts on the Agents page (commercial edition).
 
 The Code risk page: what to ask, the one-click agent, and this week's plan.
 
@@ -1608,13 +1619,13 @@ Vendor risk
 
 # Start here: Vendor risk
 
-Vendor risk is third-party risk management built from the inside. It works from what your vendors send you, what your own systems say about them, and which of your services depend on them. It keeps the vendor register, reads SOC 2 reports and questionnaire answers into findings that quote their source, and tracks each finding until it is fixed or a second person accepts the risk. It also flags the suppliers that many of your critical vendors share. An administrator sets it up on one page; the team works in the Ask app. Every screenshot below is from a running build (0.10.45).
+Which critical vendors rely on the same supplier? Vendor risk connects your register to vendor evidence and the services each vendor supports. Track each finding to a fix or a second person’s acceptance. The walkthrough uses release 0.10.45.
 
 Who you need. Two people are enough: an analyst and an approver. An analyst can do everything except accept a risk. That needs a second person, because nobody decides a waiver they asked for.
 
 ### For the administrator: one page, about two minutes
 
-Open the admin console and go to Ship → More → Vendor risk. The page has a checklist that ticks itself off, and a status table showing what is set up and what is open.
+Open Ship → More → Vendor risk in the admin console. The checklist shows what still needs setup.
 
 - Give people a role. Under People, pick a role for each business user:
 
@@ -1635,7 +1646,7 @@ The same page loads licensed questionnaire templates such as SIG, as CSV or JSON
 
 ### For the third-party risk team: in the Ask app
 
-1. Bring in your vendors. Open Vendor risk in the Ask sidebar. Under Vendors, either add vendors one at a time, or Read from data: paste a SELECT over the vendor list you already keep, in a GRC tool or a procurement system. It runs as you, and you can read it again whenever the list changes. Give each vendor its tier and the services it supports.
+1. Add vendors. In Ask, open Vendor risk → Vendors. Enter a vendor or select Read from data and paste a SELECT over your GRC or procurement list. The query uses your access. Rerun it when the list changes. Set each vendor’s tier and supported services.
 
 The Overview: open findings by severity, vendors by risk band, the average score, and what waits on you.
 
@@ -1696,7 +1707,7 @@ Title: Architecture overview — ThinkingSense
 
 # Architecture overview
 
-One governed layer in front of every system. It resolves business meaning, enforces identity and policy before anything executes, and speaks each backend's native protocol underneath, reaching 50+ data sources without moving your data. Below: the components and ports, the statement pipeline, how cross-source queries run, where permissions are enforced, and one question followed from the Ask app to two databases.
+Ask one question across your systems. ThinkingSense resolves business terms, checks the caller’s permissions and sends each part of the query to the source that holds the data.
 
 Start with the overview ↓ Follow one query [Connector catalog](https://thinkingsense-ai.github.io/connectors.html)
 
@@ -1720,7 +1731,7 @@ Overview
 
 ## One governed layer between every question and every system
 
-People and AI agents come in at the top. Your systems sit at the bottom. In the middle, ThinkingSense holds what the business means and who may see what, and applies it before anything runs.
+Follow a question from the person or agent at the top to the systems it needs below.
 
 #### People and AI agents, same rules
 
@@ -1740,7 +1751,7 @@ Approved SQLMetricsBusiness rulesRollupsLanguage modelPolicies
 
 ServiceNowJiraSlackEmailNetSuiteYour APIs
 
-Illustration. The object names come from the invented IT-risk and finance-risk sample sets, and the systems shown are examples of what can be connected. Actions run through the workflow API (commercial edition), and the systems shown at the bottom right are examples.
+The diagram uses invented IT and finance risk data. The systems shown are examples. Actions use the commercial workflow API.
 
 [Ontology & knowledge graph Define business meaning once, and link records across sources Definitions, relationships and policy are learned from schemas, sampled values, query logs and documents, and nothing inferred goes live without a person. Read the ontology guide →](https://thinkingsense-ai.github.io/ontology.html) [Governed agents Gather facts, check rules, and put a reviewer in charge An agent can only propose from the actions your policy allows. A named person approves, and every step lands in a tamper-evident record. Read the agents guide →](https://thinkingsense-ai.github.io/agents.html) [Small-model tuning Train for one repeatable task, then measure it on unseen cases Recorded decisions become a dataset, a LoRA adapter is trained and served locally, and a promotion gate compares it with your current path. Read the tuning guide →](https://thinkingsense-ai.github.io/models.html) [Connectors Read each source where it is, in its own protocol Databases, lakehouse tables, NoSQL, Kafka, object storage, any authenticated REST API, and your own sources through the connector SDK. Open the connector catalog →](https://thinkingsense-ai.github.io/connectors.html)
 
@@ -1748,7 +1759,7 @@ What runs
 
 ## One server process, with models and stores beside it
 
-A single Java 17 server does the work: the wire-protocol frontends, HTTP (the Ask app, the admin console, the REST API and MCP), the statement pipeline, cross-source planning and execution, the semantic layer, the ontology, agents and workflows. Calcite, DuckDB and, on a cluster, Apache Ignite are libraries inside that process, not separate services. Language models run beside it.
+One Java 17 process serves the apps, APIs and wire protocols. It checks permissions, plans queries and runs agents and workflows. Calcite, DuckDB and clustered Apache Ignite run inside that process. Language models run separately.
 
 | Component | Runs as | What it does | Default |
 |---|---|---|---|
@@ -1782,7 +1793,7 @@ Statement pipeline
 
 ## Every request becomes one statement, run through one pipeline
 
-Every frontend turns a request into one `Statement` record that carries the caller's identity: the PostgreSQL, MySQL and Oracle wire protocols, gRPC, and the HTTP paths (Ask, `/api/query` and MCP's `run_query`). Each statement runs through the same ordered chain of stages. A stage may rewrite the statement, wrap the call, or answer it without calling the next stage. This is the order the server builds:
+Each frontend builds a `Statement` with the caller’s identity. SQL clients, gRPC, Ask, `/api/query` and MCP’s `run_query` follow the same stages. Each stage can rewrite, wrap or answer the request.
 
 | # | Stage | What it does | Present when |
 |---|---|---|---|
@@ -1848,7 +1859,7 @@ One query, end to end
 
 ## How one question reaches Postgres and MariaDB
 
-The question from the [IT and operational risk walkthrough](https://thinkingsense-ai.github.io/it-risk.html), followed from the Ask app to both databases and back. Services, applications and incidents are in Postgres; vendors and vulnerabilities are in MariaDB. The steps marked Permissions are where each person's access is enforced.
+In the [IT and operational risk walkthrough](https://thinkingsense-ai.github.io/it-risk.html), Postgres holds services and incidents. MariaDB holds vendors and vulnerabilities. Follow the query below. Permissions marks an access check.
 
 "Which tier-1 services have both an open critical vulnerability and an outage in the last 90 days?"
 
@@ -1856,25 +1867,25 @@ The question from the [IT and operational risk walkthrough](https://thinkingsens
 
 #### Who is asking Permissions
 
-The analyst signs in to the Ask app with single sign-on or a local account. Their user, roles and attributes (team, region, clearance) travel with every statement the question produces.
+The analyst signs in with SSO or a local account. Every statement carries their user, roles and attributes, such as region.
 
 - 2
 
 #### From words to one SQL statement Permissions
 
-Picked from the starters, the question runs its approved SQL, written once and checked against the data. Asked in other words, the model writes the SQL, and the schema it is shown leaves out every column this person may not read.
+A starter question runs approved SQL. For a new question, the model writes SQL using only columns the analyst may see.
 
 - 3
 
 #### Checked before it runs Permissions
 
-The statement must be a single read-only query. Row and column rules from the policy file are applied to every table it reads, including inside joins and subqueries. A rule that cannot be applied refuses the statement; it never lets it through unfiltered.
+The gateway accepts one read-only query and applies row and column rules inside joins and subqueries. If a rule cannot be applied, it refuses the query.
 
 - 4
 
 #### Split by source
 
-The planner sends the services and incidents part to Postgres and the vendors and vulnerabilities part to MariaDB, each in its own SQL dialect, with the filters pushed down. Small reads load whole; a large read is narrowed with the join keys already loaded, so it returns only rows that can join.
+Postgres filters services and incidents. MariaDB filters vendors and vulnerabilities. For a large read, the planner sends join keys from the smaller result so the source returns only matching rows.
 
 Postgres · services, applications, incidentsMariaDB · vendors, vulnerabilities
 
@@ -1888,7 +1899,7 @@ Each connection should use a SELECT-only account; ThinkingSense warns at start-u
 
 #### Joined, then answered
 
-The two result sets are joined inside ThinkingSense, by default in an embedded DuckDB; nothing is copied into a new store. Masked columns come back masked, the answer names both sources, and the audit log records who asked.
+DuckDB joins the results in ThinkingSense by default. The answer keeps the masks and names both sources. The audit log records who asked.
 
 Each control is described on the Security page: [sign-in](https://thinkingsense-ai.github.io/security.html#identity), [what a model is shown](https://thinkingsense-ai.github.io/security.html#ai), [row and column rules](https://thinkingsense-ai.github.io/security.html#policy), [the database's own rules](https://thinkingsense-ai.github.io/security.html#sources) and [audit](https://thinkingsense-ai.github.io/security.html#audit). What happens after the answer (evidence, rules, a named approver) is in the [six-step walkthrough](https://thinkingsense-ai.github.io/it-risk.html#walkthrough).
 
@@ -1949,7 +1960,7 @@ Ontology generation
 
 ## What happens when you register a source
 
-The ontology holds one entity per table, the relationships between them, and terms. Registering a source starts five independent, asynchronous stages. The ontology is kept in memory (or in the cluster's caches); only its changes from the schema-built graph are saved to the configuration store.
+Each table becomes an ontology entity. Registering a source starts five background tasks to find relationships and terms. The graph lives in memory or cluster caches. The configuration store saves changes to the schema-derived graph.
 
 01 · metadata
 
@@ -2051,7 +2062,7 @@ Connectors
 
 ## Every source read where it lives
 
-Named JDBC presets for the major databases, lakehouse table formats (Iceberg, Delta Lake, Hudi, Delta Sharing), MongoDB, Cassandra and DynamoDB, a bounded-snapshot Kafka connector, a generic REST connector for any authenticated JSON API, object storage, and a `ConnectorProvider` SDK for anything else, loaded with no core rebuild.
+For example, join incident records in PostgreSQL to an inventory exposed by a REST API. The catalog lists supported sources and explains how to add one with `ConnectorProvider`.
 
 [Open the connector catalog →](https://thinkingsense-ai.github.io/connectors.html)
 
@@ -2065,7 +2076,7 @@ Title: Ontology & knowledge graph — ThinkingSense docs
 
 # How business meaning is built, reviewed and used
 
-The ontology defines business terms, metrics and valid relationships. The knowledge graph links the specific records behind them, and those records stay in your systems. This page shows how both are learned, who reviews them, and what a question does with them.
+The ontology defines what a term means and how records relate. For example, an invoice belongs to a vendor. The knowledge graph connects a specific invoice to its vendor while both records stay in your systems.
 
 See how a question uses it[Architecture reference](https://thinkingsense-ai.github.io/platform.html#architecture)
 
@@ -2075,7 +2086,7 @@ What it holds
 
 ## Four kinds of knowledge, kept apart on purpose
 
-Keeping them apart is what lets you review a definition without touching an access rule, or change a policy without re-learning a join.
+You can review a term, join or access rule independently.
 
 01
 
@@ -2105,7 +2116,7 @@ How it is learned
 
 ## Registering a backend starts the learning
 
-No data-dictionary project first. Four independent signals build candidates from what is actually there.
+Four signals suggest terms and relationships for review.
 
 01 · immediate
 
@@ -2149,7 +2160,7 @@ In use
 
 #### Resolve the terms
 
-Map the words in the question to defined entities and metrics, so “paid amount” means the same thing in every source.
+Resolve the terms first. For example, use the same definition of “paid amount” in both sources.
 
 -
 
@@ -2157,7 +2168,7 @@ Map the words in the question to defined entities and metrics, so “paid amount
 
 #### Apply the asker’s access
 
-The requesting identity, with its roles and attributes, travels with the statement. Columns the person may not read are left out of what the model is shown.
+Carry the caller’s roles and attributes with the query. Show the model only the columns that person may read.
 
 -
 
@@ -2165,7 +2176,7 @@ The requesting identity, with its roles and attributes, travels with the stateme
 
 #### Plan across sources
 
-Choose where each part runs using real statistics and measured per-backend timing, and join the results at the time of the question.
+Use source statistics and measured timings to decide where each part runs. Join the results when the question is asked.
 
 -
 
@@ -2217,7 +2228,7 @@ Title: Governed agents — ThinkingSense docs
 
 # From an investigation to a reviewed decision
 
-An agent gathers permitted evidence, evaluates rules you set, and prepares a recommendation. A named reviewer makes the approval decision, with the evidence and the proposed action in front of them. This page walks the path and lists what you configure.
+An agent gathers evidence, checks your rules and proposes an allowed action. A named reviewer sees the evidence and decides whether to approve.
 
 Walk the pathEvent-driven agents (ABBA)[Take the product tour](https://thinkingsense-ai.github.io/demo.html)
 
@@ -2235,7 +2246,7 @@ Shown on the IT and operational risk sample set. The workflow is the product’s
 
 #### Ask in plain language
 
-One question, answered by a single query that joins the sources at the time you ask. It runs with the asker’s permissions.
+Query the sources together using the asker’s permissions.
 
 -
 
@@ -2243,7 +2254,7 @@ One question, answered by a single query that joins the sources at the time you 
 
 #### Gather the evidence
 
-The workflow collects the facts for one entity from each permitted source, with the source named beside each fact.
+Collect the facts about one item and name the source of each fact.
 
 -
 
@@ -2267,7 +2278,7 @@ The model proposes an action, but can only choose from the actions your policy p
 
 #### A person approves
 
-The approval is tied to the exact facts shown. The person who started the workflow cannot approve it, and an AI identity cannot approve at all. Above a limit, two approvers are required.
+The reviewer approves the exact facts shown. AI identities and the person who started the workflow cannot approve. Changes above the limit need two approvers.
 
 -
 
@@ -2339,7 +2350,7 @@ ABBA agents · from 0.10.26, swarms in 0.10.27, measured in 0.10.28
 
 ## Agents that wake on business events
 
-ABBA (Autonomous Business Bots & Agents) is implemented from app version 0.10.26. An agent watches for an event, reads your systems with its owner’s access, works out what happened, and then notifies someone or proposes an action. A person approves every write.
+Since 0.10.26, ABBA (Autonomous Business Bots & Agents) can respond to events using its owner’s access. For example, an outage can trigger a proposed problem record. A person approves every write.
 
 -
 
@@ -2347,7 +2358,7 @@ ABBA (Autonomous Business Bots & Agents) is implemented from app version 0.10.26
 
 #### Describe the agent in words
 
-A person with the “may create agents” grant writes what to watch for and what to do. The model drafts a spec: goal, triggers, tools, where it may send things, and how far it may act alone. The person reviews and saves it. Every agent starts as a draft, runs in shadow, and only then goes live.
+With the “may create agents” grant, describe the trigger and expected action. Review the drafted goal, tools, destinations and limits. Save the draft, test it in shadow mode, then decide when to go live.
 
 -
 
@@ -2355,7 +2366,7 @@ A person with the “may create agents” grant writes what to watch for and wha
 
 #### An event wakes it
 
-A schedule or a linked Ask alert; new or changed rows in an ERP, SaaS or database table; a signed webhook from a SaaS tool; a news or status feed (after a keyword, watchlist and model triage); Slack, through your own Slack app; or a business mailbox over IMAP.
+Triggers include a schedule, Ask alert, changed database or SaaS row, signed webhook, Slack message or IMAP email. News and status feeds pass through keyword, watchlist and model checks first.
 
 -
 
@@ -2363,7 +2374,7 @@ A schedule or a linked Ask alert; new or changed rows in an ERP, SaaS or databas
 
 #### Outside text is read, not obeyed
 
-A separate reader with no tools reads feeds, Slack, mail and webhooks and fills fixed fields. The agent that acts sees those fields, never the raw text, and a request written in a message is never passed on as an instruction. Secrets and personal data are redacted before anything is stored.
+A tool-free reader extracts fixed fields from messages and webhooks. The acting agent sees those fields only. Redaction removes secrets and personal data before storage.
 
 -
 
@@ -2411,7 +2422,7 @@ Swarms · 0.10.27
 
 ### Agents that work as a team
 
-A swarm is a team of 2 to 8 agents, each with a role: watcher, investigator, assessor, actor, critic or comms. An agent hands the next role a task, and the team works one case. What a handed-on task may read, write and approve is the intersection of everyone it acts for, and none of them may approve its proposal.
+Give 2 to 8 agents roles such as watcher, investigator or critic. They hand tasks to each other on one case. A task can use only permissions shared by everyone it represents. None of those people can approve its proposal.
 
 Limits
 
@@ -2475,7 +2486,7 @@ Title: Small-model tuning — ThinkingSense docs
 
 # Train for the task you repeat
 
-Evaluate a small language model on one stable task, such as classifying exceptions, and compare it with your current model path before routing routine work to it. This page describes the pipeline and how a decision to promote is made.
+Can a small model classify an invoice exception as accurately as your current model? Test both on the same reviewed cases before changing how you route work.
 
 See the pipeline[How results are scored](https://thinkingsense-ai.github.io/evidence.html#measure)
 
@@ -2483,7 +2494,7 @@ This is the technical guide. The overview for your team is at [thinkingsense.ai]
 
 Status, stated plainly
 
-The pieces on this page exist in the product: step capture, LoRA training scripts, conversion to GGUF, a local model server and a promotion gate. A tuned model has not yet been promoted in production, and the project has not published a measured gain from tuning. A design-partner trial is how that gets tested on your task, with your baseline.
+The product includes step capture, LoRA scripts, GGUF conversion, local serving and a promotion check. Production promotion and measured tuning gains are still unproven. A pilot tests your task against your baseline.
 
 The pipeline
 
@@ -2555,7 +2566,7 @@ Routing
 
 ## Local first, with escalation
 
-In local-first mode, which the Docker quick start uses, the small local model answers first and a larger cloud model is consulted when the answer scores low, fails its checks or comes back empty. Which models are allowed is a setting, OMNIGATE_LLM_MODE: cloud-first (the server's default), local-first, local-only or customer-model-only. Cloud spend is held to a budget guard. A tuned adapter would slot in as the local model, so routing, permissions and escalation work the same way.
+Docker uses local-first routing. A low score, failed check or empty answer triggers a cloud fallback within budget. Set `OMNIGATE_LLM_MODE` to cloud-first (server default), local-first, local-only or customer-model-only. A tuned adapter uses the same routing and access rules as the local model.
 
 A design-partner trial
 
@@ -2591,7 +2602,7 @@ Security
 
 # Security for questions, analytics and agents
 
-Every question, API call, SQL tool and AI agent goes through one gateway. The same rules apply to all of them, whichever data source they reach, and they follow the person who is asking.
+The same access rules follow the caller through Ask, SQL tools, APIs and agents.
 
 How it worksSee it work
 
@@ -2601,7 +2612,7 @@ How it works
 
 ## One pipeline in front of every source
 
-A statement is checked as it passes through, not after the fact. Rules are written once and apply to people using the Ask app, SQL and BI tools, embedded apps and agents alike. Databases that can enforce security themselves also receive the end user, so the protection is in two places.
+The gateway checks each query before execution. Where native row security is configured, the database also checks the caller.
 
 A question or statement passes sign-in, scoping, a read-only guard, row rules and column rules before it runs, and is logged afterwards.
 
@@ -2640,7 +2651,7 @@ People and tools identify themselves in the way your organisation already uses. 
 | SQL and BI tools | Each person logs in to the PostgreSQL, MySQL, Oracle or gRPC listener with their own name and password (`OMNIGATE_WIRE_USERS`), and their statements run with the roles and attributes provisioned for them. |
 | Embedded apps and agents | Signed embed tokens for apps; allow-listed, approval-gated tools for AI agents over MCP. |
 
-Secure from the first start. If no sign-in is configured, ThinkingSense does not run open: it creates an `admin` account with a random password, shows it once in the log, and keeps only a salted hash. The console shows a banner for as long as anyone is allowed in without signing in, which you can choose for a local trial with `OMNIGATE_INSECURE=true`.
+First sign-in. Without configured sign-in, the server creates an `admin` password, logs it once and stores only its salted hash. For a local trial, `OMNIGATE_INSECURE=true` allows access without sign-in. A console banner marks that mode.
 
 Row and column rules
 
@@ -2672,7 +2683,7 @@ Choose how a value is hidden
 
 ### Rules by tag, not by column name
 
-Tag a column once (`pii.email`, `financial`, `secret`) and write the rule against the tag. ThinkingSense suggests tags from column names and sample values; nothing is enforced until an administrator approves it. A new column that is tagged is covered without editing the policy, and a rule on `pii` covers `pii.email` and everything else below it. Review and approve tags in the console under Settings > Security.
+In Settings → Security, review suggested tags or add your own. Approve `pii.email` on a new column and an existing `pii` rule covers it. Suggestions alone do not enforce a rule. Other tags include `financial` and `secret`.
 
 ```
 # deny anything tagged pii unless the caller's clearance is finance
@@ -2705,7 +2716,7 @@ AI and your data
 
 ## What a language model is shown, and what it is not
 
-A model can be a local one that never leaves your network, or a cloud service. In both cases the model is not trusted to follow the rules: the gateway checks every statement it writes.
+The gateway checks SQL from local and cloud models before it runs.
 
 | Control | What it does |
 |---|---|
@@ -2723,7 +2734,7 @@ Your databases
 
 ## The gateway's rules, and the database's own
 
-Row and column rules are applied to the SQL the gateway runs, so they cover every source it can query. For databases that have their own row-level security, ThinkingSense can also pass the end user in, so a policy owned by your DBA applies as well. Turn it on with `OMNIGATE_ACCESS_NATIVE_RLS_DIALECT=auto` (or a list such as `postgres,sqlserver`); the database type is read from each connection.
+Gateway row and column rules cover every source. To apply database policies too, pass the user to supported databases with `OMNIGATE_ACCESS_NATIVE_RLS_DIALECT=auto`. To limit this to specific dialects, use a list such as `postgres,sqlserver`.
 
 | Source | Gateway rules | The user inside the database |
 |---|---|---|
@@ -2765,7 +2776,7 @@ Hardening
 
 Set `OMNIGATE_SECURITY_PROFILE=strict` to turn on the stricter choices at once. The Docker and Kubernetes stacks set it for you.
 
-See what is actually on. Several protections are settings, not defaults, so a feature list does not say what your installation has. Settings > Security in the console shows each control as On, Partly or Off, how to turn on what is not, and for every data source its classification, whether the database receives the end user, and what a model may be sent from it. The deployment check will not call an installation production ready while a critical control is missing: no sign-in (or only the generated administrator), the shared development login for SQL tools, or stored settings that are not encrypted.
+Open Settings → Security to see each control’s status, how to enable it, and each source’s classification, identity forwarding and model access. The production check flags missing sign-in, a generated-only admin, a shared development SQL login or unencrypted stored settings.
 
 | In the strict profile | Effect |
 |---|---|
@@ -2790,7 +2801,7 @@ See it work
 
 ## A restricted user and a cleared user, same question
 
-Recorded against a running gateway in front of a PostgreSQL database with three employees, a SELECT-only service account, and a 1.5-billion-parameter local model answering natural-language questions. Two people are provisioned: alice (`clearance=engineering`) and bob (`clearance=finance`). Nothing here is mocked.
+This recorded example uses three PostgreSQL employee records, a read-only account and a local 1.5B model. Compare what alice (`clearance=engineering`) and bob (`clearance=finance`) can see.
 
 ### The policy that produced everything below
 
@@ -2962,7 +2973,7 @@ Title: Evidence & resources — ThinkingSense docs
 
 # What we measure, and how to read the numbers
 
-A result is only useful if you know what it counts. This page defines the measures, shows the recorded results with their dates, and points to the walkthroughs you can run yourself.
+Use these measures to check an answer against a known result. Each benchmark lists its dataset and date.
 
 How results are measured[Run it yourself](https://thinkingsense-ai.github.io/deploy-docker.html)
 
@@ -2972,27 +2983,27 @@ Method
 
 ## How a pilot scores an answer
 
-Three things can be measured about a generated query. In a pilot on your own workflow, only the third counts as a pass. The published benchmark counts below describe that benchmark's own setup; the [methodology in ThinkingSense Labs](https://www.thinkingsense.ai/labs) says how they were scored.
+A pilot passes only when the result matches the reference. Published benchmarks have their own scoring rules. See the [methodology in ThinkingSense Labs](https://www.thinkingsense.ai/labs).
 
 01
 
 ### The query ran
 
-The weakest signal. A wrong answer can run perfectly. In a pilot this is not a pass.
+A query can run successfully and still calculate the wrong total.
 
 02
 
 ### It returned rows
 
-Better, but an unfiltered or wrongly joined query also returns rows.
+For example, a query for June sales can return rows from May if the date filter is missing.
 
 03
 
 ### It matches the reference
 
-Result rows compared with a known-good query, never the SQL text. Numbers are rounded to two decimals and column order is ignored. This is the pilot pass.
+Compare result rows with a known-good query. Round numbers to two decimals and ignore column order. Matching rows pass.
 
-Right rows with fewer columns than the reference are tracked as a diagnostic and are not a pilot pass. When the reference needs columns a question never asked for, the semantic layer supplies them. The scorer is not loosened to hide that.
+Missing reference columns count as a diagnostic result. The semantic layer must supply those columns for a full pass.
 
 Published internal benchmark
 
@@ -3055,7 +3066,7 @@ Title: APIs and protocols — ThinkingSense
 
 # APIs and protocols
 
-Every way a program reaches ThinkingSense: the HTTP APIs, MCP, the PostgreSQL, MySQL and Oracle wire protocols, the gRPC JDBC driver, webhooks and SCIM. Statements from all of them run through the same [statement pipeline](https://thinkingsense-ai.github.io/platform.html#architecture) and the same access rules.
+Use HTTP, MCP, SQL wire protocols, gRPC JDBC, webhooks or SCIM to connect. Every query follows the same [statement pipeline](https://thinkingsense-ai.github.io/platform.html#architecture) and access rules.
 
 The server publishes no OpenAPI document; this page is the reference. There is no dedicated health endpoint: the Kubernetes chart's readiness probe is `GET /` on port 8080.
 
@@ -3082,7 +3093,7 @@ Overview
 | SCIM 2.0 | `/scim/v2/Users` | A SCIM bearer token | Free and commercial |
 | Observability | `/metrics`, `/api/metrics.json`, audit and OTLP export | Reader role, or push from the server | Free and commercial |
 
-All HTTP interfaces are on port 8080 by default (`OMNIGATE_HTTP_PORT`), and on 8443 (`OMNIGATE_HTTPS_PORT`) when `OMNIGATE_TLS_KEYSTORE` is set. With `OMNIGATE_ASK_PORT` set it is a hard split: the main and HTTPS ports serve the admin console and its APIs, and the Ask port serves the Ask app (its pages, `/app/*` and `/api/ask`); each refuses the other's routes with a 404. Embedded answers (`/api/embed/*`), public dashboards (`/api/pub/*`), inbound agent webhooks and `/mcp/groups` answer on both. Every port: [Architecture → Ports](https://thinkingsense-ai.github.io/platform.html#ports).
+HTTP defaults to 8080 (`OMNIGATE_HTTP_PORT`). Setting `OMNIGATE_TLS_KEYSTORE` enables HTTPS on 8443 (`OMNIGATE_HTTPS_PORT`). Set `OMNIGATE_ASK_PORT` to separate Ask pages, `/app/*` and `/api/ask` from admin routes. The wrong port returns 404. Both sides serve `/api/embed/*`, `/api/pub/*`, inbound agent webhooks and `/mcp/groups`. See [Architecture → Ports](https://thinkingsense-ai.github.io/platform.html#ports).
 
 Authentication
 
@@ -3145,7 +3156,7 @@ Ask API
 
 ## `POST /api/ask`
 
-Answers a question in plain English, as the signed-in person, and streams each step as Server-Sent Events (`text/event-stream`, one `data: <json>` frame per step). It takes the Ask app's session cookie, not a token; for programs, the MCP tools `ask_omnigate` and `ask_question` give the same answers (MCP).
+Send the signed-in user’s question with the Ask session cookie. The response streams one `data: <json>` frame per step as `text/event-stream`. For programmatic access, use `ask_omnigate` or `ask_question` over MCP.
 
 | Request | `question`, `workspaceId` (the session's workspace wins), `conversationId`, `uploadId`, `carryUpload` |
 | Events | Each frame has a `step` and a `queryId`. The last is `done`, with `answer`, `columns`, `rows`, `sql`, `conversationId` and `queryId`; failures send `error` with `error` and `errorCode`. Steps in between (such as `understanding`, `sql`, `check`, `executing`, `results`, `answering`) describe progress; they are what the Ask app shows, not a stable contract. |
@@ -3365,7 +3376,7 @@ Title: Configuration — ThinkingSense
 
 # Configuration
 
-Every environment variable an operator sets to run ThinkingSense: what it changes, and what the server does when it is unset. Defaults were read from the server code in December 2026 (release 1.1.0).
+Look up a setting, its effect and its default. Defaults match the 1.1.0 server code (December 2026).
 
 Filter settings
 
@@ -3584,7 +3595,7 @@ Sources and queries
 
 ### Allowed hosts for sign-in, catalog, BI and semantic imports
 
-Every `*_HOSTS` variable below except `OMNIGATE_AWS_STS_HOSTS` works the same way: the saved source URL is the only address called, over `https`, checked when it is saved and before every call. Public hosts need no entry; an address on your own network (RFC 1918, carrier-grade NAT, IPv6 unique local) is called only when its host is listed; cloud metadata addresses are always refused; a listed loopback `host:port` may use plain `http` (for tests).
+For `*_HOSTS` except `OMNIGATE_AWS_STS_HOSTS`, the server checks the saved source URL on save and before each call. Public HTTPS hosts need no entry. List each private host (RFC 1918, carrier-grade NAT or IPv6 unique local). Cloud metadata addresses are blocked. Tests can use `http` for a listed loopback `host:port`.
 
 | Variable | Default | What it does |
 |---|---|---|
@@ -3932,7 +3943,7 @@ Sign-in and audit
 
 ### Single sign-on (OIDC and SAML) and provisioning
 
-The admin console reads `OMNIGATE_AUTH_OIDC_*`. The Ask app reads `OMNIGATE_APP_OIDC_*` and falls back, field by field, to the `OMNIGATE_AUTH_OIDC_*` value, so one app registration with both redirect URIs (`/auth/oidc/callback` and `/app/oidc/callback`) serves both. The admin-only settings (`_ADMIN_USERS`, `_ADMIN_GROUPS`, `_ALLOWED_GROUPS`) never apply to the Ask app, where a person must already exist as a single-sign-on business user or, with SCIM on, be an active person SCIM provisioned.
+The console uses `OMNIGATE_AUTH_OIDC_*`. Ask uses `OMNIGATE_APP_OIDC_*` and inherits missing fields from the console. For one registration, add both `/auth/oidc/callback` and `/app/oidc/callback`. `_ADMIN_USERS`, `_ADMIN_GROUPS` and `_ALLOWED_GROUPS` apply only to the console. Ask requires an existing SSO business user or an active SCIM-provisioned user.
 
 | Variable | Default | What it does |
 |---|---|---|
@@ -4338,7 +4349,7 @@ Title: Connectors — ThinkingSense
 
 # Connectors
 
-Every source below ships with the product and is read where it lives, in its own protocol: named JDBC presets for the major databases, lakehouse table formats read with their real metadata, NoSQL stores, Kafka, a generic REST connector that reaches any authenticated JSON API, and object storage. Anything else can be added through the connector SDK, with no core rebuild.
+Find the system you want to query. ThinkingSense reads it in place, using its native protocol.
 
 [Connect a source](https://thinkingsense-ai.github.io/admin-sources.html#connect) [How a query reaches two sources](https://thinkingsense-ai.github.io/platform.html#it-risk-workflow)
 
@@ -4346,7 +4357,7 @@ Connectors
 
 ## 50+ data sources, extensible without rebuilding the server
 
-Named JDBC presets for every major database including SAP HANA, real lakehouse table-format readers for Iceberg, Delta Lake, Apache Hudi, and Delta Sharing (the open protocol behind SAP Business Data Cloud and Databricks Marketplace — schema evolution, partition pruning, and snapshot metadata, not just flat files), NoSQL connectors for MongoDB/Cassandra/DynamoDB, a real bounded-snapshot Kafka connector, a generic REST connector that reaches any authenticated JSON API, object-storage connectors for S3/Azure Blob, and a dynamic `ConnectorProvider` SPI — drop a connector JAR in a directory, no restart, no rebuild, to register a new source.
+Choose a connector below. For example, use a JDBC preset for PostgreSQL, the Iceberg reader for a lakehouse table, or REST for an authenticated JSON API.
 
 ### Databases — named JDBC presets, cost-based federated planning
 
@@ -4432,7 +4443,7 @@ SAP HANA
 
 ### Lakehouse table formats — real schema evolution and partition pruning, not flat files
 
-Beyond flat Parquet/CSV objects: real table metadata, snapshots, and schema evolution, read directly — no separate query engine required.
+Read table metadata, snapshots and schema changes directly.
 
 Ic
 
@@ -4466,7 +4477,7 @@ DynamoDB
 
 ### Streaming
 
-A real bounded-snapshot scan per query — each partition's watermark captured once, same semantics Trino's own Kafka connector uses.
+Each query captures a watermark for each Kafka partition, so the scan has a fixed end.
 
 Ka
 
@@ -4474,7 +4485,7 @@ Apache Kafka
 
 ### SaaS & productivity — via the generic REST connector
 
-One connector reaches any authenticated JSON API — these are real, working examples, not a fixed list.
+Use REST for any authenticated JSON API. The entries below are examples.
 
 SF
 
@@ -4576,9 +4587,9 @@ custom via SDK
 
 Don't see your source? Add it — no core rebuild
 
-Every connector above ships with the product. When one genuinely doesn't exist yet, a `ConnectorProvider` implementation dropped into a directory (`OMNIGATE_CONNECTORS_DIR`) is picked up at startup with no ThinkingSense rebuild and no core product change — the same mechanism the built-in connectors themselves are written against, not a separate, lesser extension API.
+For a custom source, implement `ConnectorProvider`, package it as a JAR and place it in `OMNIGATE_CONNECTORS_DIR`. The server discovers it without a core rebuild.
 
-Honestly scoped: this is a real engineering task — implement a small interface, package it as a jar — for your own team or a partner, not a no-code upload button in the admin console. For most new sources, the generic REST connector already reaches them with zero code at all; this path exists for the genuine exceptions.
+If the source already exposes an authenticated JSON API, use the REST connector without writing code.
 
 Related
 
@@ -4613,7 +4624,7 @@ Title: Release notes — ThinkingSense
 
 # Release notes
 
-What changed in each version, newest first. Each entry links to the full notes for that release. Before you upgrade a running deployment, read the [upgrading guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
+Select a release for its full notes. Before updating a running deployment, read the [upgrading guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
 
 New in 1.1.0: ThinkingSense reads your platforms, BI tools and code, and your stewards decide what it becomes. The release reads what your warehouses, databases, BI tools, pipelines and Git repositories already record: who runs which statements, what each table is built from, the reports on top, each tool’s metrics and the SQL and rules in application code. All of it arrives as proposals for the people who own the data. Around it sits a trust layer: stewards, owners and review tasks; search and a page for every asset; a lineage explorer with impact; table health with incidents, and a note on any answer that read an unhealthy table; ODCS data contracts; change notices; access requests and policies pushed to the warehouse; data products; comments and follows; Ask in Slack; and a curation agent that proposes owners and descriptions against your standards. SAML sign-in, SCIM groups and deprovisioning complete single sign-on. An account or token given a role word that is not a role is now a reader, never an admin. The floating image tag moves from `:0.10` to `:1.1`. [Release notes](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0)
 
@@ -4706,7 +4717,7 @@ Title: Deploy to AWS — ThinkingSense
 
 # Deploy ThinkingSense to AWS, no local tools required
 
-A single CloudFormation stack brings up a right-sized Amazon EKS cluster, a seeded Postgres demo backend, and ThinkingSense itself — entirely from your browser. Nothing to build, nothing to push: the stack pulls the app from our public registry and builds its own small deploy helper into your account automatically.
+In AWS CloudFormation, launch one stack to run ThinkingSense on Amazon EKS with a sample Postgres database. The stack builds the deploy helper in your account.
 
 [Launch Stack →](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https%3A%2F%2Fthinkingsense-cfn-templates.s3.amazonaws.com%2Feks-stack-v1.0.45%2Ftemplate.yaml&stackName=omnigate-eks) [View the template ↓](https://github.com/thinkingsense-ai/Docker/releases/tag/eks-stack-v1.0.45)
 
@@ -4774,7 +4785,7 @@ Before you share the link
 
 ## Signing in, and who can reach it
 
-Two logins, both set at deploy time. Business users sign in to the Ask app with the login you chose. The admin console (`/admin`) and the admin API need a separate admin login (user `admin`), so they are never open to the internet. In the parameters, Admin console password is optional (blank = the Ask-app password) and Restrict access to these addresses takes a comma-separated list such as `203.0.113.7/32`.
+Keep separate accounts for Ask and admin. The console (`/admin`) and admin API use `admin`. A blank Admin console password reuses the Ask password. In Restrict access to these addresses, enter comma-separated CIDRs. For one address, use a value like `203.0.113.7/32`.
 
 Leave the address list blank for a first try-out and the app is reachable from anywhere. Once you connect real data, set it to your own address or network (Search for your public IP and enter it followed by `/32`.): the Ask app's agent endpoint answers questions without a login using your Anthropic key, and we are fixing that in the app itself.
 
@@ -4874,7 +4885,7 @@ Later
 
 ## Upgrading
 
-New releases are linked on this page. To move a running deployment to one, choose Update stack in CloudFormation, use the new release's template link from this page, keep your parameters and review the change set. It takes a few minutes. (In-place upgrades work when you move to `eks-stack-v1.0.18` or later.) Your data, settings and licence are kept. Take a backup first (the [backup guide](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md) has two scripts, tested end to end), and see the [upgrade guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md) for what to back up, how to go back, and what to do if an upgrade fails. From app v0.10.10, Operations → Infrastructure in the admin console shows the replicas, their versions and, for each pod, what the cluster says about it, so you can watch an upgrade (see the [guide](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure)).
+Back up first using the [backup guide](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md). In CloudFormation, choose Update stack, select the new template, keep the parameters and review the change set. In-place upgrades require `eks-stack-v1.0.18` or later as the target. The upgrade preserves data, settings and licence. Watch replica versions and pod status in [Operations → Infrastructure](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure) (app 0.10.10+). For recovery or rollback, see the [upgrade guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
 
 
 ---
@@ -4886,7 +4897,7 @@ Title: Deploy to Azure — ThinkingSense
 
 # Deploy ThinkingSense to Microsoft Azure, no local tools required
 
-ThinkingSense is a governed ontology platform for the enterprise. A form-driven Bicep/ARM template brings up a right-sized AKS cluster running ThinkingSense, with its federated query engine, the Ask App, and a seeded Postgres demo backend, entirely from your browser. Nothing to build, nothing to push: the stack pulls a pre-built image from our own public registry.
+Deploy ThinkingSense and a sample Postgres database on AKS using the Bicep/ARM template in the Azure portal.
 
 [Download the template ↓](https://github.com/thinkingsense-ai/Docker/releases/tag/aks-stack-v1.0.35)
 
@@ -4922,7 +4933,7 @@ Portal lands on Custom deployment with the template and its form already set to 
 
 ### Fill in the wizard
 
-A guided form, not a raw parameters JSON — name a new resource group (the wizard requires "Create new," so this deployment can never end up sharing a resource group with anything else), pick a region, an Ask-app login, and an Anthropic API key. That key is technically optional (the stack deploys fine without one), but the Ask app can't answer any question until it's set, so grab a free key from [console.anthropic.com](https://console.anthropic.com) before you start. You can also change it later in the app's Admin console under Models.
+Choose Create new for the resource group, then select a region and an Ask login. Ask needs an Anthropic API key to answer questions. Get one from [console.anthropic.com](https://console.anthropic.com) and enter it now or later under Models in the admin console.
 
 4
 
@@ -4948,7 +4959,7 @@ Before you share the link
 
 ## Signing in, and who can reach it
 
-Two logins, both set at deploy time. Business users sign in to the Ask app with the login you chose. The admin console (`/admin`) and the admin API need a separate admin login (user `admin`), so they are never open to the internet. In the wizard, Admin console password is optional (blank = the Ask-app password) and Restrict access to these addresses takes a comma-separated list such as `203.0.113.7/32`.
+Keep separate accounts for Ask and admin. The console (`/admin`) and admin API use `admin`. A blank Admin console password reuses the Ask password. In Restrict access to these addresses, enter comma-separated CIDRs. For one address, use a value like `203.0.113.7/32`.
 
 Leave the address list blank for a first try-out and the app is reachable from anywhere. Once you connect real data, set it to your own address or network (Search for your public IP and enter it followed by `/32`.): the Ask app's agent endpoint answers questions without a login using your Anthropic key, and we are fixing that in the app itself.
 
@@ -5008,7 +5019,7 @@ After it's deployed
 
 ## Check on it, or take it down
 
-There's no need to hunt for individual resources here — an ARM deployment tracks everything it created as one resource group, the same way a CloudFormation stack or an OCI Resource Manager stack does. Two guided scripts in the stack's repo wrap the commands below; clone or download the [omnigateaksstack](https://github.com/thinkingsense-ai/Docker/tree/main/resource-manager/omnigateaksstack) directory to use them.
+The deployment keeps its resources in one resource group. To use the two helper scripts below, download the [omnigateaksstack](https://github.com/thinkingsense-ai/Docker/tree/main/resource-manager/omnigateaksstack) directory.
 
 →
 
@@ -5038,7 +5049,7 @@ Later
 
 ## Upgrading
 
-New releases are linked on this page. To move a running deployment to one, deploy the new release's template into the same resource group with the same parameters. It takes about six minutes. Your data, settings and licence are kept. Take a backup first (the [backup guide](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md) has two scripts, tested end to end), and see the [upgrade guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md) for how to go back and what to do if an upgrade fails. From app v0.10.10, Operations → Infrastructure in the admin console shows the replicas, their versions and, for each pod, what the cluster says about it, so you can watch an upgrade (see the [guide](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure)).
+Back up first using the [backup guide](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md). Deploy the new template into the same resource group with the same parameters. The upgrade preserves data, settings and licence. Watch replica versions and pod status in [Operations → Infrastructure](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure) (app 0.10.10+). For recovery or rollback, see the [upgrade guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
 
 
 ---
@@ -5050,7 +5061,7 @@ Title: Deploy to Google Cloud — ThinkingSense
 
 # Deploy ThinkingSense to Google Cloud, no local tools required
 
-One guided script in Cloud Shell brings up a right-sized Google Kubernetes Engine cluster (Ampere/arm64 nodes, matching the published image), a seeded Postgres demo backend, and ThinkingSense itself. Nothing to build, nothing to push: the stack pulls a pre-built image from our own public registry.
+Run the Cloud Shell script to deploy ThinkingSense and a sample Postgres database on GKE. The cluster uses Ampere arm64 nodes for the published image.
 
 [View the stack ↓](https://github.com/thinkingsense-ai/Docker/tree/main/resource-manager/omnigategkestack)
 
@@ -5074,7 +5085,7 @@ No Terraform, Docker, or kubectl on your machine for this path — Cloud Shell a
 
 ### Sign in to your project
 
-The button opens Cloud Shell with the repo already cloned, and prompts you to pick a GCP project if one isn't set yet — use an existing project with billing already linked, or [create one](https://console.cloud.google.com/projectcreate) and link billing to it before starting (a brand-new project from the picker won't have billing linked yet, and the setup script checks for that). You'll need the project's Project ID, not its Project Name — GCP allows these to differ.
+Choose a project with billing enabled or [create a project](https://console.cloud.google.com/projectcreate) and link billing first. In Cloud Shell, enter the Project ID. The display name may differ.
 
 2
 
@@ -5118,7 +5129,7 @@ Before you share the link
 
 ## Signing in, and who can reach it
 
-Two logins, both set at deploy time. Business users sign in to the Ask app with the login you chose. The admin console (`/admin`) and the admin API need a separate admin login (user `admin`), so they are never open to the internet. In `terraform.tfvars`, `omnigate_admin_password` is optional (blank = the Ask-app password) and `allowed_client_cidrs = "203.0.113.7/32"` limits who can connect; run `terraform apply` again after changing it.
+Keep separate accounts for Ask and admin. The console (`/admin`) and admin API use `admin`. In `terraform.tfvars`, a blank `omnigate_admin_password` reuses the Ask password. To allow one client address, set `allowed_client_cidrs = "203.0.113.7/32"` and rerun `terraform apply`.
 
 Leave the address list blank for a first try-out and the app is reachable from anywhere. Once you connect real data, set it to your own address or network (Search for your public IP and enter it followed by `/32`.): the Ask app's agent endpoint answers questions without a login using your Anthropic key, and we are fixing that in the app itself.
 
@@ -5231,7 +5242,7 @@ After it's deployed
 
 ## Check on it, or take it down
 
-There's no single "stack" object to look up here the way there is on AWS or OCI — GCP has no equivalent of a CloudFormation stack's Outputs tab or an OCI Resource Manager stack's Outputs group. Checking on (or tearing down) this deployment means talking to the actual GKE cluster directly, from the same Cloud Shell directory (or any other authenticated `gcloud`/`kubectl` session) you deployed from.
+Check the GKE cluster from the Cloud Shell directory used for deployment, or use an authenticated `gcloud`/`kubectl` session.
 
 →
 
@@ -5269,7 +5280,7 @@ Later
 
 ## Upgrading
 
-New releases are linked on this page. To move a running deployment to one, run `git pull` in your clone, then `terraform plan` and `terraform apply`. Your data, settings and licence are kept. Take a backup first (the [backup guide](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md) has two scripts, tested end to end), and see the [upgrade guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md) for how to go back and what to do if an upgrade fails. From app v0.10.10, Operations → Infrastructure in the admin console shows the replicas, their versions and, for each pod, what the cluster says about it, so you can watch an upgrade (see the [guide](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure)).
+Back up first using the [backup guide](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md). In your clone, run `git pull`, review `terraform plan`, then run `terraform apply`. The upgrade preserves data, settings and licence. Watch replica versions and pod status in [Operations → Infrastructure](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure) (app 0.10.10+). For recovery or rollback, see the [upgrade guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
 
 
 ---
@@ -5281,7 +5292,7 @@ Title: Deploy to Oracle Cloud — ThinkingSense
 
 # Deploy ThinkingSense to Oracle Cloud, no local tools required
 
-A schema-driven OCI Resource Manager stack brings up a right-sized Oracle Kubernetes Engine cluster, a seeded Postgres demo backend, and ThinkingSense itself — entirely from your browser. Nothing to build, nothing to push: the stack pulls a pre-built image from our own public registry.
+Launch the OCI Resource Manager stack to run ThinkingSense on Oracle Kubernetes Engine with a sample Postgres database.
 
 [Download the zip ↓](https://github.com/thinkingsense-ai/Docker/releases/tag/oke-stack-v1.1.38)
 
@@ -5358,7 +5369,7 @@ Before you share the link
 
 ## Signing in, and who can reach it
 
-Two logins, both set at deploy time. Business users sign in to the Ask app with the login you chose. The admin console (`/admin`) and the admin API need a separate admin login (user `admin`), so they are never open to the internet. In the wizard, Admin console password is optional (leave it blank to use the Ask-app password) and Restrict access to these addresses takes a comma-separated list such as `203.0.113.7/32`.
+Keep separate accounts for Ask and admin. The console (`/admin`) and admin API use `admin`. A blank Admin console password reuses the Ask password. In Restrict access to these addresses, enter comma-separated CIDRs. For one address, use a value like `203.0.113.7/32`.
 
 Leave the address list blank for a first try-out and the app is reachable from anywhere. Once you connect real data, set it to your own address or network (Google your public IP and enter it followed by `/32`.): the Ask app's agent endpoint answers questions without a login using your Anthropic key, and we are fixing that in the app itself.
 
@@ -5460,5 +5471,5 @@ Later
 
 ## Upgrading
 
-New releases are linked on this page. To move a running deployment to one, edit the stack to use the new release, check the plan, then apply. It takes a couple of minutes and the cluster is not replaced. Your data, settings and licence are kept. Take a backup first (the [backup guide](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md) has two scripts, tested end to end), and see the [upgrade guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md) for how to go back and what to do if an upgrade fails. From app v0.10.10, Operations → Infrastructure in the admin console shows the replicas, their versions and, for each pod, what the cluster says about it, so you can watch an upgrade (see the [guide](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure)).
+Back up first using the [backup guide](https://github.com/thinkingsense-ai/Docker/blob/main/BACKUP-AND-RESTORE.md). Edit the stack to use the new release, review the plan and apply it. The cluster stays in place. The upgrade preserves data, settings and licence. Watch replica versions and pod status in [Operations → Infrastructure](https://thinkingsense-ai.github.io/admin-operations.html#infrastructure) (app 0.10.10+). For recovery or rollback, see the [upgrade guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
 

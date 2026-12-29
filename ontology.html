@@ -638,7 +638,7 @@
   <div class="hero">
     <span class="eyebrow">● Ontology &amp; knowledge graph · technical guide</span>
     <h1>How business meaning is built, reviewed and <em>used</em></h1>
-    <p class="lede">The ontology defines business terms, metrics and valid relationships. The knowledge graph links the specific records behind them, and those records stay in your systems. This page shows how both are learned, who reviews them, and what a question does with them.</p>
+    <p class="lede">The ontology defines what a term means and how records relate. For example, an invoice belongs to a vendor. The knowledge graph connects a specific invoice to its vendor while both records stay in your systems.</p>
     <div class="hero-ctas"><a class="btn primary" href="#use">See how a question uses it</a><a class="btn" href="platform.html#architecture">Architecture reference</a></div>
     <p class="up-link">This is the technical guide. The overview for your team is at <a href="https://thinkingsense.ai">thinkingsense.ai</a>.</p>
   </div>
@@ -647,7 +647,7 @@
 <section id="holds" class="rule-top">
   <div class="wrap">
     <div class="section-head"><div class="kicker">What it holds</div><h2>Four kinds of knowledge, kept apart on purpose</h2></div>
-    <p class="section-sub">Keeping them apart is what lets you review a definition without touching an access rule, or change a policy without re-learning a join.</p>
+    <p class="section-sub">You can review a term, join or access rule independently.</p>
     <div class="grid4"><div class="feature"><div class="num">01</div><h3>Definitions</h3><p>Entities, metrics and computed terms a schema cannot express: “revenue” means quantity × price, a credit policy’s threshold becomes a queryable term.</p></div><div class="feature"><div class="num">02</div><h3>Relationships</h3><p>Every foreign key becomes a relationship. A detected junction table becomes a many-to-many edge. Joins no key declares are proposed from value overlap and query history.</p></div><div class="feature"><div class="num">03</div><h3>Records</h3><p>The knowledge graph points at specific records in your sources and reads them at question time. Nothing is copied into a new store.</p></div><div class="feature"><div class="num">04</div><h3>Policy</h3><p>Sources are classified L0 (public) to L4 (confidential). Row and column rules are written against user attributes, and apply to people and AI alike.</p></div></div>
   </div>
 </section>
@@ -655,7 +655,7 @@
 <section id="learned" class="rule-top">
   <div class="wrap">
     <div class="section-head"><div class="kicker">How it is learned</div><h2>Registering a backend starts the learning</h2></div>
-    <p class="section-sub">No data-dictionary project first. Four independent signals build candidates from what is actually there.</p>
+    <p class="section-sub">Four signals suggest terms and relationships for review.</p>
     <div class="grid4"><div class="feature"><div class="num">01 · immediate</div><h3>Schema metadata</h3><p>Mechanical, with no model call. Foreign keys and junction tables become relationships the moment the backend is registered.</p></div><div class="feature"><div class="num">02 · async</div><h3>Row data</h3><p>Samples real column values to find joins no key declares, and flags PII-typed columns for access policy.</p></div><div class="feature"><div class="num">03 · continuous</div><h3>Query logs</h3><p>Mines the audit log of executed statements. A join analysts use repeatedly is stronger evidence than a schema guess.</p></div><div class="feature"><div class="num">04 · on upload</div><h3>Policy and reference documents</h3><p>Extracts business terms and threshold clauses from documents you upload.</p></div></div>
   </div>
 </section>
@@ -672,7 +672,7 @@
   <div class="wrap">
     <div class="section-head"><div class="kicker">In use</div><h2>What a question does with it</h2></div>
     
-    <div class="wf"><ol class="wf-steps"><li><div class="wf-n">1</div><div><h4>Resolve the terms</h4><p>Map the words in the question to defined entities and metrics, so “paid amount” means the same thing in every source.</p></div></li><li><div class="wf-n">2</div><div><h4>Apply the asker’s access</h4><p>The requesting identity, with its roles and attributes, travels with the statement. Columns the person may not read are left out of what the model is shown.</p></div></li><li><div class="wf-n">3</div><div><h4>Plan across sources</h4><p>Choose where each part runs using real statistics and measured per-backend timing, and join the results at the time of the question.</p></div></li><li><div class="wf-n">4</div><div><h4>Check and answer</h4><p>Whatever the model writes is checked again before it runs. The answer names its sources and the checks it passed.</p></div></li></ol></div>
+    <div class="wf"><ol class="wf-steps"><li><div class="wf-n">1</div><div><h4>Resolve the terms</h4><p>Resolve the terms first. For example, use the same definition of “paid amount” in both sources.</p></div></li><li><div class="wf-n">2</div><div><h4>Apply the asker’s access</h4><p>Carry the caller’s roles and attributes with the query. Show the model only the columns that person may read.</p></div></li><li><div class="wf-n">3</div><div><h4>Plan across sources</h4><p>Use source statistics and measured timings to decide where each part runs. Join the results when the question is asked.</p></div></li><li><div class="wf-n">4</div><div><h4>Check and answer</h4><p>Whatever the model writes is checked again before it runs. The answer names its sources and the checks it passed.</p></div></li></ol></div>
   </div>
 </section>
 
