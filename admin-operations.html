@@ -453,6 +453,7 @@
           <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
           <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
           <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="oracle-fusion.html"><b>Oracle Fusion</b><span>Read Fusion, per-user sign-in, approved writes</span></a>
           <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
           <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
           <a href="admin-operations.html" aria-current="page"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
@@ -503,6 +504,7 @@
             <a href="ask-guide.html">Use the Ask app</a>
             <a href="guide.html">Admin guide</a>
             <a href="admin-sources.html">Data sources</a>
+            <a href="oracle-fusion.html">Oracle Fusion</a>
             <a href="admin-access.html">Users and access</a>
             <a href="admin-quality.html">Answer quality</a>
             <a href="admin-operations.html" aria-current="page">Deployment operations</a>
@@ -585,16 +587,16 @@
  </ul>
 
 <h3 id="duckdb-engine">The DuckDB engine</h3>
-<p>DuckDB joins and aggregates rows on the replica that received the query. Sources return only rows that can join, including REST, S3/Parquet and MCP-artifact tables. Unsupported queries or failures fall back to the standard engines. Set <code>OMNIGATE_FEDERATION_ENGINE=standard</code> on every replica to use only those engines.</p>
+<p>DuckDB runs every query that reads more than one source, on the replica that received it; a statement whose tables are all in one database still runs there whole. Sources return only rows that can join, including REST, S3/Parquet and MCP-artifact tables. A statement DuckDB cannot run fails with <code>federation: DuckDB could not run this statement:</code> and the reason; there is no second engine. Since 1.1.1 the earlier join engines and their settings, such as <code>OMNIGATE_FEDERATION_ENGINE</code>, are gone (see the <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.1">1.1.1 notes</a> for the full list).</p>
 <ul>
  <li><strong>Memory.</strong> DuckDB's memory is outside the Java heap. Each statement gets half of the memory the heap leaves free, divided by <code>OMNIGATE_MAX_CONCURRENT_HEAVY_QUERIES</code> (default 10), between 256MB and 4GB; <code>OMNIGATE_DUCKDB_MEMORY_LIMIT</code> sets it.</li>
- <li><strong>Spill.</strong> Past that limit DuckDB writes to <code>OMNIGATE_DUCKDB_TEMP_DIRECTORY</code> (<code>/tmp/omnigate-duckdb</code> in the images), up to <code>OMNIGATE_DUCKDB_MAX_TEMP_SIZE</code> per statement (default: half of that disk's free space, divided by the heavy-query slots, at least 1GB). A statement that needs more runs on the previous engines. On Kubernetes, mount an <code>emptyDir</code> with a <code>sizeLimit</code> at the spill directory and set the pod's <code>ephemeral-storage</code> limit.</li>
+ <li><strong>Spill.</strong> Past that limit DuckDB writes to <code>OMNIGATE_DUCKDB_TEMP_DIRECTORY</code> (<code>/tmp/omnigate-duckdb</code> in the images), up to <code>OMNIGATE_DUCKDB_MAX_TEMP_SIZE</code> per statement (default: half of that disk's free space, divided by the heavy-query slots, at least 1GB). A statement that needs more fails with the DuckDB message. On Kubernetes, mount an <code>emptyDir</code> with a <code>sizeLimit</code> at the spill directory and set the pod's <code>ephemeral-storage</code> limit.</li>
  <li><strong>Split reads.</strong> <code>OMNIGATE_DUCKDB_SCAN_SPLITS</code> reads each large database table in that many slices. It is off by default because on one machine it was slower; measure it where each connection to a remote source is the limit. Slices of PostgreSQL and Oracle tables share one point in time (Oracle needs <code>GRANT EXECUTE ON DBMS_FLASHBACK</code>); MySQL and MariaDB split only with <code>OMNIGATE_DISTRIBUTED_SCAN_MYSQL_SPLITS=true</code>.</li>
 </ul>
-<p>The server log says which engine ran each statement ("executed via the DuckDB engine", or the previous engine's name). Averages of decimal columns now keep at least six decimals on every path.</p>
+<p>DuckDB uses one worker thread per core for each statement, or <code>OMNIGATE_DUCKDB_THREADS</code>; the free edition caps it at 8. Averages of decimal columns now keep at least six decimals on every path.</p>
 
 <h3 id="large-joins">Large joins and memory</h3>
-<p>The engine aggregates rows as they arrive, both in memory and when spilling to disk. A plain join stops after reading enough rows for the result. The spill threshold scales with the heap. The heap guard also stops runaway <code>/api/query</code> statements. Set <code>OMNIGATE_PARALLEL_JOIN_STREAM_AGGREGATE=false</code> to restore the previous behavior.</p>
+<p>DuckDB keeps joins and aggregates within each statement&rsquo;s memory limit and spills to disk past it, up to the spill cap above. The heap guard also stops runaway <code>/api/query</code> statements.</p>
 
 <h3 id="resume">Resuming a federated question</h3>
 <ol><li>Set <code>OMNIGATE_FEDERATION_CHECKPOINT_DIR</code> to a private, persistent directory. Set <code>OMNIGATE_FEDERATION_CHECKPOINT_POLICY_VERSION</code> to your permissions revision and update it when upstream permissions change.</li><li>If a source fails, Ask names the incomplete input. Retry the same question with the trace’s <code>federationRunId</code> to reuse completed inputs.</li></ol><p>A different user, different sources or an expired checkpoint starts a fresh run. Checkpoints expire after one hour by default.</p>
@@ -737,6 +739,7 @@
           <li><a href="ask-guide.html">Use the Ask app</a></li>
           <li><a href="guide.html">Admin guide</a></li>
           <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="oracle-fusion.html">Oracle Fusion</a></li>
           <li><a href="admin-access.html">Users and access</a></li>
           <li><a href="admin-quality.html">Answer quality</a></li>
           <li><a href="admin-operations.html" aria-current="page">Deployment operations</a></li>

@@ -15,6 +15,7 @@ This site is the technical documentation: architecture, APIs, configuration, dep
 - [Use the Ask app](https://thinkingsense-ai.github.io/ask-guide.html): A short guide for business users: sign in, ask in plain words, check how an answer was built, save it, attach a file, and what to do when something looks wrong.
 - [Admin guide](https://thinkingsense-ai.github.io/guide.html): Connect data, manage user access, review answers and check a deployment.
 - [Data sources](https://thinkingsense-ai.github.io/admin-sources.html): Connect a Postgres invoice database, test access and check a known record. Find setup details for other sources, shared metrics and workspace access.
+- [Oracle Fusion](https://thinkingsense-ai.github.io/oracle-fusion.html): Connect Oracle Fusion Applications through BI Publisher or its REST APIs: what is sent to Fusion, per-user sign-in, changes through approved agent actions, the Order-to-Cash pack and the limits.
 - [Users and access](https://thinkingsense-ai.github.io/admin-access.html): Give a finance analyst invoice access while protecting bank details. Set up sign-in, workspace permissions, column rules and read-only tokens.
 - [Answer quality](https://thinkingsense-ai.github.io/admin-quality.html): Review a wrong invoice answer, correct the lookup and test the result. Check model routing, SQL repairs and local model behavior.
 - [Deployment operations](https://thinkingsense-ai.github.io/admin-operations.html): Check deployment health, run agent workflows and troubleshoot problems in production.

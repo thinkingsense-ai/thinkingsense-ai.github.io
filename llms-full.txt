@@ -432,7 +432,33 @@ Open How this was answered to see the tables, checks, timing and cost. With the 
 
 Illustrated answer. North has the highest revenue in this sample. Open How this was answered to inspect the steps and SQL.
 
-4 · Keep it
+4 · Untidy data
+
+## How Ask handles untidy tables
+
+Column names say what a table should hold, not always what it does hold. When your administrator connects a source, Ask reads up to 5,000 rows of each table once and notes what would mislead a query. The model sees the note next to that table, and only for tables that have one.
+
+- What it notes. Totals or subtotal rows mixed in with the detail, rows loaded twice, numbers or dates kept as text, one value spelled several ways, codes such as 99 for “no answer”, times stored as numbers (seconds, milliseconds or finer since 1970), and one column per month or quarter.
+- Dates in number columns. Ask “How many times was each door opened on 14 March 2026?” on a column of times stored as numbers, and the model is given the exact start and end numbers for that day (UTC days). A query that uses other numbers goes back to the model with the right ones.
+- Totals across month columns. For “which building had the highest total?” on a table with one column per month, the model is told to add each month up first. A question about single figures, such as “the highest monthly figure of any building”, is left alone.
+- Checks on the rows. If the rows look wrong (text ranked by its letters where a number was meant, totals of identifiers, the first item of a list counted from 0), the model gets one more try. The answer then shows the corrected rows, keeps the first ones if they hold, or carries a caveat. If a query still does something the note warned about, the answer says so and its confidence is lower.
+- Repairs that repeat themselves. When the model sends back the query it was asked to fix, unchanged, it is told so, and a local model is asked in a way that can give a different answer.
+- A trusted answer that fails. If a question matches a trusted answer whose own query fails, Ask says so: “This question has a trusted answer, but its query failed to run, so there is nothing to show yet. Rewording it won’t help: an admin needs to fix the trusted question in the Question bank. Use Request review to let them know.”
+- Privacy. Columns whose sample values your administrator switched off are never read. A note that names a column you may not see, or that quotes a value kept out of prompts, is not used.
+
+How much it helps, with local models, every question asked several times:
+
+| Test set | Runs a question | Before | 1.1.1 |
+|---|---|---|---|
+| Manufacturing, 35 questions | 5 | 170/175 | 170/175 |
+| IT risk, 12 questions | 5 | 60/60 | 60/60 |
+| Untidy tables: 16 untidy questions and 4 tidy controls | 3 | 24/60 | 60/60 |
+| More untidy tables: dates and totals, 6 questions | 3 | 0/18 | 18/18 |
+| More tidy controls, 2 questions | 3 | 6/6 | 6/6 |
+
+The untidy tables are our own, written for these changes, not customer data; the dates-and-totals tables were written after a first version of the fix, so they are not a fully independent test. Nothing in the manufacturing and IT-risk data triggers a note, so those sets show no harm, not a gain. Limits: days are UTC; “in the last 7 days” gets the note but no numbers; a date such as 03/04/2026, which reads two ways, gets no numbers.
+
+5 · Keep it
 
 ## Save or monitor an answer
 
@@ -443,7 +469,7 @@ Illustrated answer. North has the highest revenue in this sample. Open How this 
 
 Illustrated dashboard with two tiles from one request.
 
-5 · Your own files
+6 · Your own files
 
 ## Ask about a file you attach
 
@@ -453,7 +479,7 @@ Only you can use the file, in this conversation. It stays encrypted until you re
 
 Illustrated file answer. Harbor Plastics accounts for five late deliveries in the sample.
 
-6 · Bigger questions
+7 · Bigger questions
 
 ## Review a deep analysis plan
 
@@ -463,7 +489,7 @@ If a detail is missing, Ask may clarify it first, for example “Which quarter?�
 
 Illustrated plan. Review the proposed steps before running the analysis.
 
-7 · Shortcuts
+8 · Shortcuts
 
 ## Commands, skills and what Ask remembers
 
@@ -473,7 +499,7 @@ Illustrated plan. Review the proposed steps before running the analysis.
 
 Typing `/` lists the commands.
 
-8 · In the Ask sidebar
+9 · In the Ask sidebar
 
 ## Agents, Code risk and Vendor risk
 
@@ -483,7 +509,7 @@ Typing `/` lists the commands.
 
 Ask also works in Microsoft Teams, under your own identity, when your administrator sets it up.
 
-9 · Help
+10 · Help
 
 ## When something looks wrong
 
@@ -492,6 +518,7 @@ Ask also works in Microsoft Teams, under your own identity, when your administra
 | The answer is wrong, or answers a different question | Choose Not right under the answer and say what is wrong (the data, the numbers, the question, the period or the chart) and what you expected. It goes to the administrators' review queue. |
 | "Not from a certified metric" | The answer was written for your question rather than built from a defined metric. Check it in How this was answered, or ask an approved question instead. |
 | A column is missing, or shows `***` or a band | Your access does not include that column, or shows it masked. That is the policy working; ask your administrator if you need it. |
+| “This question has a trusted answer, but its query failed to run” | Choose Request review. Rewording won’t help: an administrator needs to fix that trusted question. |
 | The answer says the model could not be reached | The model server is down or its key was rejected. Tell your administrator. |
 | No Code risk, Vendor risk or Include the web | Each needs a role or grant from your administrator. |
 | A file is refused | The reason is shown. The type is read from the file's contents, and macro-enabled Office files are refused. |
@@ -683,6 +710,139 @@ The model sees only workspace tables. ThinkingSense rejects queries outside that
 Select the workspace in the top bar. In Context, edit terms, metrics, table settings, instructions, approved questions, ontology entries, join keys, value labels and data assets. Publish on Versions, or move a draft with Export context and Import into draft.
 
 Edit the shared ontology in the Default workspace’s Changes tab. Ask shows starters for the selected workspace and saves questions to its draft.
+
+
+---
+
+Page: https://thinkingsense-ai.github.io/oracle-fusion.html
+Title: Oracle Fusion Applications — ThinkingSense
+
+[← Data sources](https://thinkingsense-ai.github.io/admin-sources.html)
+
+# Oracle Fusion Applications
+
+## Two ways to read Fusion
+
+Since 1.1.1, Oracle Fusion Applications can be a data source in two ways. Pick one per source; both are read-only. Each uses an interface Oracle documents, and ThinkingSense installs nothing in Fusion except, on the BI Publisher route, its own data model and report.
+
+|  | BI Publisher | REST |
+|---|---|---|
+| Source type | Oracle Fusion Applications | Oracle Fusion Applications (REST) |
+| What you query | Fusion’s database views, in Oracle SQL | REST resources (orders, invoices, receipts…) as tables |
+| Each statement | one report call, whole result | paged reads, with filters sent to Fusion |
+| Who it reads as | the source’s sign-in | the source’s sign-in, or each person as their own Fusion user |
+| Best for | history, KPIs, views REST doesn’t offer | current records, joins with other sources, per-user data security |
+
+Not yet run against a real Fusion pod. Both routes, per-user sign-in, actions and the Order-to-Cash pack are covered by tests against stubs built from Oracle’s documentation. Before production use, run the pod check and the pack’s ten questions on a non-production pod. See Limits.
+
+## Through BI Publisher
+
+Each statement is one HTTPS report call to Fusion’s report service. Put the Fusion user and password in the source’s user and password fields, not the URL.
+
+### Oracle Fusion Applications
+
+- Add the source. On Data sources, choose Oracle Fusion Applications with the URL `jdbc:thinkingsense:https://<pod host>`.
+- First connect installs the objects. The driver installs its own data model and report in `/Custom/ThinkingSense` (`folder=` to change). The Fusion user needs the BI Author role and the BI Publisher data source `ApplicationDB_FSCM` (`dataSource=` for another, such as `ApplicationDB_HCM`). `bootstrapOnConnect=false` skips the install when the objects are already in place.
+- Choose the schema. `schema=` (default `FUSION`) is where Ask and federated queries list tables.
+
+A statement over 24,573 bytes is refused before it is sent (SQLSTATE `54000`), the most Fusion’s data model can decode.
+
+### Oracle Fusion Applications (existing RP_ARB report)
+
+The URL is `jdbc:wsdl://<pod host>`. It uses the `/Custom/Financials/RP_ARB.xdo` report that Fusion database tools already install, and adds nothing to the catalog. `schemas` (default `FUSION`) and `tables` (comma-separated `LIKE` patterns) bound what is listed. Sign-in is basic, an OAuth client, or a JWT the driver signs (`authType`: `BASIC`, `OAUTH`, `JWT`); `caBundle` adds a CA. It reads ISO dates and Oracle’s `DD-MON-RR` text. On this route, certificates and host names are checked as normal and nothing is set JVM-wide; a redirect to a sign-in page is refused with a clear message, and errors keep their ORA number.
+
+### On both
+
+- Read-only on every path. A `jdbc:thinkingsense:` connection is always opened with `readOnly=true`, whatever the URL says; `allowDml`, `allowDdl`, `allowPlsql` and `autoCommit` are dropped from it, and DML, DDL and PL/SQL are refused (`42501`) before anything is sent. A `jdbc:wsdl:` source accepts one `SELECT` or `WITH` per statement.
+- Oracle SQL. Ask, metrics and federated joins write Oracle SQL for the source. Each statement is a separate report call with no database session, so scans are not split, row-level security is applied by ThinkingSense rather than pushed into Oracle, and no statistics or query history are read from it.
+
+## Through Fusion’s REST APIs
+
+- Add the source. On Data sources, choose Oracle Fusion Applications (REST). Its settings name the pod (`baseUrl`), the resources to read (`resources`), any child resources (`children`) and the sign-in.
+- Sign in. Use `user` and `password`, a `bearerToken`, or an OAuth client registered in the pod’s identity domain: `clientId`, `clientSecret`, `tokenUrl` (the domain’s `/oauth2/v1/token`, https) and optionally `scope`. A client’s token is kept until a minute before it expires and asked for again after a 401. Keep `password`, `clientSecret` and `bearerToken` as `vault://` or `cyberark://` references, or encrypted values. Saving the source list again without retyping them keeps the saved ones, unless the pod, user, client or token URL changed. No error carries a secret.
+- Check the pod first. `scripts/fusion_rest_check/check.py` reads a non-production pod (GET only) and writes a report of what it supports: framework versions, row caps, `q` forms, `expand`, `orderBy`, and whether a second user sees fewer rows.
+
+Tables. Each resource becomes a read-only table in schema `fa`, with Fusion’s own attribute names and types from its `/describe` document. A bare name is looked up under `fscmRestApi/resources/11.13.18.05` (`restRoot=` to change); a full path such as `crmRestApi/resources/11.13.18.05/accounts` is used as given. `children=salesOrdersForOrderHub.lines` adds `salesOrdersForOrderHub_lines`, with the order’s `HeaderId` first: join it to the parent on that key. A child needs a parent whose primary key is one attribute.
+
+From SQL tools. `jdbc:fusionrest:https://<pod host>?resources=salesOrdersForOrderHub,receivablesInvoices` gives the same tables to any JDBC tool, read-only, with the Fusion user and password (or `bearerToken`) as connection properties.
+
+Settings: `pageSize` (500 or fewer), `frameworkVersion` (default 4; filters need 2 or later), `timeoutSeconds` (120), `statistics`, `maxLookupKeys` (1,000), `keyLookupRows` (2,000), `pushdown`.
+
+## What is sent to Fusion
+
+Only what a query needs travels. Every filter is also checked again on the rows that come back, so a looser request can cost rows on the wire but cannot change an answer.
+
+- Columns. Only the columns the query uses (`fields`).
+- Filters that Fusion evaluates the same way SQL does go as its `q`, on attributes the describe document marks queryable: `=` and `<>` on text, numbers and dates; `<`, `<=`, `>`, `>=` on numbers and dates; `LIKE`, `UPPER(…)`, `IN`, `NOT IN`, `BETWEEN`, `IS [NOT] NULL`, and `OR` when every branch qualifies. Filters on timestamps and booleans, ranges on text, joins, sorting and totals run on the rows that come back.
+- Top-n. `ORDER BY <column> FETCH FIRST n` (with or without `OFFSET`) on a queryable number, date or timestamp column asks Fusion for those rows only, in order: the five latest orders are one request of five rows. Rows whose sort value is null are read by a request of their own and placed where SQL puts them. Text sorts, sorts on several columns or on an expression, and top-n reads of more than 10,000 rows read the table the plain way.
+- Join keys. In a join with another source, the other source is read first and its join keys go to Fusion as `q`, so Fusion sends only the rows the join keeps. Joining 5,000 orders to the 3 customers of one region brought back 375 rows instead of 5,000. A long key list is split into several requests, each `q` under 4,000 characters. This applies to a queryable text, number or date attribute, up to `maxLookupKeys` keys, on a table with more than `keyLookupRows` rows (smaller tables are read whole). Child tables are read whole. [`OMNIGATE_DUCKDB_CONNECTOR_KEY_LOOKUP=false`](https://thinkingsense-ai.github.io/configuration.html#OMNIGATE_DUCKDB_CONNECTOR_KEY_LOOKUP) turns this off for every connector.
+- Child rows come through the parent (`expand`), 100 parents a request; a filter on `HeaderId` goes to Fusion.
+- Paging. A resource whose primary key is one number is read in key order, so rows changed mid-read are not skipped or repeated. Others page by offset.
+- Planner sizes. Each table reports its row count (one `totalResults` request, kept 15 minutes; `statistics=false` to skip) and its key, so joins are ordered by real sizes.
+- Fallback. If Fusion refuses a filter or a sort, the table is read the plain way and gives the same rows. `pushdown=false` turns filters and key paging off.
+
+## Guard rails
+
+These keep Ask and agents from crowding out the pod’s own users.
+
+- Requests in flight. At most `maxConcurrentRequests` (default 4) to one pod at once, across all queries; sources on one pod with the same setting share it.
+- Rows per read. A read that brings back more than `maxScanRows` rows (default 100,000) stops with an error naming the table: filter it on a queryable attribute, or read long history through BI Publisher or bulk extract. A query that needs only its first rows stops early and is not affected.
+- Cancel. A cancelled or timed-out query stops its request in flight within a tenth of a second.
+
+## Each person as their own Fusion user
+
+On a REST source, per-user sign-in makes every query read as the Fusion user mapped from the person who asked. Fusion’s own roles and data security then decide the rows, and no Fusion password is stored.
+
+- In the pod’s identity domain, give the OAuth client the JWT assertion grant and upload the certificate of a signing key.
+- On the source, add the client (`clientId`, `clientSecret`, `tokenUrl`), `assertionKey` (the private key, a PKCS#8 PEM; keep it as a `vault://` or `cyberark://` reference or an encrypted value), `assertionKeyId` (the certificate’s alias) and, if the domain wants another audience, `assertionAudience` (default `https://identity.oraclecloud.com/`).
+- Map people to Fusion users with one of: `fusionUsers` (`alice@example.com=ALICE.SMITH,bob@example.com=BOB.JONES`); `fusionUserAttribute`, a sign-in attribute from SAML or SCIM; or `fusionUserIsSignIn=true` when ThinkingSense user names are Fusion user names.
+
+For each user the gateway signs a five-minute assertion, exchanges it for that user’s token, and keeps the token until a minute before it expires (for up to 1,000 users at once). Someone with no Fusion user, or a request with no signed-in user, is refused before anything is sent. With `unmappedUsers=service` they read as the source’s own sign-in instead, which suits scheduled agents. Row counts the planner uses come from whoever first read the table; they guide the plan only and are never shown as rows.
+
+## Changing Fusion: agent actions only
+
+SQL never changes Fusion: `INSERT`, `UPDATE`, `DELETE` and `MERGE` on a Fusion source are refused (SQLSTATE `25006`) before anything is sent, in Ask, the SQL API and `jdbc:fusionrest:`. Changes go through actions a person approves.
+
+- Add the pod. In the console under Ship (advanced pages), open Agents → Systems agents may write to and add it as Oracle Fusion (invoice holds), with its base URL (`https://<pod host>`) and an integration user’s `user:password` or a bearer token. The label covers any Fusion resource.
+- Find operations. On Agent actions, choose that system, enter a REST resource (`salesOrdersForOrderHub`, or a full path) and choose Find operations. The list comes from the resource’s `/describe`.
+- Keep the ones agents may propose: create (`POST`), update (`PATCH …/{key}`), upsert (`POST` with `Upsert-Mode: true`; prefer it when a repeat must not make a second row) and each custom action, such as `releaseHold` and `applyHold` on sales orders. Deletes are not offered.
+
+- Checked bodies. A body may hold only the attributes Fusion lets a caller set; mandatory ones are required on create. List and record parameters, such as `holdRequests`, are typed as lists and objects. Each request is sent with the content type Fusion expects.
+- A person approves first. The approver’s dry run shows the method, URL, headers and body, without the credential.
+- Sent once. Running the same call again (a restart, another replica, a replayed event) reports the first answer and sends nothing. A timeout or a 5xx is not sent again, since the first call may have landed; only a clear refusal (a 4xx, or a host that isn’t allowed) may be retried.
+- Kept actions run as the system’s integration user, not per person.
+
+## The Order-to-Cash pack
+
+`docs/packs/oracle-fusion-o2c` in the server repository sets up Order-to-Cash on a REST source named `fa`. Every name in it is an attribute Oracle documents for REST API version 11.13.18.05 (release 26D), such as `OnHoldFlag`, `PaymentDaysLate` and `UnappliedAmount`. Nothing in it is fitted to one company’s data.
+
+- 15 resources with their children, across Order Management, Shipping, Receivables and Advanced Collections, plus backlog, on-hand inventory, items and price lists, ready to paste into the source.
+- A semantic model: 8 entities, 15 metrics (orders on hold, order value and backlog, open and overdue receivables, unapplied cash, backordered lines…) and 6 views.
+- An ontology of 8 concepts, each mapped to its table and columns. It arrives as a proposal for a steward to approve.
+- Ten trusted questions with reference SQL, answered the same way every time with no model writing SQL.
+
+- Add the source as Oracle Fusion Applications (REST), named `fa`, and paste the pack’s resources and children.
+- Load the pack with `scripts/fusion_o2c_pack/load.py`. It keeps an existing semantic model unless you pass `--replace-model`, and skips questions already in the bank.
+- Approve the ontology proposal on the Ontology page.
+- Run the ten questions on the pod. Each should come back right within 10 seconds; the pack’s README gives the command.
+
+| The ten questions |  |
+|---|---|
+| Holds | How many open sales orders are on hold? Which sales orders are on hold, and what is holding each one? |
+| Orders | What is the open order backlog by currency? How many sales orders are in each status? Which five customers have the largest open order backlog in US dollars? |
+| Receivables | Which ten customers owe us the most? How much of our receivables is overdue? What does our receivables aging look like? How much unapplied cash does each customer have? |
+| Shipping | Which warehouses have the most backordered shipment lines? |
+
+REST gives today’s records, not history: KPI history, such as a DSO trend, comes from BI Publisher or a bulk extract. Aging uses Fusion’s `PaymentDaysLate`, so an installment not yet due counts as current. Hold codes are configured per company; the pack lists none of its own.
+
+## Limits
+
+- No route has run against a real Fusion pod. Both routes, per-user sign-in, actions and the Order-to-Cash pack are covered by stubs only: a BI Publisher stub that runs SQL on an Oracle-mode database, a REST stub that answers `/describe`, `q`, `orderBy`, `expand` and the identity domain’s token endpoint, and an Order-to-Cash pod with Oracle’s attribute names. Run `scripts/fusion_rest_check/check.py` and the pack’s ten questions on a non-production pod first.
+- The BI Publisher data model can run any statement. The ThinkingSense driver’s data model, installed on first connect, runs the statement it is sent with `EXECUTE IMMEDIATE`, and its report is readable by the BI Consumer role. The gateway only ever sends reads, but a Fusion user with BI Consumer could call that report directly. Until this changes, after the first connect remove BI Consumer’s permission on the data model and report under `/Custom/ThinkingSense` in the BI catalog (the driver installs them only when they are missing, unless `rebuildObjects=true`), or use the existing RP_ARB report type.
+- BI Publisher reads are not paged. A query is one report run, cut to `maxRows` after the whole result arrives. Large views rely on the row limit Ask writes into its SQL. `SELECT … FOR UPDATE` counts as a read.
+- REST: timestamp and boolean filters are kept in SQL until their `q` form is confirmed on a pod; text sorts and sorts on several columns read the table the plain way; child tables are read whole in a join.
+
+Full detail: the [1.1.1 release notes](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.1).
 
 
 ---
@@ -981,17 +1141,17 @@ Illustrated cluster. The Kubernetes section shows rollout status, storage and th
 
 ### The DuckDB engine
 
-DuckDB joins and aggregates rows on the replica that received the query. Sources return only rows that can join, including REST, S3/Parquet and MCP-artifact tables. Unsupported queries or failures fall back to the standard engines. Set `OMNIGATE_FEDERATION_ENGINE=standard` on every replica to use only those engines.
+DuckDB runs every query that reads more than one source, on the replica that received it; a statement whose tables are all in one database still runs there whole. Sources return only rows that can join, including REST, S3/Parquet and MCP-artifact tables. A statement DuckDB cannot run fails with `federation: DuckDB could not run this statement:` and the reason; there is no second engine. Since 1.1.1 the earlier join engines and their settings, such as `OMNIGATE_FEDERATION_ENGINE`, are gone (see the [1.1.1 notes](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.1) for the full list).
 
 - Memory. DuckDB's memory is outside the Java heap. Each statement gets half of the memory the heap leaves free, divided by `OMNIGATE_MAX_CONCURRENT_HEAVY_QUERIES` (default 10), between 256MB and 4GB; `OMNIGATE_DUCKDB_MEMORY_LIMIT` sets it.
-- Spill. Past that limit DuckDB writes to `OMNIGATE_DUCKDB_TEMP_DIRECTORY` (`/tmp/omnigate-duckdb` in the images), up to `OMNIGATE_DUCKDB_MAX_TEMP_SIZE` per statement (default: half of that disk's free space, divided by the heavy-query slots, at least 1GB). A statement that needs more runs on the previous engines. On Kubernetes, mount an `emptyDir` with a `sizeLimit` at the spill directory and set the pod's `ephemeral-storage` limit.
+- Spill. Past that limit DuckDB writes to `OMNIGATE_DUCKDB_TEMP_DIRECTORY` (`/tmp/omnigate-duckdb` in the images), up to `OMNIGATE_DUCKDB_MAX_TEMP_SIZE` per statement (default: half of that disk's free space, divided by the heavy-query slots, at least 1GB). A statement that needs more fails with the DuckDB message. On Kubernetes, mount an `emptyDir` with a `sizeLimit` at the spill directory and set the pod's `ephemeral-storage` limit.
 - Split reads. `OMNIGATE_DUCKDB_SCAN_SPLITS` reads each large database table in that many slices. It is off by default because on one machine it was slower; measure it where each connection to a remote source is the limit. Slices of PostgreSQL and Oracle tables share one point in time (Oracle needs `GRANT EXECUTE ON DBMS_FLASHBACK`); MySQL and MariaDB split only with `OMNIGATE_DISTRIBUTED_SCAN_MYSQL_SPLITS=true`.
 
-The server log says which engine ran each statement ("executed via the DuckDB engine", or the previous engine's name). Averages of decimal columns now keep at least six decimals on every path.
+DuckDB uses one worker thread per core for each statement, or `OMNIGATE_DUCKDB_THREADS`; the free edition caps it at 8. Averages of decimal columns now keep at least six decimals on every path.
 
 ### Large joins and memory
 
-The engine aggregates rows as they arrive, both in memory and when spilling to disk. A plain join stops after reading enough rows for the result. The spill threshold scales with the heap. The heap guard also stops runaway `/api/query` statements. Set `OMNIGATE_PARALLEL_JOIN_STREAM_AGGREGATE=false` to restore the previous behavior.
+DuckDB keeps joins and aggregates within each statement’s memory limit and spills to disk past it, up to the spill cap above. The heap guard also stops runaway `/api/query` statements.
 
 ### Resuming a federated question
 
@@ -1636,7 +1796,7 @@ One Java 17 process serves the apps, APIs and wire protocols. It checks permissi
 | Prediction service | A TabPFN container | Predictive questions and data profiling | Quick start |
 | Embedding server | `llama-server` in embeddings mode | Ontology vector search and similar-question matching | Off |
 | Hosted model | Anthropic's Messages API, or any OpenAI-compatible endpoint | Primary or escalation model, depending on the model mode | With an API key |
-| Cluster peers | Apache Ignite embedded in each server, joined by a static seed list | Membership, shared caches and stores, cluster-wide rate limits, parallel join work | Off; commercial edition |
+| Cluster peers | Apache Ignite embedded in each server, joined by a static seed list | Membership, shared caches and stores, cluster-wide rate limits, split reads of large tables | Off; commercial edition |
 | Workflow engine | In-process (in memory or file-backed), or an HTTP gateway adapter | Facts, rules, recommendation, approval and write-back | Off; commercial edition |
 | External MCP servers | Servers you register in `OMNIGATE_MCP_SERVERS` | Read-only tools a question can call | Off |
 
@@ -1699,7 +1859,7 @@ Only `SELECT` and `WITH` statements are federated. For two or more sources, the 
 - Narrow the large reads. Small scans load whole (up to 100,000 rows in the first wave). A large scan is set aside and re-read with the join keys already loaded (`col IN (…)`), so that source returns only rows that can join. The preserved side of a left join is never narrowed, and floating-point keys are never pushed.
 - Finish in DuckDB. Joins, aggregates, sorting and limits run as SQL in DuckDB, and the rows go back through the caller's protocol.
 
-DuckDB is the default engine. `OMNIGATE_FEDERATION_ENGINE=standard` turns it off. It steps aside, all or nothing, for statements it cannot run: unsupported column types, sub-queries, integer division, a plan it cannot render, a failure, or no free heavy-query slot. The statement then runs on the standard engines: the embedded Calcite planner and a native parallel join engine. Each statement has its own DuckDB memory limit and spill cap, and up to 10 heavy statements run at once (`OMNIGATE_MAX_CONCURRENT_HEAVY_QUERIES`). On a cluster, each statement runs on the replica that received it.
+DuckDB is the only engine for a statement that reads more than one source; Calcite parses, validates and plans it first. A statement whose tables are all in one database runs there whole. A statement DuckDB cannot run fails with `federation: DuckDB could not run this statement:` and the reason; since 1.1.1 there is no second engine behind it. Each statement has its own DuckDB memory limit and spill cap, and up to 10 heavy statements run at once (`OMNIGATE_MAX_CONCURRENT_HEAVY_QUERIES`). On a cluster, each statement runs on the replica that received it.
 
 Access control is already in the plan when it is cut into leaves, because the access-control stage rewrites the statement first. Where native row-level security is configured, each leaf opens with the caller's own database session.
 
@@ -3495,26 +3655,28 @@ Sources and queries
 
 | Variable | Default | What it does |
 |---|---|---|
-| OMNIGATE_FEDERATION_ENGINE | unset: DuckDB first, the standard engines as fallback (the default) | Chooses the engine for the join and aggregate step of a query across two or more sources: an embedded DuckDB, with anything it cannot take (a sub-query, integer division, a failure) run on the standard engines.Values: unset or `duckdb`: DuckDB first; any other value, such as `standard`: the standard engines only |
-| OMNIGATE_QUERY_ENGINE | not read (removed) | No effect: the external query-engine option it selected was removed, and the cross-source engine is now chosen with `OMNIGATE_FEDERATION_ENGINE`. |
+| OMNIGATE_FEDERATION_ENGINE | not read (removed in 1.1.1) | No effect: DuckDB runs every query across two or more sources, with no other engine behind it. A statement DuckDB cannot run fails with `federation: DuckDB could not run this statement:` and the reason. |
+| OMNIGATE_QUERY_ENGINE | not read (removed) | No effect: the external query-engine option it selected was removed. DuckDB runs every query across two or more sources. |
 | OMNIGATE_TRINO_JDBC_URLsecret | not read (removed) | No effect: it pointed the removed external query-engine option at its coordinator. |
 | OMNIGATE_FEDERATION_TOTAL_TIMEOUT_SECONDS | `120` | Longest one federated statement may run before it is cancelled and the caller gets SQLSTATE `57014`.Values: Whole seconds; `0` = no limit |
-| OMNIGATE_FEDERATION_SEMIJOIN_PUSHDOWN | `true` | Filters the larger side of a two-source equi-join by the smaller side's join keys before the join runs.Values: `false` turns it off; any other value keeps it on |
-| OMNIGATE_FEDERATION_LEAF_SCAN_CAPTURE | `true` (takes effect only while plan history is on) | Measures each source's part of a federated query with one extra round trip per source, shown on the admin Federation Plans page.Values: `false` turns it off; any other value keeps it on |
+| OMNIGATE_FEDERATION_SEMIJOIN_PUSHDOWN | not read (removed in 1.1.1) | No effect: the semi-join pushdown belonged to the removed join engines. DuckDB narrows large reads with the join keys it has already loaded. |
+| OMNIGATE_FEDERATION_LEAF_SCAN_CAPTURE | not read (removed in 1.1.1) | No effect: no source is read twice, so plan history no longer lists per-source leaf scans. |
 | OMNIGATE_FEDERATION_SYNONYM_ADDRESSING | `false`; the Smithsonian demo sets `true` | Shows Ask's model each table as one flat name (`source_schema_table`) and rewrites it back to the qualified name, which helps small models write cross-source SQL.Values: `true` / `false` |
 | OMNIGATE_FEDERATION_CHECKPOINT_DIR | unset (checkpoints off) | Private, persistent directory where a question that joins MCP tools and databases saves its finished inputs, so sending the same question with its `federationRunId` resumes after a source fails.Values: A directory path |
 | OMNIGATE_FEDERATION_CHECKPOINT_POLICY_VERSION | unset (required once the checkpoint directory is set) | Your current permissions revision, folded into every checkpoint so saved inputs are never reused after it changes; change it whenever upstream permissions change.Values: Any string |
 | OMNIGATE_DUCKDB_MEMORY_LIMIT | computed: half of (machine or container memory minus the maximum Java heap), divided by `OMNIGATE_MAX_CONCURRENT_HEAVY_QUERIES` (default 10), kept between 256MB and 4GB per statement | Memory limit of the embedded DuckDB for each cross-source statement; DuckDB's memory sits outside the Java heap.Values: A DuckDB size, e.g. `2GB` |
 | OMNIGATE_DUCKDB_TEMP_DIRECTORY | unset (code: DuckDB spills to `.tmp` under the working directory); ghcr images set `/tmp/omnigate-duckdb`; Helm charts set `/var/cache/omnigate-duckdb`; the Docker repo's own image sets nothing | Directory DuckDB spills to once a statement passes its memory limit.Values: A directory path |
-| OMNIGATE_DUCKDB_MAX_TEMP_SIZE | computed: half the free space on the spill disk, divided by the heavy-query slots, at least 1GB; Helm charts set `1GB` | The most one statement may spill to disk; a statement that needs more is rerun on the standard engines.Values: A DuckDB size, e.g. `1GB` |
+| OMNIGATE_DUCKDB_MAX_TEMP_SIZE | computed: half the free space on the spill disk, divided by the heavy-query slots, at least 1GB; Helm charts set `1GB` | The most one statement may spill to disk; a statement that needs more fails with the DuckDB message.Values: A DuckDB size, e.g. `1GB` |
 | OMNIGATE_DUCKDB_SCAN_SPLITS | `1` (no splitting) | Reads each large database table in this many slices on separate connections; off by default because it was slower on a single machine.Values: Integer, 1 or more |
 | OMNIGATE_DUCKDB_EXTENSIONS_INSTALL | `false` | Lets the server download a missing DuckDB extension from extensions.duckdb.org; otherwise a missing extension is an error that names the fix.Values: `true` / `false` |
 | OMNIGATE_DUCKDB_EXTENSION_DIRECTORY | unset (DuckDB's own extension directory); ghcr images and the Docker repo image set `/opt/omnigate/duckdb_extensions` | Directory of pre-installed DuckDB extensions, so loading them never needs the network.Values: A directory path |
+| OMNIGATE_DUCKDB_THREADS | one per CPU core | Worker threads DuckDB uses for each cross-source statement. The free edition caps it at 8.Values: Positive integer |
+| OMNIGATE_DUCKDB_CONNECTOR_KEY_LOOKUP | on | In a join across sources, sends the join keys already loaded from a database to a connector that can filter by them (such as Oracle Fusion REST, as its `q` filter), so the connector returns only the rows the join keeps.Values: `false` turns it off for every connector; any other value keeps it on |
 | OMNIGATE_DISTRIBUTED_SCAN_MYSQL_SPLITS | `false` | Lets split reads slice MySQL and MariaDB tables too, with each slice reading its own snapshot (PostgreSQL and Oracle slices share one point in time).Values: `true` / `false` |
-| OMNIGATE_PARALLEL_JOIN_THREADS | the smaller of 8 and the number of CPU cores | Worker threads for the standard engines' parallel join.Values: Positive integer; never more than 8 on the free edition; no cap on commercial unless the licence sets one |
-| OMNIGATE_PARALLEL_JOIN_MIN_ROWS | `10000` | Row count the largest input must reach before the standard engines use the parallel join; smaller joins run sequentially.Values: Non-negative integer |
-| OMNIGATE_PARALLEL_JOIN_STREAM_AGGREGATE | `true` | Folds aggregates over a join in as rows stream past, instead of holding all joined rows in memory.Values: `false` restores the earlier behaviour; any other value keeps it on |
-| OMNIGATE_PARALLEL_JOIN_REMOTE_ENABLED | `false`; the OKE Helm chart sets `true` whenever clustering is on | In a cluster, sends partitions of a large parallel join to other replicas instead of running all of it on the replica that received it.Values: `true` / `false` |
+| OMNIGATE_PARALLEL_JOIN_THREADS | not read (removed in 1.1.1) | No effect: the parallel join engine was removed. DuckDB’s threads are set with `OMNIGATE_DUCKDB_THREADS`. |
+| OMNIGATE_PARALLEL_JOIN_MIN_ROWS | not read (removed in 1.1.1) | No effect: the parallel join engine was removed. |
+| OMNIGATE_PARALLEL_JOIN_STREAM_AGGREGATE | not read (removed in 1.1.1) | No effect: the parallel join engine was removed. |
+| OMNIGATE_PARALLEL_JOIN_REMOTE_ENABLED | `false`; the OKE Helm chart sets `true` whenever clustering is on | In a cluster, lets split reads of a large table run on other replicas instead of all on the replica that received the query. The name is kept from the removed parallel join engine.Values: `true` / `false` |
 | OMNIGATE_STATS_REFRESH_INTERVAL_MINUTES | unset: catalog-only statistics every 360 minutes (6 hours) | How often table statistics for planning cross-source joins are collected: unset reads only the sources' own catalog counts, a positive value also counts tables whose catalog numbers are missing or stale, and `0` stops collection.Values: Non-negative integer (minutes) |
 | OMNIGATE_SQL_PLAN_HISTORY_SIZE | `200`, kept whenever two or more sources are routed | How many recent federated query plans are kept for the admin Federation Plans page.Values: Integer; `0` or less turns plan history off |
 
@@ -4087,6 +4249,7 @@ Models and Ask
 | OMNIGATE_ASK_LINEAGE | on | Ask's What it used shows what each table the answer read is made from, two steps upstream along approved lineage; `off` hides it.Values: `off` |
 | OMNIGATE_NL2SQL_TRUSTED_EXAMPLES | `2` | How many approved trusted questions with SQL are shown to the model as examples when Ask writes SQL, best match first; an entry is shown only when it shares at least two words with the question and reads only tables chosen for it.Values: Integer, 0 or more; `0` turns this off |
 | OMNIGATE_NL2SQL_TRUSTED_EXAMPLES_MIN_SCORE | `0.5` | Share of a trusted question's own words (stop words left out) that the asked question must contain for it to be shown as an example.Values: 0–1 |
+| OMNIGATE_NL2SQL_SOURCE_NOTES_ROWS | `5000` | How many rows of each table are read once when the catalog is built, to note for the model what the column names do not say: totals rows, rows loaded twice, numbers or dates kept as text, one value spelled several ways, codes such as 99 for “no answer”, times stored as numbers, one column per month. Columns whose sample values are switched off are never read. See [Ask on untidy data](https://thinkingsense-ai.github.io/ask-guide.html#untidy).Values: Non-negative integer; `0` turns the notes off |
 
 ### Memory, web search and Python
 
@@ -4386,13 +4549,15 @@ These services are examples of authenticated JSON APIs you can query with the RE
 - Jira
 - Confluence
 - NetSuite
-- Oracle Fusion Apps
+- [Oracle Fusion Apps](https://thinkingsense-ai.github.io/oracle-fusion.html)
 - Zendesk
 - Shopify
 - Stripe
 - Discord
 - YouTube
 - any REST API
+
+Oracle Fusion Applications has its own source types, read through BI Publisher or through Fusion’s REST APIs, with per-user sign-in and writes only through approved agent actions. See the [Oracle Fusion guide](https://thinkingsense-ai.github.io/oracle-fusion.html).
 
 ### Storage & custom sources
 
@@ -4420,6 +4585,8 @@ Title: What’s new — ThinkingSense
 Select a release for its notes or jump to deployment commands and build defaults. Before updating a running deployment, read the [upgrading guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
 
 Jump to a release
+
+New in 1.1.1: Ask writes better SQL on untidy data, and Oracle Fusion Applications becomes a data source. Ask now notes, for each table, what its column names don’t say: totals rows mixed in, rows loaded twice, numbers or dates kept as text, one value spelled several ways, codes such as 99 for “no answer”, times stored as numbers, one column per month. It gives the exact numbers for a date asked about in such a column, checks the rows a query returns, and says plainly when a trusted answer’s own query fails. On our own untidy test tables, local models went from 24 of 60 answers right to 60 of 60, with no change on the manufacturing and IT-risk sets. Oracle Fusion can be read through BI Publisher or through its REST APIs, where filters, top-n sorts and join keys go to Fusion and each person can read as their own Fusion user. Agents change Fusion only through approved actions, each sent once, and an Order-to-Cash pack sets up the model, the ontology and ten trusted questions. Neither Fusion route has run against a real Fusion pod yet. DuckDB now runs every query across sources; the earlier join engines and the 29 settings that tuned them, such as `OMNIGATE_FEDERATION_ENGINE`, are gone. A deployment that pulls `:1.1` gets this release. [Oracle Fusion guide](https://thinkingsense-ai.github.io/oracle-fusion.html) · [Ask on untidy data](https://thinkingsense-ai.github.io/ask-guide.html#untidy) · [Release notes](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.1)
 
 New in 1.1.0: ThinkingSense reads your platforms, BI tools and code, and your stewards decide what it becomes. The release reads what your warehouses, databases, BI tools, pipelines and Git repositories already record: who runs which statements, what each table is built from, the reports on top, each tool’s metrics and the SQL and rules in application code. All of it arrives as proposals for the people who own the data. Around it sits a trust layer: stewards, owners and review tasks; search and a page for every asset; a lineage explorer with impact; table health with incidents, and a note on any answer that read an unhealthy table; ODCS data contracts; change notices; access requests and policies pushed to the warehouse; data products; comments and follows; Ask in Slack; and a curation agent that proposes owners and descriptions against your standards. SAML sign-in, SCIM groups and deprovisioning complete single sign-on. An account or token given a role word that is not a role is now a reader, never an admin. The floating image tag moves from `:0.10` to `:1.1`. [Release notes](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.0)
 

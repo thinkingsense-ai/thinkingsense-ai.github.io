@@ -544,6 +544,7 @@
           <a href="ask-guide.html" aria-current="page"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
           <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
           <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="oracle-fusion.html"><b>Oracle Fusion</b><span>Read Fusion, per-user sign-in, approved writes</span></a>
           <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
           <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
           <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
@@ -594,6 +595,7 @@
             <a href="ask-guide.html" aria-current="page">Use the Ask app</a>
             <a href="guide.html">Admin guide</a>
             <a href="admin-sources.html">Data sources</a>
+            <a href="oracle-fusion.html">Oracle Fusion</a>
             <a href="admin-access.html">Users and access</a>
             <a href="admin-quality.html">Answer quality</a>
             <a href="admin-operations.html">Deployment operations</a>
@@ -634,7 +636,7 @@
     <h1>Use the Ask app</h1>
     <p class="lede">Choose a workspace and ask “What was revenue last month?” Open the answer’s source details, then try “Break that down by region.” Your access rules hide restricted columns and can mask values as <code>***</code>.</p>
     <nav class="capjump" aria-label="On this page">
-      <a href="#sign-in">Sign in</a><a href="#ask">Ask</a><a href="#check">Check the answer</a><a href="#keep">Keep it</a>
+      <a href="#sign-in">Sign in</a><a href="#ask">Ask</a><a href="#check">Check the answer</a><a href="#untidy">Untidy data</a><a href="#keep">Keep it</a>
       <a href="#files">Your own files</a><a href="#bigger">Bigger questions</a><a href="#shortcuts">Shortcuts</a>
       <a href="#pages">Agents and risk pages</a><a href="#help">When something looks wrong</a>
     </nav>
@@ -678,10 +680,41 @@
   </div>
 </section>
 
+<section class="rule-top ag" id="untidy">
+  <div class="wrap">
+    <div class="kicker">4 · Untidy data</div>
+    <h2>How Ask handles untidy tables</h2>
+    <p>Column names say what a table should hold, not always what it does hold. When your administrator connects a source, Ask reads up to 5,000 rows of each table once and notes what would mislead a query. The model sees the note next to that table, and only for tables that have one.</p>
+    <ul class="ag-list">
+      <li><b>What it notes.</b> Totals or subtotal rows mixed in with the detail, rows loaded twice, numbers or dates kept as text, one value spelled several ways, codes such as 99 for &ldquo;no answer&rdquo;, times stored as numbers (seconds, milliseconds or finer since 1970), and one column per month or quarter.</li>
+      <li><b>Dates in number columns.</b> Ask &ldquo;How many times was each door opened on 14 March 2026?&rdquo; on a column of times stored as numbers, and the model is given the exact start and end numbers for that day (UTC days). A query that uses other numbers goes back to the model with the right ones.</li>
+      <li><b>Totals across month columns.</b> For &ldquo;which building had the highest total?&rdquo; on a table with one column per month, the model is told to add each month up first. A question about single figures, such as &ldquo;the highest monthly figure of any building&rdquo;, is left alone.</li>
+      <li><b>Checks on the rows.</b> If the rows look wrong (text ranked by its letters where a number was meant, totals of identifiers, the first item of a list counted from 0), the model gets one more try. The answer then shows the corrected rows, keeps the first ones if they hold, or carries a caveat. If a query still does something the note warned about, the answer says so and its confidence is lower.</li>
+      <li><b>Repairs that repeat themselves.</b> When the model sends back the query it was asked to fix, unchanged, it is told so, and a local model is asked in a way that can give a different answer.</li>
+      <li><b>A trusted answer that fails.</b> If a question matches a trusted answer whose own query fails, Ask says so: &ldquo;This question has a trusted answer, but its query failed to run, so there is nothing to show yet. Rewording it won&rsquo;t help: an admin needs to fix the trusted question in the Question bank. Use Request review to let them know.&rdquo;</li>
+      <li><b>Privacy.</b> Columns whose sample values your administrator switched off are never read. A note that names a column you may not see, or that quotes a value kept out of prompts, is not used.</li>
+    </ul>
+    <p style="margin-top:18px">How much it helps, with local models, every question asked several times:</p>
+    <div class="table-scroll">
+      <table class="g-table">
+        <thead><tr><th>Test set</th><th>Runs a question</th><th>Before</th><th>1.1.1</th></tr></thead>
+        <tbody>
+          <tr><td>Manufacturing, 35 questions</td><td>5</td><td>170/175</td><td>170/175</td></tr>
+          <tr><td>IT risk, 12 questions</td><td>5</td><td>60/60</td><td>60/60</td></tr>
+          <tr><td>Untidy tables: 16 untidy questions and 4 tidy controls</td><td>3</td><td>24/60</td><td>60/60</td></tr>
+          <tr><td>More untidy tables: dates and totals, 6 questions</td><td>3</td><td>0/18</td><td>18/18</td></tr>
+          <tr><td>More tidy controls, 2 questions</td><td>3</td><td>6/6</td><td>6/6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-sub" style="margin:22px 0 0">The untidy tables are our own, written for these changes, not customer data; the dates-and-totals tables were written after a first version of the fix, so they are not a fully independent test. Nothing in the manufacturing and IT-risk data triggers a note, so those sets show no harm, not a gain. Limits: days are UTC; &ldquo;in the last 7 days&rdquo; gets the note but no numbers; a date such as 03/04/2026, which reads two ways, gets no numbers.</p>
+  </div>
+</section>
+
 <section class="rule-top ag" id="keep">
   <div class="wrap ag-row">
     <div>
-      <div class="kicker">4 · Keep it</div>
+      <div class="kicker">5 · Keep it</div>
       <h2>Save or monitor an answer</h2>
       <ul class="ag-list">
         <li><b>Save</b> adds the answer to one of your dashboards, or to a new one.</li>
@@ -697,7 +730,7 @@
 <section class="rule-top ag" id="files">
   <div class="wrap ag-row">
     <div>
-      <div class="kicker">5 · Your own files</div>
+      <div class="kicker">6 · Your own files</div>
       <h2>Ask about a file you attach</h2>
       <p>With upload access, attach a budget spreadsheet and ask “Which regions went over budget last quarter?” Ask can join CSV, Excel, Parquet or JSON data to Workspace tables. For PDFs, Word files, slides, text or images, it cites the page, slide or heading.</p>
       <p>Only you can use the file, in this conversation. It stays encrypted until you remove it or Workspace retention expires (default 7 days).</p>
@@ -709,7 +742,7 @@
 <section class="rule-top ag" id="bigger">
   <div class="wrap ag-row">
     <div>
-      <div class="kicker">6 · Bigger questions</div>
+      <div class="kicker">7 · Bigger questions</div>
       <h2>Review a deep analysis plan</h2>
       <p>In <b>Deep analysis</b>, review the plan before any step runs. Approve, revise or dismiss it. The results can show which measures move together. Establishing a cause takes more evidence.</p>
       <p>If a detail is missing, Ask may clarify it first, for example “Which quarter?” If enabled, <b>Include the web</b> sends only the search terms and cites its sources. Python analysis runs forecasts and statistics in an isolated container using data you can access.</p>
@@ -721,7 +754,7 @@
 <section class="rule-top ag" id="shortcuts">
   <div class="wrap ag-row">
     <div>
-      <div class="kicker">7 · Shortcuts</div>
+      <div class="kicker">8 · Shortcuts</div>
       <h2>Commands, skills and what Ask remembers</h2>
       <ul class="ag-list">
         <li><b>Type <code>/</code></b> in the composer for commands (a new thread, Deep analysis, copy or export the last answer) and the skills your administrator defined. <code>/name</code> asks that skill's question.</li>
@@ -735,7 +768,7 @@
 
 <section class="rule-top ag" id="pages">
   <div class="wrap">
-    <div class="kicker">8 · In the Ask sidebar</div>
+    <div class="kicker">9 · In the Ask sidebar</div>
     <h2>Agents, Code risk and Vendor risk</h2>
     <ul class="tech-list">
       <li><a href="agents.html">Agents</a> use your access. Preview actions in shadow mode before going live, then review proposals in the inbox.</li>
@@ -748,7 +781,7 @@
 
 <section class="rule-top ag" id="help">
   <div class="wrap">
-    <div class="kicker">9 · Help</div>
+    <div class="kicker">10 · Help</div>
     <h2>When something looks wrong</h2>
     <div class="table-scroll">
       <table class="g-table">
@@ -757,6 +790,7 @@
           <tr><td>The answer is wrong, or answers a different question</td><td>Choose <b>Not right</b> under the answer and say what is wrong (the data, the numbers, the question, the period or the chart) and what you expected. It goes to the administrators' review queue.</td></tr>
           <tr><td>"Not from a certified metric"</td><td>The answer was written for your question rather than built from a defined metric. Check it in <b>How this was answered</b>, or ask an approved question instead.</td></tr>
           <tr><td>A column is missing, or shows <code>***</code> or a band</td><td>Your access does not include that column, or shows it masked. That is the policy working; ask your administrator if you need it.</td></tr>
+          <tr><td>&ldquo;This question has a trusted answer, but its query failed to run&rdquo;</td><td>Choose <b>Request review</b>. Rewording won&rsquo;t help: an administrator needs to fix that trusted question.</td></tr>
           <tr><td>The answer says the model could not be reached</td><td>The model server is down or its key was rejected. Tell your administrator.</td></tr>
           <tr><td>No Code risk, Vendor risk or Include the web</td><td>Each needs a role or grant from your administrator.</td></tr>
           <tr><td>A file is refused</td><td>The reason is shown. The type is read from the file's contents, and macro-enabled Office files are refused.</td></tr>
@@ -784,6 +818,7 @@
           <li><a href="ask-guide.html" aria-current="page">Use the Ask app</a></li>
           <li><a href="guide.html">Admin guide</a></li>
           <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="oracle-fusion.html">Oracle Fusion</a></li>
           <li><a href="admin-access.html">Users and access</a></li>
           <li><a href="admin-quality.html">Answer quality</a></li>
           <li><a href="admin-operations.html">Deployment operations</a></li>
