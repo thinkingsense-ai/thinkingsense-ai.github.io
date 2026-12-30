@@ -1,14 +1,13 @@
-/* The docs homepage uses a compact title. Guides use the platform page's chapter scale. */
+/* Page titles share the compact Documentation heading scale. */
 :root {
   --type-body: 17px;
   --type-menu: .95rem;
   --type-menu-group: .8rem;
   --type-menu-detail: .82rem;
-  --type-title: clamp(2.6rem, 4.5vw, 4.3rem);
-  --type-section: clamp(1.5rem, 2.3vw, 2.2rem);
+  --type-title: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+  --type-section: clamp(1.5rem, 1.25rem + .85vw, 2rem);
   --type-subheading: 1.13rem;
   --type-lead: 1.14rem;
-  --type-home-title: clamp(2rem, 1.6rem + 1.6vw, 3rem);
   --type-home-intro: clamp(1.1rem, 1.47vw, 1.34rem);
   --type-home-section: clamp(1.8rem, 2.9vw, 2.7rem);
   --type-footer: .9rem;
@@ -26,7 +25,7 @@ nav.top :is(.navdrop-trigger, .navdrop-menu a b, .mobilenav > details > summary,
 nav.top .navdrop-menu a span { font-size: var(--type-menu-detail); }
 nav.top .mobilenav-panel a { font-size: var(--type-body); }
 
-main#main h1, #finalwrap h1 { font-size: var(--type-title); line-height: 1.04; }
+main#main h1, #finalwrap h1 { font-size: var(--type-title); line-height: 1.04; overflow-wrap: anywhere; }
 main#main h2, #main .notes h2 { font-size: var(--type-section); line-height: 1.11; }
 main#main h3, #finalwrap h3, #main .step .t { font-size: var(--type-subheading); line-height: 1.35; }
 main#main h4 { font-size: var(--type-body); line-height: 1.35; }
@@ -35,7 +34,7 @@ main#main :is(p, li, dd, td), #main .notes p,
 #main :is(.callout, .step .d, .dep-d, .dep-need, .part-d, .usecase-out),
 #finalwrap :is(p, li) { font-size: var(--type-body); }
 #main .hero p.lede, #main .platform-intro, #main .security-intro { font-size: var(--type-lead); }
-#main .home-start h1 { font-size: var(--type-home-title); line-height: 1.02; overflow-wrap: anywhere; }
+main#main .home-start h1 { line-height: 1.02; }
 #main .home-start > div > p { font-size: var(--type-home-intro); line-height: 1.55; }
 main#main:has(.home-start) section h2 { font-size: var(--type-home-section); }
 
