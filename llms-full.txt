@@ -430,6 +430,8 @@ Check the label below the answer. It identifies a governed metric, a trusted que
 
 Open How this was answered to see the tables, checks, timing and cost. With the SQL grant, you can also see the query.
 
+Its Steps tab shows how the answer ran, measured rather than estimated: each source read, with its tables, the rows it sent and its time, then the join and a bar of where the time went. An answer built in several statements lists each one with its rows, time and first five rows. Without the sources permission you see “Source 1” and “Source 2”; without the SQL grant, no SQL.
+
 Illustrated answer. North has the highest revenue in this sample. Open How this was answered to inspect the steps and SQL.
 
 4 · Untidy data
@@ -458,7 +460,21 @@ How much it helps, with local models, every question asked several times:
 
 The untidy tables are our own, written for these changes, not customer data; the dates-and-totals tables were written after a first version of the fix, so they are not a fully independent test. Nothing in the manufacturing and IT-risk data triggers a note, so those sets show no harm, not a gain. Limits: days are UTC; “in the last 7 days” gets the note but no numbers; a date such as 03/04/2026, which reads two ways, gets no numbers.
 
-5 · Keep it
+5 · Periods
+
+## Questions about a period
+
+Ask reads the calendar periods a question names (halves, quarters, months and years) and checks that the query keeps to them.
+
+- Periods compared. “Revenue in Q1 2026 versus Q2 2026” gets one figure per quarter. A query that adds the periods together goes back to the model once; if it still does, Ask asks once per period and puts the results side by side, or says the periods were added together. Fiscal periods and “between March and May” are left to the model.
+- One period. “Orders each month of the first half of 2026” keeps its rows to January to June. When the query filters its date column to another range, such as the whole year, the range is moved to the period’s dates without another model call, and the checks say so. A range such as “from January to March 2026” or “since March 2026” is not one period, and a query that keeps the period in its own way (for example `LIKE '2026-03-%'` over dates kept as text) is left as written.
+- A period with no rows. When the data’s dates lie outside the period, the answer says so, for example “The order_date values in the data run from 2026-01-01 to 2026-12-26, so none fall in the second half of 2025.” It no longer shows rows from other dates instead.
+- Date functions from another database. When a source rejects `strftime` or `DATE_FORMAT`, Ask rewrites the year, month and day formats into the source’s own functions before asking the model again. A month comes back as its first day, such as `2026-03-01`.
+- Governed metrics. Back-to-back months, quarters or years compared become the metric’s breakdown by that unit, and a named half or month becomes the metric’s window, with a note on the answer.
+
+Periods are read from English wording. A week, a fiscal period or a period named in another language is left to the model.
+
+6 · Keep it
 
 ## Save or monitor an answer
 
@@ -469,7 +485,7 @@ The untidy tables are our own, written for these changes, not customer data; the
 
 Illustrated dashboard with two tiles from one request.
 
-6 · Your own files
+7 · Your own files
 
 ## Ask about a file you attach
 
@@ -479,7 +495,7 @@ Only you can use the file, in this conversation. It stays encrypted until you re
 
 Illustrated file answer. Harbor Plastics accounts for five late deliveries in the sample.
 
-7 · Bigger questions
+8 · Bigger questions
 
 ## Review a deep analysis plan
 
@@ -489,7 +505,7 @@ If a detail is missing, Ask may clarify it first, for example “Which quarter?�
 
 Illustrated plan. Review the proposed steps before running the analysis.
 
-8 · Shortcuts
+9 · Shortcuts
 
 ## Commands, skills and what Ask remembers
 
@@ -499,7 +515,7 @@ Illustrated plan. Review the proposed steps before running the analysis.
 
 Typing `/` lists the commands.
 
-9 · In the Ask sidebar
+10 · In the Ask sidebar
 
 ## Agents, Code risk and Vendor risk
 
@@ -509,7 +525,7 @@ Typing `/` lists the commands.
 
 Ask also works in Microsoft Teams, under your own identity, when your administrator sets it up.
 
-10 · Help
+11 · Help
 
 ## When something looks wrong
 
@@ -803,7 +819,7 @@ For each user the gateway signs a five-minute assertion, exchanges it for that u
 
 SQL never changes Fusion: `INSERT`, `UPDATE`, `DELETE` and `MERGE` on a Fusion source are refused (SQLSTATE `25006`) before anything is sent, in Ask, the SQL API and `jdbc:fusionrest:`. Changes go through actions a person approves.
 
-- Add the pod. In the console under Ship (advanced pages), open Agents → Systems agents may write to and add it as Oracle Fusion (invoice holds), with its base URL (`https://<pod host>`) and an integration user’s `user:password` or a bearer token. The label covers any Fusion resource.
+- Add the pod. In the console under Ship (advanced pages), open Agents → Systems agents may write to and add it as Oracle Fusion (REST actions), with its base URL (`https://<pod host>`) and an integration user’s `user:password` or a bearer token. The label covers any Fusion resource.
 - Find operations. On Agent actions, choose that system, enter a REST resource (`salesOrdersForOrderHub`, or a full path) and choose Find operations. The list comes from the resource’s `/describe`.
 - Keep the ones agents may propose: create (`POST`), update (`PATCH …/{key}`), upsert (`POST` with `Upsert-Mode: true`; prefer it when a repeat must not make a second row) and each custom action, such as `releaseHold` and `applyHold` on sales orders. Deletes are not offered.
 
@@ -4585,6 +4601,8 @@ Title: What’s new — ThinkingSense
 Select a release for its notes or jump to deployment commands and build defaults. Before updating a running deployment, read the [upgrading guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
 
 Jump to a release
+
+New in 1.1.2: Ask keeps to the periods a question names, and shows how each answer ran. Two periods compared, such as “Q1 2026 versus Q2 2026”, each get their own figure instead of one total. A question about one period, such as “each month of the first half of 2026”, keeps its rows to that period: a query over the whole year is narrowed to the half without another model call. A period with no rows says which dates the data holds, rather than showing rows from other dates. Date formatting a model writes for another database (`strftime`, `DATE_FORMAT`) is rewritten into the source’s own date functions. Under How this was answered → Steps, each answer now shows, measured, every source it read, the rows and time of each, the join, and where the time went; an answer built in several steps shows each step’s SQL and first five rows. The website’s colours are the default theme; a saved theme is kept. On the manufacturing and IT-risk test sets the same questions pass as in 1.1.1. No settings or stored data change. A deployment that pulls `:1.1` gets this release. [Periods in Ask](https://thinkingsense-ai.github.io/ask-guide.html#periods) · [Release notes](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.2)
 
 New in 1.1.1: Ask writes better SQL on untidy data, and Oracle Fusion Applications becomes a data source. Ask now notes, for each table, what its column names don’t say: totals rows mixed in, rows loaded twice, numbers or dates kept as text, one value spelled several ways, codes such as 99 for “no answer”, times stored as numbers, one column per month. It gives the exact numbers for a date asked about in such a column, checks the rows a query returns, and says plainly when a trusted answer’s own query fails. On our own untidy test tables, local models went from 24 of 60 answers right to 60 of 60, with no change on the manufacturing and IT-risk sets. Oracle Fusion can be read through BI Publisher or through its REST APIs, where filters, top-n sorts and join keys go to Fusion and each person can read as their own Fusion user. Agents change Fusion only through approved actions, each sent once, and an Order-to-Cash pack sets up the model, the ontology and ten trusted questions. Neither Fusion route has run against a real Fusion pod yet. DuckDB now runs every query across sources; the earlier join engines and the 29 settings that tuned them, such as `OMNIGATE_FEDERATION_ENGINE`, are gone. A deployment that pulls `:1.1` gets this release. [Oracle Fusion guide](https://thinkingsense-ai.github.io/oracle-fusion.html) · [Ask on untidy data](https://thinkingsense-ai.github.io/ask-guide.html#untidy) · [Release notes](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.1)
 

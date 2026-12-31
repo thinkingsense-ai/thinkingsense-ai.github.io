@@ -657,7 +657,7 @@
   <h2>Changing Fusion: agent actions only</h2>
   <p>SQL never changes Fusion: <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> and <code>MERGE</code> on a Fusion source are refused (SQLSTATE <code>25006</code>) before anything is sent, in Ask, the SQL API and <code>jdbc:fusionrest:</code>. Changes go through actions a person approves.</p>
   <ol class="source-steps">
-    <li><strong>Add the pod.</strong> In the console under <b>Ship</b> (advanced pages), open <b>Agents → Systems agents may write to</b> and add it as <b>Oracle Fusion (invoice holds)</b>, with its base URL (<code>https://&lt;pod host&gt;</code>) and an integration user&rsquo;s <code>user:password</code> or a bearer token. The label covers any Fusion resource.</li>
+    <li><strong>Add the pod.</strong> In the console under <b>Ship</b> (advanced pages), open <b>Agents → Systems agents may write to</b> and add it as <b>Oracle Fusion (REST actions)</b>, with its base URL (<code>https://&lt;pod host&gt;</code>) and an integration user&rsquo;s <code>user:password</code> or a bearer token. The label covers any Fusion resource.</li>
     <li><strong>Find operations.</strong> On <b>Agent actions</b>, choose that system, enter a REST resource (<code>salesOrdersForOrderHub</code>, or a full path) and choose <b>Find operations</b>. The list comes from the resource&rsquo;s <code>/describe</code>.</li>
     <li><strong>Keep the ones agents may propose:</strong> create (<code>POST</code>), update (<code>PATCH …/{key}</code>), upsert (<code>POST</code> with <code>Upsert-Mode: true</code>; prefer it when a repeat must not make a second row) and each custom action, such as <code>releaseHold</code> and <code>applyHold</code> on sales orders. Deletes are not offered.</li>
   </ol>
