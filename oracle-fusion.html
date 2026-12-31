@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oracle Fusion Applications — ThinkingSense</title>
+<!-- SITE-META:start (written by tools/site_nav.py) -->
+<link rel="canonical" href="https://thinkingsense-ai.github.io/oracle-fusion.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ThinkingSense documentation">
+<meta property="og:title" content="Oracle Fusion Applications — ThinkingSense">
+<meta property="og:description" content="Connect Oracle Fusion Applications through BI Publisher or its REST APIs: what is sent to Fusion, per-user sign-in, changes through approved agent actions, the Order-to-Cash pack and the limits.">
+<meta property="og:url" content="https://thinkingsense-ai.github.io/oracle-fusion.html">
+<meta name="twitter:card" content="summary">
+<link rel="help" type="text/plain" href="llms.txt" title="Documentation map for AI tools">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://thinkingsense-ai.github.io/oracle-fusion.html#article",
+   "headline": "Oracle Fusion Applications",
+   "name": "Oracle Fusion Applications — ThinkingSense",
+   "description": "Connect Oracle Fusion Applications through BI Publisher or its REST APIs: what is sent to Fusion, per-user sign-in, changes through approved agent actions, the Order-to-Cash pack and the limits.",
+   "url": "https://thinkingsense-ai.github.io/oracle-fusion.html",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://thinkingsense-ai.github.io/#website"
+   },
+   "publisher": {
+    "@id": "https://www.thinkingsense.ai/#organization"
+   },
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "ThinkingSense",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://www.thinkingsense.ai/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Docs",
+     "item": "https://thinkingsense-ai.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://thinkingsense-ai.github.io/guide.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Oracle Fusion Applications",
+     "item": "https://thinkingsense-ai.github.io/oracle-fusion.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- SITE-META:end -->
+<meta name="description" content="Connect Oracle Fusion Applications through BI Publisher or its REST APIs: what is sent to Fusion, per-user sign-in, changes through approved agent actions, the Order-to-Cash pack and the limits.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23102f29'/%3E%3Cg transform='translate(50 50) scale(.066) translate(-512 -494)'%3E%3Cpolygon points='512,190 805,350 805,672 512,830 218,672 218,350' fill='none' stroke='%2319d6d1' stroke-width='36' stroke-linejoin='round'/%3E%3Cg stroke='%2361e8e1' stroke-width='34'%3E%3Cline x1='512' y1='190' x2='512' y2='512'/%3E%3Cline x1='218' y1='672' x2='512' y2='512'/%3E%3Cline x1='805' y1='672' x2='512' y2='512'/%3E%3C/g%3E%3Ccircle cx='512' cy='192' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='218' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='805' cy='672' r='53' fill='%2361e8e1'/%3E%3Ccircle cx='512' cy='512' r='93' fill='%230ca9a9'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8;
+    --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff; --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38;
+    --navy:#0c3c38; --navy-soft:#f4f8f5; --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38;
+    --teal:#0c3c38; --teal-soft:#e6f2eb; --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#78988d;
+    --shadow:0 1px 2px rgba(16,47,41,.05), 0 12px 28px -14px rgba(16,47,41,.2);
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
+  }
+
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,sans-serif; font-size:16px; line-height:1.6; overflow-x:hidden; }
+  code,.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;}
+  kbd{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; font-size:.85em; background:var(--panel-2); border:1px solid var(--rule-strong); border-radius:4px; padding:1px 6px;}
+  h1,h2,h3{font-family:var(--display); font-weight:600; margin:0; text-wrap:balance;}
+  p{margin:0 0 1em;}
+  a{color:var(--accent);}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+  section{padding:64px 0;}
+  .rule-top{border-top:1px solid var(--rule);}
+
+  /* ---------------- nav ---------------- */
+  nav.top{ position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--rule); }
+  nav.top .inner{ max-width:1080px; margin:0 auto; padding:14px 28px; display:flex; align-items:center; justify-content:space-between; }
+  .brand{ display:flex; align-items:center; gap:9px; font-weight:750; font-size:15px; }
+  .navlinks{ display:flex; gap:22px; font-size:13.5px; font-weight:600; color:var(--ink-dim); }
+  .navlinks a{ color:var(--ink-dim); text-decoration:none; white-space:nowrap; }
+  .navlinks a:hover{ color:var(--accent); }
+  .navdrop{ position:relative; flex:none; }
+  .navdrop-trigger{ display:flex; align-items:center; gap:5px; font:inherit; color:inherit; background:none; border:none; padding:0; cursor:pointer; white-space:nowrap; }
+  .navdrop-trigger:hover{ color:var(--accent); }
+  .navdrop-trigger .caret{ font-size:9px; transition:transform .15s; }
+  .navdrop:hover .navdrop-trigger .caret, .navdrop:focus-within .navdrop-trigger .caret{ transform:rotate(180deg); }
+  .navdrop-menu{ display:none; position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:14px; padding:6px; background:var(--panel); border:1px solid var(--rule); border-radius:10px; box-shadow:var(--shadow); min-width:168px; z-index:30; }
+  .navdrop-menu::before{ content:""; position:absolute; top:-14px; left:0; right:0; height:14px; }
+  .navdrop:hover .navdrop-menu, .navdrop:focus-within .navdrop-menu{ display:block; }
+  .navdrop-menu a{ display:block; padding:8px 10px; border-radius:6px; font-weight:600; white-space:nowrap; }
+  .navdrop-menu a:hover{ background:var(--panel-2); }
+  .brandwrap{ display:flex; align-items:center; gap:10px; flex:none; }
+  .brand-docs{ font-size:12px; font-weight:650; color:var(--ink-dim); text-decoration:none; border:1px solid var(--rule-strong); border-radius:6px; padding:2px 8px; }
+  .brand-docs:hover{ color:var(--accent); border-color:var(--accent); }
+  .navcta{ display:flex; gap:10px; flex:none; }
+  @media (max-width:860px){
+    .navlinks{ display:none; }
+    nav.top .inner{ gap:12px; }
+  }
+  @media (max-width:520px){
+    .navcta .btn:not(.primary){ display:none; }
+  }
+
+  .btn{ display:inline-flex; align-items:center; gap:7px; font-size:13.5px; font-weight:650; padding:9px 16px; border-radius:9px; border:1px solid var(--rule-strong); background:var(--panel); color:var(--ink); text-decoration:none; }
+  .btn:hover{ border-color:var(--accent); color:var(--accent); }
+  .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+  .btn.primary:hover{ opacity:.92; color:#fff; }
+  .btn.small{ padding:6px 12px; font-size:12px; }
+
+  /* ---------------- hero ---------------- */
+  .hero{ padding:88px 0 56px; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--accent); background:var(--accent-soft); padding:5px 12px; border-radius:999px; margin-bottom:22px; }
+  .hero h1{ font-size:52px; line-height:1.08; max-width:760px; margin-bottom:20px; }
+  .hero h1 em{ font-style:normal; color:var(--accent); }
+  .hero p.lede{ color:var(--ink-dim); font-size:18.5px; max-width:640px; margin-bottom:32px; }
+  .hero-ctas{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:44px; }
+  .hero-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:14px; overflow:hidden; }
+  @media (max-width:760px){ .hero-stats{ grid-template-columns:repeat(2,1fr);} .hero h1{font-size:38px;} }
+  .hero-stat{ background:var(--panel); padding:18px 20px; }
+  .hero-stat .v{ font-size:22px; font-weight:750; font-variant-numeric:tabular-nums; }
+  .hero-stat .l{ font-size:11.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.04em; margin-top:2px; }
+
+  /* ---------------- section chrome ---------------- */
+  .section-head{ margin-bottom:8px; }
+  .kicker{ font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--accent); margin-bottom:10px; }
+  .section-head h2{ font-size:32px; margin-bottom:14px; }
+  .section-sub{ color:var(--ink-dim); font-size:16px; max-width:680px; margin-bottom:36px; }
+  .capjump{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:34px; }
+  .capjump a{ font-size:12.4px; font-weight:650; padding:6px 13px; border-radius:999px; border:1px solid var(--rule-strong); color:var(--ink-dim); text-decoration:none; }
+  .capjump a:hover{ border-color:var(--accent); color:var(--accent); }
+  .capgroup{ margin-top:40px; scroll-margin-top:90px; }
+  .capgroup:first-of-type{ margin-top:0; }
+  .capgroup-head{ display:flex; align-items:baseline; gap:8px; width:100%; font:inherit; font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-dim); margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid var(--rule); background:none; border-left:none; border-right:none; border-top:none; cursor:pointer; text-align:left; }
+  .capgroup-head:hover{ color:var(--accent); }
+  .capgroup-head .n{ font-variant-numeric:tabular-nums; color:var(--ink-faint); font-weight:600; text-transform:none; letter-spacing:normal; }
+  .capgroup-head .chev{ margin-left:auto; font-size:13px; transition:transform .15s ease; color:var(--ink-faint); }
+  .capgroup.open .capgroup-head .chev{ transform:rotate(90deg); }
+  .capgroup .grid4{ display:none; }
+  .capgroup.open .grid4{ display:grid; }
+
+  .model-strip{ display:flex; align-items:stretch; gap:0; margin-bottom:16px; }
+  .model-step{ flex:1; background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:18px 16px; box-shadow:var(--shadow); }
+  .model-step .model-num{ font-family:var(--display); font-size:12px; font-weight:650; color:var(--accent); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
+  .model-step h4{ font-size:16.5px; font-weight:750; margin-bottom:6px; }
+  .model-step p{ font-size:12.6px; color:var(--ink-dim); margin:0; }
+  .model-arrow{ display:flex; align-items:center; justify-content:center; width:34px; flex:none; color:var(--ink-faint); font-size:20px; }
+  @media (max-width:820px){ .model-strip{ flex-direction:column; gap:10px; } .model-arrow{ width:auto; height:20px; transform:rotate(90deg); } }
+  .model-governed{ border:1.5px dashed var(--rule-strong); border-radius:12px; padding:12px 18px; text-align:center; font-size:12.8px; font-weight:650; color:var(--ink-dim); margin-bottom:32px; }
+  .model-governed b{ color:var(--ink); }
+
+  /* ---------------- feature grid ---------------- */
+  .grid4{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .grid4 > *, .grid2 > *, .footer-grid > *{ min-width:0; }
+  .conn-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(108px,1fr)); gap:10px; }
+  .conn-tile{ display:flex; flex-direction:column; align-items:center; gap:7px; padding:12px 6px; border-radius:12px; background:var(--panel); border:1px solid var(--rule); text-align:center; }
+  .conn-badge{ width:34px; height:34px; border-radius:9px; display:grid; place-items:center; color:#fff; font-size:11.5px; font-weight:800; letter-spacing:-0.02em; flex:none; }
+  .conn-tile .conn-label{ font-size:11px; font-weight:600; color:var(--ink-dim); line-height:1.25; }
+  .conn-tile.ghost{ background:var(--panel-2); border-style:dashed; }
+  .conn-tile.ghost .conn-label{ color:var(--ink-faint); }
+  @media (max-width:900px){ .grid4{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .grid4{grid-template-columns:1fr;} }
+  .feature{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:22px 20px; box-shadow:var(--shadow); }
+  .feature .num{ font-family:var(--display); font-size:13px; font-weight:650; color:var(--ink-faint); margin-bottom:10px; }
+  .feature h3{ font-family:'Inter'; font-size:15.5px; font-weight:700; margin-bottom:8px; }
+  .feature p{ font-size:13.6px; color:var(--ink-dim); margin:0; }
+
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .grid3 > *{ min-width:0; }
+  .usecase{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:22px 20px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:14px; }
+  .usecase-label{ font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); }
+  .usecase-q{ font-family:var(--display); font-size:17px; font-weight:650; line-height:1.35; color:var(--ink); }
+  .usecase-sys{ display:flex; flex-wrap:wrap; gap:6px; }
+  .sys-pill{ font-size:11.5px; font-weight:650; padding:4px 10px; border-radius:999px; border:1px solid var(--rule-strong); color:var(--ink-dim); }
+  .usecase-out{ font-size:13.6px; color:var(--ink-dim); margin-top:auto; padding-top:10px; border-top:1px solid var(--rule); }
+  .problem-callout{ background:var(--panel-2); border:1px solid var(--rule-strong); border-radius:14px; padding:22px 24px; margin-top:24px; }
+  .problem-callout .pc-label{ font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; color:var(--amber); margin-bottom:10px; }
+  .problem-callout p{ font-size:13.8px; color:var(--ink-dim); margin:0; line-height:1.6; max-width:820px; }
+  .problem-callout p + p{ margin-top:12px; }
+
+  /* ---------------- diagrams ---------------- */
+  figure.diagram{ margin:0 0 40px; background:var(--panel); border:1px solid var(--rule); border-radius:16px; padding:26px 22px 20px; box-shadow:var(--shadow); }
+  figure.diagram.flywheel-diagram{ border:1.5px solid var(--teal); box-shadow:0 0 0 1px var(--teal-soft), var(--shadow); }
+  .flywheel-badges{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px; }
+  .flywheel-badge{ background:var(--teal-soft); border:1px solid var(--teal); border-radius:999px; padding:7px 14px; font-size:12.5px; font-weight:650; color:var(--teal); }
+  figure.diagram svg{ width:100%; height:auto; display:block; }
+  figure.diagram figcaption{ font-size:13px; color:var(--ink-faint); margin-top:14px; text-align:center; }
+  .diagram text{ font-family:'Inter',sans-serif; }
+
+  /* ---------------- docs / code ---------------- */
+  .docs-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
+  .docs-grid > div{ min-width:0; }
+  @media (max-width:820px){ .docs-grid{grid-template-columns:1fr;} }
+  .table-scroll{ overflow-x:auto; border-radius:12px; }
+  .step{ display:flex; gap:12px; margin-bottom:22px; }
+  .step .num{ flex:none; width:26px; height:26px; border-radius:8px; background:var(--accent-soft); color:var(--accent); font-size:12px; font-weight:750; display:grid; place-items:center; margin-top:2px; }
+  .step .t{ font-size:14.5px; font-weight:650; margin-bottom:4px; }
+  .step .d{ font-size:13.5px; color:var(--ink-dim); }
+  pre.code{ background:var(--code-bg); color:var(--code-ink); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:13px; line-height:1.65; margin:8px 0 0; box-shadow:var(--shadow); }
+  pre.code .c{color:var(--code-comment);} pre.code .k{color:var(--code-accent);} pre.code .s{color:var(--code-string);}
+  .cfg-table{ width:100%; border-collapse:collapse; font-size:13px; background:var(--panel); border:1px solid var(--rule); border-radius:12px; overflow:hidden; box-shadow:var(--shadow); }
+  .cfg-table th{ text-align:left; background:var(--panel-2); font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-faint); padding:10px 14px; font-weight:700; }
+  .cfg-table td{ padding:10px 14px; border-top:1px solid var(--rule); vertical-align:top; }
+  .cfg-table td:first-child{ font-family:'JetBrains Mono',monospace; font-size:12px; white-space:nowrap; color:var(--accent-strong); }
+  .callout{ border:1px solid var(--rule); border-left:3px solid var(--accent); border-radius:10px; background:var(--panel); padding:16px 18px; font-size:13.8px; color:var(--ink-dim); box-shadow:var(--shadow); }
+  .callout b{ color:var(--ink); }
+
+  /* ---------------- editions ---------------- */
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:700px){ .grid2{grid-template-columns:1fr;} }
+  .edition{ background:var(--panel); border:1px solid var(--rule); border-radius:16px; padding:26px 24px; box-shadow:var(--shadow); }
+  .edition.commercial{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent), var(--shadow); }
+  .edition h3{ font-family:'Inter'; font-size:18px; font-weight:750; margin-bottom:4px; }
+  .edition .price{ font-size:13px; color:var(--ink-faint); margin-bottom:16px; }
+  .edition ul{ margin:0; padding:0 0 0 18px; font-size:13.8px; color:var(--ink-dim); }
+  .edition li{ margin-bottom:7px; }
+
+  /* ---------------- demo ---------------- */
+  .demo-frame-wrap{ border:1px solid var(--rule); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); background:var(--panel-2); }
+  .demo-frame-bar{ display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--rule); font-size:12px; color:var(--ink-faint); }
+  .demo-frame-bar .dots{ display:flex; gap:6px; }
+  .demo-frame-bar .dots span{ width:9px; height:9px; border-radius:50%; background:var(--rule-strong); }
+  iframe.demo{ width:100%; height:640px; border:none; display:block; background:var(--panel); }
+
+  /* ---------------- footer ---------------- */
+  footer{ padding:50px 0 70px; border-top:1px solid var(--rule); }
+  .footer-grid{ display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:24px; margin-bottom:36px; }
+  @media (max-width:760px){ .footer-grid{grid-template-columns:1fr 1fr;} }
+  .footer-grid h4{ font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-faint); font-weight:700; margin-bottom:12px; }
+  .footer-grid ul{ list-style:none; margin:0; padding:0; }
+  .footer-grid li{ margin-bottom:8px; }
+  .footer-grid a{ color:var(--ink-dim); text-decoration:none; font-size:13.5px; }
+  .footer-grid a:hover{ color:var(--accent); }
+  .footer-bottom{ font-size:12.5px; color:var(--ink-faint); border-top:1px solid var(--rule); padding-top:20px; }
+
+  .g-fig{margin:18px 0 8px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow)}
+  .g-fig img{display:block;width:100%;height:auto}
+  .g-fig figcaption{padding:10px 16px;font-size:13px;color:var(--ink-dim);border-top:1px solid var(--rule)}
+  .g-sec h3{font-size:20px;margin:30px 0 8px}
+  .g-sec p,.g-sec li{color:var(--ink-dim);max-width:720px}
+  .g-sec code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:13px;background:var(--panel-2);border:1px solid var(--rule);padding:1px 6px;border-radius:5px}
+  .g-table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0}
+  .g-table th,.g-table td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  .g-table th{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-faint)}
+
+  /* nav fit */
+  nav.top .inner{ max-width:1240px; gap:14px; }
+  .navlinks{ gap:16px; font-size:13px; }
+  .mobilenav{ display:none; position:relative; margin-left:auto; }
+  .mobilenav summary{ list-style:none; cursor:pointer; font-size:13px; font-weight:650; padding:7px 12px; border:1px solid var(--rule-strong); border-radius:9px; background:var(--panel); color:var(--ink); }
+  .mobilenav summary::-webkit-details-marker{ display:none; }
+  .mobilenav-panel{ position:absolute; right:0; top:calc(100% + 8px); z-index:40; min-width:220px; display:grid; padding:6px; background:var(--panel); border:1px solid var(--rule); border-radius:10px; box-shadow:var(--shadow); }
+  .mobilenav-panel a{ padding:9px 10px; border-radius:6px; font-size:14px; font-weight:600; color:var(--ink); text-decoration:none; }
+  .mobilenav-panel a:hover{ background:var(--panel-2); }
+  @media (max-width:1180px){ .brand-docs{ display:none; } }
+  @media (max-width:980px){ .navlinks{ display:none; } .mobilenav{ display:block; } }
+
+  /* ===== thinkingsense.ai skin ===== */
+  :root{ --radius:18px; }
+  html{ scroll-behavior:auto; }
+  body{ font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  code,.mono,kbd{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; }
+  h1,h2,h3,.model-step .model-num{ font-family:var(--display); }
+  h1,h2{ font-weight:500; letter-spacing:-.04em; line-height:1.06; }
+  h3{ font-weight:600; letter-spacing:-.01em; }
+  .wrap, nav.top .inner{ max-width:1160px; }
+  nav.top{ background:var(--bg); backdrop-filter:none; }
+  .brand{ font-size:1.18rem; font-weight:760; letter-spacing:-.06em; color:var(--ink); }
+  .brand-docs{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.06em; text-transform:uppercase; font-size:10.5px; border-radius:5px; color:var(--accent); border-color:var(--accent); }
+  .navlinks a, .navlinks .navdrop-trigger{ font-weight:660; }
+  .btn{ border-radius:8px; border-color:var(--rule-strong); background:transparent; min-height:41px; }
+  .btn:hover{ background:var(--mist); color:var(--ink); border-color:var(--rule-strong); }
+  .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+  .btn.primary:hover{ background:var(--accent-strong); border-color:var(--accent-strong); color:var(--on-accent); opacity:1; }
+  :focus-visible{ outline:3px solid #087969; outline-offset:4px; }
+  .eyebrow, .kicker{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.085em; font-weight:680; }
+  .eyebrow{ background:var(--accent-soft); border:1px solid var(--rule); border-radius:6px; font-size:11px; }
+  .kicker{ font-size:12px; }
+  .hero{ padding:clamp(56px,8vw,104px) 0 clamp(36px,5vw,56px); }
+  .hero h1{ font-size:clamp(2rem,3.9vw,3.2rem); max-width:22ch; letter-spacing:-.045em; line-height:1.03; }
+  .hero h1 em{ color:var(--accent); }
+  .hero-ctas{ margin-bottom:40px; }
+  .hero-stats{ border-radius:var(--radius); }
+  .hero-stat .v{ font-family:var(--display); font-weight:500; font-size:1.55rem; letter-spacing:-.02em; }
+  .hero-stat .l{ font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.05em; font-size:10.5px; }
+  .section-head h2{ font-size:clamp(1.5rem,2.5vw,2.15rem); }
+  section{ padding:clamp(48px,7vw,88px) 0; }
+  section.rule-top:nth-of-type(even){ background:var(--mist); }
+  .rule-top{ border-top:1px solid var(--rule); }
+  .outcome, .role, .start-card, .stack-card, .hero-stat, .card, .panel, figure.diagram, .layer-wrap, .wf, .pack, .model-step, .conn-tile{ border-radius:var(--radius); }
+  :root{ --hero-glow:#e6f2eb; }
+
+
+  nav.top + .wrap{ background:radial-gradient(ellipse at 78% 20%, var(--hero-glow) 0, transparent 60%); max-width:none; padding:0; }
+  nav.top + .wrap > .hero{ max-width:1160px; margin:0 auto; padding-left:28px; padding-right:28px; }
+  pre.code{ background:var(--code-bg); border-radius:12px; }
+  footer{ background:var(--bg); }
+  /* diagram: data = slate, logic = amber, action = green */
+  .ly-chip-d{ fill:var(--purple-soft); stroke:var(--purple); }
+  .ls-d span{ background:var(--purple-soft); border-color:var(--purple); }
+  .ly-chip-l{ fill:var(--amber-soft); stroke:var(--amber); }
+  .ls-l span{ background:var(--amber-soft); border-color:var(--amber); }
+  .ly-flow-p{ stroke:var(--amber); }
+
+    /* logo */
+  .brand .logo{ width:34px; height:auto; flex:none; }
+  .logo .lg-hex{ stroke:var(--logo-hex); }
+  .logo .lg-spoke{ stroke:var(--logo-node); }
+  .logo .lg-node{ fill:var(--logo-node); }
+  .logo .lg-hub{ fill:var(--logo-hub); }
+  /* ===== mobile fit ===== */
+  .stepcard > *, .grid2 > *, .grid3 > *, .split > *, .proof-grid > *, .footer-grid > *, .hero-stats > *{ min-width:0; }
+  pre, pre.code{ max-width:100%; overflow-x:auto; }
+  @media (max-width:760px){
+    p, li, h1, h2, h3, h4, td, th, dd, code{ overflow-wrap:anywhere; }
+    table{ display:block; max-width:100%; overflow-x:auto; }
+    .navcta .btn.small{ padding:6px 10px; }
+    nav.top .inner{ padding-left:16px; padding-right:16px; gap:8px; }
+    .brand{ font-size:1.05rem; }
+    .wrap{ padding-left:20px; padding-right:20px; }
+  }
+
+  /* PAGE:start */
+  .g-sec{ scroll-margin-top:70px; }
+  .g-sec h2{ font-size:clamp(1.5rem,2.4vw,2.05rem); margin-bottom:12px; }
+  .g-sec h3{ scroll-margin-top:80px; }
+  .g-sec h4{ scroll-margin-top:80px; }
+  .task-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  @media (max-width:980px){ .task-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .task-grid{ grid-template-columns:1fr; } }
+  .task{ display:flex; flex-direction:column; gap:4px; padding:16px; border:1px solid var(--rule); border-radius:var(--radius); background:var(--panel); box-shadow:var(--shadow); text-decoration:none; color:var(--ink); }
+  .task:hover{ border-color:var(--accent); }
+  .task b{ font-size:14.5px; }
+  .task:hover b{ color:var(--accent); }
+  .task span{ font-size:12.8px; color:var(--ink-dim); }
+  .ops-links{ margin:0 0 18px; padding:0 0 0 18px; display:grid; gap:8px; max-width:760px; }
+  .g-table.ts td:first-child{ width:34%; color:var(--ink); font-weight:600; }
+  .g-table.ts td{ color:var(--ink-dim); }
+  .source-header{ padding-top:clamp(1.25rem,4vw,3rem); }
+  .source-header h1{ font-size:clamp(2rem,4vw,3rem); line-height:1.1; }
+  main#main > section.g-sec{ background:var(--bg); padding-block:clamp(1.5rem,4vw,3rem); }
+  main#main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .g-sec ul, .source-steps{ padding-inline-start:1.45rem; margin:.65rem 0 1rem; }
+  .g-sec li + li, .g-sec p + p{ margin-top:.55rem; }
+  .g-sec strong, .g-sec b{ color:var(--ink); }
+  .source-steps li::marker{ color:var(--accent); font-weight:700; }
+  .g-sec h4{ margin:1.5rem 0 .5rem; font-size:1.04rem; }
+  .g-sec code{ overflow-wrap:anywhere; }
+  .g-sec pre{ overflow:auto; max-width:720px; padding:1rem; background:var(--mist); border:1px solid var(--rule); border-radius:var(--radius); }
+  .g-sec pre code{ padding:0; border:0; background:transparent; }
+  .g-sec .g-fig, #connect .toc{ max-width:720px; }
+  /* PAGE:end */
+
+  /* SITE-NAV:start (written by tools/site_nav.py; edit there) */
+  /* Brand: the colours, type and shapes of www.thinkingsense.ai, which has no dark mode, so neither do these pages. */
+  :root{ color-scheme:light;
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f8f5; --mist:#f4f8f5; --ink:#112e30; --ink-dim:#506665; --ink-faint:#506665;
+    --rule:#d8e5df; --rule-strong:#a8bfb8; --forest:#0c3c38; --forest-2:#0c3c38; --mint:#a7e8cc; --on-accent:#ffffff;
+    --logo-hex:#087969; --logo-node:#2fa58f; --logo-hub:#0c3c38; --navy:#0c3c38; --navy-soft:#f4f8f5;
+    --accent:#087969; --accent-soft:#e6f2eb; --accent-strong:#0c3c38; --teal:#0c3c38; --teal-soft:#e6f2eb;
+    --amber:#8a4b14; --amber-soft:#fbefe3; --purple:#20474a; --purple-soft:#e8f3ee;
+    --code-bg:#0c3c38; --code-ink:#d7e7e0; --code-accent:#9fd3bf; --code-string:#f8cb80; --code-comment:#adc4ba;
+    --diagram-ink:#0c3c38; --diagram-line:#78988d;
+    --hero-dark:#0c3c38; --hero-card:#173b40; --hero-line:#52736d; --hero-text:#c7d9d6; --hero-mint:#a7e8cc; --foot-text:#c9ddd5;
+    --hero-glow:transparent; --radius:10px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    --display:var(--sans); }
+  body{ font-family:var(--sans); }
+  h1, h2, h3{ font-family:var(--display); font-weight:700; }
+  h1{ letter-spacing:-.03em; }
+  h2{ letter-spacing:-.02em; }
+  .eyebrow, .kicker{ font-family:var(--sans); font-weight:600; letter-spacing:.1em; color:var(--accent); }
+  .eyebrow{ background:none; border:0; border-radius:0; padding:0; font-size:12.5px; }
+  .btn{ font-weight:600; }
+  #main .btn, #main .btn.large{ border-radius:8px; }
+  nav.top .btn{ border-radius:8px; }
+  nav.top{ background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  #main > section{ background:var(--bg); }
+  #main > section.rule-top{ border-top:1px solid var(--rule); }
+  #main .hero{ padding-block:clamp(1.75rem,4vw,3rem); }
+  #main .hero .hero-ctas{ margin-bottom:1rem; }
+  #main :where(section, h2, h3, h4)[id]{ scroll-margin-top:5rem; }
+  .reference-screen, .release-index{ margin:1rem 0; }
+  .reference-screen summary, .release-index summary{ color:var(--accent); cursor:pointer; font-weight:600; }
+  .reference-screen{ max-width:760px; }
+  .req-label{ display:none; }
+  @media(max-width:600px){
+    .cfg-table.requirements, .requirements tbody, .requirements tr, .requirements td{ display:block; width:100%; }
+    .requirements thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .requirements tr{ padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+    .cfg-table.requirements td{ border:0; padding:.2rem 0; }
+    .cfg-table.requirements td:first-child{ font:700 1rem/1.4 var(--sans); color:var(--ink); }
+    .req-label{ display:block; color:var(--accent); font-size:.8rem; font-weight:600; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+  .skip-link{ position:absolute; left:-9999px; top:10px; z-index:50; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--accent); font-weight:680; }
+  .skip-link:focus{ left:12px; }
+  .section-head h1{ font-size:clamp(1.5rem,2.5vw,2.15rem); margin-bottom:14px; }
+  .toc{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin-top:26px; padding:14px 16px; border:1px solid var(--rule); border-radius:12px; background:var(--panel); font-size:13.5px; }
+  .toc .toc-h{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-right:4px; }
+  .toc a{ text-decoration:none; }
+  .toc a:hover{ text-decoration:underline; }
+  .tablewrap{ max-width:100%; overflow-x:auto; }
+  .cfg-table code{ font-size:12px; }
+  .cfg-table.plain td:first-child{ font-family:inherit; font-size:13px; white-space:normal; color:var(--ink); font-weight:650; }
+  .sub-h{ font-family:var(--display); font-size:17px; font-weight:700; letter-spacing:-.01em; margin:30px 0 12px; }
+  .tech-steps{ margin:6px 0 20px; padding-left:22px; display:grid; gap:10px; font-size:14.5px; color:var(--ink-dim); max-width:960px; }
+  .tech-steps b{ color:var(--ink); }
+  .tech-steps pre.code{ margin-top:10px; font-size:12.5px; }
+  .tech-list{ margin:6px 0 18px; padding-left:20px; display:grid; gap:9px; font-size:14.5px; color:var(--ink-dim); max-width:960px; }
+  .tech-list b{ color:var(--ink); }
+  .tech-steps, .tech-list{ grid-template-columns:minmax(0,1fr); }
+  .tech-steps li, .tech-list li{ min-width:0; overflow-wrap:anywhere; }
+  /* SITE-NAV:end */
+</style>
+<link rel="stylesheet" href="admin-guide.css">
+<link rel="stylesheet" href="wordmark.css">
+<link rel="stylesheet" href="typography.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="controls.css">
+</head>
+<body>
+
+<nav class="top" aria-label="Documentation">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="inner">
+    <div class="brandwrap">
+      <a class="brand product-wordmark" href="https://www.thinkingsense.ai/" title="ThinkingSense product site">
+        <svg class="logo" viewBox="150 124 724 740" aria-hidden="true" focusable="false"><polygon class="lg-hex" points="512,190 805,350 805,672 512,830 218,672 218,350" fill="none" stroke-width="36" stroke-linejoin="round"/><g class="lg-spoke" stroke-width="34"><line x1="512" y1="190" x2="512" y2="512"/><line x1="218" y1="672" x2="512" y2="512"/><line x1="805" y1="672" x2="512" y2="512"/></g><circle class="lg-node" cx="512" cy="192" r="53"/><circle class="lg-node" cx="218" cy="672" r="53"/><circle class="lg-node" cx="805" cy="672" r="53"/><circle class="lg-hub" cx="512" cy="512" r="93"/></svg><span>thinking sense</span>
+      </a>
+      <a class="brand-docs" href="index.html">Docs</a>
+    </div>
+    <div class="navlinks">
+      <details class="navdrop" name="docs-navigation">
+        <summary class="navdrop-trigger">Get started</summary>
+        <div class="navdrop-menu" id="sitenav-start">
+          <a href="deploy-docker.html"><b>Quick start with Docker</b><span>The free edition on your machine, then a first question</span></a>
+          <a href="deploy.html"><b>Choose a deployment</b><span>Local Docker, AWS, Azure, Google Cloud or Oracle Cloud</span></a>
+          <a href="demo-data.html"><b>Sample data</b><span>Data sets with approved questions, and what to ask them</span></a>
+          <a href="demo.html"><b>Product tour</b><span>45 screens of Ask and the admin console</span></a>
+        </div>
+      </details>
+      <details class="navdrop current" name="docs-navigation">
+        <summary class="navdrop-trigger">Guides</summary>
+        <div class="navdrop-menu" id="sitenav-guides">
+          <a href="ask-guide.html"><b>Use the Ask app</b><span>Ask, check, save and share answers</span></a>
+          <a href="guide.html"><b>Admin guide</b><span>Connect sources, set access, check answers</span></a>
+          <a href="admin-sources.html"><b>Data sources</b><span>Connect a database and check a known record</span></a>
+          <a href="oracle-fusion.html" aria-current="page"><b>Oracle Fusion</b><span>Read Fusion, per-user sign-in, approved writes</span></a>
+          <a href="admin-access.html"><b>Users and access</b><span>Set sign-in, workspace access and column rules</span></a>
+          <a href="admin-quality.html"><b>Answer quality</b><span>Review, test and improve answers</span></a>
+          <a href="admin-operations.html"><b>Deployment operations</b><span>Health, agent workflows and troubleshooting</span></a>
+          <a href="admin-cheatsheet.html"><b>Admin cheat sheet</b><span>Every page of the admin console</span></a>
+        </div>
+      </details>
+      <details class="navdrop" name="docs-navigation">
+        <summary class="navdrop-trigger">Use cases</summary>
+        <div class="navdrop-menu" id="sitenav-usecases">
+          <a href="solutions.html"><b>All use cases</b><span>Walkthroughs, datasets and edition requirements</span></a>
+          <a href="it-risk.html"><b>IT and operational risk</b><span>One question across two databases, then an approved action</span></a>
+          <a href="code-risk.html"><b>Code risk</b><span>Published vulnerabilities to approved changes</span></a>
+          <a href="vendor-risk.html"><b>Vendor risk</b><span>Vendors, their evidence and what is still open</span></a>
+        </div>
+      </details>
+      <details class="navdrop" name="docs-navigation">
+        <summary class="navdrop-trigger">Platform &amp; security</summary>
+        <div class="navdrop-menu" id="sitenav-how">
+          <a href="platform.html"><b>Architecture overview</b><span>Components, the query path, and where permissions apply</span></a>
+          <a href="ontology.html"><b>Ontology &amp; knowledge graph</b><span>Entities, metrics and terms, and how they are reviewed</span></a>
+          <a href="agents.html"><b>Governed agents</b><span>Triggers, tools, rules and approvals</span></a>
+          <a href="models.html"><b>Model tuning</b><span>Train a small model for a task you repeat</span></a>
+          <a href="security.html"><b>Security</b><span>Identity, row and column rules, audit history</span></a>
+          <a href="evidence.html"><b>Benchmarks and evidence</b><span>Benchmark results and how they were measured</span></a>
+        </div>
+      </details>
+      <details class="navdrop" name="docs-navigation">
+        <summary class="navdrop-trigger">Reference</summary>
+        <div class="navdrop-menu" id="sitenav-reference">
+          <a href="api.html"><b>APIs and protocols</b><span>HTTP, PostgreSQL wire protocol, MCP and workflows</span></a>
+          <a href="configuration.html"><b>Configuration</b><span>Environment variables, ports and defaults</span></a>
+          <a href="connectors.html"><b>Connectors</b><span>Every supported source, and how to add one</span></a>
+          <a href="releases.html"><b>What’s new</b><span>What changed in each version</span></a>
+        </div>
+      </details>
+    </div>
+    <div class="mobilenav">
+      <details>
+        <summary>Menu</summary>
+        <div class="mobilenav-panel"><a href="index.html">Docs home</a>
+          <div class="mn-group"><div class="mn-group-title">Get started</div>
+            <a href="deploy-docker.html">Quick start with Docker</a>
+            <a href="deploy.html">Choose a deployment</a>
+            <a href="demo-data.html">Sample data</a>
+            <a href="demo.html">Product tour</a>
+          </div>
+          <div class="mn-group"><div class="mn-group-title">Guides</div>
+            <a href="ask-guide.html">Use the Ask app</a>
+            <a href="guide.html">Admin guide</a>
+            <a href="admin-sources.html">Data sources</a>
+            <a href="oracle-fusion.html" aria-current="page">Oracle Fusion</a>
+            <a href="admin-access.html">Users and access</a>
+            <a href="admin-quality.html">Answer quality</a>
+            <a href="admin-operations.html">Deployment operations</a>
+            <a href="admin-cheatsheet.html">Admin cheat sheet</a>
+          </div>
+          <div class="mn-group"><div class="mn-group-title">Use cases</div>
+            <a href="solutions.html">All use cases</a>
+            <a href="it-risk.html">IT and operational risk</a>
+            <a href="code-risk.html">Code risk</a>
+            <a href="vendor-risk.html">Vendor risk</a>
+          </div>
+          <div class="mn-group"><div class="mn-group-title">Platform &amp; security</div>
+            <a href="platform.html">Architecture overview</a>
+            <a href="ontology.html">Ontology &amp; knowledge graph</a>
+            <a href="agents.html">Governed agents</a>
+            <a href="models.html">Model tuning</a>
+            <a href="security.html">Security</a>
+            <a href="evidence.html">Benchmarks and evidence</a>
+          </div>
+          <div class="mn-group"><div class="mn-group-title">Reference</div>
+            <a href="api.html">APIs and protocols</a>
+            <a href="configuration.html">Configuration</a>
+            <a href="connectors.html">Connectors</a>
+            <a href="releases.html">What’s new</a>
+          </div>
+          <div class="compact-action"><a href="deploy-docker.html">Quick start</a></div>
+        </div>
+      </details>
+    </div>
+    <div class="navcta">
+      <a class="btn small primary" href="deploy-docker.html">Quick start</a>
+    </div>
+  </div>
+</nav>
+<main id="main">
+<div class="wrap">
+  <header class="source-header">
+    <a class="guide-back" href="admin-sources.html">← Data sources</a>
+    <h1>Oracle Fusion Applications</h1>
+  </header>
+</div>
+
+<section class="g-sec" id="choose"><div class="wrap">
+  <h2>Two ways to read Fusion</h2>
+  <p>Since 1.1.1, Oracle Fusion Applications can be a data source in two ways. Pick one per source; both are read-only. Each uses an interface Oracle documents, and ThinkingSense installs nothing in Fusion except, on the BI Publisher route, its own data model and report.</p>
+  <div class="table-scroll"><table class="g-table">
+    <thead><tr><th></th><th>BI Publisher</th><th>REST</th></tr></thead>
+    <tbody>
+      <tr><td><b>Source type</b></td><td>Oracle Fusion Applications</td><td>Oracle Fusion Applications (REST)</td></tr>
+      <tr><td><b>What you query</b></td><td>Fusion&rsquo;s database views, in Oracle SQL</td><td>REST resources (orders, invoices, receipts…) as tables</td></tr>
+      <tr><td><b>Each statement</b></td><td>one report call, whole result</td><td>paged reads, with filters sent to Fusion</td></tr>
+      <tr><td><b>Who it reads as</b></td><td>the source&rsquo;s sign-in</td><td>the source&rsquo;s sign-in, or each person as their own Fusion user</td></tr>
+      <tr><td><b>Best for</b></td><td>history, KPIs, views REST doesn&rsquo;t offer</td><td>current records, joins with other sources, per-user data security</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout" style="margin-top:18px"><b>Not yet run against a real Fusion pod.</b> Both routes, per-user sign-in, actions and the Order-to-Cash pack are covered by tests against stubs built from Oracle&rsquo;s documentation. Before production use, run the pod check and the pack&rsquo;s ten questions on a non-production pod. See <a href="#limits">Limits</a>.</div>
+  <nav class="toc" aria-label="On this page">
+    <a href="#bip">BI Publisher</a>
+    <a href="#rest">REST</a>
+    <a href="#sent">What is sent to Fusion</a>
+    <a href="#guards">Guard rails</a>
+    <a href="#per-user">Per-user sign-in</a>
+    <a href="#actions">Changing Fusion</a>
+    <a href="#o2c">Order-to-Cash pack</a>
+    <a href="#limits">Limits</a>
+  </nav>
+</div></section>
+
+<section class="rule-top g-sec" id="bip"><div class="wrap">
+  <h2>Through BI Publisher</h2>
+  <p>Each statement is one HTTPS report call to Fusion&rsquo;s report service. Put the Fusion user and password in the source&rsquo;s user and password fields, not the URL.</p>
+  <h3>Oracle Fusion Applications</h3>
+  <ol class="source-steps">
+    <li><strong>Add the source.</strong> On <b>Data sources</b>, choose <b>Oracle Fusion Applications</b> with the URL <code>jdbc:thinkingsense:https://&lt;pod host&gt;</code>.</li>
+    <li><strong>First connect installs the objects.</strong> The driver installs its own data model and report in <code>/Custom/ThinkingSense</code> (<code>folder=</code> to change). The Fusion user needs the BI Author role and the BI Publisher data source <code>ApplicationDB_FSCM</code> (<code>dataSource=</code> for another, such as <code>ApplicationDB_HCM</code>). <code>bootstrapOnConnect=false</code> skips the install when the objects are already in place.</li>
+    <li><strong>Choose the schema.</strong> <code>schema=</code> (default <code>FUSION</code>) is where Ask and federated queries list tables.</li>
+  </ol>
+  <p>A statement over 24,573 bytes is refused before it is sent (SQLSTATE <code>54000</code>), the most Fusion&rsquo;s data model can decode.</p>
+  <h3>Oracle Fusion Applications (existing RP_ARB report)</h3>
+  <p>The URL is <code>jdbc:wsdl://&lt;pod host&gt;</code>. It uses the <code>/Custom/Financials/RP_ARB.xdo</code> report that Fusion database tools already install, and adds nothing to the catalog. <code>schemas</code> (default <code>FUSION</code>) and <code>tables</code> (comma-separated <code>LIKE</code> patterns) bound what is listed. Sign-in is basic, an OAuth client, or a JWT the driver signs (<code>authType</code>: <code>BASIC</code>, <code>OAUTH</code>, <code>JWT</code>); <code>caBundle</code> adds a CA. It reads ISO dates and Oracle&rsquo;s <code>DD-MON-RR</code> text. On this route, certificates and host names are checked as normal and nothing is set JVM-wide; a redirect to a sign-in page is refused with a clear message, and errors keep their ORA number.</p>
+  <h3>On both</h3>
+  <ul>
+    <li><strong>Read-only on every path.</strong> A <code>jdbc:thinkingsense:</code> connection is always opened with <code>readOnly=true</code>, whatever the URL says; <code>allowDml</code>, <code>allowDdl</code>, <code>allowPlsql</code> and <code>autoCommit</code> are dropped from it, and DML, DDL and PL/SQL are refused (<code>42501</code>) before anything is sent. A <code>jdbc:wsdl:</code> source accepts one <code>SELECT</code> or <code>WITH</code> per statement.</li>
+    <li><strong>Oracle SQL.</strong> Ask, metrics and federated joins write Oracle SQL for the source. Each statement is a separate report call with no database session, so scans are not split, row-level security is applied by ThinkingSense rather than pushed into Oracle, and no statistics or query history are read from it.</li>
+  </ul>
+</div></section>
+
+<section class="rule-top g-sec" id="rest"><div class="wrap">
+  <h2>Through Fusion&rsquo;s REST APIs</h2>
+  <ol class="source-steps">
+    <li><strong>Add the source.</strong> On <b>Data sources</b>, choose <b>Oracle Fusion Applications (REST)</b>. Its settings name the pod (<code>baseUrl</code>), the resources to read (<code>resources</code>), any child resources (<code>children</code>) and the sign-in.</li>
+    <li><strong>Sign in.</strong> Use <code>user</code> and <code>password</code>, a <code>bearerToken</code>, or an OAuth client registered in the pod&rsquo;s identity domain: <code>clientId</code>, <code>clientSecret</code>, <code>tokenUrl</code> (the domain&rsquo;s <code>/oauth2/v1/token</code>, https) and optionally <code>scope</code>. A client&rsquo;s token is kept until a minute before it expires and asked for again after a 401. Keep <code>password</code>, <code>clientSecret</code> and <code>bearerToken</code> as <code>vault://</code> or <code>cyberark://</code> references, or encrypted values. Saving the source list again without retyping them keeps the saved ones, unless the pod, user, client or token URL changed. No error carries a secret.</li>
+    <li><strong>Check the pod first.</strong> <code>scripts/fusion_rest_check/check.py</code> reads a non-production pod (GET only) and writes a report of what it supports: framework versions, row caps, <code>q</code> forms, <code>expand</code>, <code>orderBy</code>, and whether a second user sees fewer rows.</li>
+  </ol>
+  <p><strong>Tables.</strong> Each resource becomes a read-only table in schema <code>fa</code>, with Fusion&rsquo;s own attribute names and types from its <code>/describe</code> document. A bare name is looked up under <code>fscmRestApi/resources/11.13.18.05</code> (<code>restRoot=</code> to change); a full path such as <code>crmRestApi/resources/11.13.18.05/accounts</code> is used as given. <code>children=salesOrdersForOrderHub.lines</code> adds <code>salesOrdersForOrderHub_lines</code>, with the order&rsquo;s <code>HeaderId</code> first: join it to the parent on that key. A child needs a parent whose primary key is one attribute.</p>
+  <p><strong>From SQL tools.</strong> <code>jdbc:fusionrest:https://&lt;pod host&gt;?resources=salesOrdersForOrderHub,receivablesInvoices</code> gives the same tables to any JDBC tool, read-only, with the Fusion user and password (or <code>bearerToken</code>) as connection properties.</p>
+  <p><strong>Settings:</strong> <code>pageSize</code> (500 or fewer), <code>frameworkVersion</code> (default 4; filters need 2 or later), <code>timeoutSeconds</code> (120), <code>statistics</code>, <code>maxLookupKeys</code> (1,000), <code>keyLookupRows</code> (2,000), <code>pushdown</code>.</p>
+</div></section>
+
+<section class="rule-top g-sec" id="sent"><div class="wrap">
+  <h2>What is sent to Fusion</h2>
+  <p>Only what a query needs travels. Every filter is also checked again on the rows that come back, so a looser request can cost rows on the wire but cannot change an answer.</p>
+  <ul>
+    <li><strong>Columns.</strong> Only the columns the query uses (<code>fields</code>).</li>
+    <li><strong>Filters</strong> that Fusion evaluates the same way SQL does go as its <code>q</code>, on attributes the describe document marks queryable: <code>=</code> and <code>&lt;&gt;</code> on text, numbers and dates; <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code> on numbers and dates; <code>LIKE</code>, <code>UPPER(…)</code>, <code>IN</code>, <code>NOT IN</code>, <code>BETWEEN</code>, <code>IS [NOT] NULL</code>, and <code>OR</code> when every branch qualifies. Filters on timestamps and booleans, ranges on text, joins, sorting and totals run on the rows that come back.</li>
+    <li><strong>Top-n.</strong> <code>ORDER BY &lt;column&gt; FETCH FIRST n</code> (with or without <code>OFFSET</code>) on a queryable number, date or timestamp column asks Fusion for those rows only, in order: the five latest orders are one request of five rows. Rows whose sort value is null are read by a request of their own and placed where SQL puts them. Text sorts, sorts on several columns or on an expression, and top-n reads of more than 10,000 rows read the table the plain way.</li>
+    <li><strong>Join keys.</strong> In a join with another source, the other source is read first and its join keys go to Fusion as <code>q</code>, so Fusion sends only the rows the join keeps. Joining 5,000 orders to the 3 customers of one region brought back 375 rows instead of 5,000. A long key list is split into several requests, each <code>q</code> under 4,000 characters. This applies to a queryable text, number or date attribute, up to <code>maxLookupKeys</code> keys, on a table with more than <code>keyLookupRows</code> rows (smaller tables are read whole). Child tables are read whole. <a href="configuration.html#OMNIGATE_DUCKDB_CONNECTOR_KEY_LOOKUP"><code>OMNIGATE_DUCKDB_CONNECTOR_KEY_LOOKUP=false</code></a> turns this off for every connector.</li>
+    <li><strong>Child rows</strong> come through the parent (<code>expand</code>), 100 parents a request; a filter on <code>HeaderId</code> goes to Fusion.</li>
+    <li><strong>Paging.</strong> A resource whose primary key is one number is read in key order, so rows changed mid-read are not skipped or repeated. Others page by offset.</li>
+    <li><strong>Planner sizes.</strong> Each table reports its row count (one <code>totalResults</code> request, kept 15 minutes; <code>statistics=false</code> to skip) and its key, so joins are ordered by real sizes.</li>
+    <li><strong>Fallback.</strong> If Fusion refuses a filter or a sort, the table is read the plain way and gives the same rows. <code>pushdown=false</code> turns filters and key paging off.</li>
+  </ul>
+</div></section>
+
+<section class="rule-top g-sec" id="guards"><div class="wrap">
+  <h2>Guard rails</h2>
+  <p>These keep Ask and agents from crowding out the pod&rsquo;s own users.</p>
+  <ul>
+    <li><strong>Requests in flight.</strong> At most <code>maxConcurrentRequests</code> (default 4) to one pod at once, across all queries; sources on one pod with the same setting share it.</li>
+    <li><strong>Rows per read.</strong> A read that brings back more than <code>maxScanRows</code> rows (default 100,000) stops with an error naming the table: filter it on a queryable attribute, or read long history through BI Publisher or bulk extract. A query that needs only its first rows stops early and is not affected.</li>
+    <li><strong>Cancel.</strong> A cancelled or timed-out query stops its request in flight within a tenth of a second.</li>
+  </ul>
+</div></section>
+
+<section class="rule-top g-sec" id="per-user"><div class="wrap">
+  <h2>Each person as their own Fusion user</h2>
+  <p>On a REST source, per-user sign-in makes every query read as the Fusion user mapped from the person who asked. Fusion&rsquo;s own roles and data security then decide the rows, and no Fusion password is stored.</p>
+  <ol class="source-steps">
+    <li><strong>In the pod&rsquo;s identity domain,</strong> give the OAuth client the JWT assertion grant and upload the certificate of a signing key.</li>
+    <li><strong>On the source,</strong> add the client (<code>clientId</code>, <code>clientSecret</code>, <code>tokenUrl</code>), <code>assertionKey</code> (the private key, a PKCS#8 PEM; keep it as a <code>vault://</code> or <code>cyberark://</code> reference or an encrypted value), <code>assertionKeyId</code> (the certificate&rsquo;s alias) and, if the domain wants another audience, <code>assertionAudience</code> (default <code>https://identity.oraclecloud.com/</code>).</li>
+    <li><strong>Map people to Fusion users</strong> with one of: <code>fusionUsers</code> (<code>alice@example.com=ALICE.SMITH,bob@example.com=BOB.JONES</code>); <code>fusionUserAttribute</code>, a sign-in attribute from SAML or SCIM; or <code>fusionUserIsSignIn=true</code> when ThinkingSense user names are Fusion user names.</li>
+  </ol>
+  <p>For each user the gateway signs a five-minute assertion, exchanges it for that user&rsquo;s token, and keeps the token until a minute before it expires (for up to 1,000 users at once). Someone with no Fusion user, or a request with no signed-in user, is refused before anything is sent. With <code>unmappedUsers=service</code> they read as the source&rsquo;s own sign-in instead, which suits scheduled agents. Row counts the planner uses come from whoever first read the table; they guide the plan only and are never shown as rows.</p>
+</div></section>
+
+<section class="rule-top g-sec" id="actions"><div class="wrap">
+  <h2>Changing Fusion: agent actions only</h2>
+  <p>SQL never changes Fusion: <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> and <code>MERGE</code> on a Fusion source are refused (SQLSTATE <code>25006</code>) before anything is sent, in Ask, the SQL API and <code>jdbc:fusionrest:</code>. Changes go through actions a person approves.</p>
+  <ol class="source-steps">
+    <li><strong>Add the pod.</strong> In the console under <b>Ship</b> (advanced pages), open <b>Agents → Systems agents may write to</b> and add it as <b>Oracle Fusion (invoice holds)</b>, with its base URL (<code>https://&lt;pod host&gt;</code>) and an integration user&rsquo;s <code>user:password</code> or a bearer token. The label covers any Fusion resource.</li>
+    <li><strong>Find operations.</strong> On <b>Agent actions</b>, choose that system, enter a REST resource (<code>salesOrdersForOrderHub</code>, or a full path) and choose <b>Find operations</b>. The list comes from the resource&rsquo;s <code>/describe</code>.</li>
+    <li><strong>Keep the ones agents may propose:</strong> create (<code>POST</code>), update (<code>PATCH …/{key}</code>), upsert (<code>POST</code> with <code>Upsert-Mode: true</code>; prefer it when a repeat must not make a second row) and each custom action, such as <code>releaseHold</code> and <code>applyHold</code> on sales orders. Deletes are not offered.</li>
+  </ol>
+  <ul>
+    <li><strong>Checked bodies.</strong> A body may hold only the attributes Fusion lets a caller set; mandatory ones are required on create. List and record parameters, such as <code>holdRequests</code>, are typed as lists and objects. Each request is sent with the content type Fusion expects.</li>
+    <li><strong>A person approves first.</strong> The approver&rsquo;s dry run shows the method, URL, headers and body, without the credential.</li>
+    <li><strong>Sent once.</strong> Running the same call again (a restart, another replica, a replayed event) reports the first answer and sends nothing. A timeout or a 5xx is not sent again, since the first call may have landed; only a clear refusal (a 4xx, or a host that isn&rsquo;t allowed) may be retried.</li>
+    <li>Kept actions run as the system&rsquo;s integration user, not per person.</li>
+  </ul>
+</div></section>
+
+<section class="rule-top g-sec" id="o2c"><div class="wrap">
+  <h2>The Order-to-Cash pack</h2>
+  <p><code>docs/packs/oracle-fusion-o2c</code> in the server repository sets up Order-to-Cash on a REST source named <code>fa</code>. Every name in it is an attribute Oracle documents for REST API version 11.13.18.05 (release 26D), such as <code>OnHoldFlag</code>, <code>PaymentDaysLate</code> and <code>UnappliedAmount</code>. Nothing in it is fitted to one company&rsquo;s data.</p>
+  <ul>
+    <li><strong>15 resources</strong> with their children, across Order Management, Shipping, Receivables and Advanced Collections, plus backlog, on-hand inventory, items and price lists, ready to paste into the source.</li>
+    <li><strong>A semantic model:</strong> 8 entities, 15 metrics (orders on hold, order value and backlog, open and overdue receivables, unapplied cash, backordered lines…) and 6 views.</li>
+    <li><strong>An ontology</strong> of 8 concepts, each mapped to its table and columns. It arrives as a proposal for a steward to approve.</li>
+    <li><strong>Ten trusted questions</strong> with reference SQL, answered the same way every time with no model writing SQL.</li>
+  </ul>
+  <ol class="source-steps">
+    <li><strong>Add the source</strong> as <b>Oracle Fusion Applications (REST)</b>, named <code>fa</code>, and paste the pack&rsquo;s resources and children.</li>
+    <li><strong>Load the pack</strong> with <code>scripts/fusion_o2c_pack/load.py</code>. It keeps an existing semantic model unless you pass <code>--replace-model</code>, and skips questions already in the bank.</li>
+    <li><strong>Approve the ontology proposal</strong> on the Ontology page.</li>
+    <li><strong>Run the ten questions on the pod.</strong> Each should come back right within 10 seconds; the pack&rsquo;s README gives the command.</li>
+  </ol>
+  <div class="table-scroll"><table class="g-table ts">
+    <thead><tr><th>The ten questions</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>Holds</td><td>How many open sales orders are on hold? Which sales orders are on hold, and what is holding each one?</td></tr>
+      <tr><td>Orders</td><td>What is the open order backlog by currency? How many sales orders are in each status? Which five customers have the largest open order backlog in US dollars?</td></tr>
+      <tr><td>Receivables</td><td>Which ten customers owe us the most? How much of our receivables is overdue? What does our receivables aging look like? How much unapplied cash does each customer have?</td></tr>
+      <tr><td>Shipping</td><td>Which warehouses have the most backordered shipment lines?</td></tr>
+    </tbody>
+  </table></div>
+  <p>REST gives today&rsquo;s records, not history: KPI history, such as a DSO trend, comes from BI Publisher or a bulk extract. Aging uses Fusion&rsquo;s <code>PaymentDaysLate</code>, so an installment not yet due counts as current. Hold codes are configured per company; the pack lists none of its own.</p>
+</div></section>
+
+<section class="rule-top g-sec" id="limits"><div class="wrap">
+  <h2>Limits</h2>
+  <ul>
+    <li><strong>No route has run against a real Fusion pod.</strong> Both routes, per-user sign-in, actions and the Order-to-Cash pack are covered by stubs only: a BI Publisher stub that runs SQL on an Oracle-mode database, a REST stub that answers <code>/describe</code>, <code>q</code>, <code>orderBy</code>, <code>expand</code> and the identity domain&rsquo;s token endpoint, and an Order-to-Cash pod with Oracle&rsquo;s attribute names. Run <code>scripts/fusion_rest_check/check.py</code> and the pack&rsquo;s ten questions on a non-production pod first.</li>
+    <li><strong>The BI Publisher data model can run any statement.</strong> The ThinkingSense driver&rsquo;s data model, installed on first connect, runs the statement it is sent with <code>EXECUTE IMMEDIATE</code>, and its report is readable by the BI Consumer role. The gateway only ever sends reads, but a Fusion user with BI Consumer could call that report directly. Until this changes, after the first connect remove BI Consumer&rsquo;s permission on the data model and report under <code>/Custom/ThinkingSense</code> in the BI catalog (the driver installs them only when they are missing, unless <code>rebuildObjects=true</code>), or use the existing RP_ARB report type.</li>
+    <li><strong>BI Publisher reads are not paged.</strong> A query is one report run, cut to <code>maxRows</code> after the whole result arrives. Large views rely on the row limit Ask writes into its SQL. <code>SELECT … FOR UPDATE</code> counts as a read.</li>
+    <li><strong>REST:</strong> timestamp and boolean filters are kept in SQL until their <code>q</code> form is confirmed on a pod; text sorts and sorts on several columns read the table the plain way; child tables are read whole in a join.</li>
+  </ul>
+  <p>Full detail: the <a href="https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.1">1.1.1 release notes</a>.</p>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="docs-foot-cols">
+      <div>
+        <a class="product-wordmark" href="https://www.thinkingsense.ai/"><svg class="logo" viewBox="150 124 724 740" aria-hidden="true" focusable="false"><polygon class="lg-hex" points="512,190 805,350 805,672 512,830 218,672 218,350" fill="none" stroke-width="36" stroke-linejoin="round"/><g class="lg-spoke" stroke-width="34"><line x1="512" y1="190" x2="512" y2="512"/><line x1="218" y1="672" x2="512" y2="512"/><line x1="805" y1="672" x2="512" y2="512"/></g><circle class="lg-node" cx="512" cy="192" r="53"/><circle class="lg-node" cx="218" cy="672" r="53"/><circle class="lg-node" cx="805" cy="672" r="53"/><circle class="lg-hub" cx="512" cy="512" r="93"/></svg> <span>thinking sense</span></a>
+        <p>Guides and technical reference.</p>
+      </div>
+        <details class="foot-group"><summary>Guides</summary>
+        <ul>
+          <li><a href="deploy-docker.html">Quick start with Docker</a></li>
+          <li><a href="deploy.html">Choose a deployment</a></li>
+          <li><a href="demo-data.html">Sample data</a></li>
+          <li><a href="demo.html">Product tour</a></li>
+          <li><a href="ask-guide.html">Use the Ask app</a></li>
+          <li><a href="guide.html">Admin guide</a></li>
+          <li><a href="admin-sources.html">Data sources</a></li>
+          <li><a href="oracle-fusion.html" aria-current="page">Oracle Fusion</a></li>
+          <li><a href="admin-access.html">Users and access</a></li>
+          <li><a href="admin-quality.html">Answer quality</a></li>
+          <li><a href="admin-operations.html">Deployment operations</a></li>
+          <li><a href="admin-cheatsheet.html">Admin cheat sheet</a></li>
+        </ul></details>
+        <details class="foot-group"><summary>Platform &amp; use cases</summary>
+        <ul>
+          <li><a href="platform.html">Architecture overview</a></li>
+          <li><a href="ontology.html">Ontology &amp; knowledge graph</a></li>
+          <li><a href="agents.html">Governed agents</a></li>
+          <li><a href="models.html">Model tuning</a></li>
+          <li><a href="security.html">Security</a></li>
+          <li><a href="evidence.html">Benchmarks and evidence</a></li>
+          <li><a href="solutions.html">All use cases</a></li>
+          <li><a href="it-risk.html">IT and operational risk</a></li>
+          <li><a href="code-risk.html">Code risk</a></li>
+          <li><a href="vendor-risk.html">Vendor risk</a></li>
+          <li><a href="https://thinkingsense-ai.github.io/Docker/video-demo/">Recorded demos</a></li>
+        </ul></details>
+        <details class="foot-group"><summary>Resources</summary>
+        <ul>
+          <li><a href="api.html">APIs and protocols</a></li>
+          <li><a href="configuration.html">Configuration</a></li>
+          <li><a href="connectors.html">Connectors</a></li>
+          <li><a href="releases.html">What’s new</a></li>
+          <li><a href="https://github.com/thinkingsense-ai/Docker">Docker repository</a></li>
+          <li><a href="llms.txt">llms.txt for AI tools</a></li>
+          <li><a href="llms-full.txt">Full docs in Markdown</a></li>
+          <li><a href="sitemap.xml">Sitemap</a></li>
+        </ul></details>
+    </div>
+    <div class="foot-fine">© 2026 Thinking Sense. Thinking Sense is proprietary software. The free-edition Docker image is publicly available. See the Docker repository for its terms.</div>
+  </div>
+  <script>
+    (() => {
+      const wide = matchMedia("(min-width: 961px)");
+      const groups = document.querySelectorAll("footer .foot-group");
+      function setLayout() { groups.forEach(group => { group.open = wide.matches; }); }
+      setLayout();
+      wide.addEventListener("change", setLayout);
+    })();
+  </script>
+</footer>
+
+<!-- SITE-NAV:js:start (written by tools/site_nav.py) -->
+<script>
+(function(){
+  const nav = document.querySelector('nav.top');
+  const menus = nav.querySelectorAll('.navdrop, .mobilenav > details');
+  function closeOutside(target) {
+    menus.forEach(menu => {
+      if (menu.open && !menu.contains(target)) menu.open = false;
+    });
+  }
+  document.addEventListener('click', event => {
+    closeOutside(event.target);
+    if (event.target.closest('.mobilenav-panel a, .navdrop-menu a')) closeOutside(null);
+  });
+  document.addEventListener('focusin', event => closeOutside(event.target));
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const menu = Array.from(menus).find(item => item.open);
+    if (menu) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+  window.matchMedia('(max-width:960px)').addEventListener('change', () => closeOutside(null));
+})();
+</script>
+<!-- SITE-NAV:js:end -->
+</body>
+</html>
