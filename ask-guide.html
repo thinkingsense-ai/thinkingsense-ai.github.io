@@ -636,7 +636,7 @@
     <h1>Use the Ask app</h1>
     <p class="lede">Choose a workspace and ask “What was revenue last month?” Open the answer’s source details, then try “Break that down by region.” Your access rules hide restricted columns and can mask values as <code>***</code>.</p>
     <nav class="capjump" aria-label="On this page">
-      <a href="#sign-in">Sign in</a><a href="#ask">Ask</a><a href="#check">Check the answer</a><a href="#untidy">Untidy data</a><a href="#keep">Keep it</a>
+      <a href="#sign-in">Sign in</a><a href="#ask">Ask</a><a href="#check">Check the answer</a><a href="#untidy">Untidy data</a><a href="#periods">Periods</a><a href="#keep">Keep it</a>
       <a href="#files">Your own files</a><a href="#bigger">Bigger questions</a><a href="#shortcuts">Shortcuts</a>
       <a href="#pages">Agents and risk pages</a><a href="#help">When something looks wrong</a>
     </nav>
@@ -675,6 +675,7 @@
       <h2>Check how the answer was built</h2>
       <p>Check the label below the answer. It identifies a governed metric, a trusted question or “Not from a certified metric.” Nearby labels show the source, confidence and checks passed.</p>
       <p>Open <b>How this was answered</b> to see the tables, checks, timing and cost. With the SQL grant, you can also see the query.</p>
+      <p>Its <b>Steps</b> tab shows how the answer ran, measured rather than estimated: each source read, with its tables, the rows it sent and its time, then the join and a bar of where the time went. An answer built in several statements lists each one with its rows, time and first five rows. Without the sources permission you see &ldquo;Source 1&rdquo; and &ldquo;Source 2&rdquo;; without the SQL grant, no SQL.</p>
     </div>
     <figure class="g-fig"><img src="img/tour/as-answer.jpg" alt="Sample revenue answer with a chart and results by territory" loading="lazy"><figcaption>Illustrated answer. North has the highest revenue in this sample. Open <b>How this was answered</b> to inspect the steps and SQL.</figcaption></figure>
   </div>
@@ -711,10 +712,26 @@
   </div>
 </section>
 
+<section class="rule-top ag" id="periods">
+  <div class="wrap">
+    <div class="kicker">5 · Periods</div>
+    <h2>Questions about a period</h2>
+    <p>Ask reads the calendar periods a question names (halves, quarters, months and years) and checks that the query keeps to them.</p>
+    <ul class="ag-list">
+      <li><b>Periods compared.</b> &ldquo;Revenue in Q1 2026 versus Q2 2026&rdquo; gets one figure per quarter. A query that adds the periods together goes back to the model once; if it still does, Ask asks once per period and puts the results side by side, or says the periods were added together. Fiscal periods and &ldquo;between March and May&rdquo; are left to the model.</li>
+      <li><b>One period.</b> &ldquo;Orders each month of the first half of 2026&rdquo; keeps its rows to January to June. When the query filters its date column to another range, such as the whole year, the range is moved to the period&rsquo;s dates without another model call, and the checks say so. A range such as &ldquo;from January to March 2026&rdquo; or &ldquo;since March 2026&rdquo; is not one period, and a query that keeps the period in its own way (for example <code>LIKE '2026-03-%'</code> over dates kept as text) is left as written.</li>
+      <li><b>A period with no rows.</b> When the data&rsquo;s dates lie outside the period, the answer says so, for example &ldquo;The order_date values in the data run from 2026-01-01 to 2026-12-26, so none fall in the second half of 2025.&rdquo; It no longer shows rows from other dates instead.</li>
+      <li><b>Date functions from another database.</b> When a source rejects <code>strftime</code> or <code>DATE_FORMAT</code>, Ask rewrites the year, month and day formats into the source&rsquo;s own functions before asking the model again. A month comes back as its first day, such as <code>2026-03-01</code>.</li>
+      <li><b>Governed metrics.</b> Back-to-back months, quarters or years compared become the metric&rsquo;s breakdown by that unit, and a named half or month becomes the metric&rsquo;s window, with a note on the answer.</li>
+    </ul>
+    <p class="section-sub" style="margin:22px 0 0">Periods are read from English wording. A week, a fiscal period or a period named in another language is left to the model.</p>
+  </div>
+</section>
+
 <section class="rule-top ag" id="keep">
   <div class="wrap ag-row">
     <div>
-      <div class="kicker">5 · Keep it</div>
+      <div class="kicker">6 · Keep it</div>
       <h2>Save or monitor an answer</h2>
       <ul class="ag-list">
         <li><b>Save</b> adds the answer to one of your dashboards, or to a new one.</li>
@@ -730,7 +747,7 @@
 <section class="rule-top ag" id="files">
   <div class="wrap ag-row">
     <div>
-      <div class="kicker">6 · Your own files</div>
+      <div class="kicker">7 · Your own files</div>
       <h2>Ask about a file you attach</h2>
       <p>With upload access, attach a budget spreadsheet and ask “Which regions went over budget last quarter?” Ask can join CSV, Excel, Parquet or JSON data to Workspace tables. For PDFs, Word files, slides, text or images, it cites the page, slide or heading.</p>
       <p>Only you can use the file, in this conversation. It stays encrypted until you remove it or Workspace retention expires (default 7 days).</p>
@@ -742,7 +759,7 @@
 <section class="rule-top ag" id="bigger">
   <div class="wrap ag-row">
     <div>
-      <div class="kicker">7 · Bigger questions</div>
+      <div class="kicker">8 · Bigger questions</div>
       <h2>Review a deep analysis plan</h2>
       <p>In <b>Deep analysis</b>, review the plan before any step runs. Approve, revise or dismiss it. The results can show which measures move together. Establishing a cause takes more evidence.</p>
       <p>If a detail is missing, Ask may clarify it first, for example “Which quarter?” If enabled, <b>Include the web</b> sends only the search terms and cites its sources. Python analysis runs forecasts and statistics in an isolated container using data you can access.</p>
@@ -754,7 +771,7 @@
 <section class="rule-top ag" id="shortcuts">
   <div class="wrap ag-row">
     <div>
-      <div class="kicker">8 · Shortcuts</div>
+      <div class="kicker">9 · Shortcuts</div>
       <h2>Commands, skills and what Ask remembers</h2>
       <ul class="ag-list">
         <li><b>Type <code>/</code></b> in the composer for commands (a new thread, Deep analysis, copy or export the last answer) and the skills your administrator defined. <code>/name</code> asks that skill's question.</li>
@@ -768,7 +785,7 @@
 
 <section class="rule-top ag" id="pages">
   <div class="wrap">
-    <div class="kicker">9 · In the Ask sidebar</div>
+    <div class="kicker">10 · In the Ask sidebar</div>
     <h2>Agents, Code risk and Vendor risk</h2>
     <ul class="tech-list">
       <li><a href="agents.html">Agents</a> use your access. Preview actions in shadow mode before going live, then review proposals in the inbox.</li>
@@ -781,7 +798,7 @@
 
 <section class="rule-top ag" id="help">
   <div class="wrap">
-    <div class="kicker">10 · Help</div>
+    <div class="kicker">11 · Help</div>
     <h2>When something looks wrong</h2>
     <div class="table-scroll">
       <table class="g-table">
