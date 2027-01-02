@@ -2697,6 +2697,13 @@ Choose how a value is hidden
 - `null`, `redact` (`***`), `partial:N` (`***6789`), `bucket:N` (a salary shown as a band).
 - A masked column keeps its name, so charts and exports still work.
 
+### What a rule covers
+
+- Every name of the table. A rule for `^sales\.orders$` also covers `orders` and `warehouse.sales.orders`. A name that could mean several tables is under the rules of each, so write the schema to be exact.
+- The value stays in the database. A table with a restricted column is read through a list of its other columns, with a masked column already masked.
+- Only SQL the server can account for. For a person a rule restricts, a statement that names the table and can't be read for certain is refused, with the reason. So are `CALL`, `DO` and other commands that don't say which tables they read.
+- Views and functions are separate. A view is a table of its own: give it its own rule. Let only the right people call a function that reads a restricted table.
+
 ### Rules by tag, not by column name
 
 In Settings → Security, review suggested tags or add your own. Approve `pii.email` on a new column and an existing `pii` rule covers it. Suggestions alone do not enforce a rule. Other tags include `financial` and `secret`.
@@ -3648,7 +3655,7 @@ Sources and queries
 | Variable | Default | What it does |
 |---|---|---|
 | OMNIGATE_BACKENDSsecret | unset (no named sources; add them on the admin console's Data sources page); compose sets three demo PostgreSQL sources | The named data sources the server queries, read at start-up; once a source list has been saved from the admin console, that saved list wins over this variable on later starts.Values: Structured: `name=jdbcUrl\|user\|password`, entries separated by `;`; write a `;` inside a URL as `%3B`; user and password may be a `vault://` or `cyberark://` reference. Free edition keeps the first 3 entries and drops the rest with a logged warning; commercial has no limit unless the licence sets one |
-| OMNIGATE_ROUTER_SCHEMA_RULES | unset: one `name:name` rule per source in `OMNIGATE_BACKENDS`; compose sets explicit rules | Sends a statement that mentions `schema.` to the named source, and two or more rules switch on joins across sources.Values: Structured: `schema:source` pairs, comma-separated, first match wins |
+| OMNIGATE_ROUTER_SCHEMA_RULES | unset: one `name:name` rule per source in `OMNIGATE_BACKENDS`; compose sets explicit rules | Sends a statement that mentions `schema.` to the named source, and two or more rules switch on joins across sources. Sources added in the console need no rule.Values: Structured: `schema:source` pairs, comma-separated, first match wins |
 | OMNIGATE_ROUTER_SHARD_TABLES | unset (no sharding) | Schema names whose `SELECT` statements are sent to every source listed in `OMNIGATE_SHARD_BACKENDS`, with the results merged.Values: Comma-separated schema names |
 | OMNIGATE_FEDERATION_AUTO_DISCOVER_SCHEMAS | `false`; the demo pack compose files and Helm-deployed demos set `true` | Mounts every schema of each connection, so tables are addressed `source.schema.table`; it can also be changed live on the admin console, and the saved value wins over this variable.Values: `true` / `false` |
 | OMNIGATE_FEDERATION_SCHEMA_INCLUDE | unset (every schema except system schemas) | With schema discovery on, mounts only these schemas; a value saved on the admin console wins over this variable.Values: Comma-separated schema names |
@@ -4601,6 +4608,8 @@ Title: What’s new — ThinkingSense
 Select a release for its notes or jump to deployment commands and build defaults. Before updating a running deployment, read the [upgrading guide](https://github.com/thinkingsense-ai/Docker/blob/main/UPGRADING.md).
 
 Jump to a release
+
+New in 1.1.3: a security fix for access rules, and sources added in Admin work at once. Upgrade if you use row filters, column rules, or workspaces limited to some schemas: some ways of writing a query got past them in 1.1.2 and earlier. A rule now holds however a query names or reads its table, a withheld column is left out before the query reaches the database, and a query the server can’t account for is refused with the reason. People with access rules can no longer call stored procedures, and some rarer SQL is refused for them, so read the notes before you upgrade. A data source added in Admin can be asked about and joined with others without a routing rule or a restart. With the profiling model configured, it suggests which columns link two sources, and each suggestion waits for approval. A prediction answer leads with how many and which ones, and a question with no model behind it is no longer answered from an unrelated column. A new agent can start from new rows in a table. No settings or stored data change. A deployment that pulls `:1.1` gets this release. [What a rule covers](https://thinkingsense-ai.github.io/security.html#rule-coverage) · [Release notes](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.3)
 
 New in 1.1.2: Ask keeps to the periods a question names, and shows how each answer ran. Two periods compared, such as “Q1 2026 versus Q2 2026”, each get their own figure instead of one total. A question about one period, such as “each month of the first half of 2026”, keeps its rows to that period: a query over the whole year is narrowed to the half without another model call. A period with no rows says which dates the data holds, rather than showing rows from other dates. Date formatting a model writes for another database (`strftime`, `DATE_FORMAT`) is rewritten into the source’s own date functions. Under How this was answered → Steps, each answer now shows, measured, every source it read, the rows and time of each, the join, and where the time went; an answer built in several steps shows each step’s SQL and first five rows. The website’s colours are the default theme; a saved theme is kept. On the manufacturing and IT-risk test sets the same questions pass as in 1.1.1. No settings or stored data change. A deployment that pulls `:1.1` gets this release. [Periods in Ask](https://thinkingsense-ai.github.io/ask-guide.html#periods) · [Release notes](https://github.com/thinkingsense-ai/Docker/releases/tag/v1.1.2)
 
